@@ -143,3 +143,110 @@ export const Foreground: React.FC<{t: number; kind: string}> = ({t, kind}) => {
     </g>
   );
 };
+
+// ---------- V2.1 : décors contextualisés (chambre jour/nuit, jardin) ----------
+const Win: React.FC<{x: number; y: number; night: boolean; t: number}> = ({x, y, night, t}) => (
+  <g transform={`translate(${x},${y})`}>
+    <rect x={-10} y={-10} width={300} height={300} rx={14} fill="#F4F1EA" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={14} y={14} width={252} height={252} fill={night ? '#2E3666' : '#9FE3FF'} stroke={C.ink} strokeWidth={5} />
+    {night ? (
+      <g>
+        <circle cx={190} cy={80} r={34} fill="#FFF3B0" />
+        <circle cx={206} cy={70} r={30} fill="#2E3666" />
+        {[[60, 60], [110, 150], [230, 190], [70, 210]].map(([a, b], k) => <circle key={k} cx={a} cy={b} r={4 + (k % 2) * 2} fill="white" opacity={0.6 + Math.sin(t * 3 + k) * 0.3} />)}
+      </g>
+    ) : (
+      <g>
+        <ellipse cx={90 + Math.sin(t * 0.3) * 10} cy={90} rx={50} ry={20} fill="white" />
+        <path d="M14,200 Q100,150 266,190 L266,266 L14,266 Z" fill="#6FD38A" />
+      </g>
+    )}
+    <line x1={140} y1={14} x2={140} y2={266} stroke={C.ink} strokeWidth={8} />
+    <line x1={14} y1={140} x2={266} y2={140} stroke={C.ink} strokeWidth={8} />
+  </g>
+);
+
+export const RoomBg: React.FC<{t: number; night?: boolean; floorY?: number; wall?: string}> = ({t, night = false, floorY = 1090, wall}) => {
+  const wallC = wall ?? (night ? '#4E5891' : '#BFEBDD');
+  const floorC = night ? '#6E4C66' : '#E8A66B';
+  const plank = night ? '#5E3F57' : '#D4925A';
+  const vp = {x: W / 2, y: floorY - 420};
+  return (
+    <g>
+      <rect x={-M} y={-M} width={W + 2 * M} height={floorY + M} fill={wallC} />
+      {/* motif mural discret */}
+      {Array.from({length: 8}).map((_, i) => <rect key={i} x={-M + i * 220} y={-M} width={90} height={floorY + M} fill="white" opacity={night ? 0.03 : 0.12} />)}
+      <Win x={70} y={floorY - 560} night={night} t={t} />
+      <g transform={`translate(760,${floorY - 520})`}>
+        <rect x={0} y={0} width={190} height={140} rx={10} fill="#FFE29A" stroke={C.ink} strokeWidth={STROKE} />
+        <path d="M20,120 L80,50 L120,95 L150,70 L172,120 Z" fill="#59C27D" stroke={C.ink} strokeWidth={4} strokeLinejoin="round" />
+        <circle cx={140} cy={40} r={14} fill="#FF9F43" />
+      </g>
+      <rect x={-M} y={floorY - 30} width={W + 2 * M} height={34} fill={night ? '#3B4372' : '#F7F3EC'} stroke={C.ink} strokeWidth={STROKE} />
+      <rect x={-M} y={floorY} width={W + 2 * M} height={H - floorY + M} fill={floorC} />
+      {Array.from({length: 15}).map((_, i) => {
+        const bx = -M + i * ((W + 2 * M) / 14);
+        const k = (H + M - vp.y) / (floorY - vp.y);
+        return <line key={i} x1={vp.x + (bx - vp.x) / k} y1={floorY} x2={bx} y2={H + M} stroke={plank} strokeWidth={6} />;
+      })}
+      {[floorY + 90, floorY + 250, floorY + 500].map((y, i) => <line key={i} x1={-M} y1={y} x2={W + M} y2={y} stroke={plank} strokeWidth={5} />)}
+      <line x1={-M} y1={floorY} x2={W + M} y2={floorY} stroke={C.ink} strokeWidth={STROKE} />
+    </g>
+  );
+};
+
+export const GardenBg: React.FC<{t: number; floorY?: number; dusk?: boolean}> = ({t, floorY = 1120, dusk = false}) => (
+  <g>
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={dusk ? '#FFB27A' : '#7FD3FF'} />
+        <stop offset="1" stopColor={dusk ? '#FFE0A8' : '#D8F4FF'} />
+      </linearGradient>
+    </defs>
+    <rect x={-M} y={-M} width={W + 2 * M} height={H + 2 * M} fill="url(#sky)" />
+    <circle cx={840} cy={300} r={90} fill="#FFE27A" opacity={0.9} />
+    {[[200, 260, 1], [700, 180, 0.8]].map(([x, y, s], k) => (
+      <g key={k} transform={`translate(${x + Math.sin(t * 0.2 + k) * 20},${y}) scale(${s})`} fill="white">
+        <ellipse rx={90} ry={34} />
+        <ellipse cx={-50} cy={10} rx={50} ry={26} />
+        <ellipse cx={50} cy={8} rx={60} ry={28} />
+      </g>
+    ))}
+    <path d={`M${-M},${floorY - 160} C 200,${floorY - 300} 480,${floorY - 220} 700,${floorY - 170} C 860,${floorY - 140} 980,${floorY - 260} ${W + M},${floorY - 200} L ${W + M},${floorY} L ${-M},${floorY} Z`} fill="#8EDC9A" />
+    {[[60, 1.1], [980, 1.25]].map(([x, s], k) => (
+      <g key={k} transform={`translate(${x},${floorY - 10}) scale(${s})`}>
+        <rect x={-18} y={-260} width={36} height={260} rx={10} fill="#9A6440" stroke={C.ink} strokeWidth={STROKE} />
+        <circle cx={0} cy={-330} r={130} fill="#3DBE6B" stroke={C.ink} strokeWidth={STROKE} />
+        <circle cx={-40} cy={-370} r={40} fill="#5BD584" />
+      </g>
+    ))}
+    <g stroke={C.ink} strokeWidth={5} fill="#FFFFFF">
+      {Array.from({length: 14}).map((_, i) => <rect key={i} x={-M + 40 + i * 110} y={floorY - 120} width={30} height={120} rx={8} />)}
+      <rect x={-M} y={floorY - 92} width={W + 2 * M} height={18} rx={8} />
+    </g>
+    <rect x={-M} y={floorY} width={W + 2 * M} height={H - floorY + M} fill="#62CF72" />
+    <path d={`M${W / 2 - 120},${floorY} L${W / 2 + 120},${floorY} L${W / 2 + 420},${H + M} L${W / 2 - 420},${H + M} Z`} fill="#EBD7A8" />
+    <line x1={-M} y1={floorY} x2={W + M} y2={floorY} stroke={C.ink} strokeWidth={STROKE} />
+  </g>
+);
+
+export const FrontDecor: React.FC<{t: number; kind: string}> = ({t, kind}) => {
+  if (kind === 'room')
+    return (
+      <g filter="url(#fgblur)">
+        <path d={`M-40,${H} C-20,1600 40,1480 120,1440 C60,1540 80,1640 100,${H} Z`} fill="#3DA864" />
+        <path d={`M20,${H} C60,1560 160,1500 220,1500 C150,1580 130,1680 140,${H} Z`} fill="#2F9456" />
+        <rect x={880} y={1560} width={260} height={400} rx={40} fill="#4F7BD9" />
+      </g>
+    );
+  if (kind === 'garden')
+    return (
+      <g filter="url(#fgblur)">
+        {Array.from({length: 7}).map((_, i) => {
+          const x = i < 4 ? -30 + i * 50 : 860 + (i - 4) * 60;
+          return <path key={i} d={`M${x},${H + 40} Q${x + 10 + Math.sin(t + i) * 10},${1500 - (i % 3) * 80} ${x + 30},${H + 40} Z`} fill="#2FA351" />;
+        })}
+      </g>
+    );
+  return <Foreground t={t} kind={kind} />;
+};

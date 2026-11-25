@@ -63,6 +63,28 @@ export const applyActions = (actions: Action[] | undefined, words: Word[], frame
         if (f < d) x.rot += Math.sin(f * 1.9) * (a.amount ?? 8) * (1 - f / d);
         break;
       }
+      case 'take': {
+        // réaction de surprise cartoon : écrasement, étirement + saut, retombée
+        if (f < 22) {
+          const sq = interpolate(f, [0, 3, 8, 14, 18, 22], [1, 0.78, 1.2, 0.94, 1.03, 1], {extrapolateRight: 'clamp'});
+          x.sy *= sq;
+          x.sx *= 2 - sq;
+          x.dy -= f > 3 && f < 16 ? Math.sin(((f - 3) / 13) * Math.PI) * (a.height ?? 80) : 0;
+          x.rot += f > 3 && f < 18 ? Math.sin(f * 2.2) * 4 : 0;
+        }
+        break;
+      }
+      case 'flinch': {
+        if (f < 14) {
+          x.dx -= Math.sin((f / 14) * Math.PI) * (a.amount ?? 30);
+          x.rot -= Math.sin((f / 14) * Math.PI) * 6;
+        }
+        break;
+      }
+      case 'nod': {
+        if (f < 16) x.rot += Math.sin((f / 16) * Math.PI * 2) * 5;
+        break;
+      }
       case 'jump': {
         const d = a.dur ?? 14;
         if (f < d) x.dy -= Math.sin((f / d) * Math.PI) * (a.height ?? 40);

@@ -20,7 +20,11 @@ export const Title: React.FC<{text: string; hl?: string[]; color?: string[]; loc
       {words.map((w, i) => {
         const isHl = hlN.includes(norm(w));
         const col = isHl ? (color?.[k] ?? HIGHLIGHT[k++ % HIGHLIGHT.length]) : C.white;
-        const sp = spring({frame: localFrame - i * 1.5, fps: FPS, config: {stiffness: 260, damping: 12, mass: 0.5}});
+        // mots normaux : pop rapide ; mots-clés : arrivent après, « tamponnés » (grands -> taille finale)
+        const delay = i * 1.5 + (isHl ? 5 : 0);
+        const sp = spring({frame: localFrame - delay, fps: FPS, config: isHl ? {stiffness: 380, damping: 14, mass: 0.6} : {stiffness: 260, damping: 12, mass: 0.5}});
+        const kwScale = isHl ? (localFrame - delay < 0 ? 0 : 1.9 - 0.9 * sp) : sp;
+        const kwRot = isHl ? -2 - (1 - Math.min(1, sp)) * 10 : 0;
         return (
           <span
             key={i}
@@ -35,7 +39,8 @@ export const Title: React.FC<{text: string; hl?: string[]; color?: string[]; loc
               paintOrder: 'stroke fill',
               textShadow: `0 ${size * 0.08}px 0 ${C.ink}`,
               letterSpacing: 1,
-              transform: `scale(${sp}) rotate(${isHl ? -2 : 0}deg)`,
+              transform: `scale(${kwScale}) rotate(${kwRot}deg)`,
+              opacity: localFrame - delay < 0 ? 0 : 1,
               textTransform: 'uppercase',
             }}
           >

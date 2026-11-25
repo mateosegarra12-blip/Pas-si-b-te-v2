@@ -1,0 +1,12 @@
+{"audio":"","duration":6,"shots":[{"start":0,"end":6,"bg":{"type":"concept","mood":"sky"},"elements":[
+ {"type":"octopus","x":230,"y":700,"scale":0.55,"pose":{"mouth":"smirk","lid":0.45,"brow":-0.3}},
+ {"type":"octopus","x":540,"y":700,"scale":0.55,"pose":{"armL":1,"armR":1,"mouth":"grin","lid":0}},
+ {"type":"octopus","x":850,"y":700,"scale":0.55,"pose":{"point":1,"mouth":"smirk","shades":1}},
+ {"type":"octopus","x":230,"y":1150,"scale":0.55,"pose":{"scratch":1,"mouth":"flat","brow":0.3,"browTilt":1,"lookX":-0.6}},
+ {"type":"octopus","x":540,"y":1150,"scale":0.55,"pose":{"xray":1,"mouth":"o","brow":1,"pupil":0.6}},
+ {"type":"octopus","x":850,"y":1100,"scale":0.5,"pose":{"swim":1,"mouth":"grin"}},
+ {"type":"human","x":200,"y":1750,"scale":0.62,"pose":{"armL":"hips","armR":"hips","mouth":"smirk","lid":0.4},"look":{"shirt":"#FFB23F"}},
+ {"type":"human","x":420,"y":1750,"scale":0.62,"pose":{"armL":"defend","armR":"defend","mouth":"scream","brow":1,"pupil":0.5,"sweat":1,"bumps":1},"look":{"hairStyle":"spiky","hair":"#F2C14E"}},
+ {"type":"human","x":640,"y":1750,"scale":0.62,"pose":{"armL":"down","armR":"eat","mouth":"chew","sit":1,"mask":1},"look":{"hairStyle":"curly","hair":"#2B2B3A","skin":"#C68B59","shirt":"#3D7BFF"}},
+ {"type":"mosquito","x":900,"y":1500,"scale":0.6,"pose":{}}
+]}]}

@@ -1,39 +1,62 @@
 import React from 'react';
 import {interpolate, spring} from 'remotion';
 import {C, FPS} from '../brand';
-import {Octopus} from '../actors/Octopus';
-import {Human} from '../actors/Human';
+import {Octopus, octopusAnchors, octopusDefaults} from '../actors/Octopus';
+import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Human';
+import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
-import {activeState, applyActions, pop, toSec, clamp01} from './anim';
+import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
+import {Lamp, Table} from '../kit/objects';
+import {blinkAt, FaceP} from '../kit/face2';
+import {applyActions, pop, toSec, clamp01} from './anim';
+import {orbitAt, poseAt, positionAt, velocityAt, Params} from './rig';
 import type {Element, Word} from './types';
 
-export type Ctx = {frame: number; t: number; words: Word[]};
+export type Ctx = {frame: number; t: number; words: Word[]; byId: Record<string, Element>};
 
-// Registre : chaque type d'élément sait se dessiner. Ajouter un type ici le rend
-// disponible pour toutes les vidéos.
-const draw: Record<string, (el: Element, c: Ctx) => React.ReactNode> = {
-  octopus: (el, c) => {
-    const mood = activeState(el.actions, c.words, c.frame, 'mood', el.mood ?? 'happy');
-    const pose = activeState(el.actions, c.words, c.frame, 'pose', el.pose ?? 'idle');
-    const hearts = (el.heartsAt ?? []).map((h: any) => pop(c.frame, Math.round(toSec(h, c.words) * FPS), 240, 10));
-    const heartBeat = (el.heartsAt ?? []).map((h: any, k: number) => {
-      const f = c.frame - Math.round(toSec(h, c.words) * FPS) - 12 - k * 4;
-      if (f < 0) return 1;
-      const p = (f % 18) / 18;
-      return 1 + (p < 0.2 ? Math.sin((p / 0.2) * Math.PI) * 0.16 : 0);
-    });
-    const flow = el.flowAt !== undefined ? clamp01((c.t - toSec(el.flowAt, c.words)) * 3) : 0;
-    return <Octopus t={c.t} mood={mood} pose={pose} hearts={hearts} heartBeat={heartBeat} flow={flow} />;
-  },
-  human: (el, c) => {
-    const mood = activeState(el.actions, c.words, c.frame, 'mood', el.mood ?? 'happy');
-    const pose = activeState(el.actions, c.words, c.frame, 'pose', el.pose ?? 'idle');
-    return <Human t={c.t} mood={mood} pose={pose} shirt={el.shirt} hair={el.hair} seed={el.seed ?? 0} />;
-  },
-  heart: (el) => <Heart color={el.color} />,
+type ActorDef = {
+  defaults: Params;
+  anchors: Record<string, [number, number]>;
+  normalize?: (p: Params) => Params;
+  draw: (p: Params, t: number, f: FaceP, el: Element) => React.ReactNode;
+};
+
+// ---------- Registre des personnages (articulés) ----------
+export const ACTORS: Record<string, ActorDef> = {
+  octopus: {defaults: octopusDefaults, anchors: octopusAnchors, draw: (p, t, f) => <Octopus p={p} t={t} f={f} />},
+  human: {defaults: humanDefaults, anchors: humanAnchors, normalize: normalizeHuman, draw: (p, t, f, el) => <Human p={p} t={t} f={f} look={el.look ?? {}} />},
+  mosquito: {defaults: mosquitoDefaults, anchors: mosquitoAnchors, draw: (p, t, f, el) => <Mosquito p={p} t={t} f={f} variant={el.variant} />},
+};
+
+// ---------- Position d'un élément (déplacement, orbite, accroche) ----------
+export const placeOf = (el: Element, c: Ctx, depth = 0): {x: number; y: number; dir: number; moving: number; phase: number; style: string; lift: number} => {
+  if (el.attach && depth < 4) {
+    const a = anchorPos(el.attach, c, depth + 1);
+    if (a) return {x: a.x + (el.dx ?? 0), y: a.y + (el.dy ?? 0), dir: el.facing ?? 1, moving: 0, phase: 0, style: 'idle', lift: 0};
+  }
+  const m = positionAt(el, c.words, c.t);
+  const o = orbitAt(el, c.words, c.t, m.x, m.y);
+  return {...m, x: o.x, y: o.y - m.lift, dir: o.dir || m.dir};
+};
+
+export const anchorPos = (ref: string | {x: number; y: number}, c: Ctx, depth = 0): {x: number; y: number} | null => {
+  if (typeof ref !== 'string') return ref;
+  const [id, name] = ref.split('.');
+  const el = c.byId[id];
+  if (!el) return null;
+  const pl = placeOf(el, c, depth);
+  const def = ACTORS[el.type];
+  const an = (el.anchors ?? def?.anchors ?? {})[name] ?? [0, 0];
+  const s = el.scale ?? 1;
+  return {x: pl.x + an[0] * s * pl.dir, y: pl.y + an[1] * s};
+};
+
+// ---------- Registre des objets / schémas ----------
+const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y: number}) => React.ReactNode> = {
+  heart: (el, c, p) => <Heart color={p.color ?? el.color} />,
   drop: (el) => <Drop color={el.color} />,
   glyph: (el, c) => (
-    <g transform={`rotate(${Math.sin(c.t * 5 + (el.x ?? 0)) * 8})`}>
+    <g transform={`rotate(${Math.sin(c.t * 4 + el.x) * 7})`}>
       <Glyph ch={el.ch} color={el.color} size={el.size} />
     </g>
   ),
@@ -44,8 +67,7 @@ const draw: Record<string, (el: Element, c: Ctx) => React.ReactNode> = {
   ),
   pill: (el) => <Pill text={el.text} bg={el.bg} fg={el.fg} fontSize={el.fontSize} />,
   stamp: (el, c) => {
-    const f0 = Math.round(toSec(el.enter, c.words) * FPS);
-    const p = clamp01((c.frame - f0) / 14);
+    const p = clamp01((c.frame - Math.round(toSec(el.enter, c.words) * FPS)) / 14);
     return (
       <g>
         <Burst p={p} r={330} color={el.burst ?? 'white'} />
@@ -55,6 +77,25 @@ const draw: Record<string, (el: Element, c: Ctx) => React.ReactNode> = {
   },
   cross: (el) => <Cross color={el.color} />,
   check: () => <Check />,
+  gill: (el, c) => <Gill t={c.t} color={el.color} />,
+  lungs: () => <Lungs />,
+  lamp: (el, c, p) => <Lamp on={p.on ?? 1} t={c.t} cord={el.cord} />,
+  table: (el, c) => <Table t={c.t} food={el.food} />,
+  label: (el, c, p, pos) => {
+    const to = el.to ? anchorPos(el.to, c) : null;
+    return <Label text={el.text} bg={el.bg} fg={el.fg} fs={el.fontSize} to={to ? {x: (to.x - pos.x) / (el.scale ?? 1), y: (to.y - pos.y) / (el.scale ?? 1)} : undefined} />;
+  },
+  bignum: (el, c) => <BigNum value={el.value} suffix={el.suffix} color={el.color} size={el.size} p={clamp01((c.t - toSec(el.enter, c.words)) / 0.6)} />,
+};
+
+// éléments « plein écran » qui ne subissent pas de translation
+const SCREEN: Record<string, (el: Element, c: Ctx, p: Params) => React.ReactNode> = {
+  flow: (el, c, p) => {
+    const pts = (el.pts as any[]).map((q) => anchorPos(q, c)).filter(Boolean) as {x: number; y: number}[];
+    const reveal = clamp01((c.t - toSec(el.enter, c.words)) / (el.drawDur ?? 0.45));
+    return <Flow pts={pts} t={c.t - toSec(el.enter, c.words)} reveal={reveal} colorA={el.colorA} colorB={el.colorB} speed={p.speed ?? el.speed} n={el.n} width={el.width} />;
+  },
+  split: (el, c) => <Split p={spring({frame: c.frame - Math.round(toSec(el.enter, c.words) * FPS), fps: FPS, config: {stiffness: 120, damping: 18}})} left={el.left} right={el.right} vs={el.vs} y0={el.y0} y1={el.y1} />,
 };
 
 export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
@@ -66,12 +107,18 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     outS = 1 - clamp01((c.frame - fOut) / 6);
     if (outS <= 0) return null;
   }
-  const fx = el.enterFx ?? 'pop';
+  const actor = ACTORS[el.type];
+  const p = poseAt(el, c.words, c.t, actor?.defaults ?? {}, actor?.normalize);
+
+  if (SCREEN[el.type]) return <g opacity={outS}>{SCREEN[el.type](el, c, p)}</g>;
+
+  const pl = placeOf(el, c);
+  const fx = el.enterFx ?? (actor ? 'none' : 'pop');
   let s = 1, dy = 0, dx = 0, rot = 0;
   if (fx === 'pop') s = pop(c.frame, fIn);
   else if (fx === 'drop') {
     const sp = spring({frame: c.frame - fIn, fps: FPS, config: {stiffness: 260, damping: 13, mass: 0.6}});
-    dy = (1 - sp) * -420;
+    dy = (1 - sp) * -520;
     s = interpolate(sp, [0, 0.9, 1], [1.1, 0.92, 1]);
   } else if (fx === 'slideL' || fx === 'slideR') {
     const sp = spring({frame: c.frame - fIn, fps: FPS, config: {stiffness: 170, damping: 16}});
@@ -82,12 +129,32 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     s = interpolate(sp, [0, 1], [2.6, 1]);
     rot = -7;
   }
-  const a = applyActions(el.actions, c.words, c.frame);
+  const a = applyActions(el.fx ?? el.actions, c.words, c.frame);
   const sc = (el.scale ?? 1) * s * outS;
-  // les transformations d'action s'appliquent depuis le sol (pieds) : écrasement naturel
+
+  let body: React.ReactNode;
+  if (actor) {
+    // mouvements secondaires : inclinaison dans le sens du déplacement, avec inertie
+    const v = velocityAt(el, c.words, c.t, 0.12);
+    const lean = Math.max(-16, Math.min(16, v.vx * 0.012 * pl.dir));
+    const params: Params = {...p, lean: (p.lean ?? 0) + lean, walk: pl.style === 'walk' ? pl.moving : 0, phase: pl.phase};
+    if (pl.style === 'swim' && el.type === 'octopus') params.swim = Math.max(params.swim ?? 0, pl.moving * 0.9);
+    // la bouche bouge quand le personnage « parle » (option talk sur une plage de mots)
+    if (el.talk) {
+      const t0 = toSec(el.talk[0], c.words), t1 = toSec(el.talk[1], c.words);
+      if (c.t >= t0 && c.t <= t1) params.open = 0.35 + Math.abs(Math.sin(c.t * 16)) * 0.6;
+    }
+    const face: FaceP = {
+      lookX: params.lookX, lookY: params.lookY, lid: params.lid, brow: params.brow, browTilt: params.browTilt ?? 0,
+      mouth: params.mouth, open: params.open, pupil: params.pupil ?? 1, blink: blinkAt(c.t, (el.x ?? 0) % 7),
+    };
+    body = actor.draw(params, c.t, face, el);
+  } else {
+    body = PROPS[el.type] ? PROPS[el.type](el, c, p, pl) : <Glyph ch="?" color={C.red} />;
+  }
   return (
-    <g transform={`translate(${el.x + dx + a.dx},${el.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot}) scale(${sc * a.sx},${sc * a.sy})`}>
-      {draw[el.type] ? draw[el.type](el, c) : <Glyph ch="?" color={C.red} />}
+    <g transform={`translate(${pl.x + dx + a.dx},${pl.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot}) scale(${sc * a.sx * pl.dir},${sc * a.sy})`}>
+      {body}
     </g>
   );
 };

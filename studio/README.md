@@ -5,6 +5,8 @@
 3. Rendu : `node scripts/render.mjs <storyboard.json> <words.json> out/video.mp4`
    (images de contrôle : ajouter `--still=0,2.5,7.9`)
 
+Champs V2.1 du storyboard : `keys`, `moves`, `orbit`, `attach`, `fx`, `layer`, `camera.keys/punches`, `transition` (voir docs/02).
+
 Arborescence : `src/brand.ts` (charte), `src/actors` (personnages articulés),
 `src/kit` (icônes, visages), `src/scenes` (décors), `src/engine` (montage, caméra,
 transitions, titres, sous-titres, registre des éléments).

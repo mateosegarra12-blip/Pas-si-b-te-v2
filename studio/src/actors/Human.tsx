@@ -1,93 +1,152 @@
 import React from 'react';
 import {C, STROKE} from '../brand';
-import {Brows, Cheeks, Eye, Mouth, Mood, blinkAmount} from '../kit/face';
+import {Brow, Eye, FaceP, MouthV2, Sweat} from '../kit/face2';
+import type {Params} from '../engine/rig';
 
-// Humain « chibi » PAS SI BÊTE : grosse tête, corps haricot, membres courts.
-// Origine (0,0) = sol entre les pieds. Hauteur ~520 px.
+// Humain V2.1 — caricature ado/adulte : grosse tête, nez, sourcils épais,
+// bras articulés (épaule + coude), jambes avec cycle de marche, position assise.
 
-export type HumanProps = {
-  t: number;
-  mood?: Mood;
-  pose?: 'idle' | 'hips' | 'cheer' | 'shrug' | 'point';
-  shirt?: string;
-  pants?: string;
-  hair?: string;
-  skin?: string;
-  seed?: number;
-  talk?: number;
+// Préréglages de bras : angle épaule (0 = le long du corps, + = vers l'extérieur) et coude
+export const ARM: Record<string, [number, number]> = {
+  down: [10, 6], hips: [48, -100], up: [165, 6], cheer: [150, -20], wave: [150, 35], shrug: [62, 105], point: [92, 0],
+  defend: [35, -150], eat: [25, -165], scratch: [150, -125], facepalm: [28, -172], hold: [30, -80], cross: [40, -135], reach: [70, -10],
 };
 
-const Limb: React.FC<{d: string; color: string; w: number}> = ({d, color, w}) => (
-  <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <path d={d} stroke={C.ink} strokeWidth={w + STROKE * 2} />
-    <path d={d} stroke={color} strokeWidth={w} />
-  </g>
-);
+export const humanDefaults: Params = {
+  lean: 0, tilt: 0, squash: 1, lookX: 0, lookY: 0, lid: 0, brow: 0, browTilt: 0, mouth: 'smile', open: 0.2, pupil: 1,
+  armL: 'down', armR: 'down', sit: 0, mask: 0, shades: 0, sweat: 0, bumps: 0, red: 0,
+};
 
-export const Human: React.FC<HumanProps> = ({t, mood = 'happy', pose = 'idle', shirt = '#2EC4B6', pants = '#3A3F6B', hair = '#5A3A2A', skin = C.skin, seed = 0, talk = 0}) => {
-  const breathe = Math.sin(t * 2.4 + seed) * 4;
-  const blink = blinkAmount(t, seed);
-  const sway = Math.sin(t * 3 + seed) * 4;
+export const normalizeHuman = (p: Params): Params => {
+  const o = {...p};
+  for (const side of ['armL', 'armR']) {
+    const v = o[side];
+    if (typeof v === 'string' && ARM[v]) {
+      o[side + 'S'] = ARM[v][0];
+      o[side + 'E'] = ARM[v][1];
+      o[side + 'Wave'] = v === 'wave' ? 1 : 0;
+      delete o[side];
+    }
+  }
+  return o;
+};
 
-  const arm = (side: 1 | -1) => {
-    const sx = side * 62, sy = -214;
-    let d: string;
-    if (pose === 'hips') d = `M${sx},${sy} Q${side * 120},${sy + 36} ${side * 66},${sy + 86}`;
-    else if (pose === 'cheer') d = `M${sx},${sy} Q${side * 120},${sy - 60 + sway} ${side * 110},${sy - 130 + sway}`;
-    else if (pose === 'shrug') d = `M${sx},${sy} Q${side * 120},${sy + 30} ${side * 132},${sy - 30}`;
-    else if (pose === 'point' && side === 1) d = `M${sx},${sy} Q${120},${sy - 20} ${170},${sy - 40}`;
-    else d = `M${sx},${sy} Q${side * 96},${sy + 50 + sway * 0.4} ${side * 86},${sy + 104}`;
-    const end = d.split(' ').pop()!.split(',').map(Number);
-    return (
-      <g key={side}>
-        <Limb d={d} color={shirt} w={34} />
-        <circle cx={end[0]} cy={end[1]} r={22} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
-      </g>
-    );
+export const humanAnchors: Record<string, [number, number]> = {
+  head: [0, -420], face: [0, -390], mouth: [0, -330], chest: [0, -200], heart: [22, -205], handL: [-110, -150], handR: [110, -150], armR: [92, -200], armL: [-92, -200], feet: [0, 0],
+};
+
+const Limb: React.FC<{pts: [number, number][]; color: string; w: number}> = ({pts, color, w}) => {
+  const d = 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L');
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke={C.ink} strokeWidth={w + STROKE * 2} />
+      <path d={d} stroke={color} strokeWidth={w} />
+    </g>
+  );
+};
+
+export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = ({p, t, f, look}) => {
+  const shirt = look.shirt ?? '#2EC4B6', pants = look.pants ?? '#3A3F6B', hair = look.hair ?? '#5A3A2A', skin = look.skin ?? C.skin;
+  const style = look.hairStyle ?? 'short';
+  const walk = p.walk ?? 0, phase = p.phase ?? 0;
+  const sit = p.sit ?? 0;
+  const bob = -Math.abs(Math.sin(phase * Math.PI)) * 12 * walk + sit * 70;
+  const breathe = Math.sin(t * 2.2) * 2.5;
+  const rad = (d: number) => (d * Math.PI) / 180;
+
+  const arm = (sg: 1 | -1) => {
+    const key = sg === 1 ? 'armR' : 'armL';
+    let sA = p[key + 'S'] ?? 10, eA = p[key + 'E'] ?? 6;
+    if (p[key + 'Wave']) eA += Math.sin(t * 14) * 28 * p[key + 'Wave'];
+    if (walk > 0 && (p[key + 'S'] ?? 10) < 20) sA += Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * 22 * walk;
+    const sx = sg * 64, sy = -250;
+    const a1 = Math.PI / 2 - sg * rad(sA);
+    const ex = sx + Math.cos(a1) * 78, ey = sy + Math.sin(a1) * 78;
+    const a2 = a1 - sg * rad(eA);
+    const hx = ex + Math.cos(a2) * 72, hy = ey + Math.sin(a2) * 72;
+    return {pts: [[sx, sy], [ex, ey], [hx, hy]] as [number, number][], hand: [hx, hy]};
   };
+  const leg = (sg: 1 | -1) => {
+    const hx = sg * 34, hy = -128;
+    if (sit > 0.5) {
+      return [[hx, hy], [hx + sg * 8, hy + 34], [hx + sg * 12, hy + 62]] as [number, number][];
+    }
+    const sw = Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * 0.42 * walk;
+    const kx = hx + Math.sin(sw) * 60, ky = hy + Math.cos(sw) * 60;
+    const lift = Math.max(0, -Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI))) * 26 * walk;
+    return [[hx, hy], [kx, ky], [kx - Math.sin(sw) * 10, -30 - lift]] as [number, number][];
+  };
+  const L = arm(-1), R = arm(1);
+  const shoe = (sg: 1 | -1, pts: [number, number][]) => {
+    const [x, y] = pts[pts.length - 1];
+    return <path key={sg} d={`M${x - 36},${y + 30} Q${x - 36},${y - 4} ${x - 2},${y - 4} L${x + 14},${y - 4} Q${x + 40},${y - 4} ${x + 40},${y + 22} L${x + 40},${y + 30} Z`} fill="white" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />;
+  };
+  const legL = leg(-1), legR = leg(1);
 
   return (
     <g>
-      <ellipse cx={0} cy={4} rx={130} ry={22} fill="rgba(30,27,58,0.18)" />
-      {/* jambes */}
-      <Limb d="M-34,-120 L-38,-30" color={pants} w={40} />
-      <Limb d="M34,-120 L38,-30" color={pants} w={40} />
-      <g fill="#FFFFFF" stroke={C.ink} strokeWidth={STROKE}>
-        <path d="M-74,-6 Q-74,-38 -40,-38 L-20,-38 Q-6,-38 -6,-20 L-6,-4 Q-6,4 -14,4 L-66,4 Q-74,4 -74,-6 Z" />
-        <path d="M74,-6 Q74,-38 40,-38 L20,-38 Q6,-38 6,-20 L6,-4 Q6,4 14,4 L66,4 Q74,4 74,-6 Z" />
-      </g>
-      <g transform={`translate(0,${-breathe * 0.4})`}>
-        {arm(-1)}
-        {/* torse haricot */}
-        <path
-          d="M-70,-110 C-82,-170 -78,-230 -40,-246 L40,-246 C78,-230 82,-170 70,-110 C40,-96 -40,-96 -70,-110 Z"
-          fill={shirt}
-          stroke={C.ink}
-          strokeWidth={STROKE}
-          strokeLinejoin="round"
-        />
-        <path d="M30,-236 C56,-220 62,-160 54,-112" fill="none" stroke="rgba(30,27,58,0.16)" strokeWidth={18} strokeLinecap="round" />
-        {arm(1)}
-        {/* tête */}
-        <g transform={`translate(0,${-breathe * 0.6})`}>
-          <circle cx={-118} cy={-372} r={24} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
-          <circle cx={118} cy={-372} r={24} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
-          <ellipse cx={0} cy={-378} rx={122} ry={128} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
-          <path d="M70,-470 C112,-420 116,-330 70,-276" fill="none" stroke={C.skinShade} strokeWidth={22} strokeLinecap="round" opacity={0.7} />
-          {/* cheveux */}
-          <path
-            d="M-124,-372 C-136,-470 -70,-520 0,-520 C80,-520 140,-470 124,-372 C110,-410 90,-430 60,-438 C40,-414 0,-404 -30,-430 C-60,-414 -100,-404 -124,-372 Z"
-            fill={hair}
-            stroke={C.ink}
-            strokeWidth={STROKE}
-            strokeLinejoin="round"
-          />
-          <ellipse cx={-40} cy={-488} rx={28} ry={12} fill="white" opacity={0.35} transform="rotate(-15 -40 -488)" />
-          <Cheeks x={72} y={-332} rx={22} />
-          <Eye x={-44} y={-370} r={20} blink={blink} mood={mood} />
-          <Eye x={44} y={-370} r={20} blink={blink} mood={mood} />
-          <Brows x={44} y={-414} mood={mood} w={26} />
-          <Mouth y={-322} mood={mood} s={0.85} talk={talk} />
+      <ellipse cx={0} cy={4} rx={120} ry={20} fill="rgba(30,27,58,0.2)" opacity={1 - sit * 0.6} />
+      <g transform={`translate(0,${bob}) rotate(${p.lean ?? 0} 0 -120) translate(0,-120) scale(${2 - (p.squash ?? 1)},${p.squash ?? 1}) translate(0,120)`}>
+        <Limb pts={legL} color={pants} w={42} />
+        <Limb pts={legR} color={pants} w={42} />
+        {shoe(-1, legL)}
+        {shoe(1, legR)}
+        <g transform={`translate(0,${-breathe * 0.3})`}>
+          <Limb pts={L.pts} color={shirt} w={36} />
+          <path d="M-74,-120 C-86,-180 -84,-246 -44,-266 L44,-266 C84,-246 86,-180 74,-120 C40,-104 -40,-104 -74,-120 Z" fill={shirt} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+          <path d="M34,-254 C60,-236 66,-170 58,-122" fill="none" stroke="rgba(30,27,58,0.16)" strokeWidth={18} strokeLinecap="round" />
+          <path d="M-26,-262 Q0,-240 26,-262" fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+          {(p.bumps ?? 0) > 0 &&
+            [[-70, -170], [40, -150], [-30, -210]].slice(0, Math.ceil(p.bumps * 3)).map(([x, y], k) => (
+              <circle key={k} cx={x} cy={y} r={14} fill="#FF6B6B" stroke={C.ink} strokeWidth={4} />
+            ))}
+          <Limb pts={R.pts} color={shirt} w={36} />
+          <circle cx={L.hand[0]} cy={L.hand[1]} r={25} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
+          <circle cx={R.hand[0]} cy={R.hand[1]} r={25} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
+          {/* tête */}
+          <g transform={`rotate(${p.tilt ?? 0} 0 -290) translate(0,${-breathe * 0.5})`}>
+            <rect x={-26} y={-300} width={52} height={40} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
+            <ellipse cx={-126} cy={-392} rx={22} ry={28} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
+            <ellipse cx={126} cy={-392} rx={22} ry={28} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
+            <ellipse cx={0} cy={-400} rx={128} ry={124} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
+            <path d="M84,-492 C124,-440 126,-350 80,-296" fill="none" stroke={C.skinShade} strokeWidth={22} strokeLinecap="round" opacity={0.7} />
+            {(p.red ?? 0) > 0 && <ellipse cx={0} cy={-360} rx={110} ry={60} fill="#FF4D5E" opacity={0.25 * p.red} />}
+            {style === 'spiky' ? (
+              <path d="M-128,-400 L-140,-470 L-100,-462 L-104,-528 L-58,-500 L-40,-560 L-4,-512 L30,-562 L50,-506 L98,-530 L96,-470 L140,-472 L128,-400 C110,-440 70,-460 0,-462 C-70,-460 -110,-440 -128,-400 Z" fill={hair} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+            ) : style === 'curly' ? (
+              <g fill={hair} stroke={C.ink} strokeWidth={STROKE}>
+                {[[-100, -470], [-60, -510], [-10, -525], [40, -515], [90, -480], [118, -430], [-122, -425]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={44} />)}
+              </g>
+            ) : (
+              <path d="M-130,-392 C-142,-500 -74,-540 0,-540 C84,-540 146,-494 130,-392 C116,-436 96,-452 64,-462 C42,-436 -2,-428 -34,-452 C-66,-436 -106,-428 -130,-392 Z" fill={hair} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+            )}
+            <ellipse cx={-74} cy={-340} rx={22} ry={12} fill={C.blush} opacity={0.6} />
+            <ellipse cx={74} cy={-340} rx={22} ry={12} fill={C.blush} opacity={0.6} />
+            <Eye x={-50} y={-398} rx={32} ry={36} f={f} skin={skin} mirror />
+            <Eye x={50} y={-398} rx={32} ry={36} f={f} skin={skin} />
+            <Brow x={-52} y={-452} w={54} f={f} side={-1} />
+            <Brow x={52} y={-452} w={54} f={f} side={1} />
+            <ellipse cx={4} cy={-356} rx={20} ry={16} fill={C.skinShade} stroke={C.ink} strokeWidth={STROKE * 0.8} />
+            <ellipse cx={-2} cy={-362} rx={6} ry={4} fill="white" opacity={0.7} />
+            <MouthV2 x={0} y={-312} w={78} f={f} />
+            {p.mask > 0.5 && (
+              <g>
+                <rect x={-130} y={-410} width={260} height={22} fill="#2B2E4A" />
+                <rect x={-104} y={-440} width={208} height={86} rx={36} fill="rgba(140,220,255,0.55)" stroke={C.ink} strokeWidth={STROKE} />
+                <path d="M-80,-428 L-50,-428" stroke="white" strokeWidth={8} strokeLinecap="round" />
+                <path d="M128,-380 L150,-380 L150,-540 Q150,-560 170,-560" fill="none" stroke={C.ink} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M128,-380 L150,-380 L150,-540 Q150,-560 170,-560" fill="none" stroke="#FFB23F" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            )}
+            {p.shades > 0 && (
+              <g opacity={Math.min(1, p.shades * 3)} transform={`translate(0,${(1 - p.shades) * -200})`}>
+                <rect x={-100} y={-420} width={88} height={50} rx={16} fill={C.ink} />
+                <rect x={12} y={-420} width={88} height={50} rx={16} fill={C.ink} />
+                <rect x={-14} y={-408} width={28} height={10} fill={C.ink} />
+              </g>
+            )}
+            {p.sweat > 0.5 && <Sweat x={128} y={-470} t={t} />}
+          </g>
         </g>
       </g>
     </g>
