@@ -1,0 +1,525 @@
+{
+ "audio": "jobs/pieuvre/voice.mp3",
+ "duration": 14.45,
+ "subtitleFix": {
+  "pute": "p*te",
+  "branches": "branchies",
+  "hibras": "huit bras"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.3,
+   "title": {
+    "text": "3 cœurs et du sang bleu ?",
+    "hl": [
+     "cœurs",
+     "bleu"
+    ]
+   },
+   "bg": {
+    "type": "underwater"
+   },
+   "camera": {
+    "from": {
+     "zoom": 1.2,
+     "y": -40
+    },
+    "to": {
+     "zoom": 1.02
+    }
+   },
+   "elements": [
+    {
+     "type": "octopus",
+     "x": 540,
+     "y": 1265,
+     "scale": 1.08,
+     "enter": -0.3,
+     "mood": "happy",
+     "pose": "wave",
+     "actions": [
+      {
+       "at": {
+        "w": 4
+       },
+       "type": "bounce"
+      },
+      {
+       "at": {
+        "w": 6
+       },
+       "type": "set",
+       "mood": "proud"
+      },
+      {
+       "at": {
+        "w": 11
+       },
+       "type": "set",
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "x": 375,
+     "y": 615,
+     "scale": 0.4,
+     "enter": {
+      "w": 6
+     },
+     "rot": -12,
+     "actions": [
+      {
+       "at": {
+        "w": 7,
+        "d": 0.3
+       },
+       "type": "beat"
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "x": 540,
+     "y": 585,
+     "scale": 0.46,
+     "enter": {
+      "w": 6,
+      "d": 0.16
+     },
+     "actions": [
+      {
+       "at": {
+        "w": 7,
+        "d": 0.35
+       },
+       "type": "beat"
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "x": 705,
+     "y": 615,
+     "scale": 0.4,
+     "enter": {
+      "w": 7
+     },
+     "rot": 12,
+     "actions": [
+      {
+       "at": {
+        "w": 7,
+        "d": 0.4
+       },
+       "type": "beat"
+      }
+     ]
+    },
+    {
+     "type": "drop",
+     "x": 880,
+     "y": 930,
+     "scale": 0.62,
+     "enter": {
+      "w": 10
+     },
+     "z": 2
+    },
+    {
+     "type": "pill",
+     "x": 850,
+     "y": 1075,
+     "text": "SANG BLEU",
+     "bg": "#3D7BFF",
+     "fg": "#FFFFFF",
+     "enter": {
+      "w": 11
+     },
+     "rot": -5,
+     "z": 3
+    },
+    {
+     "type": "glyph",
+     "x": 190,
+     "y": 880,
+     "ch": "?",
+     "enter": {
+      "w": 12,
+      "d": -0.1
+     },
+     "z": 3
+    }
+   ]
+  },
+  {
+   "start": 3.3,
+   "end": 5.55,
+   "title": {
+    "text": "À quoi servent 3 cœurs ?",
+    "hl": [
+     "quoi",
+     "cœurs"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "camera": {
+    "from": {
+     "zoom": 1.0
+    },
+    "to": {
+     "zoom": 1.1,
+     "y": -20
+    }
+   },
+   "elements": [
+    {
+     "type": "octopus",
+     "x": 540,
+     "y": 1230,
+     "scale": 1.05,
+     "enter": 3.2,
+     "mood": "puzzled",
+     "pose": "puzzled"
+    },
+    {
+     "type": "glyph",
+     "x": 200,
+     "y": 860,
+     "ch": "?",
+     "enter": {
+      "w": 15
+     },
+     "rot": -10
+    },
+    {
+     "type": "glyph",
+     "x": 890,
+     "y": 800,
+     "ch": "?",
+     "size": 210,
+     "enter": {
+      "w": 18
+     },
+     "rot": 12
+    },
+    {
+     "type": "heart",
+     "x": 390,
+     "y": 610,
+     "scale": 0.36,
+     "enter": {
+      "w": 19
+     },
+     "actions": [
+      {
+       "at": {
+        "w": 20
+       },
+       "type": "pulse"
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "x": 540,
+     "y": 585,
+     "scale": 0.36,
+     "enter": {
+      "w": 19,
+      "d": 0.1
+     },
+     "actions": [
+      {
+       "at": {
+        "w": 20,
+        "d": 0.05
+       },
+       "type": "pulse"
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "x": 690,
+     "y": 610,
+     "scale": 0.36,
+     "enter": {
+      "w": 19,
+      "d": 0.2
+     },
+     "actions": [
+      {
+       "at": {
+        "w": 20,
+        "d": 0.1
+       },
+       "type": "pulse"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 5.55,
+   "end": 8.38,
+   "title": {
+    "text": "Pas une légende !",
+    "hl": [
+     "légende"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "pink"
+   },
+   "camera": {
+    "from": {
+     "zoom": 1.1
+    },
+    "to": {
+     "zoom": 1.0
+    },
+    "shakes": [
+     {
+      "w": 33
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "octopus",
+     "x": 540,
+     "y": 1270,
+     "scale": 1.02,
+     "enter": 5.5,
+     "enterFx": "drop",
+     "mood": "grin",
+     "pose": "cheer",
+     "actions": [
+      {
+       "at": {
+        "w": 23
+       },
+       "type": "bounce",
+       "height": 90
+      },
+      {
+       "at": {
+        "w": 33
+       },
+       "type": "jump",
+       "height": 50
+      }
+     ]
+    },
+    {
+     "type": "sparkle",
+     "x": 190,
+     "y": 780,
+     "scale": 0.9,
+     "enter": {
+      "w": 24
+     }
+    },
+    {
+     "type": "sparkle",
+     "x": 900,
+     "y": 880,
+     "scale": 0.7,
+     "enter": {
+      "w": 26
+     },
+     "color": "#FFFFFF"
+    },
+    {
+     "type": "glyph",
+     "x": 860,
+     "y": 700,
+     "ch": "!",
+     "size": 200,
+     "enter": {
+      "w": 26
+     },
+     "rot": 10
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 700,
+     "text": "VRAI !",
+     "color": "#3DD68C",
+     "enter": {
+      "w": 33,
+      "d": -0.06
+     },
+     "z": 10
+    }
+   ]
+  },
+  {
+   "start": 8.38,
+   "end": 10.92,
+   "title": {
+    "text": "Les humains : 1 seul cœur",
+    "hl": [
+     "1",
+     "cœur"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sky"
+   },
+   "camera": {
+    "from": {
+     "zoom": 1.0,
+     "x": -30
+    },
+    "to": {
+     "zoom": 1.1,
+     "x": 20,
+     "y": -30
+    }
+   },
+   "elements": [
+    {
+     "type": "human",
+     "x": 540,
+     "y": 1230,
+     "scale": 1.35,
+     "enter": 8.3,
+     "mood": "happy",
+     "pose": "hips",
+     "shirt": "#FFB23F",
+     "actions": [
+      {
+       "at": {
+        "w": 40
+       },
+       "type": "set",
+       "mood": "proud"
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "x": 540,
+     "y": 987.0,
+     "scale": 0.42,
+     "enter": {
+      "w": 37
+     },
+     "z": 2,
+     "actions": [
+      {
+       "at": {
+        "w": 41
+       },
+       "type": "beat"
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 820,
+     "y": 850,
+     "text": "x1",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 70,
+     "enter": {
+      "w": 40
+     },
+     "rot": 6,
+     "z": 3
+    }
+   ]
+  },
+  {
+   "start": 10.92,
+   "end": 14.45,
+   "title": {
+    "text": "Elle a 3 pompes à sang",
+    "hl": [
+     "3",
+     "pompes"
+    ]
+   },
+   "bg": {
+    "type": "underwater"
+   },
+   "camera": {
+    "from": {
+     "zoom": 1.0
+    },
+    "to": {
+     "zoom": 1.12,
+     "y": -50
+    }
+   },
+   "elements": [
+    {
+     "type": "octopus",
+     "x": 540,
+     "y": 1280,
+     "scale": 1.22,
+     "enter": 10.85,
+     "mood": "happy",
+     "pose": "idle",
+     "heartsAt": [
+      {
+       "w": 47
+      },
+      {
+       "w": 47,
+       "d": 0.15
+      },
+      {
+       "w": 48
+      }
+     ],
+     "flowAt": {
+      "w": 51
+     },
+     "actions": [
+      {
+       "at": {
+        "w": 47
+       },
+       "type": "set",
+       "mood": "proud"
+      },
+      {
+       "at": {
+        "w": 51
+       },
+       "type": "set",
+       "pose": "cheer"
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 900,
+     "y": 640,
+     "text": "x3",
+     "bg": "#3D7BFF",
+     "fg": "#FFFFFF",
+     "fontSize": 70,
+     "enter": {
+      "w": 48,
+      "d": 0.1
+     },
+     "rot": 6,
+     "z": 3
+    }
+   ]
+  }
+ ]
+}
