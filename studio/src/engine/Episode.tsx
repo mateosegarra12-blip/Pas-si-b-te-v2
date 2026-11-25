@@ -8,7 +8,9 @@ import {ElementView, placeOf, Ctx} from './registry';
 import {Subtitles, Title, buildTokens, chunk} from './Text';
 import type {Shot, Storyboard, Word} from './types';
 
-const TR = 3; // demi-durée des transitions (images)
+const WH = 2; // demi-durée du glissement « whip » (images)
+const normTr = (t?: string) => (t === 'punch' ? 'push' : t === 'slideUp' || !t ? 'cut' : t);
+const overlapOf = (t?: string) => (normTr(t) === 'whip' || normTr(t) === 'whipL' ? WH : 0);
 
 const Background: React.FC<{shot: Shot; t: number}> = ({shot, t}) => {
   const b = shot.bg;
@@ -66,6 +68,8 @@ const layerTf = (cam: {x: number; y: number; zoom: number}, par: number) => {
   return `translate(${W / 2},${H / 2}) scale(${z}) translate(${-fx},${-fy})`;
 };
 
+const titlesOf = (shot: Shot): any[] => (shot as any).titles ?? (shot.title ? [{at: shot.start, ...shot.title}] : []);
+
 const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; from: number}> = ({shot, next, i, words, from}) => {
   const lf = useCurrentFrame();
   const frame = lf + from;
@@ -76,24 +80,23 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
   shot.elements.forEach((e) => e.id && (byId[e.id] = e));
   const ctx: Ctx = {frame, t, words, byId};
 
-  // ---- transitions (sans fondu) ----
-  let x = 0, y = 0, sc = 1, blur = 0;
-  const tin = (shot as any).transition ?? 'whip';
-  const tout = (next as any)?.transition ?? 'whip';
-  if (i > 0 && frame < startF + TR * 2) {
-    const p = ease(clamp01((frame - (startF - TR)) / (2 * TR)));
-    if (tin === 'whip') { x = (1 - p) * W * 0.55; blur = (1 - p) * 20; }
-    else if (tin === 'whipL') { x = -(1 - p) * W * 0.55; blur = (1 - p) * 20; }
-    else if (tin === 'slideUp') { y = (1 - p) * H * 0.5; blur = (1 - p) * 16; }
-    else if (tin === 'punch') { sc = 1 + (1 - p) * 0.35; blur = (1 - p) * 18; }
-    else if (tin === 'cut') { const q = clamp01((frame - startF) / 7); sc = 1 + (1 - ease(q)) * 0.06; }
+  // ---- transitions V2.2 : coupe franche par défaut, aucun flou CSS (cause des bandes) ----
+  // cut   : coupe sèche ; push : le nouveau plan arrive très légèrement agrandi (raccord dans l'axe)
+  // whip  : glissement rapide des deux plans (4 images), sans flou
+  let x = 0, y = 0, sc = 1;
+  const tin = normTr((shot as any).transition);
+  const tout = normTr((next as any)?.transition);
+  if (i > 0 && tin === 'push' && frame >= startF) {
+    const q = clamp01((frame - startF) / 8);
+    sc = 1 + 0.07 * Math.pow(1 - q, 3);
   }
-  if (next && frame >= endF - TR) {
-    const p = ease(clamp01((frame - (endF - TR)) / (2 * TR)));
-    if (tout === 'whip') { x = -p * W * 0.55; blur = p * 20; }
-    else if (tout === 'whipL') { x = p * W * 0.55; blur = p * 20; }
-    else if (tout === 'slideUp') { y = -p * H * 0.5; blur = p * 16; }
-    else if (tout === 'punch') { sc = 1 + p * 0.6; blur = p * 18; }
+  if (i > 0 && (tin === 'whip' || tin === 'whipL') && frame < startF + WH) {
+    const p = ease(clamp01((frame - (startF - WH)) / (2 * WH)));
+    x = (tin === 'whip' ? 1 : -1) * (1 - p) * W;
+  }
+  if (next && (tout === 'whip' || tout === 'whipL') && frame >= endF - WH) {
+    const p = ease(clamp01((frame - (endF - WH)) / (2 * WH)));
+    x = (tout === 'whip' ? -1 : 1) * p * W;
   }
 
   const cam = cameraAt(shot, ctx);
@@ -102,7 +105,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
   const kind = shot.bg.type === 'concept' ? 'concept' : shot.bg.type;
 
   return (
-    <AbsoluteFill style={{transform: `translate(${x}px,${y}px) scale(${sc})`, filter: blur > 0.5 ? `blur(${blur.toFixed(1)}px)` : undefined, overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translate(${x}px,${y}px) scale(${sc})`, overflow: 'hidden'}}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
         <defs>
           <filter id="fgblur" x="-50%" y="-50%" width="200%" height="200%">
@@ -129,7 +132,12 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
         {(shot.bg as any).night && <rect width={W} height={H} fill="#141a40" opacity={0.18} />}
         <rect width={W} height={H} fill="url(#vig)" />
       </svg>
-      {shot.title && <Title text={shot.title.text} hl={shot.title.hl} color={shot.title.color} localFrame={frame - startF + (i === 0 ? 24 : 2)} />}
+      {titlesOf(shot).map((tt, j, arr) => {
+        const tIn = j === 0 ? (i === 0 ? -0.05 : shot.start) : toSec(tt.at, words);
+        const nextAt = arr[j + 1] ? toSec(arr[j + 1].at, words) - 0.2 : undefined;
+        if (nextAt !== undefined && t > nextAt + 0.4) return null;
+        return <Title key={j} spec={{...tt, sync: tt.sync ?? (i === 0 && j === 0 ? false : true)}} t={t} tIn={tIn} tOut={nextAt} words={words} />;
+      })}
     </AbsoluteFill>
   );
 };
@@ -145,8 +153,9 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
   return (
     <AbsoluteFill style={{backgroundColor: '#1E1B3A'}}>
       {sb.shots.map((shot, i) => {
-        const from = Math.max(0, Math.round(shot.start * FPS) - (i > 0 ? TR : 0));
-        const to = Math.round(shot.end * FPS) + (i < n - 1 ? TR : 0);
+        // plans jointifs : aucune image en double ni manquante (sauf glissement whip)
+        const from = Math.max(0, Math.round(shot.start * FPS) - (i > 0 ? overlapOf((shot as any).transition) : 0));
+        const to = i < n - 1 ? Math.round(sb.shots[i + 1].start * FPS) + overlapOf((sb.shots[i + 1] as any).transition) : Math.round(shot.end * FPS);
         return (
           <Sequence key={i} from={from} durationInFrames={Math.max(1, to - from)} layout="none">
             <ShotView shot={shot} next={sb.shots[i + 1]} i={i} words={sb.words} from={from} />

@@ -3,6 +3,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 
 const [sbPath, wordsPath, out, ...rest] = process.argv.slice(2);
 const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
@@ -27,7 +28,13 @@ if (opts.still !== undefined) {
   await renderMedia({
     serveUrl, composition, outputLocation: out, codec: 'h264', audioCodec: 'aac', inputProps, browserExecutable,
     crf: 18, pixelFormat: 'yuv420p', concurrency: Number(opts.conc ?? 4),
+    chromiumOptions: {gl: opts.gl ?? 'swiftshader'},
+    ...(opts.frames ? {frameRange: opts.frames.split('-').map(Number)} : {}),
     onProgress: ({progress}) => { if (Math.round(progress * 100) % 20 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); },
   });
   console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  // contrôle qualité : images isolées anormales (bandes, damier, image intermédiaire fausse)
+  const qa = execFileSync('python3', ['-I', path.join(root, 'tools/qa_glitch.py'), out]).toString().trim();
+  console.log('QA ' + qa);
+  if (!qa.endsWith('[]')) console.log('ATTENTION : images suspectes, relancer avec --conc=1');
 }
