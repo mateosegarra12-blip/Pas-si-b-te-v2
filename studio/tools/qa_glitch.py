@@ -7,4 +7,6 @@ bad=[]
 for i in range(1,len(a)-1):
     dp=np.abs(a[i]-a[i-1]).mean(); dn=np.abs(a[i]-a[i+1]).mean(); pn=np.abs(a[i-1]-a[i+1]).mean()
     if min(dp,dn)>12 and pn<min(dp,dn)*0.6: bad.append((i,round(dp,1),round(dn,1),round(pn,1)))
-print(len(a),"images; suspectes:",bad)
+import json
+if len(sys.argv)>2 and sys.argv[2]=="--json": print(json.dumps([b[0] for b in bad]))
+else: print(len(a),"images; suspectes:",bad)

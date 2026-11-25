@@ -25,7 +25,7 @@ if (opts.still !== undefined) {
   }
 } else {
   const t0 = Date.now();
-  await renderMedia({
+  if (!opts['repair-only']) await renderMedia({
     serveUrl, composition, outputLocation: out, codec: 'h264', audioCodec: 'aac', inputProps, browserExecutable,
     crf: 18, pixelFormat: 'yuv420p', concurrency: Number(opts.conc ?? 4),
     chromiumOptions: {gl: opts.gl ?? 'swiftshader'},
@@ -34,7 +34,23 @@ if (opts.still !== undefined) {
   });
   console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   // contrôle qualité : images isolées anormales (bandes, damier, image intermédiaire fausse)
-  const qa = execFileSync('python3', ['-I', path.join(root, 'tools/qa_glitch.py'), out]).toString().trim();
-  console.log('QA ' + qa);
-  if (!qa.endsWith('[]')) console.log('ATTENTION : images suspectes, relancer avec --conc=1');
+  // réparation automatique : chaque image fautive est recalculée seule puis remise en place
+  const qaPy = path.join(root, 'tools/qa_glitch.py');
+  for (let pass = 0; pass < 3; pass++) {
+    const bad = JSON.parse(execFileSync('python3', ['-I', qaPy, out, '--json']).toString());
+    if (!bad.length) { console.log('QA : aucune image suspecte'); break; }
+    console.log(`QA : réparation des images ${bad.join(', ')}`);
+    const tmp = out.replace(/\.mp4$/, '');
+    const ins = [], chain = [];
+    for (const [k, n] of bad.entries()) {
+      const png = `${tmp}_fix${n}.png`;
+      await renderStill({serveUrl, composition, output: png, frame: n, inputProps, browserExecutable, chromiumOptions: {gl: opts.gl ?? 'swiftshader'}});
+      ins.push('-i', png);
+      chain.push(`[${k === 0 ? '0:v' : 'v' + k}][${k + 1}:v]overlay=enable='eq(n\\,${n})'[v${k + 1}]`);
+    }
+    const fixed = `${tmp}_fixed.mp4`;
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', out, ...ins, '-filter_complex', chain.join(';'), '-map', `[v${bad.length}]`, '-map', '0:a', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'copy', fixed]);
+    fs.renameSync(fixed, out);
+    for (const n of bad) fs.rmSync(`${tmp}_fix${n}.png`, {force: true});
+  }
 }

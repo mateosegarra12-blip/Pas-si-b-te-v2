@@ -133,10 +133,14 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
         <rect width={W} height={H} fill="url(#vig)" />
       </svg>
       {titlesOf(shot).map((tt, j, arr) => {
-        const tIn = j === 0 ? (i === 0 ? -0.05 : shot.start) : toSec(tt.at, words);
-        const nextAt = arr[j + 1] ? toSec(arr[j + 1].at, words) - 0.2 : undefined;
-        if (nextAt !== undefined && t > nextAt + 0.4) return null;
-        return <Title key={j} spec={{...tt, sync: tt.sync ?? (i === 0 && j === 0 ? false : true)}} t={t} tIn={tIn} tOut={nextAt} words={words} />;
+        const tIn = j === 0 ? (i === 0 ? -0.08 : shot.start) : toSec(tt.at, words);
+        // sortie : avant le titre suivant, ou avant la coupe vers le plan suivant
+        const nextAt = arr[j + 1] ? toSec(arr[j + 1].at, words) - 0.2 : next ? shot.end - 0.2 : undefined;
+        if (nextAt !== undefined && t > nextAt + 0.45) return null;
+        const hits = [...(((shot as any).camera?.shakes ?? []) as any[]), ...(((shot as any).camera?.punches ?? []) as any[]),
+          // réactions fortes des personnages (sursaut, saut) : le titre encaisse aussi
+          ...shot.elements.flatMap((e: any) => (e.fx ?? []).filter((x: any) => x.type === 'take' || x.type === 'jump').map((x: any) => x.at))].map((h) => toSec(h, words));
+        return <Title key={j} spec={{...tt, sync: tt.sync ?? (i === 0 && j === 0 ? false : true)}} t={t} tIn={tIn} tOut={nextAt} words={words} hits={hits} hook={i === 0 && j === 0} />;
       })}
     </AbsoluteFill>
   );

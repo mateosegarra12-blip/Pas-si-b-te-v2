@@ -24,93 +24,216 @@ const same = (a: string, b: string) => {
   return m >= 4 && x.slice(0, Math.max(4, m - 1)) === y.slice(0, Math.max(4, m - 1));
 };
 const springP = (f: number, stiffness: number, damping: number, mass = 0.6) => (f <= 0 ? 0 : spring({frame: f, fps: FPS, config: {stiffness, damping, mass}}));
-const easeIn = (p: number) => p * p * p;
 
-export type TitleSpec = {text: string; hl?: string[]; color?: string[]; sync?: boolean; impact?: boolean};
+export type TitleSpec = {text: string; hl?: string[]; color?: string[]; sync?: boolean; impact?: boolean; style?: string};
 
-export const Title: React.FC<{spec: TitleSpec; t: number; tIn: number; tOut?: number; words: Word[]}> = ({spec, t, tIn, tOut, words}) => {
+// ================= Moteur typographique V2.3 (kinetic typography) =================
+// Règles :
+// - importance des mots : liaison (petit) < normal < mot-clé (grand) < chiffre (très grand)
+// - le style d'entrée dépend de l'intonation du titre (question, exclamation/révélation, constat)
+//   et varie d'un titre à l'autre (sélection déterministe, jamais deux fois de suite le même)
+// - lignes décalées dans le temps ; mots synchronisés sur la voix
+// - mot-clé déjà affiché puis prononcé : accent bref (pulsation + flash)
+// - impacts de la scène (secousses, coups de zoom) : le titre encaisse le choc
+// - sortie animée avant chaque changement de plan ; aucun soulignement ni trait décoratif
+// - après l'entrée, le texte reste immobile (lisibilité)
+
+const SMALL = new Set(['a', 'au', 'aux', 'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'et', 'en', 'ou', 'un', 'une', 'ca', 'ce', 'se', 'sa', 'son', 'ses', 'ta', 'ton', 'tes', 'pour', 'par', 'sur', 'vs', 'que', 'qui', 'est', 'il', 'elle', 'der', 'die', 'das', 'und', 'ein', 'eine', 'den', 'dem', 'im', 'zu', 'mit', 'ist']);
+
+type Role = 'small' | 'word' | 'key' | 'num';
+const SCALE: Record<Role, number> = {small: 0.68, word: 1, key: 1.28, num: 1.6};
+
+const hash = (s: string) => {
+  let h = 7;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h;
+};
+const sp = (f: number, stiffness: number, damping: number, mass = 0.6) => (f <= 0 ? 0 : spring({frame: f, fps: FPS, config: {stiffness, damping, mass}}));
+const cl = (v: number) => Math.max(0, Math.min(1, v));
+
+// Entrées des mots normaux
+type Fx = {ty: number; tx: number; sx: number; sy: number; rot: number; op: number};
+const ENTER_WORD: Record<string, (f: number, side: number) => Fx> = {
+  rise: (f) => { const p = sp(f, 340, 15); return {ty: (1 - p) * 70, tx: 0, sx: 0.6 + 0.4 * p, sy: 0.6 + 0.4 * p, rot: 0, op: cl(f / 2)}; },
+  drop: (f) => { const p = sp(f, 360, 14); return {ty: -(1 - p) * 90, tx: 0, sx: 1, sy: 0.7 + 0.3 * p, rot: 0, op: cl(f / 2)}; },
+  zoom: (f) => { const p = sp(f, 420, 13); return {ty: 0, tx: 0, sx: p, sy: p, rot: 0, op: cl(f / 2)}; },
+  slide: (f, side) => { const p = sp(f, 300, 18); return {ty: 0, tx: side * (1 - p) * 160, sx: 1, sy: 1, rot: side * (1 - p) * 6, op: cl(f / 2)}; },
+};
+// Entrées des mots-clés (plus marquées)
+const ENTER_KEY: Record<string, (f: number, len?: number) => Fx> = {
+  slam: (f, len = 4) => {
+    const p = sp(f, 520, 16, 0.7);
+    const from = 1 + 1.3 * Math.min(1, 4 / Math.max(1, len)); // mots longs : départ moins grand
+    const s = from - (from - 1) * p;
+    const squash = f > 3 && f < 10 ? 1 - Math.sin(((f - 3) / 7) * Math.PI) * 0.16 : 1;
+    return {ty: 0, tx: 0, sx: s * (2 - squash), sy: s * squash, rot: -3 * p, op: cl(f / 1.5)};
+  },
+  elastic: (f) => {
+    const p = sp(f, 260, 9, 0.6);
+    const wob = Math.exp(-f / 6) * Math.sin(f * 0.9) * 0.25;
+    return {ty: 0, tx: 0, sx: p * (1 + wob), sy: p * (1 - wob), rot: 0, op: cl(f / 2)};
+  },
+  spin: (f) => { const p = sp(f, 300, 14); return {ty: 0, tx: 0, sx: p, sy: p, rot: (1 - p) * -28 - 2, op: cl(f / 2)}; },
+  pop: (f) => { const p = sp(f, 380, 10, 0.5); return {ty: (1 - p) * 30, tx: 0, sx: p, sy: p, rot: -2 * p, op: cl(f / 2)}; },
+};
+// Sorties (avant coupe ou titre suivant)
+const EXIT: Record<string, (e: number) => Fx> = {
+  shrink: (e) => ({ty: 0, tx: 0, sx: 1 - 0.6 * e, sy: 1 - 0.6 * e, rot: 0, op: 1 - e}),
+  up: (e) => ({ty: -80 * e, tx: 0, sx: 1, sy: 1 + 0.2 * e, rot: 0, op: 1 - e}),
+  down: (e) => ({ty: 90 * e, tx: 0, sx: 1, sy: 1 - 0.2 * e, rot: 0, op: 1 - e}),
+  flick: (e) => ({ty: -30 * e, tx: 0, sx: 1 + 0.25 * e, sy: 1 + 0.25 * e, rot: 6 * e, op: 1 - e}),
+};
+
+// Choix du style selon l'intonation + variation
+const pickStyle = (text: string, impact?: boolean, forced?: string) => {
+  const h = hash(text);
+  const q = /\?/.test(text), ex = /!/.test(text) || impact;
+  const wordFx = q ? ['drop', 'zoom', 'slide'] : ex ? ['zoom', 'rise'] : ['rise', 'slide', 'drop'];
+  const keyFx = forced ?? (ex ? 'slam' : q ? (h % 2 ? 'elastic' : 'spin') : ['pop', 'elastic', 'slam'][h % 3]);
+  const exitFx = ['shrink', 'up', 'flick', 'down'][h % 4];
+  return {word: wordFx[h % wordFx.length], key: keyFx, exit: exitFx, question: q, excl: ex};
+};
+
+export const Title: React.FC<{spec: TitleSpec; t: number; tIn: number; tOut?: number; words: Word[]; hits?: number[]; hook?: boolean}> = ({spec, t, tIn, tOut, words, hits = [], hook}) => {
   const {text, hl = [], color, sync = true, impact} = spec;
   const toks = text.split(' ').reduce<string[]>((acc, w) => {
     if (/^[?!:;]+$/.test(w) && acc.length) acc[acc.length - 1] += ' ' + w;
     else acc.push(w);
     return acc;
   }, []);
-  // découpage en lignes équilibrées
-  const total = toks.join(' ').length;
-  let split = toks.length;
-  if (total > 14 && toks.length > 1) {
-    let best = Infinity;
-    for (let i = 1; i < toks.length; i++) {
-      const a = toks.slice(0, i).join(' ').length, b = toks.slice(i).join(' ').length;
-      const score = Math.abs(a - b) + (b > a ? 0 : 2);
-      if (score < best) { best = score; split = i; }
-    }
-  }
-  const lines = [toks.slice(0, split), toks.slice(split)].filter((l) => l.length);
-  const longest = Math.max(...lines.map((l) => l.join(' ').length));
-  const size = Math.min(132, Math.floor(1700 / Math.max(8, longest)));
+  const hlN = hl.map(norm);
+  const roles: Role[] = toks.map((w) => {
+    const n = norm(w);
+    if (/^\d+/.test(w)) return 'num';
+    if (hlN.includes(n)) return 'key';
+    if (SMALL.has(n)) return 'small';
+    return 'word';
+  });
+  const style = pickStyle(text, impact, spec.style);
 
-  // horaires d'apparition
+  // largeur estimée et découpage en lignes (2 max, 3 si long)
+  const wid = (i: number) => (toks[i].length * 0.62 + 0.5) * SCALE[roles[i]];
+  const totalW = toks.reduce((a, _, i) => a + wid(i), 0);
+  let lines: number[][] = [toks.map((_, i) => i)];
+  if (totalW > 11 && toks.length > 1) {
+    let best = Infinity, cut = 1;
+    for (let c = 1; c < toks.length; c++) {
+      const a = toks.slice(0, c).reduce((x, _, i) => x + wid(i), 0);
+      const b = totalW - a;
+      // éviter qu'une ligne commence ou finisse par un petit mot isolé
+      const pen = (roles[c - 1] === 'small' ? 2 : 0) + Math.abs(a - b);
+      if (pen < best) { best = pen; cut = c; }
+    }
+    lines = [toks.slice(0, cut).map((_, i) => i), toks.slice(cut).map((_, i) => i + cut)];
+  }
+  const lineW = lines.map((l) => l.reduce((a, i) => a + wid(i), 0));
+  const base = Math.min(118, Math.floor(980 / Math.max(...lineW, 6)));
+
+  // horaires : synchronisés sur la voix, lignes décalées
   const times: number[] = [];
   let ptr = 0;
   const cand = words.filter((w) => w.s >= tIn - 0.3 && w.s <= tIn + 3.5);
+  const spoken: (number | null)[] = [];
+  const cadence = hook ? 0.11 : 0.07;
   toks.forEach((w, i) => {
-    let at = tIn + i * 0.07;
-    if (sync) {
+    let at = tIn + i * cadence;
+    let sw: number | null = null;
+    if (sync || hook) {
       for (let j = ptr; j < cand.length; j++) {
-        if (same(w, cand[j].w)) { at = Math.max(tIn, cand[j].s - 0.06); ptr = j + 1; break; }
+        if (same(w, cand[j].w)) { sw = cand[j].s; if (sync) at = Math.max(tIn, cand[j].s - 0.06); ptr = j + 1; break; }
       }
     }
+    spoken.push(sw);
     at = Math.min(at, tIn + 1.0 + i * 0.05);
-    if (i > 0) at = Math.max(at, times[i - 1] + 0.05);
+    if (i > 0) at = Math.max(at, times[i - 1] + (lines.length > 1 && i === lines[1][0] ? 0.12 : 0.05));
     times.push(at);
   });
-  const hlN = hl.map(norm);
+
+  // chocs synchronisés avec la scène (et la révélation du titre lui-même)
+  const allHits = [...hits, ...(impact ? [times[times.length - 1]] : [])];
+  let jolt = 0, joltX = 0;
+  for (const h of allHits) {
+    const f = (t - h) * FPS;
+    if (f >= 0 && f < 10) {
+      const d = 1 - f / 10;
+      jolt += Math.sin((f / 10) * Math.PI) * 0.08 * d;
+      joltX += Math.sin(f * 2.6) * 10 * d;
+    }
+  }
+
   let k = 0;
-  let wi = 0;
-  const lastIn = times[times.length - 1];
-  const imp = impact ? springP((t - lastIn) * FPS, 400, 12) : 1;
-  const impScale = impact && t >= lastIn ? 1.25 - 0.25 * imp : 1;
   return (
-    <div style={{position: 'absolute', top: 290, left: 40, width: W - 80, textAlign: 'center', lineHeight: 1.0, transform: `scale(${impScale})`}}>
+    <div style={{position: 'absolute', top: 280, left: 30, width: W - 60, textAlign: 'center', transform: `translateX(${joltX}px) scale(${1 + jolt})`}}>
       {lines.map((line, li) => (
-        <div key={li} style={{whiteSpace: 'nowrap'}}>
-          {line.map((w) => {
-            const i = wi++;
-            const isHl = hlN.includes(norm(w));
-            const isNum = /^\d+$/.test(w.replace(/ .*/, ''));
-            const col = isHl || isNum ? (color?.[k] ?? HIGHLIGHT[k++ % HIGHLIGHT.length]) : C.white;
+        <div key={li} style={{whiteSpace: 'nowrap', lineHeight: 1.02, marginTop: li ? -base * 0.06 : 0}}>
+          {line.map((i) => {
+            const w = toks[i];
+            const role = roles[i];
+            const strong = role === 'key' || role === 'num';
+            const col = strong ? (color?.[k] ?? HIGHLIGHT[k++ % HIGHLIGHT.length]) : C.white;
+            const size = base * SCALE[role];
             const f = (t - times[i]) * FPS;
-            if (f < 0) return <span key={i} style={{display: 'inline-block', margin: '0 12px', fontSize: size, opacity: 0, fontFamily: FONT, fontWeight: 800}}>{w}</span>;
-            const strong = isHl || isNum;
-            const p = strong ? springP(f, 320, 13, 0.7) : springP(f, 300, 20, 0.6);
-            let ty = strong ? 0 : (1 - p) * 46;
-            let sc = strong ? 0.35 + 0.65 * p : 0.72 + 0.28 * p;
-            let rot = strong ? -2 * Math.min(1, p) - (1 - Math.min(1, p)) * 8 : 0;
-            let op = Math.min(1, f / 3);
-            // sortie en cascade
-            if (tOut !== undefined && t >= tOut) {
-              const e = Math.max(0, Math.min(1, ((t - tOut) * FPS - i * 0.7) / 5));
-              const q = easeIn(e);
-              ty -= q * 40;
-              sc *= 1 - 0.2 * q;
-              op *= 1 - q;
+            const hidden = f < 0;
+            let fx: Fx = {ty: 0, tx: 0, sx: 1, sy: 1, rot: 0, op: 1};
+            if (!hidden) {
+              if (role === 'num') {
+                fx = ENTER_KEY.slam(f, w.length);
+              } else if (role === 'key') {
+                fx = ENTER_KEY[style.key](f, w.length);
+              } else {
+                const side = i < (lines[0]?.length ?? 0) ? -1 : 1;
+                fx = ENTER_WORD[style.word](f, side);
+              }
+              // accent quand un mot-clé déjà affiché est prononcé (rythme de la voix)
+              const sw = spoken[i];
+              if (strong && sw !== null && sw > times[i] + 0.25) {
+                const g = (t - sw) * FPS;
+                if (g >= 0 && g < 9) {
+                  const pulse = Math.sin((g / 9) * Math.PI) * 0.14;
+                  fx.sx *= 1 + pulse;
+                  fx.sy *= 1 + pulse;
+                }
+              }
+              // ponctuation ? ! : petit balancement unique
+              if (/[?!]$/.test(w) && f > 6 && f < 20) fx.rot += Math.sin(((f - 6) / 14) * Math.PI * 2) * 5 * (1 - (f - 6) / 14);
+              // sortie
+              if (tOut !== undefined && t >= tOut) {
+                const order = style.exit === 'down' ? toks.length - i : i;
+                const e = cl(((t - tOut) * FPS - order * 0.6) / 5);
+                const x = EXIT[style.exit](e * e);
+                fx = {ty: fx.ty + x.ty, tx: fx.tx + x.tx, sx: fx.sx * x.sx, sy: fx.sy * x.sy, rot: fx.rot + x.rot, op: fx.op * x.op};
+              }
             }
+            // chiffres : comptage rapide avec pulsation à chaque incrément
             let label = w;
-            if (isNum) {
+            if (role === 'num' && !hidden) {
               const n = parseInt(w, 10);
-              if (n > 1) label = String(Math.max(1, Math.min(n, Math.ceil((f / 9) * n)))) + w.slice(String(n).length);
+              const steps = Math.min(n, 12);
+              const cur = Math.max(1, Math.min(n, Math.ceil((f / 10) * steps) * Math.ceil(n / steps)));
+              label = String(Math.min(cur, n)) + w.slice(String(n).length);
             }
-            const lit = strong && f >= 3 ? col : C.white;
-            const bar = strong ? Math.max(0, Math.min(1, (f - 4) / 8)) : 0;
+            const lit = strong && f >= 2 ? col : C.white;
             return (
-              <span key={i} style={{display: 'inline-block', position: 'relative', margin: '0 12px', transform: `translateY(${ty}px) scale(${sc}) rotate(${rot}deg)`, opacity: op}}>
-                {strong && (
-                  <span style={{position: 'absolute', left: -6, right: -6, bottom: size * 0.04, height: size * 0.16, borderRadius: size * 0.08, background: col, border: `4px solid ${C.ink}`, transform: `scaleX(${1 - Math.pow(1 - bar, 3)})`, transformOrigin: 'left center', opacity: bar > 0 ? 1 : 0}} />
-                )}
-                <span style={{position: 'relative', fontFamily: FONT, fontWeight: 800, fontSize: size, color: lit, WebkitTextStroke: `${size * 0.16}px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 ${size * 0.08}px 0 ${C.ink}`, letterSpacing: 1, textTransform: 'uppercase'}}>
-                  {label}
-                </span>
+              <span
+                key={i}
+                style={{
+                  display: 'inline-block',
+                  margin: `0 ${size * 0.14}px`,
+                  verticalAlign: 'middle',
+                  transform: `translate(${fx.tx}px,${fx.ty}px) rotate(${fx.rot}deg) scale(${fx.sx},${fx.sy})`,
+                  opacity: hidden ? 0 : fx.op,
+                  fontFamily: FONT,
+                  fontWeight: 800,
+                  fontSize: size,
+                  color: lit,
+                  WebkitTextStroke: `${size * (strong ? 0.17 : 0.15)}px ${C.ink}`,
+                  paintOrder: 'stroke fill',
+                  textShadow: `0 ${size * (strong ? 0.1 : 0.07)}px 0 ${C.ink}`,
+                  letterSpacing: strong ? 2 : 1,
+                  textTransform: 'uppercase',
+                }}
+              >
+                {label}
               </span>
             );
           })}
