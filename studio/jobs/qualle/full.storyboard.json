@@ -1857,16 +1857,15 @@
     },
     {
      "type": "cross",
-     "x": 470,
-     "y": 1220,
-     "scale": 0.45,
+     "scale": 0.4,
      "enter": {
       "w": 146
      },
      "exit": {
       "w": 152
      },
-     "z": 5
+     "z": 5,
+     "attach": "h.handL"
     },
     {
      "id": "lg",

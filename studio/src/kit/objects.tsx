@@ -324,7 +324,9 @@ export const WaterFront: React.FC<{t: number; width?: number}> = ({t, width = 16
   });
   return (
     <g>
-      <path d={`M${-width / 2},0 L${pts.join(' L')} L${width / 2},900 L${-width / 2},900 Z`} fill="rgba(60,190,220,0.78)" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      {/* bande étroite : bord gauche en rivage incliné et écumeux (pas de bord vertical) */}
+      <path d={`M${-width / 2},0 L${pts.join(' L')} L${width / 2},900 L${width < 1500 ? -width / 2 - 520 : -width / 2},900 ${width < 1500 ? `Q${-width / 2 - 150},300 ${-width / 2},0` : ''} Z`} fill="rgba(60,190,220,0.78)" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      {width < 1500 && <path d={`M${-width / 2 - 520},900 Q${-width / 2 - 150},300 ${-width / 2},0`} fill="none" stroke="white" strokeWidth={14} opacity={0.75} transform="translate(14,0)" />}
       <path d={`M${pts.join(' L')}`} fill="none" stroke="white" strokeWidth={10} opacity={0.7} transform="translate(0,14)" />
     </g>
   );
