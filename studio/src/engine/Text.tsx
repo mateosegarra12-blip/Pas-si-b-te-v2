@@ -41,7 +41,7 @@ export type TitleSpec = {text: string; hl?: string[]; color?: string[]; sync?: b
 const SMALL = new Set(['a', 'au', 'aux', 'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'et', 'en', 'ou', 'un', 'une', 'ca', 'ce', 'se', 'sa', 'son', 'ses', 'ta', 'ton', 'tes', 'pour', 'par', 'sur', 'vs', 'que', 'qui', 'est', 'il', 'elle', 'der', 'die', 'das', 'und', 'ein', 'eine', 'den', 'dem', 'im', 'zu', 'mit', 'ist']);
 
 type Role = 'small' | 'word' | 'key' | 'num';
-const SCALE: Record<Role, number> = {small: 0.68, word: 1, key: 1.28, num: 1.6};
+const SCALE: Record<Role, number> = {small: 0.7, word: 1, key: 1.34, num: 1.7};
 
 const hash = (s: string) => {
   let h = 7;
@@ -54,18 +54,18 @@ const cl = (v: number) => Math.max(0, Math.min(1, v));
 // Entrées des mots normaux
 type Fx = {ty: number; tx: number; sx: number; sy: number; rot: number; op: number};
 const ENTER_WORD: Record<string, (f: number, side: number) => Fx> = {
-  rise: (f) => { const p = sp(f, 340, 15); return {ty: (1 - p) * 70, tx: 0, sx: 0.6 + 0.4 * p, sy: 0.6 + 0.4 * p, rot: 0, op: cl(f / 2)}; },
-  drop: (f) => { const p = sp(f, 360, 14); return {ty: -(1 - p) * 90, tx: 0, sx: 1, sy: 0.7 + 0.3 * p, rot: 0, op: cl(f / 2)}; },
-  zoom: (f) => { const p = sp(f, 420, 13); return {ty: 0, tx: 0, sx: p, sy: p, rot: 0, op: cl(f / 2)}; },
-  slide: (f, side) => { const p = sp(f, 300, 18); return {ty: 0, tx: side * (1 - p) * 160, sx: 1, sy: 1, rot: side * (1 - p) * 6, op: cl(f / 2)}; },
+  rise: (f) => { const p = sp(f, 380, 11); return {ty: (1 - p) * 110, tx: 0, sx: 0.4 + 0.6 * p, sy: 0.4 + 0.6 * p, rot: 0, op: cl(f / 2)}; },
+  drop: (f) => { const p = sp(f, 400, 11); return {ty: -(1 - p) * 140, tx: 0, sx: 1 + (1 - p) * 0.15, sy: 0.6 + 0.4 * p, rot: 0, op: cl(f / 2)}; },
+  zoom: (f) => { const p = sp(f, 440, 10); return {ty: 0, tx: 0, sx: p, sy: p, rot: 0, op: cl(f / 2)}; },
+  slide: (f, side) => { const p = sp(f, 340, 13); return {ty: 0, tx: side * (1 - p) * 240, sx: 1, sy: 1, rot: side * (1 - p) * 10, op: cl(f / 2)}; },
 };
 // Entrées des mots-clés (plus marquées)
 const ENTER_KEY: Record<string, (f: number, len?: number) => Fx> = {
   slam: (f, len = 4) => {
     const p = sp(f, 520, 16, 0.7);
-    const from = 1 + 1.3 * Math.min(1, 4 / Math.max(1, len)); // mots longs : départ moins grand
+    const from = 1 + 1.6 * Math.min(1, 4 / Math.max(1, len)); // mots longs : départ moins grand
     const s = from - (from - 1) * p;
-    const squash = f > 3 && f < 10 ? 1 - Math.sin(((f - 3) / 7) * Math.PI) * 0.16 : 1;
+    const squash = f > 3 && f < 11 ? 1 - Math.sin(((f - 3) / 8) * Math.PI) * 0.24 : 1;
     return {ty: 0, tx: 0, sx: s * (2 - squash), sy: s * squash, rot: -3 * p, op: cl(f / 1.5)};
   },
   elastic: (f) => {
@@ -133,7 +133,7 @@ export const Title: React.FC<{spec: TitleSpec; t: number; tIn: number; tOut?: nu
     lines = [toks.slice(0, cut).map((_, i) => i), toks.slice(cut).map((_, i) => i + cut)];
   }
   const lineW = lines.map((l) => l.reduce((a, i) => a + wid(i), 0));
-  const base = Math.min(118, Math.floor(960 / Math.max(...lineW, 6)));
+  const base = Math.min(150, Math.floor(1030 / Math.max(...lineW, 5.5)));
   const blockRot = layout === 'tilt' ? -3 : 0;
   const lineShift = (li: number) => (layout === 'stagger' && lines.length > 1 ? (li === 0 ? -50 : 50) : layout === 'tilt' && lines.length > 1 ? (li === 0 ? -20 : 30) : 0);
 
@@ -200,6 +200,20 @@ export const Title: React.FC<{spec: TitleSpec; t: number; tIn: number; tOut?: nu
                   const pulse = Math.sin((g / 9) * Math.PI) * 0.14;
                   fx.sx *= 1 + pulse;
                   fx.sy *= 1 + pulse;
+                }
+              }
+              // jamais plus large que l'écran, même au pic d'un effet
+              const estW = w.length * size * 0.62 + size * 0.3;
+              const maxS = Math.max(1, 1030 / estW);
+              if (fx.sx > maxS) { fx.sy *= maxS / fx.sx; fx.sx = maxS; }
+              // mots-clés posés : bref battement périodique (attire l'œil sans gêner la lecture)
+              if (strong && f > 24) {
+                const per = 64, g = (f - 24 + i * 11) % per;
+                if (g < 8) {
+                  const k = Math.sin((g / 8) * Math.PI) * 0.07;
+                  fx.sx *= 1 + k;
+                  fx.sy *= 1 + k;
+                  fx.rot += Math.sin((g / 8) * Math.PI * 2) * 1.5;
                 }
               }
               // ponctuation ? ! : petit balancement unique
