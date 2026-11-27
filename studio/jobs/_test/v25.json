@@ -1,0 +1,11 @@
+{"audio":"","duration":3,"shots":[{"start":0,"end":3,"bg":{"type":"room"},"elements":[
+ {"type":"spider","x":230,"y":620,"scale":0.8,"pose":{"thread":300}},
+ {"type":"microbe","x":560,"y":560,"scale":1,"color":"#7BD66B"},
+ {"type":"microbe","x":820,"y":560,"scale":0.9,"color":"#B07BFF","pose":{"mouth":"scream","brow":1,"lid":0}},
+ {"type":"pizza","x":160,"y":800,"scale":0.7},{"type":"melon","x":420,"y":800,"scale":0.6},{"type":"cookie","x":640,"y":800,"scale":0.6},{"type":"stopwatch","x":860,"y":800,"scale":0.6},
+ {"type":"paper","x":140,"y":1000,"scale":0.5},{"type":"magnifier","x":340,"y":1000,"scale":0.5},{"type":"gamepad","x":580,"y":1010,"scale":0.5},{"type":"swatch","kind":"carpet","x":860,"y":1000,"scale":0.6},
+ {"type":"bed","x":540,"y":1500,"scale":1},
+ {"type":"human","x":-40,"y":1330,"scale":0.62,"rot":-90,"pose":{"lid":1,"mouth":"o","open":1}},
+ {"type":"blanket","x":540,"y":1500,"scale":1},
+ {"type":"waves","x":200,"y":1180,"scale":0.6},{"type":"web","x":950,"y":200,"scale":0.8}
+]}]}

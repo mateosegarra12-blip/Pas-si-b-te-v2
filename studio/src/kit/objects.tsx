@@ -126,3 +126,119 @@ export const Antennae: React.FC<{t: number}> = ({t}) => (
     ))}
   </g>
 );
+
+// ---------- Bibliothèque V2.5 : nourriture, objets du quotidien, chambre ----------
+export const Pizza: React.FC = () => (
+  <g>
+    <path d="M0,110 L-120,-90 Q0,-130 120,-90 Z" fill="#FFD36B" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <path d="M-120,-90 Q0,-130 120,-90 L112,-72 Q0,-108 -112,-72 Z" fill="#E29A4A" stroke={C.ink} strokeWidth={5} />
+    {[[-30, -50], [36, -40], [0, 20], [-50, -10]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={16} fill="#E8453C" stroke={C.ink} strokeWidth={4} />)}
+    <path d="M-60,30 q8,20 0,40" fill="none" stroke="#FFD36B" strokeWidth={12} strokeLinecap="round" />
+  </g>
+);
+export const Melon: React.FC<{t: number}> = ({t}) => (
+  <g>
+    <path d="M-150,-10 A150,150 0 0 0 150,-10 Z" fill="#3DBE6B" stroke={C.ink} strokeWidth={STROKE} />
+    <path d="M-130,-10 A130,130 0 0 0 130,-10 Z" fill="#FF6B7A" />
+    {[[-60, 30], [0, 60], [60, 30], [-30, 90], [30, 90]].map(([x, y], k) => <ellipse key={k} cx={x} cy={y} rx={7} ry={11} fill={C.ink} />)}
+    <line x1={-150} y1={-10} x2={150} y2={-10} stroke={C.ink} strokeWidth={STROKE} />
+    {[0, 1].map((k) => <circle key={k} cx={-40 + k * 90} cy={-20 - ((t * 50 + k * 30) % 60)} r={9} fill="#9FD8FF" stroke={C.ink} strokeWidth={3} />)}
+  </g>
+);
+export const Cookie: React.FC = () => (
+  <g>
+    <circle r={100} fill="#D9A25B" stroke={C.ink} strokeWidth={STROKE} />
+    {[[-40, -30], [30, -50], [40, 30], [-20, 40], [0, -5]].map(([x, y], k) => <ellipse key={k} cx={x} cy={y} rx={14} ry={11} fill="#5A3A2A" />)}
+  </g>
+);
+export const Stopwatch: React.FC<{sec: number; color?: string}> = ({sec, color = '#FF4D5E'}) => (
+  <g>
+    <rect x={-26} y={-150} width={52} height={30} rx={8} fill={color} stroke={C.ink} strokeWidth={STROKE} />
+    <circle r={120} fill={color} stroke={C.ink} strokeWidth={STROKE} />
+    <circle r={96} fill="white" stroke={C.ink} strokeWidth={5} />
+    {Array.from({length: 12}).map((_, k) => {
+      const a = (k / 12) * Math.PI * 2;
+      return <line key={k} x1={Math.cos(a) * 78} y1={Math.sin(a) * 78} x2={Math.cos(a) * 90} y2={Math.sin(a) * 90} stroke={C.ink} strokeWidth={5} />;
+    })}
+    <line x1={0} y1={0} x2={Math.sin((sec / 60) * Math.PI * 2 * 6) * 70} y2={-Math.cos((sec / 60) * Math.PI * 2 * 6) * 70} stroke={C.ink} strokeWidth={9} strokeLinecap="round" />
+    <circle r={10} fill={C.ink} />
+  </g>
+);
+export const Paper: React.FC<{label?: string}> = ({label = 'ÉTUDE'}) => (
+  <g>
+    <rect x={-110} y={-140} width={220} height={280} rx={12} fill="white" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-80} y={-110} width={160} height={36} rx={6} fill="#9FD8FF" />
+    <text y={-82} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} fill={C.ink}>{label}</text>
+    {[-40, -10, 20, 50, 80].map((y) => <rect key={y} x={-80} y={y} width={y === 80 ? 90 : 160} height={12} rx={6} fill="#D5D8E6" />)}
+  </g>
+);
+export const Magnifier: React.FC = () => (
+  <g>
+    <line x1={70} y1={70} x2={170} y2={170} stroke={C.ink} strokeWidth={44} strokeLinecap="round" />
+    <line x1={70} y1={70} x2={170} y2={170} stroke="#A0623A" strokeWidth={28} strokeLinecap="round" />
+    <circle r={100} fill="rgba(190,235,255,0.45)" stroke={C.ink} strokeWidth={STROKE * 1.6} />
+    <path d="M-60,-30 A70,70 0 0 1 -20,-68" fill="none" stroke="white" strokeWidth={12} strokeLinecap="round" />
+  </g>
+);
+export const Gamepad: React.FC = () => (
+  <g>
+    <path d="M-150,-50 Q-150,-90 -100,-90 L100,-90 Q150,-90 160,-40 L190,60 Q200,110 150,110 Q120,110 90,60 L-90,60 Q-120,110 -150,110 Q-200,110 -190,60 Z" fill="#4F5A8C" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <rect x={-120} y={-30} width={60} height={20} rx={4} fill={C.ink} />
+    <rect x={-100} y={-50} width={20} height={60} rx={4} fill={C.ink} />
+    {[[90, -40, '#FF4D5E'], [120, -10, '#3DD68C'], [60, -10, '#FFD23F'], [90, 20, '#3D7BFF']].map(([x, y, c], k) => <circle key={k} cx={x as number} cy={y as number} r={14} fill={c as string} stroke={C.ink} strokeWidth={4} />)}
+  </g>
+);
+export const Swatch: React.FC<{kind: string}> = ({kind}) => {
+  const fill = kind === 'wood' ? '#C47A47' : kind === 'carpet' ? '#C86BB0' : '#E8F1F5';
+  return (
+    <g>
+      <rect x={-130} y={-90} width={260} height={180} rx={16} fill={fill} stroke={C.ink} strokeWidth={STROKE} />
+      {kind === 'tile' && <g stroke="#AFC2CC" strokeWidth={6}><line x1={0} y1={-90} x2={0} y2={90} /><line x1={-130} y1={0} x2={130} y2={0} /></g>}
+      {kind === 'wood' && <g stroke="#A0623A" strokeWidth={6}>{[-45, 0, 45].map((y) => <line key={y} x1={-130} y1={y} x2={130} y2={y} />)}</g>}
+      {kind === 'carpet' && <g fill="#A84E94">{Array.from({length: 24}).map((_, k) => <circle key={k} cx={-110 + (k % 6) * 44} cy={-70 + Math.floor(k / 6) * 46} r={7} />)}</g>}
+    </g>
+  );
+};
+// Lit vu de face : partie arrière (tête de lit, oreiller) et couverture (devant le dormeur)
+export const BedBack: React.FC = () => (
+  <g>
+    <ellipse cx={0} cy={6} rx={430} ry={28} fill="rgba(30,27,58,0.2)" />
+    <rect x={-420} y={-330} width={60} height={330} rx={20} fill="#A0623A" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-400} y={-170} width={800} height={110} rx={30} fill="#F4F1EA" stroke={C.ink} strokeWidth={STROKE} />
+    <ellipse cx={-280} cy={-190} rx={110} ry={50} fill="white" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={380} y={-230} width={40} height={230} rx={16} fill="#A0623A" stroke={C.ink} strokeWidth={STROKE} />
+  </g>
+);
+export const Blanket: React.FC<{t: number; color?: string}> = ({t, color = '#7A8CFF'}) => {
+  const b = Math.sin(t * 1.6) * 6;
+  return (
+    <g>
+      <path d={`M-180,-120 Q-100,${-170 - b} 40,${-160 - b} Q250,${-160 - b} 400,-130 L400,-40 L-180,-40 Z`} fill={color} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      <path d={`M-180,-120 Q-100,${-170 - b} 40,${-160 - b}`} fill="none" stroke="white" strokeWidth={10} opacity={0.4} />
+      {[0, 120, 240].map((x) => <circle key={x} cx={x - 60} cy={-90} r={10} fill="white" opacity={0.5} />)}
+    </g>
+  );
+};
+export const Web: React.FC = () => (
+  <g fill="none" stroke="white" strokeWidth={4} opacity={0.85}>
+    {Array.from({length: 8}).map((_, k) => {
+      const a = (k / 8) * Math.PI * 2;
+      return <line key={k} x1={0} y1={0} x2={Math.cos(a) * 200} y2={Math.sin(a) * 200} />;
+    })}
+    {[50, 100, 150, 195].map((r) => <polygon key={r} points={Array.from({length: 8}).map((_, k) => `${Math.cos((k / 8) * Math.PI * 2) * r},${Math.sin((k / 8) * Math.PI * 2) * r}`).join(' ')} />)}
+  </g>
+);
+export const Waves: React.FC<{t: number; color?: string}> = ({t, color = '#FFD23F'}) => (
+  <g fill="none" strokeLinecap="round">
+    {[0, 1, 2].map((k) => {
+      const p = (t * 1.2 + k / 3) % 1;
+      const r = 40 + p * 160;
+      return (
+        <g key={k} opacity={1 - p}>
+          <path d={`M${-r},${-r * 0.3} A${r},${r} 0 0 1 ${r},${-r * 0.3}`} stroke={C.ink} strokeWidth={16} />
+          <path d={`M${-r},${-r * 0.3} A${r},${r} 0 0 1 ${r},${-r * 0.3}`} stroke={color} strokeWidth={8} />
+        </g>
+      );
+    })}
+  </g>
+);

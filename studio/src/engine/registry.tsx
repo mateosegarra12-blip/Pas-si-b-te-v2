@@ -6,7 +6,8 @@ import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Huma
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
-import {Antennae, Brain, Ingot, Lamp, Molecule, Neuron, Table, Ufo} from '../kit/objects';
+import {Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
+import {Microbe, microbeAnchors, microbeDefaults, Spider, spiderAnchors, spiderDefaults} from '../actors/Critters';
 import {blinkAt, FaceP} from '../kit/face2';
 import {applyActions, pop, toSec, clamp01} from './anim';
 import {orbitAt, poseAt, positionAt, velocityAt, Params} from './rig';
@@ -25,6 +26,8 @@ type ActorDef = {
 export const ACTORS: Record<string, ActorDef> = {
   octopus: {defaults: octopusDefaults, anchors: octopusAnchors, draw: (p, t, f) => <Octopus p={p} t={t} f={f} />},
   human: {defaults: humanDefaults, anchors: humanAnchors, normalize: normalizeHuman, draw: (p, t, f, el) => <Human p={p} t={t} f={f} look={el.look ?? {}} />},
+  spider: {defaults: spiderDefaults, anchors: spiderAnchors, draw: (p, t, f, el) => <Spider p={p} t={t} f={f} color={el.color} />},
+  microbe: {defaults: microbeDefaults, anchors: microbeAnchors, draw: (p, t, f, el) => <Microbe p={p} t={t} f={f} color={el.color} seed={el.seed ?? el.x ?? 0} />},
   mosquito: {defaults: mosquitoDefaults, anchors: mosquitoAnchors, draw: (p, t, f, el) => <Mosquito p={p} t={t} f={f} variant={el.variant} />},
 };
 
@@ -97,6 +100,18 @@ const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y:
   neuron: (el, c) => <Neuron t={c.t + (el.x ?? 0)} color={el.color} />,
   ufo: (el, c, p) => <Ufo t={c.t} beam={p.beam ?? 0} />,
   antennae: (el, c) => <Antennae t={c.t} />,
+  pizza: () => <Pizza />,
+  melon: (el, c) => <Melon t={c.t} />,
+  cookie: () => <Cookie />,
+  stopwatch: (el, c, p) => <Stopwatch color={el.color} sec={p.sec ?? Math.max(0, c.t - toSec(el.runFrom ?? el.enter ?? 0, c.words)) * (el.speed ?? 1)} />,
+  paper: (el) => <Paper label={el.label} />,
+  magnifier: () => <Magnifier />,
+  gamepad: () => <Gamepad />,
+  swatch: (el) => <Swatch kind={el.kind} />,
+  bed: () => <BedBack />,
+  blanket: (el, c) => <Blanket t={c.t} color={el.color} />,
+  web: () => <Web />,
+  waves: (el, c) => <Waves t={c.t} color={el.color} />,
   label: (el, c, p, pos) => {
     const to = el.to ? anchorPos(el.to, c) : null;
     return <Label text={el.text} bg={el.bg} fg={el.fg} fs={el.fontSize} to={to ? {x: (to.x - pos.x) / (el.scale ?? 1), y: (to.y - pos.y) / (el.scale ?? 1)} : undefined} />;
@@ -153,7 +168,7 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     // mouvements secondaires : inclinaison dans le sens du déplacement, avec inertie
     const v = velocityAt(el, c.words, c.t, 0.12);
     const lean = Math.max(-16, Math.min(16, v.vx * 0.012 * pl.dir));
-    const params: Params = {...p, lean: (p.lean ?? 0) + lean, walk: pl.style === 'walk' ? pl.moving : 0, phase: pl.phase};
+    const params: Params = {...p, lean: (p.lean ?? 0) + lean, walk: pl.style === 'walk' || pl.style === 'crawl' ? pl.moving : 0, phase: pl.phase};
     if (pl.style === 'swim' && el.type === 'octopus') params.swim = Math.max(params.swim ?? 0, pl.moving * 0.9);
     // la bouche bouge quand le personnage « parle » (option talk sur une plage de mots)
     if (el.talk) {
