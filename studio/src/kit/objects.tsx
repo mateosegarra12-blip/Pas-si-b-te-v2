@@ -331,3 +331,39 @@ export const WaterFront: React.FC<{t: number; width?: number}> = ({t, width = 16
     </g>
   );
 };
+
+// ---------- V2.5 : douleur représentée de façon littérale (piqûre) ----------
+// Traces de piqûre : stries rouges en zigzag sur la peau, qui pulsent
+export const Welts: React.FC<{t: number}> = ({t}) => {
+  const g = 0.75 + Math.sin(t * 6) * 0.25;
+  return (
+    <g>
+      <ellipse rx={110} ry={60} fill="#FF4D5E" opacity={0.25 * g} />
+      {[-34, 0, 34].map((y, k) => (
+        <path key={k} d={`M-80,${y} l20,-12 l20,12 l20,-12 l20,12 l20,-12 l20,12 l20,-12`} fill="none" stroke="#E63946" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />
+      ))}
+    </g>
+  );
+};
+// Éclats de douleur (traits rayonnants courts autour d'un point)
+export const Pain: React.FC<{t: number; color?: string}> = ({t, color = '#FF4D5E'}) => {
+  const k = 1 + Math.sin(t * 10) * 0.12;
+  return (
+    <g transform={`scale(${k})`}>
+      {Array.from({length: 7}).map((_, i) => {
+        const a = (i / 7) * Math.PI * 2 + 0.3;
+        return <line key={i} x1={Math.cos(a) * 70} y1={Math.sin(a) * 70} x2={Math.cos(a) * 115} y2={Math.sin(a) * 115} stroke={color} strokeWidth={13} strokeLinecap="round" />;
+      })}
+    </g>
+  );
+};
+// Bouée de sauvetage (équipement du sauveteur)
+export const Buoy: React.FC = () => (
+  <g>
+    <circle r={110} fill="#E63946" stroke={C.ink} strokeWidth={STROKE} />
+    <circle r={58} fill="#9FE3FF" stroke={C.ink} strokeWidth={STROKE} />
+    {[0, 1, 2, 3].map((k) => (
+      <path key={k} d="M58,-20 L110,-34 L110,34 L58,20 Z" fill="white" stroke={C.ink} strokeWidth={4} transform={`rotate(${k * 90 + 45})`} />
+    ))}
+  </g>
+);

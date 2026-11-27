@@ -46,11 +46,15 @@ const Limb: React.FC<{pts: [number, number][]; color: string; w: number}> = ({pt
 };
 
 export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = ({p, t, f, look}) => {
-  const swim = !!look.swim;
+  const lifeguard = look.outfit === 'lifeguard';
+  const swim = !!look.swim || lifeguard;
   const skin = look.skin ?? C.skin;
   const shorts = look.shorts ?? look.shirt ?? '#3D7BFF';
   // tenue de bain : torse et bras nus, jambes nues, short coloré
   const shirt = swim ? skin : look.shirt ?? '#2EC4B6', pants = swim ? skin : look.pants ?? '#3A3F6B', hair = look.hair ?? '#5A3A2A';
+  // sauveteur : débardeur rouge à croix blanche + sifflet, short rouge, pieds nus
+  const torso = lifeguard ? '#E63946' : shirt;
+  const tread = p.tread ?? 0; // nage sur place (bras qui godillent à la surface, jambes qui battent)
   const style = look.hairStyle ?? 'short';
   const walk = p.walk ?? 0, phase = p.phase ?? 0;
   const sit = p.sit ?? 0;
@@ -71,6 +75,10 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
       sA = 28 + (25 - 28) * k;
       eA = -80 + (-165 + 80) * k;
     }
+    if (tread > 0) {
+      sA = sA + (78 + Math.sin(t * 4 + (sg === 1 ? 0 : 1.2)) * 16 - sA) * tread;
+      eA = eA + (25 + Math.sin(t * 4 + 1 + (sg === 1 ? 0 : 1.2)) * 30 - eA) * tread;
+    }
     const sx = sg * 64, sy = -250;
     const a1 = Math.PI / 2 - sg * rad(sA);
     const ex = sx + Math.cos(a1) * 78, ey = sy + Math.sin(a1) * 78;
@@ -86,6 +94,12 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
     if (sit > 0.5) {
       return [[hx, hy], [hx + sg * 8, hy + 34], [hx + sg * 12, hy + 62]] as [number, number][];
     }
+    if (tread > 0) {
+      // battements de jambes dans l'eau
+      const k = Math.sin(t * 6 + (sg === 1 ? 0 : Math.PI)) * 0.45 * tread;
+      const kx = hx + Math.sin(k) * 60 + sg * 10, ky = hy + Math.cos(k) * 60;
+      return [[hx, hy], [kx, ky], [kx + sg * 6 - Math.sin(k) * 26, -26 + Math.abs(Math.sin(t * 6)) * 14]] as [number, number][];
+    }
     const sw = Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * (0.42 + 0.32 * (p.run ?? 0)) * walk;
     const kx = hx + Math.sin(sw) * 60, ky = hy + Math.cos(sw) * 60;
     const lift = Math.max(0, -Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI))) * 26 * walk;
@@ -94,13 +108,15 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
   const L = arm(-1), R = arm(1);
   const shoe = (sg: 1 | -1, pts: [number, number][]) => {
     const [x, y] = pts[pts.length - 1];
+    // pieds nus en tenue de bain
+    if (swim) return <ellipse key={sg} cx={x + sg * 4} cy={y + 10} rx={34} ry={20} fill={skin} stroke={C.ink} strokeWidth={STROKE} />;
     return <path key={sg} d={`M${x - 36},${y + 30} Q${x - 36},${y - 4} ${x - 2},${y - 4} L${x + 14},${y - 4} Q${x + 40},${y - 4} ${x + 40},${y + 22} L${x + 40},${y + 30} Z`} fill="white" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />;
   };
   const legL = leg(-1), legR = leg(1);
 
   return (
     <g>
-      <ellipse cx={0} cy={4} rx={120} ry={20} fill="rgba(30,27,58,0.2)" opacity={1 - sit * 0.6} />
+      {!p.noShadow && <ellipse cx={0} cy={4} rx={120} ry={20} fill="rgba(30,27,58,0.2)" opacity={1 - sit * 0.6} />}
       <g transform={`translate(0,${bob}) rotate(${p.lean ?? 0} 0 -120) translate(0,-120) scale(${2 - (p.squash ?? 1)},${p.squash ?? 1}) translate(0,120)`}>
         <Limb pts={legL} color={pants} w={42} />
         <Limb pts={legR} color={pants} w={42} />
@@ -108,8 +124,16 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
         {shoe(1, legR)}
         <g transform={`translate(0,${-breathe * 0.3})`}>
           <Limb pts={L.pts} color={shirt} w={36} />
-          <path d="M-74,-120 C-86,-180 -84,-246 -44,-266 L44,-266 C84,-246 86,-180 74,-120 C40,-104 -40,-104 -74,-120 Z" fill={shirt} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+          <path d="M-74,-120 C-86,-180 -84,-246 -44,-266 L44,-266 C84,-246 86,-180 74,-120 C40,-104 -40,-104 -74,-120 Z" fill={torso} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
           <path d="M34,-254 C60,-236 66,-170 58,-122" fill="none" stroke="rgba(30,27,58,0.16)" strokeWidth={18} strokeLinecap="round" />
+          {lifeguard && (
+            <g>
+              <rect x={-14} y={-222} width={28} height={70} rx={6} fill="white" />
+              <rect x={-35} y={-201} width={70} height={28} rx={6} fill="white" />
+              <path d="M-30,-262 Q0,-200 30,-262" fill="none" stroke="#FFD23F" strokeWidth={5} />
+              <rect x={-12} y={-214} width={24} height={16} rx={6} fill="#C0C6D8" stroke={C.ink} strokeWidth={4} transform="translate(40,-10)" />
+            </g>
+          )}
           {swim && (
             <g>
               <path d="M-78,-150 L78,-150 L82,-96 Q40,-80 0,-96 Q-40,-80 -82,-96 Z" fill={shorts} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />

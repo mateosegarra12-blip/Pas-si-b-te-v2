@@ -2,7 +2,7 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {FPS, H, W} from '../brand';
 import {ConceptBg, FrontDecor, GardenBg, RoomBg, UnderwaterBg} from '../scenes/backgrounds';
-import {BeachBg, MicroBg, MicroLens, RoomStyled, StreetBg} from '../scenes/sets';
+import {BeachBg, MicroBg, MicroLens, RoomStyled, SeaBg, SeaSurface, ShoreBg, StreetBg, waterOf} from '../scenes/sets';
 import {ease, clamp01, toSec, lerp} from './anim';
 import {easeInOut} from './rig';
 import {ElementView, placeOf, anchorPos, ACTOR_H, Ctx} from './registry';
@@ -20,6 +20,8 @@ const Background: React.FC<{shot: Shot; t: number}> = ({shot, t}) => {
   if (b.type === 'room') return <RoomBg t={t} night={b.night} floorY={b.floorY} wall={b.wall} />;
   if (b.type === 'micro') return <MicroBg t={t} texture={b.texture} />;
   if (b.type === 'street') return <StreetBg t={t} seed={b.seed} floorY={b.floorY} />;
+  if (b.type === 'sea') return <SeaBg t={t} surface={b.surface} />;
+  if (b.type === 'shore') return <ShoreBg t={t} seed={b.seed} shoreX={b.shoreX} shoreY={b.shoreY} slope={b.slope} />;
   if (b.type === 'beach') return <BeachBg t={t} seed={b.seed} seaY={b.seaY} sandY={b.sandY} />;
   if (b.type === 'garden') return <GardenBg t={t} floorY={b.floorY} dusk={b.dusk} />;
   return <ConceptBg t={t} mood={b.mood} />;
@@ -113,6 +115,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
   shot.elements.forEach((e) => e.id && (byId[e.id] = e));
   const ctx: Ctx = {frame, t, words, byId};
   (ctx as any).next = next;
+  (ctx as any).water = waterOf(shot.bg);
 
   // ---- transitions V2.2 : coupe franche par défaut, aucun flou CSS (cause des bandes) ----
   // cut   : coupe sèche ; push : le nouveau plan arrive très légèrement agrandi (raccord dans l'axe)
@@ -140,7 +143,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
   const cam = cameraAt(shot, ctx);
   const els = [...shot.elements].sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
   const layer = (l: string) => els.filter((e) => (e.layer ?? 'mid') === l);
-  const kind = shot.bg.type === 'concept' ? 'concept' : shot.bg.type === 'micro' ? 'none' : shot.bg.type === 'street' || shot.bg.type === 'beach' ? 'none' : shot.bg.type;
+  const kind = shot.bg.type === 'concept' ? 'concept' : shot.bg.type === 'micro' ? 'none' : ['street', 'beach', 'sea', 'shore'].includes(shot.bg.type) ? 'none' : shot.bg.type;
 
   return (
     <AbsoluteFill style={{transform: `translate(${x}px,${y}px) scale(${sc})`, overflow: 'hidden'}}>
@@ -160,6 +163,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
         </g>
         <g transform={layerTf(cam, 1)}>
           {layer('mid').map((el, j) => <ElementView key={el.id ?? 'm' + j} el={el} c={ctx} />)}
+          {shot.bg.type === 'sea' && <SeaSurface t={t} surface={(shot.bg as any).surface} />}
         </g>
         <g transform={layerTf(cam, 1.2)}>
           {layer('front').map((el, j) => <ElementView key={el.id ?? 'f' + j} el={el} c={ctx} />)}

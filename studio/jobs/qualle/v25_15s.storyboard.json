@@ -1,0 +1,689 @@
+{
+ "audio": "jobs/qualle/voice.mp3",
+ "duration": 15.0,
+ "subtitleFix": {
+  "#12": "Falsch,",
+  "#13": "du",
+  "#14": "H*ren-",
+  "#15": "sohn!",
+  "#74": "Qualle",
+  "#98": "Schwellungen",
+  "#160": "Quallenart",
+  "#188": "Schw*nz"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 4.4,
+   "title": {
+    "text": "Hilft Urin wirklich?",
+    "hl": [
+     "Urin"
+    ]
+   },
+   "bg": {
+    "type": "shore",
+    "seed": 1
+   },
+   "camera": {
+    "start": {
+     "x": 780,
+     "y": 1020,
+     "zoom": 1.2
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 5,
+       "d": -0.05
+      },
+      "x": 860,
+      "y": 1080,
+      "zoom": 1.35,
+      "dur": 0.3
+     },
+     {
+      "at": {
+       "w": 7
+      },
+      "x": 620,
+      "y": 1000,
+      "zoom": 1.02,
+      "dur": 0.8
+     }
+    ],
+    "punches": [
+     {
+      "w": 5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "h",
+     "type": "human",
+     "x": 900,
+     "y": 1260,
+     "scale": 1.0,
+     "look": {
+      "swim": true,
+      "shorts": "#3D7BFF",
+      "hairStyle": "short",
+      "hair": "#5A3A2A"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.25,
+      "lookY": 0.3,
+      "armL": "hips",
+      "armR": "hips"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 5
+       },
+       "pose": {
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "red": 0.5,
+        "lid": 0,
+        "armL": "up",
+        "armR": "reach"
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 5
+       },
+       "type": "take",
+       "height": 70
+      }
+     ]
+    },
+    {
+     "id": "j",
+     "type": "jellyfish",
+     "x": 1180,
+     "y": 1470,
+     "scale": 0.5,
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.3,
+      "brow": -0.6
+     },
+     "lookAt": "h",
+     "moves": [
+      {
+       "at": 0,
+       "to": {
+        "x": 960,
+        "y": 1440
+       },
+       "dur": 1.3,
+       "style": "swim"
+      }
+     ]
+    },
+    {
+     "type": "welts",
+     "attach": "h.legR",
+     "dx": 4,
+     "dy": 10,
+     "scale": 0.6,
+     "z": 4,
+     "enter": {
+      "w": 5,
+      "d": 0.05
+     },
+     "enterFx": "pop"
+    },
+    {
+     "type": "pain",
+     "attach": "h.legR",
+     "dx": 6,
+     "dy": 0,
+     "scale": 0.65,
+     "enter": {
+      "w": 5
+     },
+     "exit": {
+      "w": 10
+     },
+     "z": 5
+    },
+    {
+     "id": "f",
+     "type": "human",
+     "x": -200,
+     "y": 1150,
+     "scale": 0.85,
+     "look": {
+      "swim": true,
+      "shorts": "#FF4D5E",
+      "hairStyle": "curly",
+      "hair": "#2B2B3A",
+      "skin": "#C68B59"
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 7
+       },
+       "to": {
+        "x": 300,
+        "y": 1150
+       },
+       "dur": 0.9,
+       "style": "run"
+      }
+     ],
+     "pose": {
+      "armR": "hold",
+      "mouth": "grin",
+      "lookX": 0.8
+     }
+    },
+    {
+     "type": "cup",
+     "attach": "f.handR",
+     "dx": 10,
+     "dy": -30,
+     "scale": 0.4,
+     "z": 3
+    }
+   ]
+  },
+  {
+   "start": 4.4,
+   "end": 6.1,
+   "transition": "cut",
+   "bg": {
+    "type": "sea",
+    "surface": 760
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1120,
+     "zoom": 1.25
+    },
+    "punches": [
+     {
+      "w": 15
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "j",
+     "type": "jellyfish",
+     "x": 540,
+     "y": 1480,
+     "scale": 1.1,
+     "pose": {
+      "lid": 0.5,
+      "brow": -0.8,
+      "mouth": "grin"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 15
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 560,
+     "text": "FALSCH!",
+     "color": "#FF4D5E",
+     "enter": {
+      "w": 12,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 6.1,
+   "end": 9.2,
+   "transition": "cut",
+   "title": {
+    "text": "Noch schlimmer!",
+    "hl": [
+     "schlimmer!"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "shore",
+    "seed": 1
+   },
+   "camera": {
+    "start": {
+     "x": 580,
+     "y": 1030,
+     "zoom": 1.05
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 24
+      },
+      "shot": "close",
+      "on": "h.face",
+      "dur": 0.35
+     }
+    ],
+    "shakes": [
+     {
+      "w": 24
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "h",
+     "type": "human",
+     "x": 860,
+     "y": 1250,
+     "scale": 1.0,
+     "look": {
+      "swim": true,
+      "shorts": "#3D7BFF",
+      "hairStyle": "short",
+      "hair": "#5A3A2A"
+     },
+     "pose": {
+      "mouth": "grimace",
+      "red": 0.5,
+      "lookX": -0.6,
+      "sweat": 1
+     },
+     "moves": [
+      {
+       "at": 6.1,
+       "to": {
+        "x": 560,
+        "y": 1230
+       },
+       "dur": 1.0,
+       "style": "walk"
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 24
+       },
+       "pose": {
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "red": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 24
+       },
+       "type": "take",
+       "height": 60
+      }
+     ]
+    },
+    {
+     "type": "welts",
+     "attach": "h.legR",
+     "dx": 4,
+     "dy": 10,
+     "scale": 0.6,
+     "z": 4,
+     "enterFx": "none"
+    },
+    {
+     "type": "pain",
+     "attach": "h.legR",
+     "dx": 6,
+     "dy": 0,
+     "scale": 0.65,
+     "enter": {
+      "w": 24
+     },
+     "z": 5
+    },
+    {
+     "id": "f",
+     "type": "human",
+     "x": 300,
+     "y": 1150,
+     "scale": 0.85,
+     "look": {
+      "swim": true,
+      "shorts": "#FF4D5E",
+      "hairStyle": "curly",
+      "hair": "#2B2B3A",
+      "skin": "#C68B59"
+     },
+     "pose": {
+      "armR": "hold",
+      "mouth": "grin",
+      "lid": 0.3,
+      "lookX": 0.7
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 24
+       },
+       "pose": {
+        "mouth": "o",
+        "brow": 1,
+        "pupil": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "id": "cp",
+     "type": "cup",
+     "attach": "f.handR",
+     "dx": -10,
+     "dy": -30,
+     "scale": 0.4,
+     "rot": -60,
+     "z": 3
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "cp.body",
+      {
+       "x": 440,
+       "y": 980
+      },
+      "h.legR"
+     ],
+     "enter": {
+      "w": 21
+     },
+     "colorA": "#FFE066",
+     "speed": 1.4,
+     "n": 7,
+     "width": 24,
+     "z": 2
+    }
+   ]
+  },
+  {
+   "start": 9.2,
+   "end": 13.9,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 9.2,
+     "text": "Entspannt im Meer",
+     "hl": [
+      "Meer"
+     ]
+    },
+    {
+     "at": {
+      "w": 34
+     },
+     "text": "…und dann brennt's!",
+     "hl": [
+      "brennt's!"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "sea",
+    "surface": 1150
+   },
+   "camera": {
+    "start": {
+     "x": 480,
+     "y": 1060,
+     "zoom": 1.12
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 33
+      },
+      "x": 520,
+      "y": 1220,
+      "zoom": 1.05,
+      "dur": 0.6
+     },
+     {
+      "at": {
+       "w": 35,
+       "d": -0.05
+      },
+      "shot": "close",
+      "on": "h.face",
+      "dur": 0.3
+     }
+    ],
+    "punches": [
+     {
+      "w": 35
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "h",
+     "type": "human",
+     "x": 420,
+     "y": 1330,
+     "scale": 1.0,
+     "look": {
+      "swim": true,
+      "shorts": "#3D7BFF",
+      "hairStyle": "short",
+      "hair": "#5A3A2A"
+     },
+     "pose": {
+      "tread": 1,
+      "mouth": "smile",
+      "lid": 0.5,
+      "lookY": -0.3
+     },
+     "moves": [
+      {
+       "at": 9.3,
+       "to": {
+        "x": 470,
+        "y": 1330
+       },
+       "dur": 3.0,
+       "style": "slide"
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 35
+       },
+       "pose": {
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "red": 0.6,
+        "lid": 0,
+        "sweat": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 35
+       },
+       "type": "take",
+       "height": 50
+      }
+     ]
+    },
+    {
+     "id": "j",
+     "type": "jellyfish",
+     "x": 1200,
+     "y": 1700,
+     "scale": 0.6,
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.35,
+      "brow": -0.6
+     },
+     "lookAt": "h",
+     "moves": [
+      {
+       "at": {
+        "w": 31
+       },
+       "to": {
+        "x": 620,
+        "y": 1560
+       },
+       "dur": 1.4,
+       "style": "swim"
+      }
+     ]
+    },
+    {
+     "type": "welts",
+     "attach": "h.legR",
+     "dx": 4,
+     "dy": 10,
+     "scale": 0.6,
+     "z": 4,
+     "enter": {
+      "w": 35,
+      "d": 0.05
+     },
+     "enterFx": "pop"
+    },
+    {
+     "type": "pain",
+     "attach": "h.legR",
+     "dx": 6,
+     "dy": 0,
+     "scale": 0.65,
+     "enter": {
+      "w": 35
+     },
+     "z": 5
+    }
+   ]
+  },
+  {
+   "start": 13.9,
+   "end": 15.0,
+   "transition": "cut",
+   "title": {
+    "text": "Dein bester Freund…",
+    "hl": [
+     "Freund…"
+    ]
+   },
+   "bg": {
+    "type": "shore",
+    "seed": 1
+   },
+   "camera": {
+    "start": {
+     "x": 600,
+     "y": 1030,
+     "zoom": 1.05
+    }
+   },
+   "elements": [
+    {
+     "id": "h",
+     "type": "human",
+     "x": 880,
+     "y": 1250,
+     "scale": 1.0,
+     "look": {
+      "swim": true,
+      "shorts": "#3D7BFF",
+      "hairStyle": "short",
+      "hair": "#5A3A2A"
+     },
+     "pose": {
+      "mouth": "grimace",
+      "red": 0.6,
+      "sweat": 1,
+      "lookX": -0.6
+     },
+     "moves": [
+      {
+       "at": 13.9,
+       "to": {
+        "x": 640,
+        "y": 1235
+       },
+       "dur": 1.4,
+       "style": "walk"
+      }
+     ]
+    },
+    {
+     "type": "welts",
+     "attach": "h.legR",
+     "dx": 4,
+     "dy": 10,
+     "scale": 0.6,
+     "z": 4,
+     "enterFx": "none"
+    },
+    {
+     "id": "f",
+     "type": "human",
+     "x": -200,
+     "y": 1160,
+     "scale": 0.85,
+     "look": {
+      "swim": true,
+      "shorts": "#FF4D5E",
+      "hairStyle": "curly",
+      "hair": "#2B2B3A",
+      "skin": "#C68B59"
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 43
+       },
+       "to": {
+        "x": 330,
+        "y": 1160
+       },
+       "dur": 0.7,
+       "style": "run"
+      }
+     ],
+     "pose": {
+      "mouth": "grin",
+      "lookX": 0.7
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -52,6 +52,61 @@ export const lint = (sb, words) => {
       if (vis && faceY > 1280 && faceY < 1400 && !e.allowClip) warn(shot, `visage de ${e.id ?? e.type} sous les sous-titres`);
     }
   });
+  // ---- V2.5 : cohérence spatiale, physique et continuité ----
+  const WATER_SETS = new Set(['sea', 'shore', 'underwater', 'micro', 'concept']);
+  const AQUATIC = new Set(['jellyfish', 'octopus']);
+  const ground = (bg) => {
+    switch (bg?.type) {
+      case 'room': return bg.floorY ?? 1100;
+      case 'beach': return bg.sandY ?? 1180;
+      case 'shore': return (bg.shoreY ?? 760) - 40;
+      case 'street': return (bg.floorY ?? 1150) - 40;
+      case 'garden': return bg.floorY ?? 1120;
+      case 'concept': return 1100;
+      default: return null;
+    }
+  };
+  const endPos = (e) => {
+    const m = (e.moves ?? []).at(-1);
+    return m?.to ? {x: m.to.x ?? e.x, y: m.to.y ?? e.y} : {x: e.x, y: e.y};
+  };
+  sb.shots.forEach((shot, si) => {
+    const bg = shot.bg ?? {};
+    const g = ground(bg);
+    for (const e of shot.elements) {
+      const who = e.id ?? e.type;
+      if (AQUATIC.has(e.type) && !WATER_SETS.has(bg.type) && !e.dry && e.layer !== 'screen') warn(shot, `${who} (animal marin) hors de l'eau : utiliser un décor sea/shore/underwater`);
+      if (e.type === 'water') warn(shot, `calque d'eau posé sur un décor terrestre : utiliser le décor 'sea' ou 'shore'`);
+      if (e.type === 'human') {
+        const swim = e.look?.swim || e.look?.outfit === 'lifeguard';
+        const inSea = bg.type === 'sea' && e.y > (bg.surface ?? 1150);
+        if (['room', 'street'].includes(bg.type) && swim) warn(shot, `${who} en maillot dans un décor ${bg.type}${bg.style ? ' ' + bg.style : ''}`);
+        if ((inSea || bg.type === 'underwater') && !swim) warn(shot, `${who} habillé dans l'eau : tenue de bain attendue`);
+        const treads = e.pose?.tread || (e.keys ?? []).some((k) => k.pose?.tread);
+        if (inSea && !treads) warn(shot, `${who} dans l'eau sans posture de nage (pose.tread)`);
+      }
+      // contact avec le sol (personnages debout)
+      const flying = (e.moves ?? []).some((m) => ['fly', 'throw', 'fall', 'swim'].includes(m.style)) || e.orbit || e.attach || e.air || Math.abs(e.rot ?? 0) > 30 || (e.pose?.thread ?? 0) > 0;
+      if (g !== null && ['human', 'spider', 'microbe'].includes(e.type) && !flying && e.layer !== 'screen') {
+        if (e.y < g - 15) warn(shot, `${who} flotte au-dessus du sol (y ${e.y} < sol ${g})`);
+      }
+    }
+    // continuité avec le plan précédent (même lieu)
+    const prev = sb.shots[si - 1];
+    if (prev && prev.bg?.type === bg.type && (prev.bg?.seed ?? 0) === (bg.seed ?? 0) && bg.type !== 'concept' && bg.type !== 'micro') {
+      for (const e of shot.elements) {
+        if (!e.id) continue;
+        const pe = prev.elements.find((x) => x.id === e.id && x.type === e.type);
+        if (!pe) continue;
+        if (JSON.stringify(pe.look ?? {}) !== JSON.stringify(e.look ?? {})) warn(shot, `${e.id} change de tenue entre deux plans du même lieu`);
+        const hadInjury = prev.elements.some((x) => x.attach?.startsWith(e.id + '.') && ['welts', 'flames', 'pain'].includes(x.type));
+        const hasInjury = shot.elements.some((x) => x.attach?.startsWith(e.id + '.') && ['welts', 'flames', 'pain'].includes(x.type));
+        if (hadInjury && !hasInjury && (shot.start - prev.end) < 0.1 && !e.healed) warn(shot, `${e.id} : la blessure disparaît d'un plan à l'autre`);
+        const a = endPos(pe), b = (e.moves ?? []).length && T(e.moves[0].at) <= shot.start + 0.05 ? {x: e.x, y: e.y} : {x: e.x, y: e.y};
+        if ((shot.transition ?? 'cut') === 'cut' && Math.hypot(a.x - b.x, a.y - b.y) > 380 && !e.allowJump) warn(shot, `${e.id} se téléporte (${Math.round(a.x)},${Math.round(a.y)} → ${b.x},${b.y})`);
+      }
+    }
+  });
   if (concept / sb.shots.length > 0.4) out.push(`trop de fonds abstraits (${concept}/${sb.shots.length} plans) : préférer des décors réels`);
   for (let i = 1; i < sb.shots.length; i++) {
     const a = sb.shots[i - 1], b = sb.shots[i];

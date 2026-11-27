@@ -6,10 +6,11 @@ import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Huma
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
-import {Capsule, Cup, Flames, Medkit, Tower, WaterFront, Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
+import {Buoy, Pain, Welts, Capsule, Cup, Flames, Medkit, Tower, WaterFront, Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
 import {Jellyfish, jellyAnchors, jellyDefaults, Microbe, microbeAnchors, microbeDefaults, Spider, spiderAnchors, spiderDefaults} from '../actors/Critters';
 import {blinkAt, FaceP} from '../kit/face2';
 import {applyActions, pop, toSec, clamp01} from './anim';
+import {wadeLine} from '../scenes/sets';
 import {orbitAt, poseAt, positionAt, velocityAt, Params, Moved} from './rig';
 
 // hauteur de référence des personnages (pour le cadrage automatique et le contrôle qualité)
@@ -122,6 +123,9 @@ const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y:
   tower: () => <Tower />,
   medkit: () => <Medkit />,
   water: (el, c) => <WaterFront t={c.t} width={el.width} />,
+  welts: (el, c) => <Welts t={c.t} />,
+  pain: (el, c) => <Pain t={c.t} color={el.color} />,
+  buoy: () => <Buoy />,
   zzz: (el, c) => (
     <g>
       {[0, 1, 2].map((k) => {
@@ -207,6 +211,9 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     const v = velocityAt(el, c.words, c.t, 0.12);
     const lean = Math.max(-16, Math.min(16, v.vx * 0.012 * pl.dir));
     const params: Params = {...p, lean: (p.lean ?? 0) + lean, walk: ['walk', 'crawl', 'run'].includes(pl.style) ? pl.moving : 0, run: pl.style === 'run' ? 1 : 0, phase: pl.phase};
+    // dans l'eau : pas d'ombre au sol
+    const wl0 = wadeLine((c as any).water, pl.x, pl.y, (ACTOR_H[el.type] ?? 300) * (el.scale ?? 1));
+    if (wl0 !== null) params.noShadow = 1;
     // regard automatique vers un élément (lookAt)
     const la = p.lookAt ?? el.lookAt;
     if (la && c.byId[la.split('.')[0]]) {
@@ -239,12 +246,37 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
   } else {
     body = PROPS[el.type] ? PROPS[el.type](el, c, p, pl) : <Glyph ch="?" color={C.red} />;
   }
+  const node = (
+    <g transform={`translate(${pl.x + dx + a.dx},${pl.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot + pl.spin}) scale(${sc * a.sx * (actor ? pl.dir : 1)},${sc * a.sy})`}>
+      {body}
+    </g>
+  );
+  // immersion : la partie sous la surface est translucide + ligne d'écume autour du corps
+  const hh = (ACTOR_H[el.type] ?? 160) * (el.scale ?? 1);
+  let wl = el.layer === 'screen' || el.dry ? null : wadeLine((c as any).water, pl.x, pl.y + dy + a.dy, hh);
+  // un animal marin dans l'eau est entièrement immergé
+  if (wl !== null && (el.type === 'jellyfish' || el.type === 'octopus')) wl = Math.min(wl, pl.y + dy + a.dy - hh - 10);
+  if (wl !== null) {
+    const id = `wade-${el.id ?? el.type}-${Math.round(el.x)}-${Math.round(el.y)}`;
+    const half = Math.max(60, hh * 0.42);
+    return (
+      <>
+        <defs>
+          <clipPath id={id + 'a'}><rect x={-4000} y={-4000} width={8000} height={wl + 4000} /></clipPath>
+          <clipPath id={id + 'b'}><rect x={-4000} y={wl} width={8000} height={8000} /></clipPath>
+        </defs>
+        <g clipPath={`url(#${id}a)`}>{node}</g>
+        <g clipPath={`url(#${id}b)`} opacity={wl < pl.y + dy + a.dy - hh ? 0.9 : 0.6}>{node}</g>
+        {wl < pl.y + dy + a.dy - 4 && wl > pl.y + dy + a.dy - hh && actor && (
+          <ellipse cx={pl.x} cy={wl + 4} rx={half} ry={14 + Math.sin(c.t * 5) * 3} fill="none" stroke="white" strokeWidth={9} opacity={0.85} />
+        )}
+      </>
+    );
+  }
   return (
     <>
       {dust}
-      <g transform={`translate(${pl.x + dx + a.dx},${pl.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot + pl.spin}) scale(${sc * a.sx * (actor ? pl.dir : 1)},${sc * a.sy})`}>
-        {body}
-      </g>
+      {node}
     </>
   );
 };

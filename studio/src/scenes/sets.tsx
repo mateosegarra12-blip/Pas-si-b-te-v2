@@ -319,3 +319,144 @@ export const BeachBg: React.FC<{t: number; seed?: number; seaY?: number; sandY?:
     </g>
   );
 };
+
+// ================= V2.5 : environnements aquatiques cohérents =================
+// Géométrie de l'eau d'un décor : sert au moteur pour immerger correctement chaque élément
+// (partie sous la surface translucide, ligne d'écume, pas d'ombre au sol dans l'eau).
+export type WaterGeom = {kind: 'sea'; surface: number} | {kind: 'shore'; x0: number; y0: number; slope: number; top: number};
+export const waterOf = (bg: any): WaterGeom | null => {
+  if (bg?.type === 'sea') return {kind: 'sea', surface: bg.surface ?? 1150};
+  if (bg?.type === 'shore') return {kind: 'shore', x0: bg.shoreX ?? 470, y0: bg.shoreY ?? 760, slope: bg.slope ?? 0.42, top: bg.shoreY ?? 760};
+  return null;
+};
+// ligne d'eau (y écran) pour un élément posé en (x, y) de hauteur h ; null = hors de l'eau
+export const wadeLine = (w: WaterGeom | null, x: number, y: number, h: number): number | null => {
+  if (!w) return null;
+  if (w.kind === 'sea') return y > w.surface ? w.surface : null;
+  const sx = w.x0 + (y - w.y0) * w.slope;
+  const depth = x - sx;
+  if (depth <= 0 || y < w.top) return null;
+  return y - Math.min(h * 0.55, depth * 0.6);
+};
+
+const Coast: React.FC<{y: number; t: number}> = ({y, t}) => (
+  <g>
+    <path d={`M${-M},${y} Q300,${y - 40} 620,${y - 10} T${W + M},${y - 20} L${W + M},${y + 40} L${-M},${y + 40} Z`} fill="#FFE2A3" stroke={C.ink} strokeWidth={4} />
+    {[120, 430, 760, 980].map((x, k) => (
+      <g key={k} transform={`translate(${x},${y - 18})`}>
+        <line x1={0} y1={0} x2={0} y2={-34} stroke={C.ink} strokeWidth={3} />
+        <path d="M-22,-30 Q0,-52 22,-30 Z" fill={pick(['#FF4D5E', '#3D7BFF', '#FFB23F', '#B07BFF'], k)} stroke={C.ink} strokeWidth={3} />
+      </g>
+    ))}
+    <g transform={`translate(${880 + Math.sin(t * 0.3) * 6},${y - 60})`}>
+      <path d="M0,60 Q6,20 2,-20" fill="none" stroke="#9A6440" strokeWidth={8} />
+      <path d="M2,-20 Q-30,-34 -44,-14 M2,-20 Q34,-36 46,-12 M2,-20 Q-6,-50 -22,-56" fill="none" stroke="#2FA351" strokeWidth={10} strokeLinecap="round" />
+    </g>
+  </g>
+);
+
+// Pleine mer, vue en coupe : ciel, côte au loin, surface, monde sous-marin, fond.
+export const SeaBg: React.FC<{t: number; surface?: number}> = ({t, surface = 1150}) => (
+  <g>
+    <defs>
+      <linearGradient id="seasky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#6FD0FF" />
+        <stop offset="1" stopColor="#D8F6FF" />
+      </linearGradient>
+      <linearGradient id="seatop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#5CD3EA" />
+        <stop offset="1" stopColor="#2BB3D6" />
+      </linearGradient>
+      <linearGradient id="seadeep" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#3AB4D8" />
+        <stop offset="1" stopColor="#1E7FB5" />
+      </linearGradient>
+    </defs>
+    <rect x={-M} y={-M} width={W + 2 * M} height={H + 2 * M} fill="url(#seasky)" />
+    <circle cx={850} cy={250} r={85} fill="#FFE27A" />
+    {[[260, 220], [700, 330]].map(([x, y], k) => (
+      <g key={k} transform={`translate(${x + Math.sin(t * 0.2 + k) * 20},${y})`} fill="white">
+        <ellipse rx={90} ry={30} />
+        <ellipse cx={-50} cy={8} rx={50} ry={22} />
+      </g>
+    ))}
+    <Coast y={640} t={t} />
+    <rect x={-M} y={660} width={W + 2 * M} height={surface - 660} fill="url(#seatop)" />
+    {Array.from({length: 9}).map((_, i) => (
+      <path key={i} d={`M${-M + ((i * 211 + t * 25) % (W + 2 * M))},${700 + (i % 4) * 110} q18,-10 36,0 q18,10 36,0`} fill="none" stroke="white" strokeWidth={5} strokeLinecap="round" opacity={0.75} />
+    ))}
+    {/* sous la surface */}
+    <rect x={-M} y={surface} width={W + 2 * M} height={H + M - surface} fill="url(#seadeep)" />
+    {[0.15, 0.4, 0.65, 0.88].map((r, i) => {
+      const x = -M + r * (W + 2 * M) + Math.sin(t * 0.6 + i) * 30;
+      return <path key={i} d={`M${x - 40},${surface} L${x + 40},${surface} L${x + 160},${H + M} L${x - 60},${H + M} Z`} fill="white" opacity={0.08} />;
+    })}
+    <path d={`M${-M},${surface + 650} Q300,${surface + 610} 560,${surface + 640} T${W + M},${surface + 630} L${W + M},${H + M} L${-M},${H + M} Z`} fill="#F4C778" stroke={C.ink} strokeWidth={S} />
+    {[[90, 1], [180, 0.7], [960, 0.9]].map(([x, k], i) => (
+      <path key={i} d={`M${x},${surface + 660} q${-20 + Math.sin(t + i) * 10},-90 ${Math.sin(t * 1.3 + i) * 15},-${180 * (k as number)} q${20},-60 ${-10},-${100 * (k as number)}`} fill="none" stroke="#2FA351" strokeWidth={22} strokeLinecap="round" />
+    ))}
+    {Array.from({length: 10}).map((_, i) => {
+      const x = -M / 2 + ((i * 173) % (W + M));
+      const y = H + M - ((t * (50 + (i % 3) * 25) + i * 140) % (H + M - surface));
+      return <circle key={i} cx={x} cy={y} r={7 + (i % 3) * 4} fill="none" stroke="white" strokeWidth={3} opacity={0.6} />;
+    })}
+  </g>
+);
+
+// Surface de la mer dessinée PAR-DESSUS les personnages (ligne d'eau, reflets)
+export const SeaSurface: React.FC<{t: number; surface?: number}> = ({t, surface = 1150}) => {
+  const pts = Array.from({length: 25}).map((_, i) => `${(-M + (i / 24) * (W + 2 * M)).toFixed(0)},${(surface + Math.sin(t * 2.6 + i * 0.8) * 9).toFixed(1)}`);
+  return (
+    <g>
+      <rect x={-M} y={surface} width={W + 2 * M} height={60} fill="white" opacity={0.12} />
+      <path d={`M${pts.join(' L')}`} fill="none" stroke={C.ink} strokeWidth={S} />
+      <path d={`M${pts.join(' L')}`} fill="none" stroke="white" strokeWidth={8} opacity={0.85} transform="translate(0,10)" />
+    </g>
+  );
+};
+
+// Plage avec la mer d'un côté (rivage en diagonale) : serviette et parasol toujours sur le sable sec.
+export const ShoreBg: React.FC<{t: number; seed?: number; shoreX?: number; shoreY?: number; slope?: number}> = ({t, seed = 1, shoreX = 470, shoreY = 760, slope = 0.42}) => {
+  const sx = (y: number) => shoreX + (y - shoreY) * slope;
+  const yb = H + M;
+  const foam = Array.from({length: 16}).map((_, i) => {
+    const y = shoreY + (i / 15) * (yb - shoreY);
+    return `${(sx(y) + Math.sin(t * 2 + i) * 10).toFixed(1)},${y.toFixed(0)}`;
+  });
+  const umb = pick(['#FF4D5E', '#3D7BFF', '#FFB23F', '#B07BFF'], seed);
+  return (
+    <g>
+      <defs>
+        <linearGradient id="shsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#6FD0FF" />
+          <stop offset="1" stopColor="#D8F6FF" />
+        </linearGradient>
+        <linearGradient id="shsea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4CC9E3" />
+          <stop offset="1" stopColor="#1F98C6" />
+        </linearGradient>
+      </defs>
+      <rect x={-M} y={-M} width={W + 2 * M} height={H + 2 * M} fill="url(#shsky)" />
+      <circle cx={190} cy={260} r={85} fill="#FFE27A" />
+      <rect x={-M} y={shoreY - 120} width={W + 2 * M} height={H} fill="url(#shsea)" />
+      {Array.from({length: 7}).map((_, i) => (
+        <path key={i} d={`M${600 + ((i * 97 + t * 25) % 600)},${shoreY - 80 + (i % 4) * 150} q18,-10 36,0 q18,10 36,0`} fill="none" stroke="white" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+      ))}
+      {/* sable sec */}
+      <path d={`M${-M},${shoreY - 40} L${sx(shoreY - 40)},${shoreY - 40} L${sx(yb)},${yb} L${-M},${yb} Z`} fill="#FFE2A3" />
+      <path d={`M${-M},${shoreY - 40} L${sx(shoreY - 40)},${shoreY - 40}`} stroke={C.ink} strokeWidth={S} />
+      {/* sable mouillé + écume */}
+      <path d={`M${sx(shoreY - 40)},${shoreY - 40} L${sx(yb)},${yb} L${sx(yb) - 90},${yb} L${sx(shoreY - 40) - 30},${shoreY - 40} Z`} fill="#EBC98A" />
+      <path d={`M${foam.join(' L')}`} fill="none" stroke="white" strokeWidth={16} strokeLinecap="round" opacity={0.9} />
+      {[[120, shoreY + 200], [260, shoreY + 520], [80, shoreY + 760]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={14} ry={6} fill="#E7B061" />)}
+      <g transform={`translate(${130},${shoreY + 360})`}>
+        <rect x={-6} y={-420} width={12} height={420} fill="#F4F1EA" stroke={C.ink} strokeWidth={5} />
+        <path d="M-200,-380 Q0,-540 200,-380 Z" fill={umb} stroke={C.ink} strokeWidth={S} strokeLinejoin="round" />
+      </g>
+      <g transform={`translate(${170},${shoreY + 560}) rotate(-8)`}>
+        <rect x={-140} y={-46} width={280} height={92} rx={12} fill={pick(['#FF8FB8', '#2EC4B6', '#FFD23F'], seed, 2)} stroke={C.ink} strokeWidth={S} />
+        {[-80, -25, 30, 85].map((x) => <rect key={x} x={x - 10} y={-46} width={20} height={92} fill="white" opacity={0.5} />)}
+      </g>
+    </g>
+  );
+};
