@@ -1,0 +1,8 @@
+{"audio":"","duration":2,"shots":[{"start":0,"end":2,"bg":{"type":"beach","seed":1},"elements":[
+ {"type":"tower","x":900,"y":1250,"scale":0.8,"layer":"back"},
+ {"type":"human","x":330,"y":1350,"scale":0.9,"look":{"swim":true,"shorts":"#3D7BFF"},"pose":{"mouth":"scream","red":0.8,"bumps":1}},
+ {"type":"water","x":540,"y":1240,"layer":"front"},
+ {"type":"jellyfish","x":700,"y":1450,"scale":0.8,"layer":"front"},
+ {"type":"flames","x":360,"y":1190,"scale":0.6},
+ {"type":"cup","x":160,"y":800,"scale":0.8},{"type":"medkit","x":560,"y":700,"scale":0.7},
+ {"type":"capsule","x":800,"y":700,"scale":0.7,"pose":{"fired":1}},{"type":"capsule","x":950,"y":700,"scale":0.7,"face":true}]}]}

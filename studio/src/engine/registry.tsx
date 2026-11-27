@@ -6,14 +6,14 @@ import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Huma
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
-import {Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
-import {Microbe, microbeAnchors, microbeDefaults, Spider, spiderAnchors, spiderDefaults} from '../actors/Critters';
+import {Capsule, Cup, Flames, Medkit, Tower, WaterFront, Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
+import {Jellyfish, jellyAnchors, jellyDefaults, Microbe, microbeAnchors, microbeDefaults, Spider, spiderAnchors, spiderDefaults} from '../actors/Critters';
 import {blinkAt, FaceP} from '../kit/face2';
 import {applyActions, pop, toSec, clamp01} from './anim';
 import {orbitAt, poseAt, positionAt, velocityAt, Params, Moved} from './rig';
 
 // hauteur de référence des personnages (pour le cadrage automatique et le contrôle qualité)
-export const ACTOR_H: Record<string, number> = {human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320};
+export const ACTOR_H: Record<string, number> = {human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
 import type {Element, Word} from './types';
 
 export type Ctx = {frame: number; t: number; words: Word[]; byId: Record<string, Element>};
@@ -29,6 +29,7 @@ type ActorDef = {
 export const ACTORS: Record<string, ActorDef> = {
   octopus: {defaults: octopusDefaults, anchors: octopusAnchors, draw: (p, t, f) => <Octopus p={p} t={t} f={f} />},
   human: {defaults: humanDefaults, anchors: humanAnchors, normalize: normalizeHuman, draw: (p, t, f, el) => <Human p={p} t={t} f={f} look={el.look ?? {}} />},
+  jellyfish: {defaults: jellyDefaults, anchors: jellyAnchors, draw: (p, t, f, el) => <Jellyfish p={p} t={t} f={f} color={el.color} />},
   spider: {defaults: spiderDefaults, anchors: spiderAnchors, draw: (p, t, f, el) => <Spider p={p} t={t} f={f} color={el.color} />},
   microbe: {defaults: microbeDefaults, anchors: microbeAnchors, draw: (p, t, f, el) => <Microbe p={p} t={t} f={f} color={el.color} seed={el.seed ?? el.x ?? 0} />},
   mosquito: {defaults: mosquitoDefaults, anchors: mosquitoAnchors, draw: (p, t, f, el) => <Mosquito p={p} t={t} f={f} variant={el.variant} />},
@@ -115,6 +116,12 @@ const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y:
   blanket: (el, c) => <Blanket t={c.t} color={el.color} />,
   web: () => <Web />,
   waves: (el, c) => <Waves t={c.t} color={el.color} />,
+  capsule: (el, c, p) => <Capsule fired={Math.max(0, Math.min(1, p.fired ?? 0))} t={c.t} face={el.face} />,
+  flames: (el, c) => <Flames t={c.t} />,
+  cup: (el) => <Cup label={el.label} color={el.color} />,
+  tower: () => <Tower />,
+  medkit: () => <Medkit />,
+  water: (el, c) => <WaterFront t={c.t} width={el.width} />,
   zzz: (el, c) => (
     <g>
       {[0, 1, 2].map((k) => {

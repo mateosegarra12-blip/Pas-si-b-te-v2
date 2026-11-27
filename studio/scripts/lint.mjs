@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 
 const W = 1080, H = 1920;
-const ACTOR_H = {human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320};
+const ACTOR_H = {human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
 const ACTORS = new Set(Object.keys(ACTOR_H));
 
 export const lint = (sb, words) => {

@@ -242,3 +242,90 @@ export const Waves: React.FC<{t: number; color?: string}> = ({t, color = '#FFD23
     })}
   </g>
 );
+
+// ---------- Bibliothèque V2.4b : plage, piqûre, secours ----------
+// Cellule urticante (cnidocyte) : capsule avec fil enroulé, qui tire un dard (fired 0..1)
+export const Capsule: React.FC<{fired: number; t: number; face?: boolean}> = ({fired, t, face}) => {
+  const len = fired * 260;
+  return (
+    <g>
+      {fired > 0 && (
+        <g>
+          <path d={`M0,40 L0,${40 + len}`} stroke={C.ink} strokeWidth={14} strokeLinecap="round" />
+          <path d={`M0,40 L0,${40 + len}`} stroke="#B07BFF" strokeWidth={7} strokeLinecap="round" />
+          <path d={`M-16,${30 + len} L0,${62 + len} L16,${30 + len} Z`} fill="#B07BFF" stroke={C.ink} strokeWidth={4} strokeLinejoin="round" />
+        </g>
+      )}
+      <ellipse rx={56} ry={74} fill="#E9D8FF" stroke={C.ink} strokeWidth={STROKE} />
+      {fired < 0.5 && <path d={`M0,-40 C40,-30 -40,-10 0,0 C40,10 -40,30 0,44`} fill="none" stroke="#B07BFF" strokeWidth={8} strokeLinecap="round" />}
+      <ellipse cx={-18} cy={-38} rx={12} ry={8} fill="white" opacity={0.7} />
+      {face && fired < 0.5 && (
+        <g>
+          <circle cx={-18} cy={-10} r={8} fill={C.ink} />
+          <circle cx={18} cy={-10} r={8} fill={C.ink} />
+          <path d={`M-14,14 Q0,${24 + Math.sin(t * 4) * 3} 14,14`} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+        </g>
+      )}
+    </g>
+  );
+};
+
+export const Flames: React.FC<{t: number}> = ({t}) => (
+  <g>
+    {[[-50, 0.8], [0, 1.15], [50, 0.85]].map(([x, s], k) => {
+      const w = Math.sin(t * 12 + k * 2) * 6;
+      return (
+        <g key={k} transform={`translate(${x},0) scale(${s as number},${(s as number) * (1 + Math.sin(t * 9 + k) * 0.08)})`}>
+          <path d={`M0,0 C-46,-20 -40,-80 ${-8 + w},-150 C10,-100 50,-90 40,-40 C36,-10 20,0 0,0 Z`} fill="#FF6B3D" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+          <path d={`M0,-6 C-20,-20 -16,-56 ${2 + w * 0.6},-90 C10,-60 26,-50 20,-24 C16,-10 10,-6 0,-6 Z`} fill="#FFD23F" />
+        </g>
+      );
+    })}
+  </g>
+);
+
+export const Cup: React.FC<{label?: string; color?: string}> = ({label = 'PIPI', color = '#FFE066'}) => (
+  <g>
+    <path d="M-70,-110 L70,-110 L54,40 L-54,40 Z" fill="rgba(220,240,255,0.85)" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <path d="M-64,-60 L64,-60 L54,40 L-54,40 Z" fill={color} />
+    <path d="M-70,-110 L70,-110 L54,40 L-54,40 Z" fill="none" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <text y={8} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} fill={C.ink}>{label}</text>
+  </g>
+);
+
+export const Tower: React.FC = () => (
+  <g>
+    <g stroke={C.ink} strokeWidth={STROKE} strokeLinecap="round">
+      <line x1={-110} y1={0} x2={-70} y2={-360} />
+      <line x1={110} y1={0} x2={70} y2={-360} />
+      <line x1={-95} y1={-140} x2={95} y2={-140} />
+    </g>
+    <rect x={-120} y={-470} width={240} height={120} rx={12} fill="#FF4D5E" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-100} y={-450} width={200} height={40} rx={8} fill="white" />
+    <path d="M-150,-470 L0,-560 L150,-470 Z" fill="#FFD23F" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <path d="M-40,-430 L40,-430 M0,-450 L0,-410" stroke="#FF4D5E" strokeWidth={12} />
+  </g>
+);
+
+export const Medkit: React.FC = () => (
+  <g>
+    <rect x={-40} y={-140} width={80} height={36} rx={14} fill="none" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-120} y={-110} width={240} height={160} rx={22} fill="white" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-22} y={-90} width={44} height={120} rx={8} fill="#FF4D5E" />
+    <rect x={-60} y={-52} width={120} height={44} rx={8} fill="#FF4D5E" />
+  </g>
+);
+
+// Eau au premier plan (personnage dans la mer jusqu'à la taille)
+export const WaterFront: React.FC<{t: number; width?: number}> = ({t, width = 1600}) => {
+  const pts = Array.from({length: 21}).map((_, i) => {
+    const x = -width / 2 + (i / 20) * width;
+    return `${x.toFixed(0)},${(Math.sin(t * 2.4 + i * 0.9) * 12).toFixed(1)}`;
+  });
+  return (
+    <g>
+      <path d={`M${-width / 2},0 L${pts.join(' L')} L${width / 2},900 L${-width / 2},900 Z`} fill="rgba(60,190,220,0.78)" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      <path d={`M${pts.join(' L')}`} fill="none" stroke="white" strokeWidth={10} opacity={0.7} transform="translate(0,14)" />
+    </g>
+  );
+};

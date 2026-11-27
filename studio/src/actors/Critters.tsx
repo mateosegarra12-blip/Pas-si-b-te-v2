@@ -4,6 +4,8 @@ import {Brow, Eye, FaceP, MouthV2} from '../kit/face2';
 import {smooth} from '../kit/geom';
 import type {Params} from '../engine/rig';
 
+const S = STROKE;
+
 // ---------- Araignée (vue de face) : 8 pattes articulées, marche, fil de suspension ----------
 export const spiderDefaults: Params = {lean: 0, tilt: 0, squash: 1, lookX: 0, lookY: 0, lid: 0.3, brow: -0.2, browTilt: 0, mouth: 'smirk', open: 0, pupil: 1, thread: 0};
 export const spiderAnchors: Record<string, [number, number]> = {head: [0, -110], body: [0, -80], mouth: [0, -60]};
@@ -78,6 +80,41 @@ export const Microbe: React.FC<{p: Params; t: number; f: FaceP; color?: string; 
         <Brow x={-26} y={-126} w={28} f={f} side={-1} />
         <Brow x={26} y={-126} w={28} f={f} side={1} />
         <MouthV2 x={0} y={-52} w={50} f={f} />
+      </g>
+    </g>
+  );
+};
+
+// ---------- Méduse : cloche translucide qui pulse, bord festonné, tentacules ondulants ----------
+export const jellyDefaults: Params = {lean: 0, tilt: 0, squash: 1, lookX: 0, lookY: 0, lid: 0.3, brow: -0.3, browTilt: 0, mouth: 'smirk', open: 0, pupil: 1};
+export const jellyAnchors: Record<string, [number, number]> = {head: [0, -330], body: [0, -280], tentacles: [0, -60], tip: [0, 0]};
+
+export const Jellyfish: React.FC<{p: Params; t: number; f: FaceP; color?: string}> = ({p, t, f, color = '#C99BFF'}) => {
+  const pulse = Math.sin(t * 3.2);
+  const sx = 1 + pulse * 0.06, sy = 1 - pulse * 0.07;
+  const tent = [-70, -35, 0, 35, 70].map((x0, k) => {
+    const pts = Array.from({length: 9}).map((_, i) => {
+      const u = i / 8;
+      return {x: x0 * (1 + u * 0.3) + Math.sin(t * 3 + k + u * 5) * 26 * u, y: -220 + u * 230};
+    });
+    return smooth(pts);
+  });
+  return (
+    <g>
+      <g fill="none" strokeLinecap="round">
+        {tent.map((d, k) => <path key={'o' + k} d={d} stroke={C.ink} strokeWidth={14} />)}
+        {tent.map((d, k) => <path key={'c' + k} d={d} stroke={k % 2 ? '#FF8FB8' : color} strokeWidth={7} />)}
+      </g>
+      <g transform={`translate(0,-260) scale(${sx * (2 - (p.squash ?? 1))},${sy * (p.squash ?? 1)}) rotate(${p.tilt ?? 0})`}>
+        <path d="M-150,40 C-160,-90 -80,-150 0,-150 C80,-150 160,-90 150,40 Z" fill={color} fillOpacity={0.88} stroke={C.ink} strokeWidth={S} />
+        <path d="M-150,40 Q-125,70 -100,40 Q-75,70 -50,40 Q-25,70 0,40 Q25,70 50,40 Q75,70 100,40 Q125,70 150,40" fill={color} stroke={C.ink} strokeWidth={S - 1} strokeLinejoin="round" />
+        <ellipse cx={-60} cy={-100} rx={36} ry={18} fill="white" opacity={0.55} transform="rotate(-25 -60 -100)" />
+        {[[-90, -30], [80, -60], [100, 10]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={10} fill="white" opacity={0.35} />)}
+        <Eye x={-40} y={-40} rx={24} ry={28} f={f} skin={color} mirror />
+        <Eye x={40} y={-40} rx={24} ry={28} f={f} skin={color} />
+        <Brow x={-40} y={-80} w={34} f={f} side={-1} />
+        <Brow x={40} y={-80} w={34} f={f} side={1} />
+        <MouthV2 x={0} y={8} w={56} f={f} />
       </g>
     </g>
   );

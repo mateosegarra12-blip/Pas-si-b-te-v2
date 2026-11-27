@@ -273,3 +273,49 @@ export const MicroLens: React.FC = () => (
     </g>
   </g>
 );
+
+// ---------- Plage : ciel, mer, sable, parasol (seed = variantes) ----------
+export const BeachBg: React.FC<{t: number; seed?: number; seaY?: number; sandY?: number}> = ({t, seed = 1, seaY = 760, sandY = 1180}) => {
+  const umb = pick(['#FF4D5E', '#3D7BFF', '#FFB23F', '#B07BFF'], seed);
+  const ux = seed % 2 ? 860 : 190;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#6FD0FF" />
+          <stop offset="1" stopColor="#D8F6FF" />
+        </linearGradient>
+        <linearGradient id="bsea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3FC3E0" />
+          <stop offset="1" stopColor="#1FA0C8" />
+        </linearGradient>
+      </defs>
+      <rect x={-M} y={-M} width={W + 2 * M} height={H + 2 * M} fill="url(#bsky)" />
+      <circle cx={seed % 2 ? 200 : 860} cy={260} r={90} fill="#FFE27A" />
+      {[[300, 200], [760, 330]].map(([x, y], k) => (
+        <g key={k} transform={`translate(${x + Math.sin(t * 0.2 + k) * 20},${y})`} fill="white">
+          <ellipse rx={90} ry={30} />
+          <ellipse cx={-50} cy={8} rx={50} ry={22} />
+          <ellipse cx={55} cy={6} rx={60} ry={24} />
+        </g>
+      ))}
+      <rect x={-M} y={seaY} width={W + 2 * M} height={sandY - seaY + 40} fill="url(#bsea)" />
+      {Array.from({length: 7}).map((_, i) => (
+        <path key={i} d={`M${-M + ((i * 233 + t * 30) % (W + 2 * M))},${seaY + 60 + (i % 3) * 110} q20,-14 40,0 q20,14 40,0`} fill="none" stroke="white" strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+      ))}
+      <path d={`M${-M},${sandY} Q${W / 2},${sandY - 40} ${W + M},${sandY} L${W + M},${H + M} L${-M},${H + M} Z`} fill="#FFE2A3" stroke={C.ink} strokeWidth={S} />
+      <path d={`M${-M},${sandY + 6} Q${W / 2},${sandY - 34} ${W + M},${sandY + 6}`} fill="none" stroke="white" strokeWidth={14} opacity={0.8} />
+      {[[140, 120], [420, 260], [760, 160], [930, 380], [300, 480]].map(([x, dy], i) => <ellipse key={i} cx={x} cy={sandY + dy} rx={14} ry={6} fill="#E7B061" />)}
+      {/* parasol + serviette */}
+      <g transform={`translate(${ux},${sandY + 120})`}>
+        <rect x={-6} y={-420} width={12} height={420} fill="#F4F1EA" stroke={C.ink} strokeWidth={5} />
+        <path d="M-220,-380 Q0,-560 220,-380 Z" fill={umb} stroke={C.ink} strokeWidth={S} strokeLinejoin="round" />
+        <path d="M-110,-410 Q0,-560 0,-560 M110,-410 Q0,-560 0,-560" fill="none" stroke="white" strokeWidth={10} opacity={0.7} />
+      </g>
+      <g transform={`translate(${seed % 2 ? 300 : 760},${sandY + 300}) rotate(-6)`}>
+        <rect x={-150} y={-50} width={300} height={100} rx={12} fill={pick(['#FF8FB8', '#2EC4B6', '#FFD23F'], seed, 2)} stroke={C.ink} strokeWidth={S} />
+        {[-90, -30, 30, 90].map((x) => <rect key={x} x={x - 10} y={-50} width={20} height={100} fill="white" opacity={0.5} />)}
+      </g>
+    </g>
+  );
+};

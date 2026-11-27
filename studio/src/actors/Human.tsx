@@ -32,7 +32,7 @@ export const normalizeHuman = (p: Params): Params => {
 };
 
 export const humanAnchors: Record<string, [number, number]> = {
-  head: [0, -420], face: [0, -390], mouth: [0, -330], chest: [0, -200], heart: [22, -205], handL: [-110, -150], handR: [110, -150], armR: [92, -200], armL: [-92, -200], feet: [0, 0],
+  head: [0, -420], face: [0, -390], mouth: [0, -330], chest: [0, -200], heart: [22, -205], handL: [-110, -150], handR: [110, -150], legR: [40, -60], legL: [-40, -60], belt: [0, -125], armR: [92, -200], armL: [-92, -200], feet: [0, 0],
 };
 
 const Limb: React.FC<{pts: [number, number][]; color: string; w: number}> = ({pts, color, w}) => {
@@ -46,7 +46,11 @@ const Limb: React.FC<{pts: [number, number][]; color: string; w: number}> = ({pt
 };
 
 export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = ({p, t, f, look}) => {
-  const shirt = look.shirt ?? '#2EC4B6', pants = look.pants ?? '#3A3F6B', hair = look.hair ?? '#5A3A2A', skin = look.skin ?? C.skin;
+  const swim = !!look.swim;
+  const skin = look.skin ?? C.skin;
+  const shorts = look.shorts ?? look.shirt ?? '#3D7BFF';
+  // tenue de bain : torse et bras nus, jambes nues, short coloré
+  const shirt = swim ? skin : look.shirt ?? '#2EC4B6', pants = swim ? skin : look.pants ?? '#3A3F6B', hair = look.hair ?? '#5A3A2A';
   const style = look.hairStyle ?? 'short';
   const walk = p.walk ?? 0, phase = p.phase ?? 0;
   const sit = p.sit ?? 0;
@@ -106,6 +110,13 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
           <Limb pts={L.pts} color={shirt} w={36} />
           <path d="M-74,-120 C-86,-180 -84,-246 -44,-266 L44,-266 C84,-246 86,-180 74,-120 C40,-104 -40,-104 -74,-120 Z" fill={shirt} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
           <path d="M34,-254 C60,-236 66,-170 58,-122" fill="none" stroke="rgba(30,27,58,0.16)" strokeWidth={18} strokeLinecap="round" />
+          {swim && (
+            <g>
+              <path d="M-78,-150 L78,-150 L82,-96 Q40,-80 0,-96 Q-40,-80 -82,-96 Z" fill={shorts} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+              <path d="M-30,-215 Q-18,-205 -6,-215 M6,-215 Q18,-205 30,-215" fill="none" stroke={C.skinShade} strokeWidth={5} strokeLinecap="round" />
+              <circle cx={0} cy={-170} r={4} fill={C.skinShade} />
+            </g>
+          )}
           <path d="M-26,-262 Q0,-240 26,-262" fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
           {(p.bumps ?? 0) > 0 &&
             [[-70, -170], [40, -150], [-30, -210]].slice(0, Math.ceil(p.bumps * 3)).map(([x, y], k) => (
