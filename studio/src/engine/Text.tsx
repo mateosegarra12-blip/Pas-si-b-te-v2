@@ -262,6 +262,16 @@ export const buildTokens = (words: Word[], fix: Record<string, string> = {}): To
     }
     out.push({text: raw, s: w.s, e: w.e});
   }
+  // corrections par position (#index du mot de la transcription)
+  let idx = 0;
+  for (const w of words) {
+    const f2 = fix['#' + idx];
+    idx++;
+    if (f2) {
+      const tok = out.find((o) => o.s === w.s);
+      if (tok) tok.text = f2 + tok.text.slice(tok.text.replace(/[?!.,;:]+$/, '').length);
+    }
+  }
   for (const t of out) {
     const key = t.text.replace(/[?!.,;:]+$/, '');
     const punct = t.text.slice(key.length);

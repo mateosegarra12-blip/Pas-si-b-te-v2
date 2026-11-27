@@ -50,7 +50,8 @@ export const applyActions = (actions: Action[] | undefined, words: Word[], frame
         break;
       }
       case 'beat': {
-        // battement continu (cœur)
+        // battement continu (cœur), qui peut s'arrêter (until)
+        if (a.until !== undefined && frame >= Math.round(toSec(a.until, words) * FPS)) break;
         const per = a.period ?? 16;
         const p = (f % per) / per;
         const s = 1 + (p < 0.18 ? Math.sin((p / 0.18) * Math.PI) * 0.16 : p < 0.36 ? Math.sin(((p - 0.18) / 0.18) * Math.PI) * 0.08 : 0);

@@ -1,0 +1,2417 @@
+{
+ "audio": "jobs/pieuvre/voice.mp3",
+ "duration": 70.4,
+ "subtitleFix": {
+  "pute": "p*te",
+  "branches": "branchies",
+  "#132": "sang",
+  "#133": "sa",
+  "#182": "huit bras"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.3,
+   "title": {
+    "text": "3 cœurs et du sang bleu ?",
+    "hl": [
+     "cœurs",
+     "bleu"
+    ]
+   },
+   "bg": {
+    "type": "underwater"
+   },
+   "camera": {
+    "start": {
+     "x": 600,
+     "y": 900,
+     "zoom": 1.05
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 6,
+       "d": -0.1
+      },
+      "follow": "o",
+      "dy": -420,
+      "zoom": 1.32,
+      "dur": 0.7
+     },
+     {
+      "at": {
+       "w": 10,
+       "d": -0.15
+      },
+      "x": 640,
+      "y": 930,
+      "zoom": 1.0,
+      "dur": 0.7
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 740,
+     "y": 930,
+     "scale": 0.8,
+     "moves": [
+      {
+       "at": 0,
+       "to": {
+        "x": 360,
+        "y": 1245
+       },
+       "dur": 1.05,
+       "style": "swim"
+      }
+     ],
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.1,
+      "swim": 1
+     },
+     "keys": [
+      {
+       "at": 0.75,
+       "pose": {
+        "swim": 0
+       },
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "at": 1.05,
+       "pose": {
+        "mouth": "smirk",
+        "lid": 0.4,
+        "brow": -0.2
+       }
+      },
+      {
+       "at": {
+        "w": 6
+       },
+       "pose": {
+        "xray": 1,
+        "armL": 1,
+        "mouth": "grin",
+        "lid": 0.2
+       },
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "w": 10
+       },
+       "pose": {
+        "armL": 0,
+        "lookX": 0.9,
+        "lid": 0.45,
+        "mouth": "smirk",
+        "brow": -0.3
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": 1.05,
+       "type": "bounce",
+       "height": 30
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartL",
+     "scale": 0.24,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 6
+     },
+     "z": 2,
+     "fx": [
+      {
+       "at": {
+        "w": 7,
+        "d": 0.2
+       },
+       "type": "beat",
+       "period": 14
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartR",
+     "scale": 0.24,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 6,
+      "d": 0.12
+     },
+     "z": 2,
+     "fx": [
+      {
+       "at": {
+        "w": 7,
+        "d": 0.25
+       },
+       "type": "beat",
+       "period": 14
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartC",
+     "scale": 0.3,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 7
+     },
+     "z": 2,
+     "fx": [
+      {
+       "at": {
+        "w": 7,
+        "d": 0.3
+       },
+       "type": "beat",
+       "period": 14
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "type": "human",
+     "x": 1300,
+     "y": 1255,
+     "scale": 0.62,
+     "look": {
+      "hairStyle": "spiky",
+      "hair": "#F2C14E",
+      "shirt": "#FF6B5E"
+     },
+     "pose": {
+      "mask": 1,
+      "mouth": "smile",
+      "armL": "down",
+      "armR": "wave",
+      "lookX": -0.6
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 10
+       },
+       "pose": {
+        "mouth": "scream",
+        "pupil": 0.55,
+        "brow": 1,
+        "armL": "defend",
+        "armR": "defend",
+        "sweat": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 10
+       },
+       "type": "take",
+       "height": 70
+      }
+     ],
+     "moves": [
+      {
+       "at": {
+        "w": 7,
+        "d": -0.2
+       },
+       "to": {
+        "x": 860,
+        "y": 1255
+       },
+       "dur": 0.6,
+       "style": "walk"
+      }
+     ]
+    },
+    {
+     "type": "glyph",
+     "x": 960,
+     "y": 780,
+     "ch": "?!",
+     "size": 150,
+     "enter": {
+      "w": 10,
+      "d": 0.05
+     },
+     "z": 3
+    }
+   ]
+  },
+  {
+   "start": 3.3,
+   "end": 5.55,
+   "transition": "whip",
+   "title": {
+    "text": "Mais à quoi ça sert ?",
+    "hl": [
+     "quoi"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "camera": {
+    "start": {
+     "x": 480,
+     "y": 940,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 19
+      },
+      "x": 440,
+      "y": 880,
+      "zoom": 1.08,
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 360,
+     "y": 1240,
+     "scale": 0.82,
+     "pose": {
+      "scratch": 1,
+      "mouth": "flat",
+      "brow": 0.3,
+      "browTilt": 1,
+      "lookX": 0.7,
+      "lid": 0.2
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 19
+       },
+       "pose": {
+        "scratch": 0,
+        "armL": 1,
+        "armR": 1,
+        "lookY": -1,
+        "lookX": 0,
+        "mouth": "o",
+        "brow": 0.8,
+        "browTilt": 0
+       },
+       "dur": 0.3
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "scale": 0.36,
+     "x": 360,
+     "y": 560,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 19
+     },
+     "orbit": {
+      "cx": 360,
+      "cy": 650,
+      "rx": 200,
+      "ry": 60,
+      "speed": 6,
+      "phase": 0,
+      "from": {
+       "w": 19
+      }
+     }
+    },
+    {
+     "type": "heart",
+     "scale": 0.36,
+     "x": 360,
+     "y": 560,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 19,
+      "d": 0.1
+     },
+     "orbit": {
+      "cx": 360,
+      "cy": 650,
+      "rx": 200,
+      "ry": 60,
+      "speed": 6,
+      "phase": 2.09,
+      "from": {
+       "w": 19
+      }
+     }
+    },
+    {
+     "type": "heart",
+     "scale": 0.36,
+     "x": 360,
+     "y": 560,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 19,
+      "d": 0.2
+     },
+     "orbit": {
+      "cx": 360,
+      "cy": 650,
+      "rx": 200,
+      "ry": 60,
+      "speed": 6,
+      "phase": 4.19,
+      "from": {
+       "w": 19
+      }
+     }
+    },
+    {
+     "type": "glyph",
+     "x": 820,
+     "y": 820,
+     "ch": "?",
+     "size": 260,
+     "enter": {
+      "w": 15
+     },
+     "rot": 10
+    },
+    {
+     "type": "glyph",
+     "x": 930,
+     "y": 1040,
+     "ch": "?",
+     "size": 150,
+     "enter": {
+      "w": 18
+     },
+     "rot": -8,
+     "color": "#FF4FA3"
+    }
+   ]
+  },
+  {
+   "start": 5.55,
+   "end": 8.38,
+   "transition": "push",
+   "bg": {
+    "type": "concept",
+    "mood": "pink"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1.0
+    },
+    "shakes": [
+     {
+      "w": 33
+     }
+    ],
+    "punches": [
+     {
+      "w": 24
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 600,
+     "y": 1560,
+     "scale": 1.3,
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.2,
+      "brow": -0.2,
+      "lookX": 0
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 23
+       },
+       "pose": {
+        "shades": 1,
+        "lid": 0.5
+       },
+       "dur": 0.35
+      },
+      {
+       "at": {
+        "w": 24
+       },
+       "pose": {
+        "point": 1,
+        "mouth": "grin",
+        "brow": -0.5
+       },
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "w": 32
+       },
+       "pose": {
+        "point": 0,
+        "armL": 1,
+        "armR": 1,
+        "mouth": "grin"
+       },
+       "dur": 0.3
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 26
+       },
+       "type": "nod"
+      },
+      {
+       "at": {
+        "w": 33
+       },
+       "type": "jump",
+       "height": 40
+      }
+     ]
+    },
+    {
+     "type": "sparkle",
+     "x": 180,
+     "y": 760,
+     "scale": 0.8,
+     "enter": {
+      "w": 23
+     }
+    },
+    {
+     "type": "stamp",
+     "x": 520,
+     "y": 660,
+     "text": "VRAI !",
+     "color": "#3DD68C",
+     "enter": {
+      "w": 33,
+      "d": -0.06
+     },
+     "z": 10,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "start": 8.38,
+   "end": 10.92,
+   "transition": "cut",
+   "title": {
+    "text": "Humain vs pieuvre",
+    "hl": [
+     "humain",
+     "pieuvre"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sun"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 37
+      },
+      "x": 400,
+      "y": 930,
+      "zoom": 1.1,
+      "dur": 0.6
+     },
+     {
+      "at": {
+       "w": 42,
+       "d": -0.1
+      },
+      "x": 790,
+      "y": 1000,
+      "zoom": 1.35,
+      "dur": 0.55
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "split",
+     "enter": 8.3,
+     "left": "#FFF1C2",
+     "right": "#C7EEFF",
+     "y0": 560,
+     "y1": 1260
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": -200,
+     "y": 1200,
+     "scale": 0.72,
+     "look": {
+      "shirt": "#2EC4B6"
+     },
+     "moves": [
+      {
+       "at": 8.38,
+       "to": {
+        "x": 280,
+        "y": 1200
+       },
+       "dur": 0.75,
+       "style": "walk"
+      }
+     ],
+     "pose": {
+      "mouth": "smile",
+      "lookX": 0.4
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 37
+       },
+       "pose": {
+        "armR": "wave",
+        "lookX": 0
+       }
+      },
+      {
+       "at": {
+        "w": 41
+       },
+       "pose": {
+        "armL": "shrug",
+        "armR": "shrug",
+        "mouth": "flat",
+        "lid": 0.35,
+        "brow": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "h.heart",
+     "scale": 0.25,
+     "enter": {
+      "w": 37,
+      "d": 0.1
+     },
+     "z": 3,
+     "fx": [
+      {
+       "at": {
+        "w": 38
+       },
+       "type": "beat",
+       "period": 18
+      }
+     ]
+    },
+    {
+     "type": "bignum",
+     "x": 300,
+     "y": 640,
+     "value": 1,
+     "enter": {
+      "w": 40
+     },
+     "size": 200,
+     "color": "#FF4D5E"
+    },
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 770,
+     "y": 1200,
+     "scale": 0.62,
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.5,
+      "lookX": -0.8,
+      "brow": -0.2
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 41
+       },
+       "pose": {
+        "mouth": "grin",
+        "armR": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 10.92,
+   "end": 23.7,
+   "transition": "push",
+   "bg": {
+    "type": "concept",
+    "mood": "mint"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 49
+      },
+      "x": 540,
+      "y": 900,
+      "zoom": 1.06,
+      "dur": 1.2
+     },
+     {
+      "at": {
+       "w": 54
+      },
+      "x": 540,
+      "y": 820,
+      "zoom": 1.18,
+      "dur": 0.8
+     },
+     {
+      "at": {
+       "w": 75
+      },
+      "x": 540,
+      "y": 980,
+      "zoom": 0.94,
+      "dur": 0.9
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 540,
+     "y": 1430,
+     "scale": 1.35,
+     "pose": {
+      "xray": 1,
+      "mouth": "smile",
+      "lid": 0.15,
+      "lookY": -0.8
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 51
+       },
+       "pose": {
+        "mouth": "grin",
+        "lookY": 0,
+        "lid": 0.3
+       }
+      },
+      {
+       "at": {
+        "w": 90
+       },
+       "pose": {
+        "armL": 0.7,
+        "armR": 0.7,
+        "mouth": "grin",
+        "lid": 0.1
+       }
+      }
+     ]
+    },
+    {
+     "type": "gill",
+     "attach": "o.gillL",
+     "scale": 0.55,
+     "enter": {
+      "w": 45
+     },
+     "z": 1
+    },
+    {
+     "type": "gill",
+     "attach": "o.gillR",
+     "scale": 0.55,
+     "enter": {
+      "w": 45,
+      "d": 0.1
+     },
+     "z": 1
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartL",
+     "scale": 0.32,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 47
+     },
+     "z": 3,
+     "fx": [
+      {
+       "at": {
+        "w": 49
+       },
+       "type": "beat",
+       "period": 13
+      },
+      {
+       "at": {
+        "w": 54
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.3
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartR",
+     "scale": 0.32,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 47,
+      "d": 0.15
+     },
+     "z": 3,
+     "fx": [
+      {
+       "at": {
+        "w": 49
+       },
+       "type": "beat",
+       "period": 13
+      },
+      {
+       "at": {
+        "w": 54
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.3
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartC",
+     "scale": 0.42,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 48
+     },
+     "z": 3,
+     "fx": [
+      {
+       "at": {
+        "w": 51
+       },
+       "type": "beat",
+       "period": 13
+      },
+      {
+       "at": {
+        "w": 76
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.3
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.heartL",
+      "o.gillL"
+     ],
+     "enter": {
+      "w": 49
+     },
+     "colorA": "#4B55B8",
+     "colorB": "#39A6FF",
+     "speed": 1.1,
+     "n": 2,
+     "width": 18,
+     "z": 2
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.heartR",
+      "o.gillR"
+     ],
+     "enter": {
+      "w": 49,
+      "d": 0.08
+     },
+     "colorA": "#4B55B8",
+     "colorB": "#39A6FF",
+     "speed": 1.1,
+     "n": 2,
+     "width": 18,
+     "z": 2
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.gillL",
+      {
+       "x": 400,
+       "y": 640
+      },
+      "o.heartC"
+     ],
+     "enter": {
+      "w": 50
+     },
+     "colorA": "#39A6FF",
+     "speed": 1.0,
+     "n": 2,
+     "width": 18,
+     "z": 2
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.gillR",
+      {
+       "x": 680,
+       "y": 640
+      },
+      "o.heartC"
+     ],
+     "enter": {
+      "w": 50,
+      "d": 0.08
+     },
+     "colorA": "#39A6FF",
+     "speed": 1.0,
+     "n": 2,
+     "width": 18,
+     "z": 2
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.heartC",
+      {
+       "x": 700,
+       "y": 600
+      },
+      {
+       "x": 780,
+       "y": 800
+      },
+      {
+       "x": 820,
+       "y": 1050
+      },
+      {
+       "x": 900,
+       "y": 1240
+      }
+     ],
+     "enter": {
+      "w": 51
+     },
+     "colorA": "#39A6FF",
+     "speed": 0.7,
+     "n": 5,
+     "width": 18,
+     "z": 2
+    },
+    {
+     "type": "label",
+     "x": 200,
+     "y": 650,
+     "text": "BRANCHIES",
+     "bg": "#FF8FA0",
+     "fontSize": 40,
+     "to": "o.gillL",
+     "enter": {
+      "w": 49,
+      "d": 0.2
+     },
+     "z": 4,
+     "layer": "front"
+    },
+    {
+     "type": "pill",
+     "text": "O₂",
+     "bg": "#9FD8FF",
+     "fg": "#1E1B3A",
+     "fontSize": 46,
+     "x": 60,
+     "y": 640,
+     "enter": {
+      "w": 70
+     },
+     "exit": {
+      "w": 75
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 70
+       },
+       "to": {
+        "x": 380,
+        "y": 770
+       },
+       "dur": 0.8,
+       "style": "fly",
+       "wobble": 25
+      }
+     ],
+     "z": 5
+    },
+    {
+     "type": "pill",
+     "text": "O₂",
+     "bg": "#9FD8FF",
+     "fg": "#1E1B3A",
+     "fontSize": 46,
+     "x": 1020,
+     "y": 640,
+     "enter": {
+      "w": 70,
+      "d": 0.1
+     },
+     "exit": {
+      "w": 75
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 70,
+        "d": 0.1
+       },
+       "to": {
+        "x": 700,
+        "y": 770
+       },
+       "dur": 0.8,
+       "style": "fly",
+       "wobble": 25
+      }
+     ],
+     "z": 5
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.heartC",
+      {
+       "x": 330,
+       "y": 640
+      },
+      {
+       "x": 210,
+       "y": 960
+      },
+      "o.tentL"
+     ],
+     "enter": {
+      "w": 82
+     },
+     "colorA": "#39A6FF",
+     "speed": 0.8,
+     "n": 4,
+     "width": 18,
+     "z": 2
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.heartC",
+      {
+       "x": 760,
+       "y": 640
+      },
+      {
+       "x": 880,
+       "y": 960
+      },
+      "o.tentR"
+     ],
+     "enter": {
+      "w": 82,
+      "d": 0.1
+     },
+     "colorA": "#39A6FF",
+     "speed": 0.8,
+     "n": 4,
+     "width": 18,
+     "z": 2
+    }
+   ],
+   "titles": [
+    {
+     "at": 10.92,
+     "text": "3 pompes à sang",
+     "hl": [
+      "3",
+      "pompes"
+     ]
+    },
+    {
+     "at": {
+      "w": 54
+     },
+     "text": "2 cœurs pour les branchies",
+     "hl": [
+      "2",
+      "branchies"
+     ]
+    },
+    {
+     "at": {
+      "w": 75
+     },
+     "text": "Le 3e pour tout le corps",
+     "hl": [
+      "corps"
+     ]
+    }
+   ]
+  },
+  {
+   "start": 23.7,
+   "end": 24.8,
+   "transition": "push",
+   "title": {
+    "text": "C'est pas tout !",
+    "hl": [
+     "tout"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 540,
+     "y": 1450,
+     "scale": 1.1,
+     "pose": {
+      "mouth": "o",
+      "brow": 1,
+      "pupil": 0.7,
+      "armR": 1
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 96
+       },
+       "type": "take",
+       "height": 50
+      }
+     ]
+    },
+    {
+     "type": "glyph",
+     "x": 860,
+     "y": 760,
+     "ch": "!",
+     "size": 220,
+     "enter": {
+      "w": 96
+     },
+     "rot": 10
+    }
+   ]
+  },
+  {
+   "start": 24.8,
+   "end": 28.45,
+   "transition": "whip",
+   "title": {
+    "text": "Du vrai sang bleu",
+    "hl": [
+     "bleu"
+    ]
+   },
+   "bg": {
+    "type": "underwater"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 110
+      },
+      "x": 690,
+      "y": 880,
+      "zoom": 1.15,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 290,
+     "y": 1250,
+     "scale": 0.78,
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.35
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 99
+       },
+       "pose": {
+        "point": 1,
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "type": "drop",
+     "x": 760,
+     "y": 820,
+     "scale": 1.15,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 99
+     },
+     "enterFx": "drop",
+     "fx": [
+      {
+       "at": {
+        "w": 104
+       },
+       "type": "pulse",
+       "amount": 0.2
+      }
+     ]
+    },
+    {
+     "type": "molecule",
+     "x": 760,
+     "y": 860,
+     "scale": 0.4,
+     "enter": {
+      "w": 110
+     },
+     "z": 3,
+     "center": "#E0853D"
+    },
+    {
+     "type": "label",
+     "x": 640,
+     "y": 600,
+     "text": "HÉMOCYANINE",
+     "bg": "#9FD8FF",
+     "fontSize": 44,
+     "to": {
+      "x": 760,
+      "y": 840
+     },
+     "enter": {
+      "w": 110,
+      "d": 0.15
+     },
+     "z": 4,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "start": 28.45,
+   "end": 31.5,
+   "transition": "push",
+   "title": {
+    "text": "Riche en cuivre",
+    "hl": [
+     "cuivre"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sun"
+   },
+   "elements": [
+    {
+     "type": "molecule",
+     "x": 540,
+     "y": 860,
+     "scale": 2.0,
+     "enterFx": "none",
+     "center": "#E0853D",
+     "label": "Cu",
+     "fx": [
+      {
+       "at": {
+        "w": 115
+       },
+       "type": "pulse",
+       "amount": 0.15
+      }
+     ]
+    },
+    {
+     "type": "ingot",
+     "x": 820,
+     "y": 1190,
+     "scale": 0.8,
+     "enter": {
+      "w": 115
+     },
+     "enterFx": "drop",
+     "label": "Cu",
+     "color": "#E0853D"
+    },
+    {
+     "type": "pill",
+     "text": "O₂",
+     "bg": "#9FD8FF",
+     "fg": "#1E1B3A",
+     "fontSize": 46,
+     "x": -60,
+     "y": 700,
+     "enter": {
+      "w": 117
+     },
+     "exit": 31.6,
+     "moves": [
+      {
+       "at": {
+        "w": 117
+       },
+       "to": {
+        "x": 260,
+        "y": 640
+       },
+       "dur": 0.8,
+       "style": "fly",
+       "wobble": 25
+      }
+     ],
+     "z": 5,
+     "scale": 1.7
+    },
+    {
+     "type": "pill",
+     "text": "O₂",
+     "bg": "#9FD8FF",
+     "fg": "#1E1B3A",
+     "fontSize": 46,
+     "x": 1140,
+     "y": 640,
+     "enter": {
+      "w": 117,
+      "d": 0.1
+     },
+     "exit": 31.6,
+     "moves": [
+      {
+       "at": {
+        "w": 117,
+        "d": 0.1
+       },
+       "to": {
+        "x": 820,
+        "y": 640
+       },
+       "dur": 0.8,
+       "style": "fly",
+       "wobble": 25
+      }
+     ],
+     "z": 5,
+     "scale": 1.7
+    },
+    {
+     "type": "pill",
+     "text": "O₂",
+     "bg": "#9FD8FF",
+     "fg": "#1E1B3A",
+     "fontSize": 46,
+     "x": 540,
+     "y": 1500,
+     "enter": {
+      "w": 117,
+      "d": 0.2
+     },
+     "exit": 31.6,
+     "moves": [
+      {
+       "at": {
+        "w": 117,
+        "d": 0.2
+       },
+       "to": {
+        "x": 540,
+        "y": 1110
+       },
+       "dur": 0.8,
+       "style": "fly",
+       "wobble": 25
+      }
+     ],
+     "z": 5,
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "start": 31.5,
+   "end": 35.9,
+   "transition": "whip",
+   "title": {
+    "text": "Fer = rouge, cuivre = bleu",
+    "hl": [
+     "rouge,",
+     "bleu"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sky"
+   },
+   "elements": [
+    {
+     "type": "split",
+     "enter": 31.45,
+     "left": "#FFE0E0",
+     "right": "#D6ECFF",
+     "y0": 580,
+     "y1": 1260
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 270,
+     "y": 1210,
+     "scale": 0.68,
+     "look": {
+      "shirt": "#2EC4B6"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lookX": 0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 121
+       },
+       "pose": {
+        "armR": "wave"
+       }
+      },
+      {
+       "at": {
+        "w": 134
+       },
+       "pose": {
+        "armR": "hips",
+        "armL": "hips",
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "type": "drop",
+     "x": 330,
+     "y": 720,
+     "scale": 0.5,
+     "color": "#FF4D5E",
+     "enter": {
+      "w": 125
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 135
+       },
+       "type": "pulse",
+       "amount": 0.3
+      }
+     ]
+    },
+    {
+     "type": "ingot",
+     "x": 160,
+     "y": 760,
+     "scale": 0.42,
+     "label": "Fe",
+     "color": "#8E96A8",
+     "enter": {
+      "w": 128
+     }
+    },
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 800,
+     "y": 1210,
+     "scale": 0.6,
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.45,
+      "lookX": -0.7
+     }
+    },
+    {
+     "type": "drop",
+     "x": 750,
+     "y": 720,
+     "scale": 0.5,
+     "color": "#3D7BFF",
+     "enter": 31.7
+    },
+    {
+     "type": "ingot",
+     "x": 930,
+     "y": 760,
+     "scale": 0.42,
+     "label": "Cu",
+     "color": "#E0853D",
+     "enter": 31.85
+    }
+   ]
+  },
+  {
+   "start": 35.9,
+   "end": 41.6,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 35.9,
+     "text": "Le plus étonnant",
+     "hl": [
+      "étonnant"
+     ],
+     "impact": true
+    },
+    {
+     "at": {
+      "w": 147
+     },
+     "text": "Son cœur s'arrête",
+     "hl": [
+      "arrête"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "underwater"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 145
+      },
+      "follow": "o",
+      "dy": -380,
+      "zoom": 1.28,
+      "dur": 1.2
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 280,
+     "y": 1250,
+     "scale": 1.0,
+     "pose": {
+      "xray": 1,
+      "mouth": "smile",
+      "lid": 0.2
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 145,
+        "d": -0.2
+       },
+       "to": {
+        "x": 620,
+        "y": 900
+       },
+       "dur": 1.6,
+       "style": "swim"
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 145,
+        "d": -0.2
+       },
+       "pose": {
+        "swim": 1
+       },
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "w": 150
+       },
+       "pose": {
+        "mouth": "grimace",
+        "sweat": 1,
+        "pupil": 0.7,
+        "brow": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartL",
+     "scale": 0.28,
+     "color": "#3D7BFF",
+     "enter": 35.9,
+     "fx": [
+      {
+       "at": 35.9,
+       "type": "beat",
+       "period": 14
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartR",
+     "scale": 0.28,
+     "color": "#3D7BFF",
+     "enter": 35.9,
+     "fx": [
+      {
+       "at": 35.9,
+       "type": "beat",
+       "period": 14
+      }
+     ]
+    },
+    {
+     "type": "heart",
+     "attach": "o.heartC",
+     "scale": 0.4,
+     "color": "#3D7BFF",
+     "enter": 35.9,
+     "fx": [
+      {
+       "at": 35.9,
+       "type": "beat",
+       "period": 14,
+       "until": {
+        "w": 150
+       }
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 150
+       },
+       "pose": {
+        "color": "#A9B0CF"
+       }
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "attach": "o.heartC",
+     "dx": -40,
+     "dy": -150,
+     "text": "PAUSE",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 50,
+     "enter": {
+      "w": 150,
+      "d": 0.1
+     },
+     "z": 5,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "start": 41.6,
+   "end": 46.5,
+   "transition": "cut",
+   "title": {
+    "text": "Alors elle rampe",
+    "hl": [
+     "rampe"
+    ]
+   },
+   "bg": {
+    "type": "underwater"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 166
+      },
+      "follow": "o",
+      "dy": -250,
+      "zoom": 1.08,
+      "dur": 1.0
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 200,
+     "y": 1250,
+     "scale": 0.68,
+     "pose": {
+      "scratch": 1,
+      "mouth": "flat",
+      "lid": 0.4,
+      "sweat": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 163
+       },
+       "pose": {
+        "scratch": 0,
+        "sweat": 0,
+        "mouth": "smirk",
+        "lid": 0.45
+       }
+      }
+     ],
+     "moves": [
+      {
+       "at": {
+        "w": 166
+       },
+       "to": {
+        "x": 660,
+        "y": 1250
+       },
+       "dur": 1.8,
+       "style": "hop",
+       "height": 18,
+       "hops": 6
+      }
+     ]
+    },
+    {
+     "type": "human",
+     "x": 920,
+     "y": 1250,
+     "scale": 0.55,
+     "look": {
+      "hairStyle": "spiky",
+      "hair": "#F2C14E",
+      "shirt": "#FF6B5E"
+     },
+     "pose": {
+      "mask": 1,
+      "lookX": -0.8,
+      "mouth": "o"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 168
+       },
+       "pose": {
+        "armL": "shrug",
+        "armR": "shrug",
+        "mouth": "flat",
+        "lid": 0.3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 46.5,
+   "end": 48.5,
+   "transition": "push",
+   "title": {
+    "text": "Et ce n'est pas fini",
+    "hl": [
+     "fini"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 540,
+     "y": 1380,
+     "scale": 1.0,
+     "pose": {
+      "shades": 1,
+      "mouth": "grin",
+      "armL": 1,
+      "armR": 1
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 180
+       },
+       "type": "jump",
+       "height": 50
+      }
+     ]
+    },
+    {
+     "type": "sparkle",
+     "x": 190,
+     "y": 800,
+     "scale": 0.8,
+     "enter": {
+      "w": 175
+     }
+    },
+    {
+     "type": "sparkle",
+     "x": 900,
+     "y": 880,
+     "scale": 0.6,
+     "enter": {
+      "w": 178
+     },
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "start": 48.5,
+   "end": 55.3,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 48.5,
+     "text": "8 bras pleins de neurones",
+     "hl": [
+      "8",
+      "neurones"
+     ]
+    },
+    {
+     "at": {
+      "w": 189
+     },
+     "text": "Chaque bras réfléchit",
+     "hl": [
+      "réfléchit"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "mint"
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 540,
+     "y": 1180,
+     "scale": 1.05,
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.15,
+      "lookY": 0.5
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 196
+       },
+       "pose": {
+        "armL": 1
+       }
+      },
+      {
+       "at": {
+        "w": 196,
+        "d": 0.35
+       },
+       "pose": {
+        "armR": 1,
+        "armL": 0
+       }
+      },
+      {
+       "at": {
+        "w": 198
+       },
+       "pose": {
+        "armL": 1,
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "type": "neuron",
+     "attach": "o.tentL",
+     "scale": 0.7,
+     "enter": {
+      "w": 186
+     },
+     "z": 3
+    },
+    {
+     "type": "neuron",
+     "attach": "o.tentML",
+     "scale": 0.7,
+     "enter": {
+      "w": 186,
+      "d": 0.1
+     },
+     "z": 3
+    },
+    {
+     "type": "neuron",
+     "attach": "o.tentMR",
+     "scale": 0.7,
+     "enter": {
+      "w": 186,
+      "d": 0.2
+     },
+     "z": 3
+    },
+    {
+     "type": "neuron",
+     "attach": "o.tentR",
+     "scale": 0.7,
+     "enter": {
+      "w": 186,
+      "d": 0.3
+     },
+     "z": 3
+    },
+    {
+     "type": "pill",
+     "x": 200,
+     "y": 900,
+     "text": "TOUCHER",
+     "bg": "#FFD23F",
+     "fontSize": 44,
+     "enter": {
+      "w": 192
+     },
+     "rot": -6,
+     "z": 4
+    },
+    {
+     "type": "pill",
+     "x": 880,
+     "y": 900,
+     "text": "GOÛTER",
+     "bg": "#FF8FB8",
+     "fontSize": 44,
+     "enter": {
+      "w": 193
+     },
+     "rot": 6,
+     "z": 4
+    }
+   ]
+  },
+  {
+   "start": 55.3,
+   "end": 59.9,
+   "transition": "cut",
+   "title": {
+    "text": "Un cerveau dans chaque bras",
+    "hl": [
+     "cerveau",
+     "bras"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sky"
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 540,
+     "y": 1180,
+     "scale": 1.05,
+     "pose": {
+      "xray": 1,
+      "mouth": "smile",
+      "lid": 0.2
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 213
+       },
+       "pose": {
+        "mouth": "grin",
+        "brow": 0.6
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 213
+       },
+       "type": "take",
+       "height": 40
+      }
+     ]
+    },
+    {
+     "type": "brain",
+     "attach": "o.mantle",
+     "scale": 0.62,
+     "enter": {
+      "w": 206
+     },
+     "z": 2
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.mantle",
+      {
+       "x": 300,
+       "y": 930
+      },
+      "o.tentL"
+     ],
+     "enter": {
+      "w": 209
+     },
+     "colorA": "#FFD23F",
+     "speed": 0.9,
+     "n": 3,
+     "width": 16,
+     "z": 1
+    },
+    {
+     "type": "flow",
+     "pts": [
+      "o.mantle",
+      {
+       "x": 780,
+       "y": 930
+      },
+      "o.tentR"
+     ],
+     "enter": {
+      "w": 209,
+      "d": 0.1
+     },
+     "colorA": "#FFD23F",
+     "speed": 0.9,
+     "n": 3,
+     "width": 16,
+     "z": 1
+    },
+    {
+     "type": "brain",
+     "attach": "o.tentL",
+     "scale": 0.32,
+     "enter": {
+      "w": 212
+     },
+     "z": 3
+    },
+    {
+     "type": "brain",
+     "attach": "o.tentML",
+     "scale": 0.32,
+     "enter": {
+      "w": 212,
+      "d": 0.08
+     },
+     "z": 3
+    },
+    {
+     "type": "brain",
+     "attach": "o.tentMR",
+     "scale": 0.32,
+     "enter": {
+      "w": 212,
+      "d": 0.16
+     },
+     "z": 3
+    },
+    {
+     "type": "brain",
+     "attach": "o.tentR",
+     "scale": 0.32,
+     "enter": {
+      "w": 213
+     },
+     "z": 3
+    }
+   ]
+  },
+  {
+   "start": 59.9,
+   "end": 65.2,
+   "transition": "push",
+   "title": {
+    "text": "3 cœurs, sang bleu, 8 bras",
+    "hl": [
+     "3",
+     "bleu,",
+     "8"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "pink"
+   },
+   "elements": [
+    {
+     "type": "heart",
+     "x": 230,
+     "y": 880,
+     "scale": 0.9,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 216
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 217
+       },
+       "type": "beat",
+       "period": 16
+      }
+     ]
+    },
+    {
+     "type": "drop",
+     "x": 540,
+     "y": 880,
+     "scale": 1.0,
+     "color": "#3D7BFF",
+     "enter": {
+      "w": 219
+     }
+    },
+    {
+     "type": "octopus",
+     "x": 850,
+     "y": 1080,
+     "scale": 0.62,
+     "enter": {
+      "w": 222
+     },
+     "enterFx": "pop",
+     "pose": {
+      "mouth": "grin"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 224
+       },
+       "pose": {
+        "armL": 1
+       }
+      },
+      {
+       "at": {
+        "w": 226
+       },
+       "pose": {
+        "armR": 1,
+        "armL": 0
+       }
+      },
+      {
+       "at": {
+        "w": 228
+       },
+       "pose": {
+        "armL": 1
+       }
+      },
+      {
+       "at": {
+        "w": 230
+       },
+       "pose": {
+        "armR": 0,
+        "shades": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 65.2,
+   "end": 68.0,
+   "transition": "whip",
+   "title": {
+    "text": "Extraterrestre ?",
+    "hl": [
+     "extraterrestre"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "elements": [
+    {
+     "type": "ufo",
+     "x": 540,
+     "y": 620,
+     "scale": 0.85,
+     "enter": {
+      "w": 232
+     },
+     "enterFx": "slideR",
+     "keys": [
+      {
+       "at": {
+        "w": 237
+       },
+       "pose": {
+        "beam": 1
+       },
+       "dur": 0.3
+      }
+     ]
+    },
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 540,
+     "y": 1320,
+     "scale": 0.78,
+     "pose": {
+      "mouth": "o",
+      "brow": 1,
+      "pupil": 0.7,
+      "lookY": -1
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 238
+       },
+       "to": {
+        "x": 540,
+        "y": 1120
+       },
+       "dur": 0.9,
+       "style": "arc",
+       "height": 0
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 238
+       },
+       "pose": {
+        "mouth": "grin",
+        "armL": 1,
+        "armR": 1,
+        "lookY": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "antennae",
+     "attach": "o.head",
+     "scale": 0.8,
+     "enter": {
+      "w": 238
+     },
+     "z": 2
+    },
+    {
+     "type": "sparkle",
+     "x": 170,
+     "y": 900,
+     "scale": 0.6,
+     "enter": {
+      "w": 234
+     },
+     "color": "#FFFFFF"
+    },
+    {
+     "type": "sparkle",
+     "x": 920,
+     "y": 1000,
+     "scale": 0.5,
+     "enter": {
+      "w": 236
+     }
+    }
+   ]
+  },
+  {
+   "start": 68.0,
+   "end": 70.4,
+   "transition": "cut",
+   "title": {
+    "text": "Dans nos océans",
+    "hl": [
+     "océans"
+    ]
+   },
+   "bg": {
+    "type": "underwater"
+   },
+   "elements": [
+    {
+     "id": "o",
+     "type": "octopus",
+     "x": 420,
+     "y": 1250,
+     "scale": 0.8,
+     "enter": 67.95,
+     "enterFx": "drop",
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 242
+       },
+       "pose": {
+        "shades": 1
+       }
+      },
+      {
+       "at": {
+        "w": 245
+       },
+       "pose": {
+        "point": 1,
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "type": "human",
+     "x": 870,
+     "y": 1250,
+     "scale": 0.6,
+     "look": {
+      "hairStyle": "spiky",
+      "hair": "#F2C14E",
+      "shirt": "#FF6B5E"
+     },
+     "pose": {
+      "mask": 1,
+      "lookX": -0.8,
+      "mouth": "o",
+      "brow": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 248
+       },
+       "pose": {
+        "armL": "cheer",
+        "armR": "cheer",
+        "mouth": "grin"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

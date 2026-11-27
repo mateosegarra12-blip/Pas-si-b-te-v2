@@ -6,7 +6,7 @@ import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Huma
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
-import {Lamp, Table} from '../kit/objects';
+import {Antennae, Brain, Ingot, Lamp, Molecule, Neuron, Table, Ufo} from '../kit/objects';
 import {blinkAt, FaceP} from '../kit/face2';
 import {applyActions, pop, toSec, clamp01} from './anim';
 import {orbitAt, poseAt, positionAt, velocityAt, Params} from './rig';
@@ -46,8 +46,18 @@ export const anchorPos = (ref: string | {x: number; y: number}, c: Ctx, depth = 
   if (!el) return null;
   const pl = placeOf(el, c, depth);
   const def = ACTORS[el.type];
-  const an = (el.anchors ?? def?.anchors ?? {})[name] ?? [0, 0];
+  let an = (el.anchors ?? def?.anchors ?? {})[name] ?? [0, 0];
   const s = el.scale ?? 1;
+  // la pieuvre qui nage pivote : ses ancres pivotent avec elle
+  if (el.type === 'octopus') {
+    const p = poseAt(el, c.words, c.t, def.defaults);
+    const sw = Math.max(p.swim ?? 0, pl.style === 'swim' ? pl.moving * 0.9 : 0);
+    if (sw > 0) {
+      const a = (sw * 82 * Math.PI) / 180, px = 0, py = -400;
+      const dx = an[0] - px, dy = an[1] - py;
+      an = [px + dx * Math.cos(a) - dy * Math.sin(a), py + dx * Math.sin(a) + dy * Math.cos(a)];
+    }
+  }
   return {x: pl.x + an[0] * s * pl.dir, y: pl.y + an[1] * s};
 };
 
@@ -81,6 +91,12 @@ const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y:
   lungs: () => <Lungs />,
   lamp: (el, c, p) => <Lamp on={p.on ?? 1} t={c.t} cord={el.cord} />,
   table: (el, c) => <Table t={c.t} food={el.food} />,
+  molecule: (el, c) => <Molecule t={c.t} center={el.center} atom={el.atom} label={el.label} />,
+  ingot: (el) => <Ingot color={el.color} label={el.label} />,
+  brain: (el, c) => <Brain t={c.t} color={el.color} />,
+  neuron: (el, c) => <Neuron t={c.t + (el.x ?? 0)} color={el.color} />,
+  ufo: (el, c, p) => <Ufo t={c.t} beam={p.beam ?? 0} />,
+  antennae: (el, c) => <Antennae t={c.t} />,
   label: (el, c, p, pos) => {
     const to = el.to ? anchorPos(el.to, c) : null;
     return <Label text={el.text} bg={el.bg} fg={el.fg} fs={el.fontSize} to={to ? {x: (to.x - pos.x) / (el.scale ?? 1), y: (to.y - pos.y) / (el.scale ?? 1)} : undefined} />;
@@ -153,7 +169,7 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     body = PROPS[el.type] ? PROPS[el.type](el, c, p, pl) : <Glyph ch="?" color={C.red} />;
   }
   return (
-    <g transform={`translate(${pl.x + dx + a.dx},${pl.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot}) scale(${sc * a.sx * pl.dir},${sc * a.sy})`}>
+    <g transform={`translate(${pl.x + dx + a.dx},${pl.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot}) scale(${sc * a.sx * (actor ? pl.dir : 1)},${sc * a.sy})`}>
       {body}
     </g>
   );

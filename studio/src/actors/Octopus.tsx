@@ -16,7 +16,7 @@ export const octopusDefaults: Params = {
 
 export const octopusAnchors: Record<string, [number, number]> = {
   mantle: [0, -480], gillL: [-104, -478], gillR: [104, -478], heartL: [-40, -452], heartR: [40, -452], heartC: [0, -578],
-  body: [0, -250], arms: [0, -120], armTipR: [300, -330], eyes: [0, -300], head: [0, -600], mouth: [0, -245],
+  body: [0, -250], arms: [0, -120], tentL: [-230, -50], tentR: [230, -50], tentML: [-110, -30], tentMR: [110, -30], armTipR: [300, -330], eyes: [0, -300], head: [0, -600], mouth: [0, -245],
 };
 
 const BODY = '#F2694B', SHADE = '#CF4B33', BACK = '#D9553C', SUCK = '#FFD5C2', INNER = '#FFE7DC';
