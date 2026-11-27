@@ -10,7 +10,10 @@ import {Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifi
 import {Microbe, microbeAnchors, microbeDefaults, Spider, spiderAnchors, spiderDefaults} from '../actors/Critters';
 import {blinkAt, FaceP} from '../kit/face2';
 import {applyActions, pop, toSec, clamp01} from './anim';
-import {orbitAt, poseAt, positionAt, velocityAt, Params} from './rig';
+import {orbitAt, poseAt, positionAt, velocityAt, Params, Moved} from './rig';
+
+// hauteur de référence des personnages (pour le cadrage automatique et le contrôle qualité)
+export const ACTOR_H: Record<string, number> = {human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320};
 import type {Element, Word} from './types';
 
 export type Ctx = {frame: number; t: number; words: Word[]; byId: Record<string, Element>};
@@ -32,10 +35,10 @@ export const ACTORS: Record<string, ActorDef> = {
 };
 
 // ---------- Position d'un élément (déplacement, orbite, accroche) ----------
-export const placeOf = (el: Element, c: Ctx, depth = 0): {x: number; y: number; dir: number; moving: number; phase: number; style: string; lift: number} => {
+export const placeOf = (el: Element, c: Ctx, depth = 0): Moved => {
   if (el.attach && depth < 4) {
     const a = anchorPos(el.attach, c, depth + 1);
-    if (a) return {x: a.x + (el.dx ?? 0), y: a.y + (el.dy ?? 0), dir: el.facing ?? 1, moving: 0, phase: 0, style: 'idle', lift: 0};
+    if (a) return {x: a.x + (el.dx ?? 0), y: a.y + (el.dy ?? 0), dir: el.facing ?? 1, moving: 0, phase: 0, style: 'idle', lift: 0, spin: 0, landT: null};
   }
   const m = positionAt(el, c.words, c.t);
   const o = orbitAt(el, c.words, c.t, m.x, m.y);
@@ -112,6 +115,14 @@ const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y:
   blanket: (el, c) => <Blanket t={c.t} color={el.color} />,
   web: () => <Web />,
   waves: (el, c) => <Waves t={c.t} color={el.color} />,
+  zzz: (el, c) => (
+    <g>
+      {[0, 1, 2].map((k) => {
+        const q = ((c.t * 0.6 + k / 3) % 1);
+        return <g key={k} transform={`translate(${q * 60 + k * 10},${-q * 220}) scale(${0.5 + q * 0.7})`} opacity={q < 0.15 ? q / 0.15 : 1 - (q - 0.15) / 0.85}><Glyph ch="Z" color="#FFFFFF" size={110} /></g>;
+      })}
+    </g>
+  ),
   label: (el, c, p, pos) => {
     const to = el.to ? anchorPos(el.to, c) : null;
     return <Label text={el.text} bg={el.bg} fg={el.fg} fs={el.fontSize} to={to ? {x: (to.x - pos.x) / (el.scale ?? 1), y: (to.y - pos.y) / (el.scale ?? 1)} : undefined} />;
@@ -161,6 +172,26 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     rot = -7;
   }
   const a = applyActions(el.fx ?? el.actions, c.words, c.frame);
+  // impact après une chute / un lancer : écrasement + nuage de poussière
+  let dust: React.ReactNode = null;
+  if (pl.landT !== null) {
+    const fl = (c.t - pl.landT) * FPS;
+    if (fl >= 0 && fl < 10) {
+      const k = Math.sin((fl / 10) * Math.PI);
+      a.sy *= 1 - 0.28 * k;
+      a.sx *= 1 + 0.22 * k;
+    }
+    if (fl >= 0 && fl < 14 && el.dust !== false) {
+      const q = fl / 14;
+      dust = (
+        <g transform={`translate(${pl.x},${pl.y + (el.dustY ?? 10)})`} opacity={1 - q}>
+          {[-1, 1].map((sd) => [0, 1, 2].map((k2) => (
+            <circle key={sd + '' + k2} cx={sd * (40 + q * (90 + k2 * 40)) * (el.scale ?? 1) * 1.6} cy={-k2 * 18 - q * 30} r={(16 + k2 * 6) * (1 - q * 0.4)} fill="#F4EBDD" stroke="#1E1B3A" strokeWidth={4} />
+          )))}
+        </g>
+      );
+    }
+  }
   const sc = (el.scale ?? 1) * s * outS;
 
   let body: React.ReactNode;
@@ -168,8 +199,26 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     // mouvements secondaires : inclinaison dans le sens du déplacement, avec inertie
     const v = velocityAt(el, c.words, c.t, 0.12);
     const lean = Math.max(-16, Math.min(16, v.vx * 0.012 * pl.dir));
-    const params: Params = {...p, lean: (p.lean ?? 0) + lean, walk: pl.style === 'walk' || pl.style === 'crawl' ? pl.moving : 0, phase: pl.phase};
+    const params: Params = {...p, lean: (p.lean ?? 0) + lean, walk: ['walk', 'crawl', 'run'].includes(pl.style) ? pl.moving : 0, run: pl.style === 'run' ? 1 : 0, phase: pl.phase};
+    // regard automatique vers un élément (lookAt)
+    const la = p.lookAt ?? el.lookAt;
+    if (la && c.byId[la.split('.')[0]]) {
+      const tg = anchorPos(la.includes('.') ? la : la + '.body', c) ?? placeOf(c.byId[la], c);
+      const eyeY = pl.y - (ACTOR_H[el.type] ?? 300) * (el.scale ?? 1) * 0.62;
+      params.lookX = Math.max(-1, Math.min(1, ((tg.x - pl.x) / 260) * pl.dir));
+      params.lookY = Math.max(-1, Math.min(1, (tg.y - eyeY) / 300));
+    }
     if (pl.style === 'swim' && el.type === 'octopus') params.swim = Math.max(params.swim ?? 0, pl.moving * 0.9);
+    // sommeil : yeux fermés, bouche ouverte qui respire ; manger : mastication
+    if ((params.sleep ?? 0) > 0.5) {
+      params.lid = 1;
+      params.mouth = params.mouth === 'scream' ? 'scream' : 'o';
+      params.open = 0.45 + Math.sin(c.t * 1.8) * 0.4;
+    }
+    if ((params.eating ?? 0) > 0.5) {
+      params.mouth = 'chew';
+      params.open = Math.abs(Math.sin(c.t * 10));
+    }
     // la bouche bouge quand le personnage « parle » (option talk sur une plage de mots)
     if (el.talk) {
       const t0 = toSec(el.talk[0], c.words), t1 = toSec(el.talk[1], c.words);
@@ -184,8 +233,11 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     body = PROPS[el.type] ? PROPS[el.type](el, c, p, pl) : <Glyph ch="?" color={C.red} />;
   }
   return (
-    <g transform={`translate(${pl.x + dx + a.dx},${pl.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot}) scale(${sc * a.sx * (actor ? pl.dir : 1)},${sc * a.sy})`}>
-      {body}
-    </g>
+    <>
+      {dust}
+      <g transform={`translate(${pl.x + dx + a.dx},${pl.y + dy + a.dy}) rotate(${(el.rot ?? 0) + rot + a.rot + pl.spin}) scale(${sc * a.sx * (actor ? pl.dir : 1)},${sc * a.sy})`}>
+        {body}
+      </g>
+    </>
   );
 };

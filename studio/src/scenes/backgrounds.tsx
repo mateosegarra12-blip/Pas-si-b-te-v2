@@ -230,8 +230,25 @@ export const GardenBg: React.FC<{t: number; floorY?: number; dusk?: boolean}> = 
   </g>
 );
 
-export const FrontDecor: React.FC<{t: number; kind: string}> = ({t, kind}) => {
-  if (kind === 'room')
+export const FrontDecor: React.FC<{t: number; kind: string; seed?: number}> = ({t, kind, seed = 0}) => {
+  if (kind === 'room') {
+    // premier plan varié selon le lieu (seed) pour éviter de répéter la même plante
+    const v = seed % 4;
+    if (v === 1)
+      return (
+        <g filter="url(#fgblur)">
+          <rect x={860} y={1480} width={300} height={480} rx={50} fill="#C47A47" />
+          <rect x={900} y={1440} width={220} height={60} rx={20} fill="#A0623A" />
+        </g>
+      );
+    if (v === 2)
+      return (
+        <g filter="url(#fgblur)">
+          <circle cx={60} cy={1750} r={150} fill="#FFB23F" />
+          <circle cx={1060} cy={1820} r={120} fill="#3D7BFF" opacity={0.8} />
+        </g>
+      );
+    if (v === 3) return null;
     return (
       <g filter="url(#fgblur)">
         <path d={`M-40,${H} C-20,1600 40,1480 120,1440 C60,1540 80,1640 100,${H} Z`} fill="#3DA864" />
@@ -239,6 +256,7 @@ export const FrontDecor: React.FC<{t: number; kind: string}> = ({t, kind}) => {
         <rect x={880} y={1560} width={260} height={400} rx={40} fill="#4F7BD9" />
       </g>
     );
+  }
   if (kind === 'garden')
     return (
       <g filter="url(#fgblur)">
@@ -248,5 +266,6 @@ export const FrontDecor: React.FC<{t: number; kind: string}> = ({t, kind}) => {
         })}
       </g>
     );
+  if (kind === 'none') return null;
   return <Foreground t={t} kind={kind} />;
 };

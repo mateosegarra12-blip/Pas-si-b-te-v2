@@ -1,0 +1,717 @@
+{
+ "audio": "jobs/regle5s/voice.mp3",
+ "duration": 15.0,
+ "subtitleFix": {
+  "#17": "Falsch,",
+  "#18": "du",
+  "#19": "H*ren-",
+  "#20": "sohn",
+  "#179": "isst"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 5.35,
+   "title": {
+    "text": "Die 5-Sekunden-Regel?",
+    "hl": []
+   },
+   "bg": {
+    "type": "room",
+    "style": "kitchen",
+    "seed": 3
+   },
+   "camera": {
+    "start": {
+     "x": 420,
+     "y": 1010,
+     "zoom": 1.15
+    },
+    "keys": [
+     {
+      "at": 1.15,
+      "follow": "pz",
+      "dy": -120,
+      "zoom": 1.3,
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "w": 11
+      },
+      "x": 690,
+      "y": 1130,
+      "zoom": 1.55,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "h",
+     "type": "human",
+     "x": 120,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#2EC4B6"
+     },
+     "pose": {
+      "armR": "hold",
+      "mouth": "smile",
+      "lookX": 0.5
+     },
+     "moves": [
+      {
+       "at": 0,
+       "to": {
+        "x": 420,
+        "y": 1250
+       },
+       "dur": 1.1,
+       "style": "walk"
+      }
+     ],
+     "keys": [
+      {
+       "at": 1.1,
+       "pose": {
+        "armR": "reach",
+        "armL": "defend",
+        "mouth": "scream",
+        "pupil": 0.5,
+        "brow": 1
+       }
+      },
+      {
+       "at": {
+        "w": 6
+       },
+       "pose": {
+        "armL": "down",
+        "armR": "down",
+        "mouth": "o",
+        "pupil": 1,
+        "brow": 0.6
+       }
+      },
+      {
+       "at": {
+        "w": 13
+       },
+       "pose": {
+        "crouch": 1,
+        "armR": "reach",
+        "mouth": "smirk",
+        "lid": 0.35,
+        "brow": -0.2
+       }
+      }
+     ],
+     "lookAt": "pz",
+     "fx": [
+      {
+       "at": 1.1,
+       "type": "stumble",
+       "deg": 18,
+       "amount": 40
+      }
+     ]
+    },
+    {
+     "type": "pizza",
+     "attach": "h.handR",
+     "dx": 10,
+     "dy": -20,
+     "scale": 0.42,
+     "rot": -20,
+     "enterFx": "none",
+     "exit": 1.1,
+     "z": 3
+    },
+    {
+     "id": "pz",
+     "type": "pizza",
+     "x": 500,
+     "y": 1110,
+     "scale": 0.42,
+     "rot": -20,
+     "enter": 1.1,
+     "enterFx": "none",
+     "z": 3,
+     "moves": [
+      {
+       "at": 1.1,
+       "to": {
+        "x": 690,
+        "y": 1240
+       },
+       "dur": 0.8,
+       "style": "throw",
+       "height": 230,
+       "spin": 380
+      }
+     ]
+    },
+    {
+     "type": "stopwatch",
+     "x": 850,
+     "y": 1120,
+     "scale": 0.4,
+     "enter": {
+      "w": 11,
+      "d": -0.1
+     },
+     "runFrom": {
+      "w": 11
+     },
+     "z": 4
+    }
+   ]
+  },
+  {
+   "start": 5.35,
+   "end": 6.9,
+   "transition": "zoomthrough",
+   "zoomFrom": {
+    "x": 690,
+    "y": 1230
+   },
+   "bg": {
+    "type": "micro",
+    "texture": "cheese"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1.0
+    },
+    "punches": [
+     {
+      "w": 19
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "microbe",
+     "x": 540,
+     "y": 1250,
+     "scale": 1.6,
+     "color": "#7BD66B",
+     "small": true,
+     "pose": {
+      "lid": 0.45,
+      "brow": -0.8,
+      "mouth": "grin"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 19
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 270,
+     "y": 1000,
+     "scale": 0.7,
+     "color": "#B07BFF",
+     "small": true,
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.2
+     }
+    },
+    {
+     "type": "microbe",
+     "x": 820,
+     "y": 1060,
+     "scale": 0.65,
+     "color": "#FFD23F",
+     "small": true,
+     "pose": {
+      "mouth": "smile",
+      "brow": -0.3
+     }
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 560,
+     "text": "FALSCH!",
+     "color": "#FF4D5E",
+     "enter": {
+      "w": 17,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 6.9,
+   "end": 10.3,
+   "transition": "cut",
+   "title": {
+    "text": "Keine Stoppuhr",
+    "hl": [
+     "Stoppuhr"
+    ]
+   },
+   "bg": {
+    "type": "micro",
+    "texture": "cheese"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 31
+      },
+      "x": 540,
+      "y": 1050,
+      "zoom": 1.12,
+      "dur": 0.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "sw",
+     "type": "stopwatch",
+     "x": 720,
+     "y": 880,
+     "scale": 1.0,
+     "enterFx": "none",
+     "runFrom": 6.9,
+     "moves": [
+      {
+       "at": {
+        "w": 24,
+        "d": 0.1
+       },
+       "to": {
+        "x": 1350,
+        "y": 500
+       },
+       "dur": 0.7,
+       "style": "throw",
+       "height": 220,
+       "spin": 420
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 560,
+     "y": 1180,
+     "scale": 1.4,
+     "color": "#7BD66B",
+     "small": true,
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.3,
+      "brow": -0.6
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 24
+       },
+       "type": "stretch"
+      },
+      {
+       "at": {
+        "w": 29
+       },
+       "type": "nod"
+      }
+     ],
+     "lookAt": "sw"
+    },
+    {
+     "type": "microbe",
+     "x": 280,
+     "y": 1150,
+     "scale": 1.12,
+     "color": "#B07BFF",
+     "small": true,
+     "pose": {
+      "mouth": "smile"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 29,
+        "d": 0.1
+       },
+       "type": "nod"
+      }
+     ],
+     "moves": [
+      {
+       "at": {
+        "w": 31
+       },
+       "to": {
+        "x": 420,
+        "y": 980
+       },
+       "dur": 0.35,
+       "style": "dash"
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 860,
+     "y": 1220,
+     "scale": 1.05,
+     "color": "#FFD23F",
+     "small": true,
+     "pose": {
+      "mouth": "grin",
+      "brow": -0.4
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 29,
+        "d": 0.2
+       },
+       "type": "nod"
+      }
+     ],
+     "moves": [
+      {
+       "at": {
+        "w": 31,
+        "d": 0.05
+       },
+       "to": {
+        "x": 700,
+        "y": 1000
+       },
+       "dur": 0.35,
+       "style": "dash"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 10.3,
+   "end": 12.1,
+   "transition": "cut",
+   "bg": {
+    "type": "room",
+    "style": "kitchen",
+    "seed": 3
+   },
+   "camera": {
+    "start": {
+     "x": 640,
+     "y": 1130,
+     "zoom": 1.55
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 36
+      },
+      "x": 600,
+      "y": 1060,
+      "zoom": 1.4,
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "h",
+     "type": "human",
+     "x": 470,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#2EC4B6"
+     },
+     "pose": {
+      "crouch": 1,
+      "armR": "reach",
+      "mouth": "smirk",
+      "lid": 0.3,
+      "lookX": 0.7,
+      "lookY": 0.8
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 36
+       },
+       "pose": {
+        "crouch": 0,
+        "armR": "hold",
+        "mouth": "grin",
+        "lookY": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "pizza",
+     "x": 690,
+     "y": 1240,
+     "scale": 0.42,
+     "rot": -20,
+     "enterFx": "none",
+     "z": 3,
+     "moves": [
+      {
+       "at": {
+        "w": 36
+       },
+       "to": {
+        "x": 565,
+        "y": 1110
+       },
+       "dur": 0.4,
+       "style": "slide"
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 720,
+     "y": 1225,
+     "scale": 0.32,
+     "color": "#7BD66B",
+     "small": true,
+     "pose": {
+      "mouth": "grin"
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 36
+       },
+       "to": {
+        "x": 600,
+        "y": 1100
+       },
+       "dur": 0.4,
+       "style": "slide"
+      }
+     ],
+     "z": 4
+    },
+    {
+     "type": "microbe",
+     "x": 650,
+     "y": 1230,
+     "scale": 0.3,
+     "color": "#B07BFF",
+     "small": true,
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.3
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 36
+       },
+       "to": {
+        "x": 540,
+        "y": 1105
+       },
+       "dur": 0.4,
+       "style": "slide"
+      }
+     ],
+     "z": 4
+    }
+   ]
+  },
+  {
+   "start": 12.1,
+   "end": 15.0,
+   "transition": "cut",
+   "title": {
+    "text": "Boden berührt = Bakterien",
+    "hl": [
+     "Boden",
+     "Bakterien"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "kitchen",
+    "seed": 3
+   },
+   "camera": {
+    "start": {
+     "x": 560,
+     "y": 1130,
+     "zoom": 2.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 43
+      },
+      "x": 560,
+      "y": 1180,
+      "zoom": 2.3,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "pz",
+     "type": "pizza",
+     "x": 560,
+     "y": 760,
+     "scale": 0.5,
+     "rot": -15,
+     "enterFx": "none",
+     "z": 3,
+     "moves": [
+      {
+       "at": 12.25,
+       "to": {
+        "x": 560,
+        "y": 1238
+       },
+       "dur": 1.6,
+       "style": "fall",
+       "spin": 15,
+       "bounce": 0.6
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 440,
+     "y": 1250,
+     "scale": 0.3,
+     "color": "#7BD66B",
+     "small": true,
+     "pose": {
+      "mouth": "grin",
+      "lookY": -0.8
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 43
+       },
+       "to": {
+        "x": 510,
+        "y": 1205
+       },
+       "dur": 0.5,
+       "style": "hop",
+       "height": 70
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 690,
+     "y": 1255,
+     "scale": 0.28,
+     "color": "#B07BFF",
+     "small": true,
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.3
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 43,
+        "d": 0.1
+       },
+       "to": {
+        "x": 600,
+        "y": 1200
+       },
+       "dur": 0.5,
+       "style": "hop",
+       "height": 70
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 560,
+     "y": 1262,
+     "scale": 0.26,
+     "color": "#FFD23F",
+     "small": true,
+     "pose": {
+      "mouth": "scream",
+      "brow": 0.8,
+      "lid": 0
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 45
+       },
+       "to": {
+        "x": 555,
+        "y": 1196
+       },
+       "dur": 0.5,
+       "style": "hop",
+       "height": 60
+      }
+     ]
+    },
+    {
+     "type": "microbe",
+     "x": 380,
+     "y": 1262,
+     "scale": 0.24,
+     "color": "#7BD66B",
+     "small": true,
+     "enter": {
+      "w": 46
+     },
+     "enterFx": "pop",
+     "pose": {
+      "mouth": "smile"
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 46
+       },
+       "to": {
+        "x": 470,
+        "y": 1210
+       },
+       "dur": 0.5,
+       "style": "hop",
+       "height": 60
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

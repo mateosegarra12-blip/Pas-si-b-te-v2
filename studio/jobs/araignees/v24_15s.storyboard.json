@@ -1,0 +1,773 @@
+{
+ "audio": "jobs/araignees/voice.mp3",
+ "duration": 15.4,
+ "subtitleFix": {
+  "pute": "p*te",
+  "#32": "une",
+  "#33": "araignée"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.55,
+   "title": {
+    "text": "8 araignées par an ?",
+    "hl": [
+     "8",
+     "araignées"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "x": 300,
+     "y": 1270,
+     "zoom": 3.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 5
+      },
+      "x": 360,
+      "y": 1080,
+      "zoom": 1.3,
+      "dur": 1.1
+     },
+     {
+      "at": {
+       "w": 12
+      },
+      "x": 300,
+      "y": 1100,
+      "zoom": 1.9,
+      "dur": 0.7
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 528,
+     "y": 1262,
+     "scale": 0.62,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 13,
+        "d": 0.1
+       },
+       "pose": {
+        "mouth": "scream"
+       }
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.8,
+     "enterFx": "none",
+     "z": 4,
+     "exit": {
+      "w": 13,
+      "d": 0.1
+     }
+    },
+    {
+     "id": "s",
+     "type": "spider",
+     "x": 300,
+     "y": 300,
+     "scale": 0.45,
+     "enterFx": "none",
+     "z": 5,
+     "pose": {
+      "thread": 1700,
+      "mouth": "grin",
+      "lid": 0.25,
+      "brow": -0.5
+     },
+     "lookAt": "h.mouth",
+     "moves": [
+      {
+       "at": 0.0,
+       "to": {
+        "x": 300,
+        "y": 1040
+       },
+       "dur": 3.0,
+       "style": "slide"
+      },
+      {
+       "at": {
+        "w": 13,
+        "d": 0.25
+       },
+       "to": {
+        "x": 300,
+        "y": 700
+       },
+       "dur": 0.35,
+       "style": "dash"
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 13,
+        "d": 0.15
+       },
+       "pose": {
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "lid": 0,
+        "sweat": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 13,
+        "d": 0.15
+       },
+       "type": "take",
+       "height": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 3.55,
+   "end": 5.2,
+   "transition": "cut",
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "x": 320,
+     "y": 640,
+     "zoom": 2.4
+    },
+    "punches": [
+     {
+      "w": 18
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 528,
+     "y": 1262,
+     "scale": 0.62,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short"
+     },
+     "pose": {
+      "sleep": 1
+     }
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "id": "s",
+     "type": "spider",
+     "x": 300,
+     "y": 700,
+     "scale": 0.45,
+     "enterFx": "none",
+     "z": 5,
+     "pose": {
+      "thread": 1700,
+      "mouth": "smirk",
+      "lid": 0.5,
+      "brow": -0.7,
+      "lookX": 0,
+      "lookY": 0
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 16
+       },
+       "pose": {
+        "mouth": "grin",
+        "brow": -0.9
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 18
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 560,
+     "text": "FAUX !",
+     "color": "#FF4D5E",
+     "enter": {
+      "w": 15,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 5.2,
+   "end": 9.8,
+   "transition": "cut",
+   "title": {
+    "text": "Coincée entre les dents ?",
+    "hl": [
+     "dents"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "h"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 33
+      },
+      "shot": "close",
+      "on": "h.face",
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "w": 36
+      },
+      "x": 335,
+      "y": 1080,
+      "zoom": 2.8,
+      "dur": 0.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 330,
+     "y": 1400,
+     "scale": 0.95,
+     "z": 2,
+     "look": {
+      "shirt": "#2EC4B6"
+     },
+     "pose": {
+      "sleep": 1,
+      "sit": 1,
+      "armL": "down",
+      "armR": "down"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 30
+       },
+       "pose": {
+        "sleep": 0,
+        "lid": 0,
+        "pupil": 0.45,
+        "brow": 1,
+        "mouth": "grimace",
+        "sweat": 1,
+        "red": 0.6,
+        "armL": "defend",
+        "armR": "facepalm"
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 30
+       },
+       "type": "take",
+       "height": 70
+      }
+     ]
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "spider",
+     "attach": "h.mouth",
+     "dx": 0,
+     "dy": 14,
+     "scale": 0.13,
+     "enter": {
+      "w": 33
+     },
+     "enterFx": "pop",
+     "z": 4,
+     "pose": {
+      "mouth": "scream",
+      "lid": 0,
+      "brow": 1,
+      "pupil": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "start": 9.8,
+   "end": 12.1,
+   "transition": "whip",
+   "title": {
+    "text": "Une rumeur qui circule",
+    "hl": [
+     "rumeur"
+    ]
+   },
+   "bg": {
+    "type": "street",
+    "seed": 4
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1.05
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 42
+      },
+      "x": 700,
+      "y": 1000,
+      "zoom": 1.12,
+      "dur": 1.0
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "p1",
+     "type": "human",
+     "x": 190,
+     "y": 1250,
+     "scale": 0.72,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "spiky",
+      "hair": "#F2C14E"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lookX": 0.8
+     },
+     "talk": [
+      {
+       "w": 38
+      },
+      {
+       "w": 40
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "type": "human",
+     "x": 540,
+     "y": 1250,
+     "scale": 0.72,
+     "look": {
+      "shirt": "#B07BFF",
+      "hairStyle": "curly",
+      "hair": "#2B2B3A",
+      "skin": "#C68B59"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lookX": -0.8
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 41
+       },
+       "pose": {
+        "mouth": "o",
+        "brow": 1,
+        "pupil": 0.6
+       }
+      },
+      {
+       "at": {
+        "w": 42,
+        "d": 0.3
+       },
+       "pose": {
+        "lookX": 0.8,
+        "mouth": "grin"
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 41
+       },
+       "type": "take",
+       "height": 40
+      }
+     ],
+     "talk": [
+      {
+       "w": 42,
+       "d": 0.3
+      },
+      {
+       "w": 44
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "type": "human",
+     "x": 890,
+     "y": 1250,
+     "scale": 0.72,
+     "look": {
+      "shirt": "#FF6B5E"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lookX": -0.8
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 44
+       },
+       "pose": {
+        "mouth": "scream",
+        "brow": 1,
+        "pupil": 0.5,
+        "armL": "defend",
+        "armR": "defend"
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 44
+       },
+       "type": "take",
+       "height": 50
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 250,
+     "y": 820,
+     "text": "8 ARAIGNÉES/AN",
+     "bg": "#FFD23F",
+     "fontSize": 40,
+     "enter": {
+      "w": 38
+     },
+     "z": 5,
+     "moves": [
+      {
+       "at": {
+        "w": 40
+       },
+       "to": {
+        "x": 540,
+        "y": 800
+       },
+       "dur": 0.5,
+       "style": "arc",
+       "height": 90
+      },
+      {
+       "at": {
+        "w": 43
+       },
+       "to": {
+        "x": 860,
+        "y": 820
+       },
+       "dur": 0.5,
+       "style": "arc",
+       "height": 90
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 12.1,
+   "end": 15.4,
+   "transition": "cut",
+   "title": {
+    "text": "Aucune étude sérieuse",
+    "hl": [
+     "Aucune",
+     "étude"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "living",
+    "seed": 5
+   },
+   "camera": {
+    "start": {
+     "shot": "full",
+     "on": "sc",
+     "side": "left"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 51
+      },
+      "shot": "medium",
+      "on": "sc",
+      "side": "left",
+      "dur": 0.6
+     }
+    ],
+    "shakes": [
+     {
+      "w": 51
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "sc",
+     "type": "human",
+     "x": 380,
+     "y": 1250,
+     "scale": 0.9,
+     "look": {
+      "shirt": "#FFFFFF",
+      "hairStyle": "curly",
+      "hair": "#8E96A8"
+     },
+     "pose": {
+      "armR": "hold",
+      "armL": "down",
+      "lid": 0.2,
+      "mouth": "flat",
+      "lookX": 0.6,
+      "lookY": 0.4
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 47
+       },
+       "pose": {
+        "armR": "up",
+        "mouth": "o",
+        "brow": 0.6
+       }
+      },
+      {
+       "at": {
+        "w": 51
+       },
+       "pose": {
+        "armL": "shrug",
+        "armR": "shrug",
+        "mouth": "frown",
+        "lid": 0.4,
+        "brow": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "type": "paper",
+     "x": 520,
+     "y": 1080,
+     "scale": 0.45,
+     "enterFx": "none",
+     "rot": -10,
+     "moves": [
+      {
+       "at": {
+        "w": 47
+       },
+       "to": {
+        "x": 760,
+        "y": 1260
+       },
+       "dur": 0.7,
+       "style": "throw",
+       "height": 260,
+       "spin": 320
+      }
+     ]
+    },
+    {
+     "type": "paper",
+     "x": 520,
+     "y": 1080,
+     "scale": 0.45,
+     "enter": {
+      "w": 47,
+      "d": 0.15
+     },
+     "enterFx": "none",
+     "moves": [
+      {
+       "at": {
+        "w": 47,
+        "d": 0.15
+       },
+       "to": {
+        "x": 900,
+        "y": 1270
+       },
+       "dur": 0.75,
+       "style": "throw",
+       "height": 300,
+       "spin": -280
+      }
+     ]
+    },
+    {
+     "type": "paper",
+     "x": 520,
+     "y": 1080,
+     "scale": 0.45,
+     "enter": {
+      "w": 48
+     },
+     "enterFx": "none",
+     "moves": [
+      {
+       "at": {
+        "w": 48
+       },
+       "to": {
+        "x": 660,
+        "y": 1280
+       },
+       "dur": 0.7,
+       "style": "throw",
+       "height": 200,
+       "spin": 400
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 760,
+     "y": 700,
+     "text": "0 PREUVE",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": {
+      "w": 51
+     },
+     "rot": 6,
+     "layer": "screen",
+     "z": 6
+    }
+   ]
+  }
+ ]
+}

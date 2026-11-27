@@ -4,11 +4,16 @@ import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
+import {lint} from './lint.mjs';
 
 const [sbPath, wordsPath, out, ...rest] = process.argv.slice(2);
 const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const sb = JSON.parse(fs.readFileSync(sbPath, 'utf8'));
 sb.words = JSON.parse(fs.readFileSync(wordsPath, 'utf8'));
+if (opts.still === undefined) {
+  const warnings = lint(sb, sb.words);
+  console.log(warnings.length ? 'CONTRÔLE RÉALISATION :\n' + warnings.join('\n') : 'CONTRÔLE RÉALISATION : rien à signaler');
+}
 const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 
 const root = path.resolve(import.meta.dirname, '..');

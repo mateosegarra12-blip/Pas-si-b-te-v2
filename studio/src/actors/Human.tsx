@@ -50,7 +50,8 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
   const style = look.hairStyle ?? 'short';
   const walk = p.walk ?? 0, phase = p.phase ?? 0;
   const sit = p.sit ?? 0;
-  const bob = -Math.abs(Math.sin(phase * Math.PI)) * 12 * walk + sit * 70;
+  const crouch = p.crouch ?? 0;
+  const bob = -Math.abs(Math.sin(phase * Math.PI)) * 12 * walk + sit * 70 + crouch * 90;
   const breathe = Math.sin(t * 2.2) * 2.5;
   const rad = (d: number) => (d * Math.PI) / 180;
 
@@ -58,7 +59,14 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
     const key = sg === 1 ? 'armR' : 'armL';
     let sA = p[key + 'S'] ?? 10, eA = p[key + 'E'] ?? 6;
     if (p[key + 'Wave']) eA += Math.sin(t * 14) * 28 * p[key + 'Wave'];
-    if (walk > 0 && (p[key + 'S'] ?? 10) < 20) sA += Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * 22 * walk;
+    if (walk > 0 && (p[key + 'S'] ?? 10) < 20) sA += Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * (22 + 26 * (p.run ?? 0)) * walk;
+    if (walk > 0 && (p.run ?? 0) > 0 && (p[key + 'S'] ?? 10) < 20) eA -= 70 * walk; // bras pliés en courant
+    // manger : la main fait des allers-retours vers la bouche
+    if (sg === 1 && (p.eating ?? 0) > 0) {
+      const k = (Math.sin(t * 5) + 1) / 2;
+      sA = 28 + (25 - 28) * k;
+      eA = -80 + (-165 + 80) * k;
+    }
     const sx = sg * 64, sy = -250;
     const a1 = Math.PI / 2 - sg * rad(sA);
     const ex = sx + Math.cos(a1) * 78, ey = sy + Math.sin(a1) * 78;
@@ -68,10 +76,13 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
   };
   const leg = (sg: 1 | -1) => {
     const hx = sg * 34, hy = -128;
+    if (crouch > 0.5) {
+      return [[hx, hy], [hx + sg * 62, hy + 12], [hx + sg * 34, hy + 38]] as [number, number][];
+    }
     if (sit > 0.5) {
       return [[hx, hy], [hx + sg * 8, hy + 34], [hx + sg * 12, hy + 62]] as [number, number][];
     }
-    const sw = Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * 0.42 * walk;
+    const sw = Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * (0.42 + 0.32 * (p.run ?? 0)) * walk;
     const kx = hx + Math.sin(sw) * 60, ky = hy + Math.cos(sw) * 60;
     const lift = Math.max(0, -Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI))) * 26 * walk;
     return [[hx, hy], [kx, ky], [kx - Math.sin(sw) * 10, -30 - lift]] as [number, number][];

@@ -25,7 +25,7 @@ const same = (a: string, b: string) => {
 };
 const springP = (f: number, stiffness: number, damping: number, mass = 0.6) => (f <= 0 ? 0 : spring({frame: f, fps: FPS, config: {stiffness, damping, mass}}));
 
-export type TitleSpec = {text: string; hl?: string[]; color?: string[]; sync?: boolean; impact?: boolean; style?: string};
+export type TitleSpec = {text: string; hl?: string[]; color?: string[]; sync?: boolean; impact?: boolean; style?: string; layout?: string};
 
 // ================= Moteur typographique V2.3 (kinetic typography) =================
 // Règles :
@@ -111,23 +111,31 @@ export const Title: React.FC<{spec: TitleSpec; t: number; tIn: number; tOut?: nu
   });
   const style = pickStyle(text, impact, spec.style);
 
-  // largeur estimée et découpage en lignes (2 max, 3 si long)
-  const wid = (i: number) => (toks[i].length * 0.62 + 0.5) * SCALE[roles[i]];
+  // ---- mise en page variée (V2.4) : stack | hero | tilt | stagger ----
+  const strongIdx = roles.map((r, i) => (r === 'key' || r === 'num' ? i : -1)).filter((i) => i >= 0);
+  const h0 = hash(text);
+  const layout = spec.layout ?? (strongIdx.length === 1 && toks.length <= 5 && toks.length > 1 ? 'hero' : style.excl ? 'tilt' : style.question ? 'stagger' : ['stack', 'tilt', 'stagger'][h0 % 3]);
+  const heroBoost = (i: number) => (layout === 'hero' && strongIdx[0] === i ? 1.35 : 1);
+  const wid = (i: number) => (toks[i].length * 0.62 + 0.5) * SCALE[roles[i]] * heroBoost(i);
   const totalW = toks.reduce((a, _, i) => a + wid(i), 0);
   let lines: number[][] = [toks.map((_, i) => i)];
-  if (totalW > 11 && toks.length > 1) {
+  if (layout === 'hero' && toks.length > 1) {
+    const sI = strongIdx[0];
+    lines = sI === 0 ? [[0], toks.slice(1).map((_, i) => i + 1)] : [toks.slice(0, sI).map((_, i) => i), toks.slice(sI).map((_, i) => i + sI)];
+  } else if (totalW > 11 && toks.length > 1) {
     let best = Infinity, cut = 1;
     for (let c = 1; c < toks.length; c++) {
       const a = toks.slice(0, c).reduce((x, _, i) => x + wid(i), 0);
       const b = totalW - a;
-      // éviter qu'une ligne commence ou finisse par un petit mot isolé
       const pen = (roles[c - 1] === 'small' ? 2 : 0) + Math.abs(a - b);
       if (pen < best) { best = pen; cut = c; }
     }
     lines = [toks.slice(0, cut).map((_, i) => i), toks.slice(cut).map((_, i) => i + cut)];
   }
   const lineW = lines.map((l) => l.reduce((a, i) => a + wid(i), 0));
-  const base = Math.min(118, Math.floor(980 / Math.max(...lineW, 6)));
+  const base = Math.min(118, Math.floor(960 / Math.max(...lineW, 6)));
+  const blockRot = layout === 'tilt' ? -3 : 0;
+  const lineShift = (li: number) => (layout === 'stagger' && lines.length > 1 ? (li === 0 ? -50 : 50) : layout === 'tilt' && lines.length > 1 ? (li === 0 ? -20 : 30) : 0);
 
   // horaires : synchronisés sur la voix, lignes décalées
   const times: number[] = [];
@@ -163,15 +171,15 @@ export const Title: React.FC<{spec: TitleSpec; t: number; tIn: number; tOut?: nu
 
   let k = 0;
   return (
-    <div style={{position: 'absolute', top: 280, left: 30, width: W - 60, textAlign: 'center', transform: `translateX(${joltX}px) scale(${1 + jolt})`}}>
+    <div style={{position: 'absolute', top: 280, left: 30, width: W - 60, textAlign: 'center', transform: `translateX(${joltX}px) scale(${1 + jolt}) rotate(${blockRot}deg)`}}>
       {lines.map((line, li) => (
-        <div key={li} style={{whiteSpace: 'nowrap', lineHeight: 1.02, marginTop: li ? -base * 0.06 : 0}}>
+        <div key={li} style={{whiteSpace: 'nowrap', lineHeight: 1.02, marginTop: li ? -base * 0.06 : 0, transform: `translateX(${lineShift(li)}px)`}}>
           {line.map((i) => {
             const w = toks[i];
             const role = roles[i];
             const strong = role === 'key' || role === 'num';
             const col = strong ? (color?.[k] ?? HIGHLIGHT[k++ % HIGHLIGHT.length]) : C.white;
-            const size = base * SCALE[role];
+            const size = base * SCALE[role] * heroBoost(i);
             const f = (t - times[i]) * FPS;
             const hidden = f < 0;
             let fx: Fx = {ty: 0, tx: 0, sx: 1, sy: 1, rot: 0, op: 1};

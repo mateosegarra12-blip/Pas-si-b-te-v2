@@ -2,9 +2,10 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {FPS, H, W} from '../brand';
 import {ConceptBg, FrontDecor, GardenBg, RoomBg, UnderwaterBg} from '../scenes/backgrounds';
+import {MicroBg, MicroLens, RoomStyled, StreetBg} from '../scenes/sets';
 import {ease, clamp01, toSec, lerp} from './anim';
 import {easeInOut} from './rig';
-import {ElementView, placeOf, Ctx} from './registry';
+import {ElementView, placeOf, anchorPos, ACTOR_H, Ctx} from './registry';
 import {Subtitles, Title, buildTokens, chunk} from './Text';
 import type {Shot, Storyboard, Word} from './types';
 
@@ -15,7 +16,10 @@ const overlapOf = (t?: string) => (normTr(t) === 'whip' || normTr(t) === 'whipL'
 const Background: React.FC<{shot: Shot; t: number}> = ({shot, t}) => {
   const b = shot.bg;
   if (b.type === 'underwater') return <UnderwaterBg t={t} floorY={b.floorY} />;
+  if (b.type === 'room' && b.style) return <RoomStyled t={t} night={b.night} floorY={b.floorY} style={b.style} seed={b.seed} />;
   if (b.type === 'room') return <RoomBg t={t} night={b.night} floorY={b.floorY} wall={b.wall} />;
+  if (b.type === 'micro') return <MicroBg t={t} texture={b.texture} />;
+  if (b.type === 'street') return <StreetBg t={t} seed={b.seed} floorY={b.floorY} />;
   if (b.type === 'garden') return <GardenBg t={t} floorY={b.floorY} dusk={b.dusk} />;
   return <ConceptBg t={t} mood={b.mood} />;
 };
@@ -23,8 +27,28 @@ const Background: React.FC<{shot: Shot; t: number}> = ({shot, t}) => {
 // Caméra : suite de cadrages (point visé + zoom), éventuellement accrochée à un élément.
 const cameraAt = (shot: Shot, c: Ctx) => {
   const cam: any = shot.camera ?? {};
-  const keys: any[] = [{at: shot.start, x: W / 2, y: H / 2, zoom: 1, ...(cam.start ?? {})}, ...(cam.keys ?? [])];
+  const keys: any[] = [{at: shot.start, ...(cam.start ?? {x: W / 2, y: H / 2, zoom: 1})}, ...(cam.keys ?? [])];
+  // Cadrage automatique : shot = wide | full | medium | close | ecu, on = "id" ou "id.ancre",
+  // side = left | right (composition asymétrique : le sujet sur un tiers de l'image)
   const resolve = (k: any) => {
+    if (k.shot && k.on) {
+      const [id, an] = String(k.on).split('.');
+      const el = c.byId[id];
+      if (el) {
+        const pl = placeOf(el, c);
+        const h = (ACTOR_H[el.type] ?? 260) * (el.scale ?? 1);
+        const frac: Record<string, number> = {wide: 0.3, full: 0.42, medium: 0.6, close: 1.25, ecu: 2.3};
+        const z = Math.max(1, Math.min(4.5, (H * (frac[k.shot] ?? 0.5)) / h));
+        let fx = pl.x, fy = pl.y - h * (k.shot === 'full' || k.shot === 'wide' ? 0.5 : k.shot === 'medium' ? 0.62 : 0.78);
+        if (an) {
+          const a = anchorPos(k.on, c);
+          if (a) { fx = a.x; fy = a.y; }
+        }
+        const sideOff = k.side === 'left' ? W * 0.14 : k.side === 'right' ? -W * 0.14 : 0;
+        // le point d'intérêt est placé un peu sous le centre (le titre occupe le haut)
+        return {x: fx + sideOff / z, y: fy - (H * 0.06) / z + (k.dy ?? 0), zoom: k.zoom ?? z};
+      }
+    }
     if (k.follow) {
       const el = c.byId[k.follow];
       if (el) {
@@ -59,6 +83,14 @@ const cameraAt = (shot: Shot, c: Ctx) => {
     const f = c.frame - Math.round(toSec(s, c.words) * FPS);
     if (f >= 0 && f < 14) punch += Math.sin((f / 14) * Math.PI) * 0.07 * (f < 4 ? 1 : 1 - (f - 4) / 10);
   }
+  // plongée « microscope » vers le plan suivant
+  const nx: any = (c as any).next;
+  if (nx && nx.transition === 'zoomthrough' && c.t > shot.end - 0.45) {
+    const q = Math.min(1, (c.t - (shot.end - 0.45)) / 0.45);
+    const e = q * q * q;
+    const tgt = nx.zoomFrom ? anchorPos(nx.zoomFrom, c) ?? {x: cur.x, y: cur.y} : {x: cur.x, y: cur.y};
+    cur = {x: cur.x + (tgt.x - cur.x) * Math.min(1, q * 1.6), y: cur.y + (tgt.y - cur.y) * Math.min(1, q * 1.6), zoom: cur.zoom * (1 + e * 5)};
+  }
   return {x: cur.x + sx, y: cur.y + sy, zoom: cur.zoom * (1 + punch)};
 };
 
@@ -79,6 +111,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
   const byId: Record<string, any> = {};
   shot.elements.forEach((e) => e.id && (byId[e.id] = e));
   const ctx: Ctx = {frame, t, words, byId};
+  (ctx as any).next = next;
 
   // ---- transitions V2.2 : coupe franche par défaut, aucun flou CSS (cause des bandes) ----
   // cut   : coupe sèche ; push : le nouveau plan arrive très légèrement agrandi (raccord dans l'axe)
@@ -86,6 +119,10 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
   let x = 0, y = 0, sc = 1;
   const tin = normTr((shot as any).transition);
   const tout = normTr((next as any)?.transition);
+  if (i > 0 && tin === 'zoomthrough' && frame >= startF) {
+    const q = clamp01((frame - startF) / 12);
+    sc = 1 + 0.6 * Math.pow(1 - q, 3);
+  }
   if (i > 0 && tin === 'push' && frame >= startF) {
     const q = clamp01((frame - startF) / 8);
     sc = 1 + 0.07 * Math.pow(1 - q, 3);
@@ -102,7 +139,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
   const cam = cameraAt(shot, ctx);
   const els = [...shot.elements].sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
   const layer = (l: string) => els.filter((e) => (e.layer ?? 'mid') === l);
-  const kind = shot.bg.type === 'concept' ? 'concept' : shot.bg.type;
+  const kind = shot.bg.type === 'concept' ? 'concept' : shot.bg.type === 'micro' ? 'none' : shot.bg.type === 'street' ? 'garden' : shot.bg.type;
 
   return (
     <AbsoluteFill style={{transform: `translate(${x}px,${y}px) scale(${sc})`, overflow: 'hidden'}}>
@@ -127,9 +164,12 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
           {layer('front').map((el, j) => <ElementView key={el.id ?? 'f' + j} el={el} c={ctx} />)}
         </g>
         <g transform={layerTf(cam, 1.35)}>
-          <FrontDecor t={t} kind={kind} />
+          <FrontDecor t={t} kind={kind} seed={(shot.bg as any).seed ?? 0} />
         </g>
+        {/* couche écran : tampons/étiquettes indépendants du zoom */}
         {(shot.bg as any).night && <rect width={W} height={H} fill="#141a40" opacity={0.18} />}
+        {shot.bg.type === 'micro' && <MicroLens />}
+        <g>{layer('screen').map((el, j) => <ElementView key={el.id ?? 's' + j} el={el} c={ctx} />)}</g>
         <rect width={W} height={H} fill="url(#vig)" />
       </svg>
       {titlesOf(shot).map((tt, j, arr) => {

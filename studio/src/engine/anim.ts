@@ -82,6 +82,30 @@ export const applyActions = (actions: Action[] | undefined, words: Word[], frame
         }
         break;
       }
+      case 'tipover': {
+        // bascule (chute, évanouissement) : pivote depuis les pieds et reste au sol
+        const d = a.dur ?? 10;
+        const k = Math.min(1, f / d);
+        const e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1;
+        const bounce = f > d && f < d + 8 ? Math.sin(((f - d) / 8) * Math.PI) * 4 : 0;
+        x.rot += (a.deg ?? 85) * e - Math.sign(a.deg ?? 85) * bounce;
+        break;
+      }
+      case 'stretch': {
+        if (f < 12) {
+          const k = Math.sin((f / 12) * Math.PI) * (1 - f / 12);
+          x.sx *= 1 + 0.35 * k;
+          x.sy *= 1 - 0.25 * k;
+        }
+        break;
+      }
+      case 'stumble': {
+        if (f < 18) {
+          x.rot += Math.sin((f / 18) * Math.PI) * (a.deg ?? 22);
+          x.dx += Math.sin((f / 18) * Math.PI) * (a.amount ?? 30);
+        }
+        break;
+      }
       case 'nod': {
         if (f < 16) x.rot += Math.sin((f / 16) * Math.PI * 2) * 5;
         break;
