@@ -4,6 +4,7 @@ import {C, FPS} from '../brand';
 import {Octopus, octopusAnchors, octopusDefaults} from '../actors/Octopus';
 import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Human';
 import {HumanV3, humanV3Anchors, handV3} from '../actors/HumanV3';
+import {HumanV4, humanV4Anchors, handV4} from '../actors/HumanV4';
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
@@ -15,7 +16,7 @@ import {wadeLine} from '../scenes/sets';
 import {orbitAt, poseAt, positionAt, velocityAt, Params, Moved} from './rig';
 
 // hauteur de référence des personnages (pour le cadrage automatique et le contrôle qualité)
-export const ACTOR_H: Record<string, number> = {human3: 820, human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
+export const ACTOR_H: Record<string, number> = {human4: 600, human3: 820, human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
 import type {Element, Word} from './types';
 
 export type Ctx = {frame: number; t: number; words: Word[]; byId: Record<string, Element>};
@@ -31,6 +32,7 @@ type ActorDef = {
 export const ACTORS: Record<string, ActorDef> = {
   octopus: {defaults: octopusDefaults, anchors: octopusAnchors, draw: (p, t, f) => <Octopus p={p} t={t} f={f} />},
   human: {defaults: humanDefaults, anchors: humanAnchors, normalize: normalizeHuman, draw: (p, t, f, el) => <Human p={p} t={t} f={f} look={el.look ?? {}} />},
+  human4: {defaults: humanDefaults, anchors: humanV4Anchors, normalize: normalizeHuman, draw: (p, t, f, el) => <HumanV4 p={p} t={t} f={f} look={el.look ?? {}} uid={`h4-${el.id ?? Math.round(el.x)}`} />},
   human3: {defaults: humanDefaults, anchors: humanV3Anchors, normalize: normalizeHuman, draw: (p, t, f, el) => <HumanV3 p={p} t={t} f={f} look={el.look ?? {}} uid={`h3-${el.id ?? Math.round(el.x)}`} />},
   jellyfish: {defaults: jellyDefaults, anchors: jellyAnchors, draw: (p, t, f, el) => <Jellyfish p={p} t={t} f={f} color={el.color} />},
   spider: {defaults: spiderDefaults, anchors: spiderAnchors, draw: (p, t, f, el) => <Spider p={p} t={t} f={f} color={el.color} />},
@@ -57,6 +59,10 @@ export const anchorPos = (ref: string | {x: number; y: number}, c: Ctx, depth = 
   const pl = placeOf(el, c, depth);
   const def = ACTORS[el.type];
   let an = (el.anchors ?? def?.anchors ?? {})[name] ?? [0, 0];
+  if (el.type === 'human4' && (name === 'handR' || name === 'handL')) {
+    const p = poseAt(el, c.words, c.t, def.defaults, def.normalize);
+    an = handV4(p, el.look ?? {}, name === 'handR' ? 1 : -1, c.t);
+  }
   if (el.type === 'human3' && (name === 'handR' || name === 'handL')) {
     const p = poseAt(el, c.words, c.t, def.defaults, def.normalize);
     an = handV3(p, el.look ?? {}, name === 'handR' ? 1 : -1, c.t);
