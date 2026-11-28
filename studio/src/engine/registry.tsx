@@ -239,6 +239,21 @@ export const ElementView: React.FC<{el: Element; c: Ctx}> = ({el, c}) => {
     // dans l'eau : pas d'ombre au sol
     const wl0 = wadeLine((c as any).water, pl.x, pl.y, (ACTOR_H[el.type] ?? 300) * (el.scale ?? 1));
     if (wl0 !== null) params.noShadow = 1;
+    // ---- V2.9 : vie secondaire permanente (personnages uniquement) ----
+    if (['human', 'human3', 'human4', 'human_v1'].includes(el.type) && !el.still) {
+      const sd = (el.x ?? 0) * 0.013 + (el.y ?? 0) * 0.007;
+      // inclinaison de tête et transfert de poids lents
+      params.tilt = (params.tilt ?? 0) + Math.sin(c.t * 0.9 + sd) * 2.6 + Math.sin(c.t * 2.3 + sd * 2) * 0.8;
+      params.lean = (params.lean ?? 0) + Math.sin(c.t * 0.55 + sd) * 1.6;
+      // saccades du regard (petits sauts toutes les ~1,3 s) si aucun regard imposé
+      if (!(p.lookAt ?? el.lookAt)) {
+        const step = Math.floor(c.t / 1.3 + sd);
+        const r = Math.sin(step * 12.9898 + sd * 78.233) * 43758.5453;
+        const jit = (r - Math.floor(r)) - 0.5;
+        params.lookX = (params.lookX ?? 0) + jit * 0.5;
+        params.lookY = (params.lookY ?? 0) + Math.sin(step * 3.7 + sd) * 0.12;
+      }
+    }
     // regard automatique vers un élément (lookAt)
     const la = p.lookAt ?? el.lookAt;
     if (la && c.byId[la.split('.')[0]]) {

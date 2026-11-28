@@ -41,6 +41,12 @@ if (opts.still !== undefined) {
   // contrôle qualité : images isolées anormales (bandes, damier, image intermédiaire fausse)
   // réparation automatique : chaque image fautive est recalculée seule puis remise en place
   const qaPy = path.join(root, 'tools/qa_glitch.py');
+  // dynamisme réel de l'image (hors sous-titres)
+  try {
+    const r = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/qa_rhythm.py'), out]).toString());
+    console.log(`RYTHME : mouvement ${r.pct_temps_en_mouvement} % du temps, plus longue immobilité ${r.plus_longue_immobilite_s} s, secondes avec changement marqué ${r.secondes_avec_changement_marque_pct} %`);
+    if (r.plus_longue_immobilite_s > 1) console.log('ATTENTION : image quasi immobile plus d\'une seconde');
+  } catch {}
   for (let pass = 0; pass < 3; pass++) {
     const bad = JSON.parse(execFileSync('python3', ['-I', qaPy, out, '--json']).toString());
     if (!bad.length) { console.log('QA : aucune image suspecte'); break; }

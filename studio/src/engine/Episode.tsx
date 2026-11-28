@@ -5,13 +5,16 @@ import {ConceptBg, FrontDecor, GardenBg, RoomBg, UnderwaterBg} from '../scenes/b
 import {BeachBg, MicroBg, MicroLens, RoomStyled, SeaBg, SeaSurface, ShoreBg, StreetBg, waterOf} from '../scenes/sets';
 import {ease, clamp01, toSec, lerp} from './anim';
 import {easeInOut} from './rig';
+import {directorOffset} from './director';
+import {Ambient} from '../scenes/ambient';
+import {planSfx, SFX_LEN} from './sfx';
 import {ElementView, placeOf, anchorPos, ACTOR_H, Ctx} from './registry';
 import {Subtitles, Title, buildTokens, chunk} from './Text';
 import type {Shot, Storyboard, Word} from './types';
 
 const WH = 2; // demi-durée du glissement « whip » (images)
 const normTr = (t?: string) => (t === 'punch' ? 'push' : t === 'slideUp' || !t ? 'cut' : t);
-const overlapOf = (t?: string) => (normTr(t) === 'whip' || normTr(t) === 'whipL' ? WH : 0);
+const overlapOf = (t?: string) => (['whip', 'whipL', 'whipUp'].includes(normTr(t)) ? WH : 0);
 
 const Background: React.FC<{shot: Shot; t: number}> = ({shot, t}) => {
   const b = shot.bg;
@@ -28,7 +31,7 @@ const Background: React.FC<{shot: Shot; t: number}> = ({shot, t}) => {
 };
 
 // Caméra : suite de cadrages (point visé + zoom), éventuellement accrochée à un élément.
-const cameraAt = (shot: Shot, c: Ctx) => {
+const cameraAt = (shot: Shot, c: Ctx, idx = 0) => {
   const cam: any = shot.camera ?? {};
   const keys: any[] = [{at: shot.start, ...(cam.start ?? {x: W / 2, y: H / 2, zoom: 1})}, ...(cam.keys ?? [])];
   // Cadrage automatique : shot = wide | full | medium | close | ecu, on = "id" ou "id.ancre",
@@ -71,10 +74,10 @@ const cameraAt = (shot: Shot, c: Ctx) => {
     const nx = resolve(k);
     cur = {x: lerp(cur.x, nx.x, p), y: lerp(cur.y, nx.y, p), zoom: lerp(cur.zoom, nx.zoom, p)};
   }
-  // respiration de caméra très légère (pas un zoom de compensation)
-  const k = clamp01((c.t - shot.start) / Math.max(0.1, shot.end - shot.start));
-  cur.zoom *= 1 + 0.012 * k;
-  let sx = 0, sy = 0, punch = 0;
+  // couche du réalisateur automatique (mouvement permanent, punchs, relances)
+  const dir = directorOffset(shot, idx, c.words, c.t, c.frame);
+  cur = {x: cur.x - dir.dx / Math.max(0.5, cur.zoom), y: cur.y - dir.dy / Math.max(0.5, cur.zoom), zoom: cur.zoom * dir.zoom};
+  let sx = dir.shx, sy = dir.shy, punch = 0;
   for (const s of cam.shakes ?? []) {
     const f = c.frame - Math.round(toSec(s, c.words) * FPS);
     if (f >= 0 && f < 12) {
@@ -128,6 +131,19 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
     const q = clamp01((frame - startF) / 12);
     sc = 1 + 0.6 * Math.pow(1 - q, 3);
   }
+  if (i > 0 && tin === 'reveal' && frame >= startF) {
+    // dézoom révélateur : le plan démarre serré puis s'ouvre
+    const q = clamp01((frame - startF) / 14);
+    sc = 1 + 0.38 * Math.pow(1 - q, 3);
+  }
+  if (i > 0 && tin === 'whipUp' && frame < startF + WH) {
+    const p = ease(clamp01((frame - (startF - WH)) / (2 * WH)));
+    y = (1 - p) * H;
+  }
+  if (next && tout === 'whipUp' && frame >= endF - WH) {
+    const p = ease(clamp01((frame - (endF - WH)) / (2 * WH)));
+    y = -p * H;
+  }
   if (i > 0 && tin === 'push' && frame >= startF) {
     const q = clamp01((frame - startF) / 8);
     sc = 1 + 0.07 * Math.pow(1 - q, 3);
@@ -141,7 +157,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
     x = (tout === 'whip' ? -1 : 1) * p * W;
   }
 
-  const cam = cameraAt(shot, ctx);
+  const cam = cameraAt(shot, ctx, i);
   const els = [...shot.elements].sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
   const layer = (l: string) => els.filter((e) => (e.layer ?? 'mid') === l);
   const kind = shot.bg.type === 'concept' ? 'concept' : shot.bg.type === 'micro' ? 'none' : ['street', 'beach', 'sea', 'shore'].includes(shot.bg.type) ? 'none' : shot.bg.type;
@@ -160,6 +176,7 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
         </defs>
         <g transform={layerTf(cam, 0.85)}>
           <Background shot={shot} t={t} />
+          <Ambient t={t} bg={shot.bg} />
           {layer('back').map((el, j) => <ElementView key={el.id ?? 'b' + j} el={el} c={ctx} />)}
         </g>
         <g transform={layerTf(cam, 1)}>
@@ -199,6 +216,7 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
     Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('700 100px "Baloo 2"')]).then(() => continueRender(handle));
   }, [handle]);
   const chunks = useMemo(() => chunk(buildTokens(sb.words, sb.subtitleFix)), [sb]);
+  const sfx = useMemo(() => planSfx(sb), [sb]);
   const n = sb.shots.length;
   return (
     <AbsoluteFill style={{backgroundColor: '#1E1B3A'}}>
@@ -213,6 +231,11 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
         );
       })}
       <Subtitles chunks={chunks} t={frame / FPS} />
+      {sfx.map((e, k) => (
+        <Sequence key={'sfx' + k} from={Math.max(0, Math.round(e.t * FPS))} durationInFrames={Math.max(2, Math.ceil((SFX_LEN[e.name] ?? 0.5) * FPS) + 2)} layout="none">
+          <Audio src={staticFile(`sfx/${e.name}.wav`)} volume={e.vol} />
+        </Sequence>
+      ))}
       {sb.audio && <Audio src={staticFile(sb.audio)} startFrom={Math.round(((sb as any).audioOffset ?? 0) * FPS)} />}
     </AbsoluteFill>
   );

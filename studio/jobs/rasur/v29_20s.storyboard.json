@@ -1,0 +1,575 @@
+{
+ "audio": "jobs/rasur/voice.mp3",
+ "duration": 20.0,
+ "subtitleFix": {
+  "#14": "du",
+  "#15": "H*rensohn!",
+  "#188": "Barthaare",
+  "#207": "verd*mmter"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 4.6,
+   "title": {
+    "text": "Dicker nach dem Rasieren?",
+    "hl": [
+     "Dicker"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bathroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "shot": "close",
+     "on": "g.face"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 4,
+       "d": -0.1
+      },
+      "shot": "medium",
+      "on": "g",
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "w": 12
+      },
+      "shot": "close",
+      "on": "g.face",
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "g",
+     "type": "human",
+     "x": 360,
+     "y": 1250,
+     "scale": 1.0,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "short",
+      "hair": "#5A3A2A"
+     },
+     "pose": {
+      "foam": 1,
+      "armR": "eat",
+      "beard": 0.15,
+      "lookX": 0.6,
+      "mouth": "flat",
+      "lid": 0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 4
+       },
+       "pose": {
+        "beard": 0.95,
+        "foam": 0,
+        "mouth": "o",
+        "brow": 1,
+        "pupil": 0.6,
+        "armR": "down",
+        "lid": 0
+       }
+      },
+      {
+       "at": {
+        "w": 12
+       },
+       "pose": {
+        "mouth": "grin",
+        "brow": -0.3,
+        "lid": 0.3,
+        "lookX": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 4
+       },
+       "type": "take",
+       "height": 50
+      }
+     ]
+    },
+    {
+     "type": "razor",
+     "attach": "g.handR",
+     "scale": 0.38,
+     "rot": -30,
+     "z": 3
+    }
+   ]
+  },
+  {
+   "start": 4.6,
+   "end": 6.3,
+   "transition": "cut",
+   "bg": {
+    "type": "room",
+    "style": "bathroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "g"
+    },
+    "punches": [
+     {
+      "w": 15
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "g",
+     "type": "human",
+     "x": 360,
+     "y": 1250,
+     "scale": 1.0,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "short",
+      "hair": "#5A3A2A"
+     },
+     "pose": {
+      "beard": 0.95,
+      "mouth": "grin",
+      "lid": 0.3,
+      "armR": "down"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 13
+       },
+       "pose": {
+        "beard": 0.15,
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "lid": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 13
+       },
+       "type": "take",
+       "height": 60
+      }
+     ]
+    },
+    {
+     "type": "razor",
+     "attach": "g.handR",
+     "scale": 0.38,
+     "rot": -30,
+     "z": 3
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 560,
+     "text": "FALSCH!",
+     "color": "#FF4D5E",
+     "enter": {
+      "w": 13,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 6.3,
+   "end": 10.5,
+   "transition": "whip",
+   "title": {
+    "text": "Glatze? 3x am Tag rasieren!",
+    "hl": [
+     "Glatze?",
+     "3x"
+    ]
+   },
+   "bg": {
+    "type": "street",
+    "seed": 3
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "b",
+     "side": "left"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 23
+      },
+      "shot": "close",
+      "on": "b.head",
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "w": 29
+      },
+      "shot": "medium",
+      "on": "b",
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "b",
+     "type": "human",
+     "x": 420,
+     "y": 1250,
+     "scale": 1.0,
+     "look": {
+      "shirt": "#B07BFF",
+      "hairStyle": "bald",
+      "hair": "#6B4423"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.2,
+      "armR": "down"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 24
+       },
+       "pose": {
+        "armR": "scratch",
+        "mouth": "grin",
+        "lid": 0.4
+       }
+      },
+      {
+       "at": {
+        "w": 28
+       },
+       "pose": {
+        "armR": "up"
+       }
+      },
+      {
+       "at": {
+        "w": 28,
+        "d": 0.25
+       },
+       "pose": {
+        "armR": "scratch"
+       }
+      },
+      {
+       "at": {
+        "w": 29
+       },
+       "pose": {
+        "armR": "up"
+       }
+      },
+      {
+       "at": {
+        "w": 29,
+        "d": 0.25
+       },
+       "pose": {
+        "armR": "scratch"
+       }
+      },
+      {
+       "at": {
+        "w": 30,
+        "d": 0.3
+       },
+       "pose": {
+        "armR": "down",
+        "mouth": "frown",
+        "lid": 0.5,
+        "brow": 0.4
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 31
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "razor",
+     "attach": "b.handR",
+     "scale": 0.38,
+     "rot": -30,
+     "enter": {
+      "w": 24
+     },
+     "z": 3
+    },
+    {
+     "type": "pill",
+     "x": 800,
+     "y": 800,
+     "text": "x3 / TAG",
+     "bg": "#FFD23F",
+     "fontSize": 54,
+     "enter": {
+      "w": 25
+     },
+     "rot": 6,
+     "layer": "screen",
+     "z": 5
+    },
+    {
+     "type": "glyph",
+     "x": 800,
+     "y": 1000,
+     "ch": "?",
+     "size": 170,
+     "enter": {
+      "w": 30,
+      "d": 0.4
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 10.5,
+   "end": 15.2,
+   "transition": "whip",
+   "title": {
+    "text": "Warum fühlt es sich dicker an?",
+    "hl": [
+     "dicker"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bathroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "g"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 41
+      },
+      "shot": "close",
+      "on": "g.face",
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "g",
+     "type": "human",
+     "x": 360,
+     "y": 1250,
+     "scale": 1.0,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "short",
+      "hair": "#5A3A2A"
+     },
+     "pose": {
+      "beard": 0.15,
+      "armR": "eat",
+      "mouth": "flat",
+      "lid": 0.3,
+      "browTilt": 1,
+      "brow": 0.3,
+      "lookX": 0.5
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 43
+       },
+       "pose": {
+        "mouth": "grimace",
+        "lid": 0,
+        "brow": 1,
+        "pupil": 0.7
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 43
+       },
+       "type": "flinch",
+       "amount": 20
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 800,
+     "y": 820,
+     "text": "KRATZIG!",
+     "bg": "#FF8FB8",
+     "fontSize": 54,
+     "enter": {
+      "w": 43
+     },
+     "rot": -6,
+     "layer": "screen",
+     "z": 5
+    }
+   ]
+  },
+  {
+   "start": 15.2,
+   "end": 19.0,
+   "transition": "zoomthrough",
+   "zoomFrom": {
+    "x": 400,
+    "y": 880
+   },
+   "title": {
+    "text": "Ein einzelnes Haar",
+    "hl": [
+     "Haar"
+    ]
+   },
+   "bg": {
+    "type": "micro",
+    "texture": "skin"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 0.95
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 54
+      },
+      "x": 540,
+      "y": 960,
+      "zoom": 1.05,
+      "dur": 1.0
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "hs",
+     "type": "hairsection",
+     "x": 540,
+     "y": 1150,
+     "scale": 1.1,
+     "enterFx": "none",
+     "tip": "taper",
+     "pose": {
+      "len": 0.0
+     },
+     "keys": [
+      {
+       "at": 15.3,
+       "pose": {
+        "len": 1
+       },
+       "dur": 1.6,
+       "ease": "smooth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 19.0,
+   "end": 20.0,
+   "transition": "cut",
+   "title": {
+    "text": "Natürlich: dünne Spitze",
+    "hl": [
+     "Spitze"
+    ]
+   },
+   "bg": {
+    "type": "micro",
+    "texture": "skin"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1.05
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 64
+      },
+      "x": 540,
+      "y": 700,
+      "zoom": 1.4,
+      "dur": 0.7
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "hs",
+     "type": "hairsection",
+     "x": 540,
+     "y": 1150,
+     "scale": 1.1,
+     "enterFx": "none",
+     "tip": "taper"
+    },
+    {
+     "type": "label",
+     "x": 820,
+     "y": 700,
+     "text": "DÜNN",
+     "bg": "#FFD23F",
+     "fontSize": 50,
+     "to": {
+      "x": 540,
+      "y": 620
+     },
+     "enter": {
+      "w": 64
+     },
+     "z": 5
+    }
+   ]
+  }
+ ]
+}

@@ -29,7 +29,7 @@ export const lint = (sb, words) => {
     const sorted = ev.filter((v) => v >= shot.start - 0.01 && v <= shot.end + 0.01).sort((a, b) => a - b);
     for (let i = 1; i < sorted.length; i++) {
       const gap = sorted[i] - sorted[i - 1];
-      if (gap > 4) warn(shot, `rien ne change pendant ${gap.toFixed(1)} s (à partir de ${sorted[i - 1].toFixed(1)} s)`);
+      if (gap > 3) warn(shot, `passage monotone : aucune action nouvelle pendant ${gap.toFixed(1)} s (à partir de ${sorted[i - 1].toFixed(1)} s) — la caméra automatique comble, mais une action serait meilleure`);
     }
     // 2-5. cadrage au début du plan (caméra de départ)
     const cam = {x: 540, y: 960, zoom: 1, ...(shot.camera?.start ?? {})};
@@ -107,6 +107,13 @@ export const lint = (sb, words) => {
       }
     }
   });
+  // transitions répétitives
+  for (let i = 3; i < sb.shots.length; i++) {
+    const tr = (j) => sb.shots[j].transition ?? 'cut';
+    if (tr(i) !== 'cut' && tr(i) === tr(i - 1) && tr(i) === tr(i - 2)) out.push(`[${sb.shots[i].start.toFixed(1)} s] trois transitions « ${tr(i)} » d'affilée`);
+  }
+  // plans trop longs pour TikTok
+  for (const shot of sb.shots) if (shot.end - shot.start > 7 && shot.bg?.type !== 'micro') out.push(`[${shot.start.toFixed(1)}–${shot.end.toFixed(1)} s] plan de ${(shot.end - shot.start).toFixed(1)} s : envisager de le découper`);
   if (concept / sb.shots.length > 0.4) out.push(`trop de fonds abstraits (${concept}/${sb.shots.length} plans) : préférer des décors réels`);
   for (let i = 1; i < sb.shots.length; i++) {
     const a = sb.shots[i - 1], b = sb.shots[i];
