@@ -16,6 +16,7 @@ import {wadeLine} from '../scenes/sets';
 import {orbitAt, poseAt, positionAt, velocityAt, Params, Moved} from './rig';
 
 // hauteur de référence des personnages (pour le cadrage automatique et le contrôle qualité)
+const V4K = 0.93;
 export const ACTOR_H: Record<string, number> = {human4: 600, human3: 820, human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
 import type {Element, Word} from './types';
 
@@ -31,7 +32,9 @@ type ActorDef = {
 // ---------- Registre des personnages (articulés) ----------
 export const ACTORS: Record<string, ActorDef> = {
   octopus: {defaults: octopusDefaults, anchors: octopusAnchors, draw: (p, t, f) => <Octopus p={p} t={t} f={f} />},
-  human: {defaults: humanDefaults, anchors: humanAnchors, normalize: normalizeHuman, draw: (p, t, f, el) => <Human p={p} t={t} f={f} look={el.look ?? {}} />},
+  // Personnage officiel (V2.7, style P1 « Rond doux ») ; échelle 0.93 = même taille à l'écran que l'ancien
+  human: {defaults: humanDefaults, anchors: Object.fromEntries(Object.entries(humanV4Anchors).map(([k, [x, y]]) => [k, [x * V4K, y * V4K]])) as any, normalize: normalizeHuman, draw: (p, t, f, el) => <g transform={`scale(${V4K})`}><HumanV4 p={p} t={t} f={f} look={{style: 'P1', ...(el.look ?? {})}} uid={`h-${el.id ?? Math.round(el.x)}`} /></g>},
+  human_v1: {defaults: humanDefaults, anchors: humanAnchors, normalize: normalizeHuman, draw: (p, t, f, el) => <Human p={p} t={t} f={f} look={el.look ?? {}} />},
   human4: {defaults: humanDefaults, anchors: humanV4Anchors, normalize: normalizeHuman, draw: (p, t, f, el) => <HumanV4 p={p} t={t} f={f} look={el.look ?? {}} uid={`h4-${el.id ?? Math.round(el.x)}`} />},
   human3: {defaults: humanDefaults, anchors: humanV3Anchors, normalize: normalizeHuman, draw: (p, t, f, el) => <HumanV3 p={p} t={t} f={f} look={el.look ?? {}} uid={`h3-${el.id ?? Math.round(el.x)}`} />},
   jellyfish: {defaults: jellyDefaults, anchors: jellyAnchors, draw: (p, t, f, el) => <Jellyfish p={p} t={t} f={f} color={el.color} />},
@@ -59,6 +62,11 @@ export const anchorPos = (ref: string | {x: number; y: number}, c: Ctx, depth = 
   const pl = placeOf(el, c, depth);
   const def = ACTORS[el.type];
   let an = (el.anchors ?? def?.anchors ?? {})[name] ?? [0, 0];
+  if (el.type === 'human' && (name === 'handR' || name === 'handL')) {
+    const p = poseAt(el, c.words, c.t, def.defaults, def.normalize);
+    const [hx, hy] = handV4(p, {style: 'P1', ...(el.look ?? {})}, name === 'handR' ? 1 : -1, c.t);
+    an = [hx * V4K, hy * V4K];
+  }
   if (el.type === 'human4' && (name === 'handR' || name === 'handL')) {
     const p = poseAt(el, c.words, c.t, def.defaults, def.normalize);
     an = handV4(p, el.look ?? {}, name === 'handR' ? 1 : -1, c.t);

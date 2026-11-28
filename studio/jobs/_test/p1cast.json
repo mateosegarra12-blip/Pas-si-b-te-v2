@@ -1,0 +1,6 @@
+{"audio":"","duration":2,"shots":[{"start":0,"end":2,"bg":{"type":"shore","seed":1},"camera":{"start":{"x":540,"y":980,"zoom":1.05}},"elements":[
+ {"id":"a","type":"human","x":170,"y":1250,"scale":0.9,"look":{"swim":true,"shorts":"#3D7BFF"},"pose":{"mouth":"grin","armL":"cheer","armR":"cheer"}},
+ {"id":"b","type":"human","x":420,"y":1250,"scale":0.9,"look":{"outfit":"lifeguard","hairStyle":"spiky","hair":"#F2C14E"},"pose":{"shades":1,"mouth":"smirk","armL":"hips","armR":"point"}},
+ {"id":"c","type":"human","x":650,"y":1250,"scale":0.9,"look":{"sex":"f","hairStyle":"long","hair":"#3B2416","skin":"#C68B59","shirt":"#B07BFF"},"pose":{"sit":1,"mouth":"o","brow":1,"pupil":0.6}},
+ {"id":"d","type":"human","x":880,"y":1250,"scale":0.9,"look":{"hairStyle":"bald","age":"old","build":"heavy","shirt":"#2EC4B6"},"pose":{"beard":1,"mouth":"grimace","brow":-1,"lid":0.3,"armR":"eat"}},
+ {"type":"razor","attach":"d.handR","scale":0.35,"rot":-30}]}]}

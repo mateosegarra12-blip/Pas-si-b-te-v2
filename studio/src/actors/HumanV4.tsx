@@ -240,6 +240,33 @@ const Face: React.FC<{st: St; f: FaceP; p: Params; look: LookV4; skin: string; h
       {beard >= 0.45 && beardEl}
       {mouth}
       {hairFront}
+      {(p.foam ?? 0) > 0 && (
+        <g opacity={Math.min(1, p.foam * 2)} fill="white" stroke={INK} strokeWidth={3}>
+          {[[-0.85, 0.2, 0.2], [-0.7, 0.5, 0.2], [-0.4, 0.75, 0.18], [-0.1, 0.86, 0.17], [0.2, 0.84, 0.17], [0.45, 0.72, 0.18], [0.72, 0.48, 0.2], [0.86, 0.2, 0.2]].map(([x, y, r], k) => <circle key={k} cx={x * R} cy={y * R} r={r * R * Math.min(1, p.foam)} />)}
+        </g>
+      )}
+      {(p.mask ?? 0) > 0.5 && (
+        <g>
+          <rect x={-R * 1.02} y={-R * 0.18} width={R * 2.04} height={R * 0.16} fill="#2B2E4A" />
+          <rect x={-R * 0.78} y={-R * 0.36} width={R * 1.56} height={R * 0.62} rx={R * 0.24} fill="rgba(140,220,255,0.55)" stroke={INK} strokeWidth={lw} />
+          <path d={`M${R * 0.98},${R * 0.2} L${R * 1.15},${R * 0.2} L${R * 1.15},${-R * 0.9} Q${R * 1.15},${-R * 1.05} ${R * 1.3},${-R * 1.05}`} fill="none" stroke="#FFB23F" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+      {(p.shades ?? 0) > 0 && (
+        <g opacity={Math.min(1, p.shades * 3)} transform={`translate(0,${(1 - p.shades) * -R * 1.4})`}>
+          <rect x={-R * 0.72} y={-R * 0.24} width={R * 0.62} height={R * 0.4} rx={R * 0.12} fill={INK} />
+          <rect x={R * 0.1} y={-R * 0.24} width={R * 0.62} height={R * 0.4} rx={R * 0.12} fill={INK} />
+          <rect x={-R * 0.12} y={-R * 0.14} width={R * 0.24} height={R * 0.07} fill={INK} />
+          <path d={`M${-R * 0.6},${-R * 0.16} l${R * 0.18},0`} stroke="white" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+        </g>
+      )}
+      {(p.viking ?? 0) > 0 && (
+        <g transform={`translate(0,${(1 - p.viking) * -R * 1.3})`} opacity={Math.min(1, p.viking * 3)}>
+          <path d={`M${-R * 1.05},${-R * 0.45} C${-R * 1.05},${-R * 1.35} ${R * 1.05},${-R * 1.35} ${R * 1.05},${-R * 0.45} Z`} fill="#9AA6C9" stroke={INK} strokeWidth={lw} strokeLinejoin="round" />
+          <rect x={-R * 1.1} y={-R * 0.58} width={R * 2.2} height={R * 0.2} rx={8} fill="#C79A4B" stroke={INK} strokeWidth={lw} />
+          <path d={`M${-R},${-R * 0.7} C${-R * 1.45},${-R * 0.8} ${-R * 1.55},${-R * 1.25} ${-R * 1.35},${-R * 1.55} C${-R * 1.28},${-R * 1.2} ${-R * 1.12},${-R * 1.05} ${-R * 0.88},${-R * 1.0} Z M${R},${-R * 0.7} C${R * 1.45},${-R * 0.8} ${R * 1.55},${-R * 1.25} ${R * 1.35},${-R * 1.55} C${R * 1.28},${-R * 1.2} ${R * 1.12},${-R * 1.05} ${R * 0.88},${-R * 1.0} Z`} fill="#F4EBDD" stroke={INK} strokeWidth={lw} strokeLinejoin="round" />
+        </g>
+      )}
       {(p.sweat ?? 0) > 0.5 && <path d={`M${R * 0.88},${-R * 0.62} C${R * 0.96},${-R * 0.48} ${R * 1.02},${-R * 0.38} ${R * 1.02},${-R * 0.3} C${R * 1.02},${-R * 0.2} ${R * 0.95},${-R * 0.16} ${R * 0.88},${-R * 0.16} C${R * 0.8},${-R * 0.16} ${R * 0.74},${-R * 0.22} ${R * 0.76},${-R * 0.32} C${R * 0.78},${-R * 0.42} ${R * 0.84},${-R * 0.52} ${R * 0.88},${-R * 0.62} Z`} fill="#9FDCFF" stroke={INK} strokeWidth={3} />}
     </g>
   );
@@ -267,8 +294,19 @@ const armPts = (g: ReturnType<typeof geom>, p: Params, sg: 1 | -1, t: number, wa
   const key = sg === 1 ? 'armR' : 'armL';
   let sA = p[key + 'S'] ?? 8, eA = p[key + 'E'] ?? 8;
   if (p[key + 'Wave']) eA += Math.sin(t * 14) * 26 * p[key + 'Wave'];
-  if (walk > 0 && sA < 20) sA += Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * 22 * walk;
-  const sx = sg * (g.shW - 10), sy = g.shoulderY + 14;
+  if (walk > 0 && sA < 20) sA += Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * (22 + 24 * (p.run ?? 0)) * walk;
+  if (walk > 0 && (p.run ?? 0) > 0 && sA < 40) eA -= 70 * walk;
+  if (sg === 1 && (p.eating ?? 0) > 0) {
+    const k = (Math.sin(t * 5) + 1) / 2;
+    sA = 28 - 3 * k;
+    eA = -80 - 85 * k;
+  }
+  const tr = p.tread ?? 0;
+  if (tr > 0) {
+    sA += (78 + Math.sin(t * 4 + (sg === 1 ? 0 : 1.2)) * 16 - sA) * tr;
+    eA += (25 + Math.sin(t * 4 + 1 + (sg === 1 ? 0 : 1.2)) * 30 - eA) * tr;
+  }
+  const sx = sg * (g.shW - 10), sy = g.shoulderY + 14 + (p.sit ?? 0) * 58 + (p.crouch ?? 0) * 70;
   const a1 = Math.PI / 2 - sg * rad(sA);
   const ex = sx + Math.cos(a1) * g.upper, ey = sy + Math.sin(a1) * g.upper;
   const a2 = a1 - sg * rad(eA);
@@ -277,25 +315,39 @@ const armPts = (g: ReturnType<typeof geom>, p: Params, sg: 1 | -1, t: number, wa
 
 export const handV4 = (p: Params, look: LookV4, side: 1 | -1, t = 0) => {
   const g = geom(look);
-  const a = armPts(g, p, side, t, 0, 0);
+  const a = armPts(g, p, side, t, 0, 0); // armPts inclut déjà l'abaissement assis/accroupi
   const [hx, hy] = a.pts[2];
   return [hx + Math.cos(a.ang) * 16, hy + Math.sin(a.ang) * 16] as [number, number];
 };
 
 export const HumanV4: React.FC<{p: Params; t: number; f: FaceP; look: LookV4; uid: string}> = ({p, t, f, look, uid}) => {
   const g = geom(look);
+  const walk = p.walk ?? 0, phase = p.phase ?? 0;
   const st = g.st;
   const skin = look.skin ?? '#F5C6A5';
   const hair = look.hair ?? '#5A3A26';
-  const shirt = look.shirt ?? '#FFB23F';
-  const pants = look.pants ?? '#3A4A7A';
+  const lifeguard = (look as any).outfit === 'lifeguard';
+  const swim = !!(look as any).swim || lifeguard;
+  const shorts = (look as any).shorts ?? look.shirt ?? '#3D7BFF';
+  const shirt = swim && !lifeguard ? skin : lifeguard ? '#E63946' : look.shirt ?? '#FFB23F';
+  const armCol = swim ? skin : shirt;
+  const pants = swim ? skin : look.pants ?? '#3A4A7A';
+  const sit = p.sit ?? 0, crouch = p.crouch ?? 0, tread = p.tread ?? 0, run = p.run ?? 0;
+  const bob = sit * 58 + crouch * 70 - Math.abs(Math.sin(phase * Math.PI)) * 10 * walk;
   const lw = st.line;
-  const walk = p.walk ?? 0, phase = p.phase ?? 0;
   const breathe = Math.sin(t * 2.1) * 2;
   const L = armPts(g, p, -1, t, walk, phase), Rr = armPts(g, p, 1, t, walk, phase);
   const leg = (sg: 1 | -1) => {
     const hx = sg * g.hipW * 0.45;
-    const sw = Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * 0.42 * walk;
+    const hy0 = g.hipY + bob;
+    if (crouch > 0.5) return [[hx, hy0], [hx + sg * 52, hy0 + 10], [hx + sg * 30, -18]];
+    if (sit > 0.5) return [[hx, hy0], [hx + sg * 10, hy0 + 40], [hx + sg * 14, -18]];
+    if (tread > 0) {
+      const k = Math.sin(t * 6 + (sg === 1 ? 0 : Math.PI)) * 0.45 * tread;
+      const kx = hx + Math.sin(k) * 80 + sg * 8, ky = g.hipY + Math.cos(k) * 80;
+      return [[hx, g.hipY], [kx, ky], [kx - Math.sin(k) * 22, -18 + Math.abs(Math.sin(t * 6)) * 12]];
+    }
+    const sw = Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI)) * (0.42 + 0.3 * run) * walk;
     const len = -g.hipY;
     const kx = hx + Math.sin(sw) * len * 0.5, ky = g.hipY + Math.cos(sw) * len * 0.5;
     const lift = Math.max(0, -Math.sin(phase * Math.PI * 2 + (sg === 1 ? 0 : Math.PI))) * 20 * walk;
@@ -305,6 +357,7 @@ export const HumanV4: React.FC<{p: Params; t: number; f: FaceP; look: LookV4; ui
   const shoe = (sg: number, pts: number[][]) => {
     const [x, y] = pts[pts.length - 1];
     const c = look.shoes ?? '#FFFFFF';
+    if (swim) return <ellipse key={sg} cx={x + sg * 6} cy={y + 8} rx={26} ry={15} fill={skin} stroke={st.ink(skin)} strokeWidth={lw} />;
     return <path key={sg} d={`M${x - 24},${y + 20} Q${x - 26},${y - 8} ${x + sg * 2},${y - 8} Q${x + sg * 28},${y - 6} ${x + sg * 38},${y + 12} L${x + sg * 38},${y + 20} Z`} fill={c} stroke={st.ink(c)} strokeWidth={lw} strokeLinejoin="round" />;
   };
   const shW = g.shW, hipW = g.hipW, sy = g.shoulderY, hy = g.hipY;
@@ -312,16 +365,16 @@ export const HumanV4: React.FC<{p: Params; t: number; f: FaceP; look: LookV4; ui
   const ink = st.ink(shirt);
   return (
     <g>
-      {!p.noShadow && <ellipse cx={0} cy={6} rx={shW * 1.4} ry={16} fill="rgba(30,27,58,0.2)" />}
+      {!p.noShadow && <ellipse cx={0} cy={6} rx={shW * 1.4} ry={16} fill="rgba(30,27,58,0.2)" opacity={1 - sit * 0.5} />}
       <g transform={`rotate(${p.lean ?? 0} 0 ${hy}) translate(0,${hy}) scale(${2 - (p.squash ?? 1)},${p.squash ?? 1}) translate(0,${-hy})`}>
         <Limb pts={lL} color={pants} w={g.limb + 6} ink={st.ink(pants)} lw={lw} />
         <Limb pts={lR} color={pants} w={g.limb + 6} ink={st.ink(pants)} lw={lw} />
         {shoe(-1, lL)}
         {shoe(1, lR)}
-        <g transform={`translate(0,${-breathe * 0.3})`}>
-          <Limb pts={L.pts} color={shirt} w={g.limb} ink={ink} lw={lw} />
-          <Hand x={L.pts[2][0]} y={L.pts[2][1]} ang={L.ang} skin={skin} ink={st.ink(skin)} lw={lw} side={-1} />
-          <path d={`M${-hipW - 2},${hy - 22} L${hipW + 2},${hy - 22} L${hipW + 3},${hy + 14} L${-hipW - 3},${hy + 14} Z`} fill={pants} stroke={st.ink(pants)} strokeWidth={lw} strokeLinejoin="round" />
+        <g transform={`translate(0,${bob - breathe * 0.3})`}>
+          <Limb pts={L.pts.map(([x, y]) => [x, y - bob])} color={armCol} w={g.limb} ink={ink} lw={lw} />
+          <Hand x={L.pts[2][0]} y={L.pts[2][1] - bob} ang={L.ang} skin={skin} ink={st.ink(skin)} lw={lw} side={-1} />
+          <path d={`M${-hipW - 2},${hy - 22} L${hipW + 2},${hy - 22} L${hipW + 3},${hy + 14} L${-hipW - 3},${hy + 14} Z`} fill={swim ? (lifeguard ? '#E63946' : shorts) : pants} stroke={st.ink(pants)} strokeWidth={lw} strokeLinejoin="round" />
           <path d={torso} fill={shirt} stroke={ink} strokeWidth={lw} strokeLinejoin="round" />
           {st.shadeOn && (
             <g>
@@ -329,9 +382,13 @@ export const HumanV4: React.FC<{p: Params; t: number; f: FaceP; look: LookV4; ui
               <g clipPath={`url(#${uid}-t)`}><path d={`M${shW * 0.35},${sy - 20} C${shW * 0.65},${sy + 60} ${shW * 0.6},${hy - 20} ${hipW * 0.5},${hy + 12} L${shW + 20},${hy + 12} L${shW + 20},${sy - 20} Z`} fill={shade(shirt, 0.85)} /></g>
             </g>
           )}
+          {swim && !lifeguard && <path d={`M${-hipW - 2},${hy - 30} L${hipW + 2},${hy - 30} L${hipW + 4},${hy + 16} Q0,${hy + 26} ${-hipW - 4},${hy + 16} Z`} fill={shorts} stroke={st.ink(shorts)} strokeWidth={lw} strokeLinejoin="round" />}
+          {swim && !lifeguard && <path d={`M-22,${sy + 56} Q-12,${sy + 64} -2,${sy + 56} M2,${sy + 56} Q12,${sy + 64} 22,${sy + 56}`} fill="none" stroke={shade(skin, 0.75)} strokeWidth={4} strokeLinecap="round" />}
+          {lifeguard && <g><rect x={-10} y={sy + 30} width={20} height={56} rx={4} fill="white" /><rect x={-28} y={sy + 48} width={56} height={20} rx={4} fill="white" /><path d={`M-26,${sy - 8} Q0,${sy + 50} 26,${sy - 8}`} fill="none" stroke="#FFD23F" strokeWidth={4} /></g>}
+          {(p.bumps ?? 0) > 0 && [[-30, sy + 60], [26, sy + 90], [-10, sy + 120]].slice(0, Math.ceil(p.bumps * 3)).map(([x, y], k) => <circle key={k} cx={x} cy={y} r={10} fill="#FF6B6B" stroke={INK} strokeWidth={3} />)}
           <path d={`M-24,${sy - 10} Q0,${sy + 14} 24,${sy - 10}`} fill={shade(skin, 0.9)} stroke={ink} strokeWidth={lw} strokeLinejoin="round" />
-          <Limb pts={Rr.pts} color={shirt} w={g.limb} ink={ink} lw={lw} />
-          <Hand x={Rr.pts[2][0]} y={Rr.pts[2][1]} ang={Rr.ang} skin={skin} ink={st.ink(skin)} lw={lw} side={1} />
+          <Limb pts={Rr.pts.map(([x, y]) => [x, y - bob])} color={armCol} w={g.limb} ink={ink} lw={lw} />
+          <Hand x={Rr.pts[2][0]} y={Rr.pts[2][1] - bob} ang={Rr.ang} skin={skin} ink={st.ink(skin)} lw={lw} side={1} />
           <g transform={`translate(0,${g.headY - breathe * 0.4}) rotate(${p.tilt ?? 0} 0 ${st.R * 0.8})`}>
             <Face st={st} f={f} p={p} look={look} skin={skin} hair={hair} uid={uid} />
           </g>
