@@ -3,6 +3,7 @@ import {interpolate, spring} from 'remotion';
 import {C, FPS} from '../brand';
 import {Octopus, octopusAnchors, octopusDefaults} from '../actors/Octopus';
 import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Human';
+import {HumanV3, humanV3Anchors} from '../actors/HumanV3';
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
@@ -14,7 +15,7 @@ import {wadeLine} from '../scenes/sets';
 import {orbitAt, poseAt, positionAt, velocityAt, Params, Moved} from './rig';
 
 // hauteur de référence des personnages (pour le cadrage automatique et le contrôle qualité)
-export const ACTOR_H: Record<string, number> = {human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
+export const ACTOR_H: Record<string, number> = {human3: 760, human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
 import type {Element, Word} from './types';
 
 export type Ctx = {frame: number; t: number; words: Word[]; byId: Record<string, Element>};
@@ -30,6 +31,7 @@ type ActorDef = {
 export const ACTORS: Record<string, ActorDef> = {
   octopus: {defaults: octopusDefaults, anchors: octopusAnchors, draw: (p, t, f) => <Octopus p={p} t={t} f={f} />},
   human: {defaults: humanDefaults, anchors: humanAnchors, normalize: normalizeHuman, draw: (p, t, f, el) => <Human p={p} t={t} f={f} look={el.look ?? {}} />},
+  human3: {defaults: humanDefaults, anchors: humanV3Anchors, normalize: normalizeHuman, draw: (p, t, f, el) => <HumanV3 p={p} t={t} f={f} look={el.look ?? {}} uid={`h3-${el.id ?? Math.round(el.x)}`} />},
   jellyfish: {defaults: jellyDefaults, anchors: jellyAnchors, draw: (p, t, f, el) => <Jellyfish p={p} t={t} f={f} color={el.color} />},
   spider: {defaults: spiderDefaults, anchors: spiderAnchors, draw: (p, t, f, el) => <Spider p={p} t={t} f={f} color={el.color} />},
   microbe: {defaults: microbeDefaults, anchors: microbeAnchors, draw: (p, t, f, el) => <Microbe p={p} t={t} f={f} color={el.color} seed={el.seed ?? el.x ?? 0} />},
