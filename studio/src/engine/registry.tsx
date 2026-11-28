@@ -6,7 +6,7 @@ import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Huma
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
-import {Buoy, Pain, Welts, Capsule, Cup, Flames, Medkit, Tower, WaterFront, Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
+import {DNA, Fertilizer, HairSection, Razor, SunIcon, Buoy, Pain, Welts, Capsule, Cup, Flames, Medkit, Tower, WaterFront, Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
 import {Jellyfish, jellyAnchors, jellyDefaults, Microbe, microbeAnchors, microbeDefaults, Spider, spiderAnchors, spiderDefaults} from '../actors/Critters';
 import {blinkAt, FaceP} from '../kit/face2';
 import {applyActions, pop, toSec, clamp01} from './anim';
@@ -126,6 +126,11 @@ const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y:
   welts: (el, c) => <Welts t={c.t} />,
   pain: (el, c) => <Pain t={c.t} color={el.color} />,
   buoy: () => <Buoy />,
+  razor: () => <Razor />,
+  hairsection: (el, c, p) => <HairSection t={c.t} tip={p.tip ?? el.tip} len={p.len ?? 1} dark={p.dark ?? 0} root={p.root ?? 0} blade={p.blade ?? 0} />,
+  dna: (el, c) => <DNA t={c.t} />,
+  fertilizer: () => <Fertilizer />,
+  sun: (el, c) => <SunIcon t={c.t} />,
   zzz: (el, c) => (
     <g>
       {[0, 1, 2].map((k) => {

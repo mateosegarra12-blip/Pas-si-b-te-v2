@@ -367,3 +367,87 @@ export const Buoy: React.FC = () => (
     ))}
   </g>
 );
+
+// ---------- Bibliothèque : rasage, poils, génétique ----------
+export const Razor: React.FC = () => (
+  <g>
+    <rect x={-14} y={0} width={28} height={190} rx={12} fill="#3D7BFF" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-8} y={40} width={16} height={110} rx={6} fill="white" opacity={0.35} />
+    <rect x={-70} y={-40} width={140} height={46} rx={12} fill="#C0C6D8" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-62} y={-30} width={124} height={10} rx={4} fill="white" />
+  </g>
+);
+
+// Coupe de la peau avec un poil : racine (bulbe) sous la peau, tige qui sort.
+// tip : 'taper' (pointe fine naturelle) | 'cut' (bout coupé net) ; len : longueur au-dessus de la peau (0..1)
+// dark : 0..1 (repousse plus foncée) ; root : met la racine en évidence (halo)
+export const HairSection: React.FC<{t: number; tip?: string; len?: number; dark?: number; root?: number; blade?: number}> = ({t, tip = 'taper', len = 1, dark = 0, root = 0, blade = 0}) => {
+  const above = 80 + len * 420;
+  const col = dark > 0.5 ? '#2B1B12' : '#6B4423';
+  const w = 34;
+  const top = -above;
+  const tipPath = tip === 'taper'
+    ? `M${-w / 2},0 L${-w / 2},${top + 120} Q${-w / 2},${top + 30} 0,${top} Q${w / 2},${top + 30} ${w / 2},${top + 120} L${w / 2},0 Z`
+    : `M${-w / 2},0 L${-w / 2},${top} L${w / 2},${top} L${w / 2},0 Z`;
+  return (
+    <g>
+      {/* couches de peau */}
+      <rect x={-500} y={0} width={1000} height={70} fill="#FFC9A8" stroke={C.ink} strokeWidth={STROKE} />
+      <rect x={-500} y={70} width={1000} height={460} fill="#FFE1CF" stroke={C.ink} strokeWidth={STROKE} />
+      {[[-380, 200], [-260, 380], [300, 260], [400, 440], [-120, 470]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={14} fill="#FFC9A8" />)}
+      {/* follicule + racine */}
+      <path d="M-34,0 L-40,330 Q0,370 40,330 L34,0" fill="#FFD6C0" stroke={C.ink} strokeWidth={5} />
+      {root > 0 && <circle cx={0} cy={360} r={110 + Math.sin(t * 5) * 8} fill="#FFD23F" opacity={0.35 * root} />}
+      <path d={`M${-w / 2},20 L${-w / 2},320 L${w / 2},320 L${w / 2},20 Z`} fill={col} />
+      <ellipse cx={0} cy={350} rx={52} ry={44} fill={col} stroke={C.ink} strokeWidth={STROKE} />
+      <ellipse cx={0} cy={372} rx={26} ry={18} fill="#FF8FA0" />
+      {/* tige au-dessus de la peau */}
+      <path d={tipPath} fill={col} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      <path d={`M${-w / 2 + 8},-10 L${-w / 2 + 8},${top + (tip === 'taper' ? 140 : 20)}`} stroke="white" strokeWidth={6} opacity={0.35} strokeLinecap="round" />
+      {tip === 'cut' && <line x1={-w / 2 - 4} y1={top} x2={w / 2 + 4} y2={top} stroke={C.ink} strokeWidth={STROKE + 3} strokeLinecap="round" />}
+      {blade > 0 && (
+        <g transform={`translate(${-420 + blade * 840},${top - 6})`}>
+          <rect x={-120} y={-18} width={240} height={36} rx={8} fill="#C0C6D8" stroke={C.ink} strokeWidth={STROKE} />
+          <rect x={-110} y={-6} width={220} height={8} fill="white" />
+        </g>
+      )}
+    </g>
+  );
+};
+
+export const DNA: React.FC<{t: number}> = ({t}) => (
+  <g>
+    {Array.from({length: 11}).map((_, k) => {
+      const y = -150 + k * 30;
+      const a = t * 2 + k * 0.6;
+      const x1 = Math.sin(a) * 60, x2 = -x1;
+      return (
+        <g key={k}>
+          <line x1={x1} y1={y} x2={x2} y2={y} stroke={k % 2 ? '#FF4FA3' : '#3D7BFF'} strokeWidth={8} />
+          <circle cx={x1} cy={y} r={13} fill="#FFD23F" stroke={C.ink} strokeWidth={4} />
+          <circle cx={x2} cy={y} r={13} fill="#2EC4B6" stroke={C.ink} strokeWidth={4} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+export const Fertilizer: React.FC = () => (
+  <g>
+    <path d="M-120,-170 L120,-170 L140,120 L-140,120 Z" fill="#7BC96F" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <path d="M-120,-170 Q0,-210 120,-170" fill="none" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-100} y={-90} width={200} height={70} rx={10} fill="white" stroke={C.ink} strokeWidth={5} />
+    <text y={-42} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={44} fill={C.ink}>DÜNGER</text>
+    <path d="M-40,40 Q0,-20 40,40 M0,40 L0,100" fill="none" stroke="#2FA351" strokeWidth={12} strokeLinecap="round" />
+  </g>
+);
+
+export const SunIcon: React.FC<{t: number}> = ({t}) => (
+  <g transform={`rotate(${t * 20})`}>
+    {Array.from({length: 10}).map((_, k) => {
+      const a = (k / 10) * Math.PI * 2;
+      return <line key={k} x1={Math.cos(a) * 95} y1={Math.sin(a) * 95} x2={Math.cos(a) * 140} y2={Math.sin(a) * 140} stroke="#FFB23F" strokeWidth={16} strokeLinecap="round" />;
+    })}
+    <circle r={80} fill="#FFD23F" stroke={C.ink} strokeWidth={STROKE} />
+  </g>
+);

@@ -1,0 +1,6 @@
+{"audio":"","duration":2,"shots":[{"start":0,"end":2,"bg":{"type":"room","style":"bathroom","seed":2},"elements":[
+ {"id":"h","type":"human","x":300,"y":1250,"scale":0.9,"look":{"shirt":"#FFB23F"},"pose":{"foam":1,"armR":"eat","beard":0.2}},
+ {"type":"razor","attach":"h.handR","scale":0.4,"rot":-30},
+ {"type":"human","x":760,"y":1250,"scale":0.9,"look":{"shirt":"#2EC4B6","hairStyle":"bald"},"pose":{"beard":1,"viking":1}},
+ {"type":"hairsection","x":540,"y":500,"scale":0.4,"tip":"cut","pose":{"root":1}},
+ {"type":"dna","x":150,"y":700,"scale":0.6},{"type":"fertilizer","x":920,"y":700,"scale":0.5},{"type":"sun","x":540,"y":250,"scale":0.4}]}]}

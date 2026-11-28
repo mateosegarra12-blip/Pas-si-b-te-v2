@@ -94,6 +94,7 @@ export const RoomStyled: React.FC<{t: number; style?: string; seed?: number; nig
   const X = (x: number, w = 0) => (mirror ? W - x - w : x);
   const fy = floorY;
   let floor = {kind: 'planks', c1: '#E8A66B', c2: '#D4925A'};
+  if (style === 'bathroom') floor = {kind: 'checker', c1: '#F4F1EA', c2: pick(['#B9D9E8', '#D6C9F0'], seed)};
   if (style === 'kitchen') floor = {kind: 'checker', c1: '#F4F1EA', c2: pick(['#9FB4C8', '#E7B7A0', '#B9D9C4'], seed)};
   if (style === 'bedroom') floor = seed % 3 === 0 ? {kind: 'carpet', c1: '#B9A6E8', c2: '#9F8AD6'} : {kind: 'planks', c1: '#D9A27A', c2: '#C08861'};
   return (
@@ -131,6 +132,34 @@ export const RoomStyled: React.FC<{t: number; style?: string; seed?: number; nig
             <rect x={mirror ? 200 : 20} y={120} width={14} height={90} rx={7} fill={C.ink} />
             <rect x={mirror ? 200 : 20} y={270} width={14} height={120} rx={7} fill={C.ink} />
             <circle cx={150} cy={330} r={18} fill={acc2} stroke={C.ink} strokeWidth={4} />
+          </g>
+        </g>
+      )}
+      {style === 'bathroom' && (
+        <g>
+          {/* carrelage mural, miroir, lavabo, étagère */}
+          <rect x={-M} y={fy - 520} width={W + 2 * M} height={520} fill="white" opacity={0.55} />
+          {Array.from({length: 24}).map((_, i) => <line key={i} x1={-M + i * 70} y1={fy - 520} x2={-M + i * 70} y2={fy} stroke="#C9D6DF" strokeWidth={4} />)}
+          {Array.from({length: 8}).map((_, i) => <line key={'h' + i} x1={-M} y1={fy - 520 + i * 70} x2={W + M} y2={fy - 520 + i * 70} stroke="#C9D6DF" strokeWidth={4} />)}
+          <g transform={`translate(${X(540)},${fy - 760})`}>
+            <rect x={-230} y={-200} width={460} height={420} rx={40} fill="#BFE9F5" stroke={C.ink} strokeWidth={S} />
+            <path d="M-160,-150 L-60,-150 L-180,60 Z" fill="white" opacity={0.5} />
+            <path d="M120,-140 L170,-140 L60,100 L20,100 Z" fill="white" opacity={0.35} />
+          </g>
+          <g transform={`translate(${X(540)},${fy - 330})`}>
+            <path d="M-260,0 L260,0 Q250,120 0,130 Q-250,120 -260,0 Z" fill="white" stroke={C.ink} strokeWidth={S} />
+            <rect x={-12} y={130} width={24} height={200} fill="#E3E8F0" stroke={C.ink} strokeWidth={5} />
+            <path d="M-30,-10 L-30,-70 Q-30,-90 0,-90 L50,-90" fill="none" stroke="#9AA6C9" strokeWidth={22} strokeLinecap="round" />
+          </g>
+          <g transform={`translate(${X(150)},${fy - 620})`}>
+            <rect x={-80} y={0} width={160} height={16} rx={6} fill="#A0623A" stroke={C.ink} strokeWidth={5} />
+            <rect x={-60} y={-80} width={36} height={80} rx={10} fill={acc} stroke={C.ink} strokeWidth={5} />
+            <rect x={-10} y={-110} width={40} height={110} rx={12} fill={acc2} stroke={C.ink} strokeWidth={5} />
+            <circle cx={55} cy={-24} r={24} fill="#FFD23F" stroke={C.ink} strokeWidth={5} />
+          </g>
+          <g transform={`translate(${X(930)},${fy - 360})`}>
+            <rect x={-20} y={0} width={40} height={240} rx={8} fill="#E3E8F0" stroke={C.ink} strokeWidth={5} />
+            <rect x={-80} y={-60} width={160} height={240} rx={20} fill={acc} stroke={C.ink} strokeWidth={S} />
           </g>
         </g>
       )}

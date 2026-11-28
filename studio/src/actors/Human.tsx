@@ -157,7 +157,30 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
             <ellipse cx={0} cy={-400} rx={128} ry={124} fill={skin} stroke={C.ink} strokeWidth={STROKE} />
             <path d="M84,-492 C124,-440 126,-350 80,-296" fill="none" stroke={C.skinShade} strokeWidth={22} strokeLinecap="round" opacity={0.7} />
             {(p.red ?? 0) > 0 && <ellipse cx={0} cy={-360} rx={110} ry={60} fill="#FF4D5E" opacity={0.25 * p.red} />}
-            {style === 'spiky' ? (
+            {(p.beard ?? 0) > 0 && (
+              <g>
+                {/* barbe : du duvet (quelques poils) à la barbe fournie */}
+                {(p.beard ?? 0) < 0.5 ? (
+                  Array.from({length: Math.round(3 + (p.beard ?? 0) * 40)}).map((_, k) => {
+                    const a = Math.PI * (0.12 + (k / Math.max(1, Math.round(3 + (p.beard ?? 0) * 40))) * 0.76);
+                    return <line key={k} x1={Math.cos(a) * 104} y1={-400 + Math.sin(a) * 104} x2={Math.cos(a) * 116} y2={-400 + Math.sin(a) * 116} stroke={hair} strokeWidth={6} strokeLinecap="round" />;
+                  })
+                ) : (
+                  <path d="M-124,-400 C-124,-300 -70,-262 0,-262 C70,-262 124,-300 124,-400 C110,-340 70,-330 40,-338 C20,-322 -20,-322 -40,-338 C-70,-330 -110,-340 -124,-400 Z" fill={hair} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" opacity={Math.min(1, (p.beard - 0.4) * 2)} />
+                )}
+              </g>
+            )}
+            {(p.foam ?? 0) > 0 && (
+              <g opacity={Math.min(1, p.foam * 2)} fill="white" stroke={C.ink} strokeWidth={4}>
+                {[[-90, -350, 34], [-60, -310, 30], [-20, -290, 28], [20, -290, 28], [60, -310, 30], [90, -350, 34], [-100, -385, 24], [100, -385, 24]].map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r * Math.min(1, p.foam)} />)}
+              </g>
+            )}
+            {style === 'bald' ? (
+              <g>
+                <ellipse cx={-40} cy={-490} rx={40} ry={18} fill="white" opacity={0.6} transform="rotate(-20 -40 -490)" />
+                <path d="M-128,-410 C-140,-420 -136,-446 -122,-452 M128,-410 C140,-420 136,-446 122,-452" fill="none" stroke={hair} strokeWidth={14} strokeLinecap="round" />
+              </g>
+            ) : style === 'spiky' ? (
               <path d="M-128,-400 L-140,-470 L-100,-462 L-104,-528 L-58,-500 L-40,-560 L-4,-512 L30,-562 L50,-506 L98,-530 L96,-470 L140,-472 L128,-400 C110,-440 70,-460 0,-462 C-70,-460 -110,-440 -128,-400 Z" fill={hair} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
             ) : style === 'curly' ? (
               <g fill={hair} stroke={C.ink} strokeWidth={STROKE}>
@@ -175,6 +198,13 @@ export const Human: React.FC<{p: Params; t: number; f: FaceP; look: Params}> = (
             <ellipse cx={4} cy={-356} rx={20} ry={16} fill={C.skinShade} stroke={C.ink} strokeWidth={STROKE * 0.8} />
             <ellipse cx={-2} cy={-362} rx={6} ry={4} fill="white" opacity={0.7} />
             <MouthV2 x={0} y={-312} w={78} f={f} />
+            {(p.viking ?? 0) > 0 && (
+              <g transform={`translate(0,${(1 - p.viking) * -220})`} opacity={Math.min(1, p.viking * 3)}>
+                <path d="M-134,-440 C-134,-560 134,-560 134,-440 Z" fill="#9AA6C9" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+                <rect x={-140} y={-456} width={280} height={34} rx={10} fill="#C79A4B" stroke={C.ink} strokeWidth={STROKE} />
+                <path d="M-130,-480 C-200,-500 -220,-580 -190,-620 C-180,-560 -150,-530 -116,-520 Z M130,-480 C200,-500 220,-580 190,-620 C180,-560 150,-530 116,-520 Z" fill="#F4EBDD" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+              </g>
+            )}
             {p.mask > 0.5 && (
               <g>
                 <rect x={-130} y={-410} width={260} height={22} fill="#2B2E4A" />
