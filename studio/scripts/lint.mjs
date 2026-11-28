@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 
 const W = 1080, H = 1920;
-const ACTOR_H = {human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
+const ACTOR_H = {human3: 820, human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
 const ACTORS = new Set(Object.keys(ACTOR_H));
 
 export const lint = (sb, words) => {
@@ -77,7 +77,7 @@ export const lint = (sb, words) => {
       const who = e.id ?? e.type;
       if (AQUATIC.has(e.type) && !WATER_SETS.has(bg.type) && !e.dry && e.layer !== 'screen') warn(shot, `${who} (animal marin) hors de l'eau : utiliser un décor sea/shore/underwater`);
       if (e.type === 'water') warn(shot, `calque d'eau posé sur un décor terrestre : utiliser le décor 'sea' ou 'shore'`);
-      if (e.type === 'human') {
+      if (e.type === 'human' || e.type === 'human3') {
         const swim = e.look?.swim || e.look?.outfit === 'lifeguard';
         const inSea = bg.type === 'sea' && e.y > (bg.surface ?? 1150);
         if (['room', 'street'].includes(bg.type) && swim) warn(shot, `${who} en maillot dans un décor ${bg.type}${bg.style ? ' ' + bg.style : ''}`);
@@ -87,7 +87,7 @@ export const lint = (sb, words) => {
       }
       // contact avec le sol (personnages debout)
       const flying = (e.moves ?? []).some((m) => ['fly', 'throw', 'fall', 'swim'].includes(m.style)) || e.orbit || e.attach || e.air || Math.abs(e.rot ?? 0) > 30 || (e.pose?.thread ?? 0) > 0;
-      if (g !== null && ['human', 'spider', 'microbe'].includes(e.type) && !flying && e.layer !== 'screen') {
+      if (g !== null && ['human', 'human3', 'spider', 'microbe'].includes(e.type) && !flying && e.layer !== 'screen') {
         if (e.y < g - 15) warn(shot, `${who} flotte au-dessus du sol (y ${e.y} < sol ${g})`);
       }
     }

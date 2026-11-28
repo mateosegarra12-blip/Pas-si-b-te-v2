@@ -3,7 +3,7 @@ import {interpolate, spring} from 'remotion';
 import {C, FPS} from '../brand';
 import {Octopus, octopusAnchors, octopusDefaults} from '../actors/Octopus';
 import {Human, humanAnchors, humanDefaults, normalizeHuman} from '../actors/Human';
-import {HumanV3, humanV3Anchors} from '../actors/HumanV3';
+import {HumanV3, humanV3Anchors, handV3} from '../actors/HumanV3';
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
@@ -15,7 +15,7 @@ import {wadeLine} from '../scenes/sets';
 import {orbitAt, poseAt, positionAt, velocityAt, Params, Moved} from './rig';
 
 // hauteur de référence des personnages (pour le cadrage automatique et le contrôle qualité)
-export const ACTOR_H: Record<string, number> = {human3: 760, human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
+export const ACTOR_H: Record<string, number> = {human3: 820, human: 560, octopus: 660, spider: 300, microbe: 190, mosquito: 320, jellyfish: 420};
 import type {Element, Word} from './types';
 
 export type Ctx = {frame: number; t: number; words: Word[]; byId: Record<string, Element>};
@@ -57,6 +57,10 @@ export const anchorPos = (ref: string | {x: number; y: number}, c: Ctx, depth = 
   const pl = placeOf(el, c, depth);
   const def = ACTORS[el.type];
   let an = (el.anchors ?? def?.anchors ?? {})[name] ?? [0, 0];
+  if (el.type === 'human3' && (name === 'handR' || name === 'handL')) {
+    const p = poseAt(el, c.words, c.t, def.defaults, def.normalize);
+    an = handV3(p, el.look ?? {}, name === 'handR' ? 1 : -1, c.t);
+  }
   const s = el.scale ?? 1;
   // la pieuvre qui nage pivote : ses ancres pivotent avec elle
   if (el.type === 'octopus') {

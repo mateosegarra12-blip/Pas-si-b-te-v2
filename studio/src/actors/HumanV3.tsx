@@ -21,7 +21,8 @@ const shade = (hex: string, k: number) => {
 };
 
 type Style = {
-  key: 'A' | 'B' | 'C';
+  key: 'A' | 'B' | 'C' | 'M';
+  face?: 'A' | 'B' | 'C';
   line: number; // épaisseur du contour
   ink: (fill: string) => string; // couleur du contour
   head: number; // échelle de la tête
@@ -33,6 +34,8 @@ type Style = {
 const STYLES: Record<string, Style> = {
   A: {key: 'A', line: 5, ink: () => INK, head: 1.3, headY: -660, shoulderY: -498, hipY: -300, limb: 46},
   B: {key: 'B', line: 4, ink: (f) => shade(f, 0.62), head: 1.25, headY: -670, shoulderY: -500, hipY: -300, limb: 44},
+  // M = mélange retenu : finition et proportions de A, tête agrandie pour la lisibilité sur téléphone
+  M: {key: 'M', face: 'A', line: 5, ink: () => INK, head: 1.5, headY: -650, shoulderY: -455, hipY: -255, limb: 58},
   C: {key: 'C', line: 7, ink: () => INK, head: 1.65, headY: -610, shoulderY: -430, hipY: -260, limb: 50},
 };
 
@@ -45,7 +48,7 @@ export type LookV3 = {
 
 // ---------------- Visage ----------------
 const Face: React.FC<{st: Style; f: FaceP; p: Params; look: LookV3; skin: string; hair: string; uid: string}> = ({st, f, p, look, skin, hair, uid}) => {
-  const S = st.key;
+  const S = st.face ?? (st.key as 'A' | 'B' | 'C');
   const lw = st.line;
   const ink = st.ink(skin);
   const skinD = shade(skin, 0.86);
@@ -244,6 +247,18 @@ const Face: React.FC<{st: Style; f: FaceP; p: Params; look: LookV3; skin: string
           <path d={`M${-ex + 26},${ey - 4} Q0,${ey - 12} ${ex - 26},${ey - 4}`} fill="none" />
         </g>
       )}
+      {(p.foam ?? 0) > 0 && (
+        <g opacity={Math.min(1, p.foam * 2)} fill="white" stroke={INK} strokeWidth={3}>
+          {[[-W * 0.9, 0, 22], [-W * 0.75, 30, 22], [-W * 0.45, 54, 20], [-W * 0.15, chin - 6, 18], [W * 0.15, chin - 6, 18], [W * 0.45, 54, 20], [W * 0.75, 30, 22], [W * 0.9, 0, 22], [-mw - 4, my + 14, 14], [mw + 4, my + 14, 14]].map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r * Math.min(1, p.foam)} />)}
+        </g>
+      )}
+      {(p.viking ?? 0) > 0 && (
+        <g transform={`translate(0,${(1 - p.viking) * -160})`} opacity={Math.min(1, p.viking * 3)}>
+          <path d={`M${-W - 8},-70 C${-W - 8},${top - 40} ${W + 8},${top - 40} ${W + 8},-70 Z`} fill="#9AA6C9" stroke={INK} strokeWidth={lw} strokeLinejoin="round" />
+          <rect x={-W - 14} y={-84} width={2 * W + 28} height={24} rx={8} fill="#C79A4B" stroke={INK} strokeWidth={lw} />
+          <path d={`M${-W},-100 C${-W - 50},-110 ${-W - 64},-160 ${-W - 44},-200 C${-W - 36},-158 ${-W - 18},-140 ${-W + 6},-132 Z M${W},-100 C${W + 50},-110 ${W + 64},-160 ${W + 44},-200 C${W + 36},-158 ${W + 18},-140 ${W - 6},-132 Z`} fill="#F4EBDD" stroke={INK} strokeWidth={lw} strokeLinejoin="round" />
+        </g>
+      )}
       {(p.sweat ?? 0) > 0.5 && <path d={`M${W - 6},-90 C${W + 4},-74 ${W + 12},-62 ${W + 12},-54 C${W + 12},-44 ${W + 4},-40 ${W - 2},-40 C${W - 10},-40 ${W - 16},-46 ${W - 14},-56 C${W - 12},-66 ${W - 8},-78 ${W - 6},-90 Z`} fill="#9FDCFF" stroke={INK} strokeWidth={3} />}
     </g>
   );
@@ -282,12 +297,12 @@ export const HumanV3: React.FC<{p: Params; t: number; f: FaceP; look: LookV3; ui
   const walk = p.walk ?? 0, phase = p.phase ?? 0;
   const breathe = Math.sin(t * 2.1) * 2.5;
 
-  const shW = (female ? 80 : 94) * (heavy ? 1.12 : slim ? 0.92 : 1) * (st.key === 'C' ? 1.05 : 1);
-  const waist = (female ? 58 : 72) * (heavy ? 1.45 : slim ? 0.9 : 1);
+  const shW = (female ? 80 : 94) * (heavy ? 1.12 : slim ? 0.92 : 1) * (st.key === 'C' ? 1.05 : st.key === 'M' ? 1.18 : 1);
+  const waist = (female ? 58 : 72) * (st.key === 'M' ? 1.15 : 1) * (heavy ? 1.45 : slim ? 0.9 : 1);
   const hipW = (female ? 76 : 70) * (heavy ? 1.3 : 1);
   const sy = st.shoulderY, hy = st.hipY;
   const limb = st.limb * (heavy ? 1.15 : slim ? 0.9 : 1);
-  const upperA = st.key === 'C' ? 100 : 118, foreA = st.key === 'C' ? 92 : 108;
+  const upperA = st.key === 'C' ? 100 : st.key === 'M' ? 108 : 118, foreA = st.key === 'C' ? 92 : st.key === 'M' ? 100 : 108;
   const thigh = (hy * -1) * 0.5, shin = (hy * -1) * 0.5 - 26;
 
   const arm = (sg: 1 | -1) => {
@@ -356,6 +371,22 @@ export const HumanV3: React.FC<{p: Params; t: number; f: FaceP; look: LookV3; ui
       </g>
     </g>
   );
+};
+
+// position réelle de la main (même calcul que le dessin) : pour attacher un objet tenu
+export const handV3 = (p: Params, look: LookV3, side: 1 | -1, t = 0) => {
+  const st = STYLES[look.style ?? 'A'] ?? STYLES.A;
+  const female = look.sex === 'f';
+  const heavy = look.build === 'heavy', slim = look.build === 'slim';
+  const shW = (female ? 80 : 94) * (heavy ? 1.12 : slim ? 0.92 : 1) * (st.key === 'C' ? 1.05 : st.key === 'M' ? 1.18 : 1);
+  const upperA = st.key === 'C' ? 100 : st.key === 'M' ? 108 : 118, foreA = st.key === 'C' ? 92 : st.key === 'M' ? 100 : 108;
+  const key = side === 1 ? 'armR' : 'armL';
+  const sA = p[key + 'S'] ?? 8, eA = p[key + 'E'] ?? 8;
+  const sx = side * (shW - 12), syy = st.shoulderY + 14;
+  const a1 = Math.PI / 2 - side * rad(sA);
+  const ex = sx + Math.cos(a1) * upperA, ey = syy + Math.sin(a1) * upperA;
+  const a2 = a1 - side * rad(eA);
+  return [ex + Math.cos(a2) * (foreA + 18), ey + Math.sin(a2) * (foreA + 18)] as [number, number];
 };
 
 export const humanV3Anchors: Record<string, [number, number]> = {head: [0, -760], face: [0, -640], mouth: [0, -596], chest: [0, -420], heart: [26, -430], handL: [-110, -260], handR: [110, -260], legR: [34, -120], legL: [-34, -120], feet: [0, 0]};

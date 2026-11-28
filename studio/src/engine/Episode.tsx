@@ -40,16 +40,17 @@ const cameraAt = (shot: Shot, c: Ctx) => {
       if (el) {
         const pl = placeOf(el, c);
         const h = (ACTOR_H[el.type] ?? 260) * (el.scale ?? 1);
-        const frac: Record<string, number> = {wide: 0.3, full: 0.42, medium: 0.6, close: 1.25, ecu: 2.3};
+        const frac: Record<string, number> = {wide: 0.3, full: 0.42, medium: 0.52, close: 0.85, ecu: 1.8};
         const z = Math.max(1, Math.min(4.5, (H * (frac[k.shot] ?? 0.5)) / h));
-        let fx = pl.x, fy = pl.y - h * (k.shot === 'full' || k.shot === 'wide' ? 0.5 : k.shot === 'medium' ? 0.62 : 0.78);
+        let fx = pl.x, fy = pl.y - h * (k.shot === 'full' || k.shot === 'wide' ? 0.5 : k.shot === 'medium' ? 0.56 : 0.74);
         if (an) {
           const a = anchorPos(k.on, c);
           if (a) { fx = a.x; fy = a.y; }
         }
         const sideOff = k.side === 'left' ? W * 0.14 : k.side === 'right' ? -W * 0.14 : 0;
         // le point d'intérêt est placé un peu sous le centre (le titre occupe le haut)
-        return {x: fx + sideOff / z, y: fy - (H * 0.06) / z + (k.dy ?? 0), zoom: k.zoom ?? z};
+        const off = k.shot === 'close' || k.shot === 'ecu' ? 0.07 : 0.17; // laisser la bande du titre libre
+        return {x: fx + sideOff / z, y: fy - (H * off) / z + (k.dy ?? 0), zoom: k.zoom ?? z};
       }
     }
     if (k.follow) {
