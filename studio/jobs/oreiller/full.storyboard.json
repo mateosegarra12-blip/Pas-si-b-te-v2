@@ -1,0 +1,1894 @@
+{
+ "audio": "jobs/oreiller/voice.mp3",
+ "duration": 75.6,
+ "subtitleFix": {
+  "pute": "p*te",
+  "#106": "aperçoives.",
+  "#245": "p*tain"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 4.5,
+   "title": {
+    "text": "Ton téléphone sous l'oreiller ?",
+    "hl": [
+     "oreiller"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 420,
+     "y": 1230,
+     "zoom": 2.3
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 7
+      },
+      "x": 520,
+      "y": 1180,
+      "zoom": 1.35,
+      "dur": 0.9
+     },
+     {
+      "at": {
+       "w": 15
+      },
+      "x": 440,
+      "y": 1250,
+      "zoom": 2.2,
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "ph",
+     "type": "phone",
+     "x": 440,
+     "y": 1288,
+     "scale": 0.22,
+     "rot": -90,
+     "z": 2,
+     "enterFx": "none",
+     "pose": {
+      "heat": 0.3,
+      "charge": 0.5
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 14
+       },
+       "pose": {
+        "heat": 0.8
+       },
+       "dur": 0.8,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 540,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.7,
+     "enter": 0,
+     "z": 4
+    },
+    {
+     "type": "smoke",
+     "x": 450,
+     "y": 1270,
+     "scale": 0.25,
+     "enter": {
+      "w": 17
+     },
+     "z": 5
+    }
+   ]
+  },
+  {
+   "start": 4.5,
+   "end": 6.06,
+   "transition": "cut",
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "punches": [
+     {
+      "w": 22
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "phone",
+     "x": 540,
+     "y": 1150,
+     "scale": 1.2,
+     "face": true,
+     "cable": false,
+     "pose": {
+      "heat": 0.9,
+      "charge": 0.9
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 22
+       },
+       "type": "shake",
+       "amount": 10,
+       "dur": 14
+      }
+     ]
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 560,
+     "text": "FAUX !",
+     "color": "#FF4D5E",
+     "enter": {
+      "w": 19,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 6.06,
+   "end": 10.88,
+   "transition": "reveal",
+   "title": {
+    "text": "Ce qui se passe la nuit…",
+    "hl": [
+     "nuit…"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1180,
+     "zoom": 1.2
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 29
+      },
+      "x": 440,
+      "y": 1250,
+      "zoom": 2.6,
+      "dur": 1.2
+     },
+     {
+      "at": {
+       "w": 40
+      },
+      "x": 440,
+      "y": 1250,
+      "zoom": 3.3,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "ph",
+     "type": "phone",
+     "x": 440,
+     "y": 1288,
+     "scale": 0.22,
+     "rot": -90,
+     "z": 2,
+     "enterFx": "none",
+     "pose": {
+      "heat": 0.4
+     }
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 540,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "allowClip": true,
+     "fx": [
+      {
+       "at": {
+        "w": 35
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.7,
+     "enter": 6.1,
+     "z": 4
+    },
+    {
+     "type": "glyph",
+     "x": 800,
+     "y": 800,
+     "ch": "?",
+     "size": 180,
+     "enter": {
+      "w": 43
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 10.88,
+   "end": 16.4,
+   "transition": "zoomthrough",
+   "zoomFrom": {
+    "x": 330,
+    "y": 1250
+   },
+   "titles": [
+    {
+     "at": 10.88,
+     "text": "Recharger = chauffer",
+     "hl": [
+      "chauffer"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 50
+      },
+      "x": 540,
+      "y": 1080,
+      "zoom": 1.15,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "p",
+     "type": "phone",
+     "x": 540,
+     "y": 1000,
+     "scale": 1.15,
+     "pose": {
+      "charge": 0.2,
+      "heat": 0
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 46
+       },
+       "pose": {
+        "charge": 0.9
+       },
+       "dur": 3.5,
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "w": 55
+       },
+       "pose": {
+        "heat": 0.6
+       },
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 250,
+     "y": 760,
+     "text": "BATTERIE",
+     "bg": "#3DD68C",
+     "fg": "#FFFFFF",
+     "fontSize": 44,
+     "enter": {
+      "w": 50
+     },
+     "rot": -6,
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 830,
+     "y": 820,
+     "text": "COMPOSANTS",
+     "bg": "#3D7BFF",
+     "fg": "#FFFFFF",
+     "fontSize": 42,
+     "enter": {
+      "w": 53
+     },
+     "rot": 5,
+     "layer": "screen"
+    },
+    {
+     "type": "waves",
+     "x": 540,
+     "y": 780,
+     "scale": 1.6,
+     "enter": {
+      "w": 57
+     },
+     "color": "#FF6B3D"
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1420,
+     "text": "CHALEUR",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 58,
+     "enter": {
+      "w": 59
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 16.4,
+   "end": 19.0,
+   "transition": "cut",
+   "title": {
+    "text": "Normalement : ça s'évacue",
+    "hl": [
+     "s'évacue"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 860,
+     "y": 940,
+     "zoom": 2.2
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 64
+      },
+      "x": 860,
+      "y": 820,
+      "zoom": 1.9,
+      "dur": 1.2
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "phone",
+     "x": 870,
+     "y": 880,
+     "scale": 0.24,
+     "z": 1,
+     "pose": {
+      "heat": 0.3,
+      "charge": 0.6
+     }
+    },
+    {
+     "type": "waves",
+     "x": 870,
+     "y": 800,
+     "scale": 0.7,
+     "enter": {
+      "w": 62
+     },
+     "color": "#FFB23F",
+     "moves": [
+      {
+       "at": {
+        "w": 64
+       },
+       "to": {
+        "x": 870,
+        "y": 650
+       },
+       "dur": 1.4,
+       "style": "slide"
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "x": 620,
+     "y": 720,
+     "scale": 0.6,
+     "enter": {
+      "w": 68
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 19.0,
+   "end": 24.62,
+   "transition": "cut",
+   "title": {
+    "text": "Sous l'oreiller : bloquée !",
+    "hl": [
+     "bloquée"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "shakes": [
+     {
+      "w": 77,
+      "d": 0.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "p",
+     "type": "phone",
+     "x": 540,
+     "y": 1150,
+     "scale": 0.9,
+     "rot": -90,
+     "cable": false,
+     "pose": {
+      "heat": 0.4,
+      "charge": 0.7
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 82
+       },
+       "pose": {
+        "heat": 0.8
+       },
+       "dur": 1.5,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "type": "pillow",
+     "x": 540,
+     "y": 200,
+     "scale": 0.95,
+     "enterFx": "none",
+     "z": 3,
+     "moves": [
+      {
+       "at": {
+        "w": 76
+       },
+       "to": {
+        "x": 540,
+        "y": 1080
+       },
+       "dur": 0.6,
+       "style": "fall"
+      }
+     ]
+    },
+    {
+     "type": "blanket",
+     "x": 600,
+     "y": 200,
+     "scale": 0.7,
+     "enterFx": "none",
+     "z": 4,
+     "color": "#FF8FB8",
+     "moves": [
+      {
+       "at": {
+        "w": 79
+       },
+       "to": {
+        "x": 620,
+        "y": 1250
+       },
+       "dur": 0.6,
+       "style": "fall"
+      }
+     ]
+    },
+    {
+     "type": "waves",
+     "x": 540,
+     "y": 1000,
+     "scale": 1.0,
+     "enter": {
+      "w": 84
+     },
+     "color": "#FF4D5E",
+     "z": 5,
+     "fx": [
+      {
+       "at": {
+        "w": 86
+       },
+       "type": "pulse",
+       "count": 4,
+       "amount": 0.2,
+       "period": 12
+      }
+     ]
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 760,
+     "scale": 0.7,
+     "enter": {
+      "w": 88
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 24.62,
+   "end": 30.1,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 24.62,
+     "text": "La température grimpe…",
+     "hl": [
+      "grimpe…"
+     ]
+    },
+    {
+     "at": {
+      "w": 100
+     },
+     "text": "…et tu ne sens rien",
+     "hl": [
+      "rien"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 620,
+     "y": 1080,
+     "zoom": 1.15
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 100
+      },
+      "x": 440,
+      "y": 1250,
+      "zoom": 2.3,
+      "dur": 0.7
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "ph",
+     "type": "phone",
+     "x": 440,
+     "y": 1288,
+     "scale": 0.22,
+     "rot": -90,
+     "z": 2,
+     "enterFx": "none",
+     "pose": {
+      "heat": 0.5
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 97
+       },
+       "pose": {
+        "heat": 0.9
+       },
+       "dur": 2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 540,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.7,
+     "enter": 24.7,
+     "z": 4
+    },
+    {
+     "type": "thermometer",
+     "x": 880,
+     "y": 900,
+     "scale": 0.9,
+     "layer": "screen",
+     "pose": {
+      "level": 0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 97
+       },
+       "pose": {
+        "level": 0.9
+       },
+       "dur": 2.0,
+       "ease": "smooth"
+      }
+     ],
+     "exit": {
+      "w": 100
+     }
+    }
+   ]
+  },
+  {
+   "start": 30.1,
+   "end": 37.14,
+   "transition": "cut",
+   "titles": [
+    {
+     "at": 30.1,
+     "text": "Sécurité anti-surchauffe",
+     "hl": [
+      "Sécurité"
+     ]
+    },
+    {
+     "at": {
+      "w": 118
+     },
+     "text": "La charge ralentit",
+     "hl": [
+      "ralentit"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "sky"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 118
+      },
+      "x": 540,
+      "y": 1050,
+      "zoom": 1.12,
+      "dur": 1
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "p",
+     "type": "phone",
+     "x": 380,
+     "y": 1050,
+     "scale": 1.0,
+     "pose": {
+      "heat": 0.8,
+      "charge": 0.85
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 118
+       },
+       "pose": {
+        "heat": 0.2
+       },
+       "dur": 2.5,
+       "ease": "smooth"
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 109
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "shield",
+     "x": 780,
+     "y": 940,
+     "scale": 1.1,
+     "enter": {
+      "w": 113
+     }
+    },
+    {
+     "type": "pill",
+     "x": 780,
+     "y": 1250,
+     "text": "CHARGE ⏸",
+     "bg": "#FFD23F",
+     "fontSize": 50,
+     "enter": {
+      "w": 121
+     },
+     "layer": "screen"
+    },
+    {
+     "type": "thermometer",
+     "x": 200,
+     "y": 700,
+     "scale": 0.55,
+     "layer": "screen",
+     "enter": {
+      "w": 126
+     },
+     "pose": {
+      "level": 0.9
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 127
+       },
+       "pose": {
+        "level": 0.4
+       },
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 37.14,
+   "end": 40.88,
+   "transition": "cut",
+   "title": {
+    "text": "Mais le risque existe",
+    "hl": [
+     "risque"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "mint"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1050,
+     "zoom": 1.12
+    },
+    "shakes": [
+     {
+      "w": 137
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "phone",
+     "x": 380,
+     "y": 1050,
+     "scale": 1.0,
+     "pose": {
+      "heat": 0.2,
+      "charge": 0.85
+     }
+    },
+    {
+     "type": "shield",
+     "x": 780,
+     "y": 940,
+     "scale": 1.1,
+     "enterFx": "none",
+     "fx": [
+      {
+       "at": {
+        "w": 133
+       },
+       "type": "shake",
+       "amount": 8,
+       "dur": 16
+      }
+     ]
+    },
+    {
+     "type": "flames",
+     "x": 780,
+     "y": 1250,
+     "scale": 0.7,
+     "enter": {
+      "w": 137
+     }
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1420,
+     "text": "RISQUE ≠ 0",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": {
+      "w": 138
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 40.88,
+   "end": 46.64,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 40.88,
+     "text": "Batterie abîmée",
+     "hl": [
+      "abîmée"
+     ]
+    },
+    {
+     "at": {
+      "w": 146
+     },
+     "text": "Chargeur défectueux",
+     "hl": [
+      "défectueux"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 146
+      },
+      "x": 540,
+      "y": 1100,
+      "zoom": 1.1,
+      "dur": 0.6
+     }
+    ],
+    "shakes": [
+     {
+      "w": 150
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "battery",
+     "x": 540,
+     "y": 900,
+     "scale": 1.15,
+     "pose": {
+      "swollen": 0
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 144
+       },
+       "pose": {
+        "swollen": 1
+       },
+       "dur": 0.9,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "type": "charger",
+     "x": 540,
+     "y": 1260,
+     "scale": 1.2,
+     "enter": {
+      "w": 148
+     },
+     "broken": true,
+     "fx": [
+      {
+       "at": {
+        "w": 150
+       },
+       "type": "shake",
+       "amount": 10,
+       "dur": 20
+      }
+     ]
+    },
+    {
+     "type": "glyph",
+     "x": 860,
+     "y": 760,
+     "ch": "!",
+     "size": 200,
+     "enter": {
+      "w": 157
+     },
+     "color": "#FF4D5E",
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 46.64,
+   "end": 51.08,
+   "transition": "push",
+   "title": {
+    "text": "Batterie au lithium",
+    "hl": [
+     "lithium"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "punches": [
+     {
+      "w": 172
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "b",
+     "type": "battery",
+     "x": 540,
+     "y": 1050,
+     "scale": 1.4,
+     "enter": 46.6,
+     "fx": [
+      {
+       "at": {
+        "w": 162
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.08
+      },
+      {
+       "at": {
+        "w": 165
+       },
+       "type": "shake",
+       "amount": 4,
+       "dur": 12
+      }
+     ]
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 700,
+     "text": "EMBALLEMENT THERMIQUE",
+     "color": "#FF6B3D",
+     "enter": {
+      "w": 172,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen",
+     "scale": 0.5
+    },
+    {
+     "type": "pill",
+     "x": 250,
+     "y": 800,
+     "text": "LITHIUM",
+     "bg": "#3DD68C",
+     "fg": "#FFFFFF",
+     "fontSize": 48,
+     "enter": {
+      "w": 164
+     },
+     "rot": -6,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 51.08,
+   "end": 55.84,
+   "transition": "cut",
+   "title": {
+    "text": "Réaction en chaîne",
+    "hl": [
+     "chaîne"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1050,
+     "zoom": 1.05
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 180
+      },
+      "x": 540,
+      "y": 1050,
+      "zoom": 1.3,
+      "dur": 3.5
+     }
+    ],
+    "shakes": [
+     {
+      "w": 190
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "battery",
+     "x": 540,
+     "y": 1050,
+     "scale": 1.4,
+     "enterFx": "none",
+     "pose": {
+      "chain": 0
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 180
+       },
+       "pose": {
+        "chain": 1
+       },
+       "dur": 3.2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "type": "thermometer",
+     "x": 900,
+     "y": 760,
+     "scale": 0.7,
+     "layer": "screen",
+     "enter": {
+      "w": 186
+     },
+     "pose": {
+      "level": 0.6
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 187
+       },
+       "pose": {
+        "level": 1
+       },
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 55.84,
+   "end": 59.36,
+   "transition": "cut",
+   "title": {
+    "text": "Fumée… incendie !",
+    "hl": [
+     "incendie"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 450,
+     "y": 1220,
+     "zoom": 1.9
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 202
+      },
+      "x": 520,
+      "y": 1150,
+      "zoom": 1.3,
+      "dur": 0.4
+     }
+    ],
+    "shakes": [
+     {
+      "w": 202
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "ph",
+     "type": "phone",
+     "x": 440,
+     "y": 1288,
+     "scale": 0.22,
+     "rot": -90,
+     "z": 2,
+     "enterFx": "none",
+     "pose": {
+      "heat": 1
+     }
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 540,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "allowClip": true,
+     "keys": [
+      {
+       "at": {
+        "w": 202
+       },
+       "pose": {
+        "sleep": 0,
+        "lid": 0,
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "sweat": 1,
+        "armL": "up",
+        "armR": "up"
+       },
+       "dur": 0.15
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 202
+       },
+       "type": "take",
+       "height": 70
+      }
+     ]
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "smoke",
+     "x": 450,
+     "y": 1270,
+     "scale": 0.7,
+     "enter": {
+      "w": 196
+     },
+     "z": 5
+    },
+    {
+     "type": "flames",
+     "x": 450,
+     "y": 1270,
+     "scale": 0.45,
+     "enter": {
+      "w": 202
+     },
+     "z": 5
+    }
+   ]
+  },
+  {
+   "start": 59.36,
+   "end": 66.26,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 59.36,
+     "text": "Pose-le sur une surface dure",
+     "hl": [
+      "dure"
+     ]
+    },
+    {
+     "at": {
+      "w": 219
+     },
+     "text": "Dégagée et ventilée",
+     "hl": [
+      "ventilée"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "shot": "full",
+     "on": "g",
+     "side": "left"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 212
+      },
+      "x": 820,
+      "y": 900,
+      "zoom": 1.8,
+      "dur": 0.7
+     },
+     {
+      "at": {
+       "w": 219
+      },
+      "x": 760,
+      "y": 880,
+      "zoom": 1.45,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "g",
+     "type": "human",
+     "x": 560,
+     "y": 1180,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "armR": "hold",
+      "mouth": "smile",
+      "lookX": 0.6
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 212
+       },
+       "pose": {
+        "armR": "reach",
+        "lookX": 0.8,
+        "lookY": 0.4
+       }
+      },
+      {
+       "at": {
+        "w": 214
+       },
+       "pose": {
+        "armR": "down",
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q",
+     "type": "phone",
+     "x": 700,
+     "y": 860,
+     "scale": 0.22,
+     "cable": false,
+     "enterFx": "none",
+     "z": 3,
+     "pose": {
+      "heat": 0.6,
+      "charge": 0.7
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 216
+       },
+       "pose": {
+        "heat": 0
+       },
+       "dur": 2,
+       "ease": "smooth"
+      }
+     ],
+     "moves": [
+      {
+       "at": {
+        "w": 212
+       },
+       "to": {
+        "x": 880,
+        "y": 888
+       },
+       "dur": 0.6,
+       "style": "arc",
+       "height": 60
+      }
+     ]
+    },
+    {
+     "type": "waves",
+     "x": 880,
+     "y": 800,
+     "scale": 0.6,
+     "enter": {
+      "w": 219
+     },
+     "color": "#9FD8FF",
+     "moves": [
+      {
+       "at": {
+        "w": 219
+       },
+       "to": {
+        "x": 880,
+        "y": 620
+       },
+       "dur": 1.6,
+       "style": "slide"
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "x": 560,
+     "y": 760,
+     "scale": 0.7,
+     "enter": {
+      "w": 222
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 66.26,
+   "end": 68.52,
+   "transition": "cut",
+   "title": {
+    "text": "La table de chevet !",
+    "hl": [
+     "chevet"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "x": 880,
+     "y": 900,
+     "zoom": 2.4
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 227
+      },
+      "x": 880,
+      "y": 880,
+      "zoom": 2.7,
+      "dur": 1
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "phone",
+     "x": 880,
+     "y": 888,
+     "scale": 0.22,
+     "face": true,
+     "z": 3,
+     "pose": {
+      "heat": 0,
+      "charge": 0.9
+     }
+    },
+    {
+     "type": "sparkle",
+     "x": 960,
+     "y": 780,
+     "scale": 0.25,
+     "enter": {
+      "w": 228
+     }
+    },
+    {
+     "type": "sparkle",
+     "x": 800,
+     "y": 800,
+     "scale": 0.2,
+     "enter": {
+      "w": 228,
+      "d": 0.15
+     },
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "start": 68.52,
+   "end": 72.12,
+   "transition": "whip",
+   "title": {
+    "text": "Pas besoin de le border !",
+    "hl": [
+     "border"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 560,
+     "y": 1200,
+     "zoom": 1.2
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 244
+      },
+      "x": 560,
+      "y": 1220,
+      "zoom": 1.35,
+      "dur": 0.5
+     }
+    ],
+    "punches": [
+     {
+      "w": 245
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "type": "phone",
+     "x": 330,
+     "y": 1250,
+     "scale": 0.25,
+     "rot": -90,
+     "z": 1,
+     "face": true,
+     "cable": false,
+     "pose": {
+      "heat": 0
+     }
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8",
+     "moves": [
+      {
+       "at": {
+        "w": 237
+       },
+       "to": {
+        "x": 520,
+        "y": 1440
+       },
+       "dur": 0.5,
+       "style": "slide"
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "type": "human",
+     "x": 820,
+     "y": 1360,
+     "scale": 0.8,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "armR": "reach",
+      "armL": "reach",
+      "mouth": "smile",
+      "lid": 0.4,
+      "lookX": -0.8
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 244
+       },
+       "pose": {
+        "armR": "wave",
+        "mouth": "grin",
+        "lid": 0.2
+       }
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 560,
+     "y": 820,
+     "text": "CE N'EST PAS TON GOSSE",
+     "bg": "#FF4FA3",
+     "fg": "#FFFFFF",
+     "fontSize": 40,
+     "enter": {
+      "w": 245
+     },
+     "rot": -4,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 72.12,
+   "end": 75.6,
+   "transition": "cut",
+   "title": {
+    "text": "Envoie-lui cette vidéo !",
+    "hl": [
+     "Envoie-lui"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1180,
+     "zoom": 1.15
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 256
+      },
+      "x": 440,
+      "y": 1240,
+      "zoom": 1.8,
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "ph",
+     "type": "phone",
+     "x": 440,
+     "y": 1288,
+     "scale": 0.22,
+     "rot": -90,
+     "z": 2,
+     "enterFx": "none",
+     "pose": {
+      "heat": 0.6
+     }
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 540,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.7,
+     "enter": 72.2,
+     "z": 4
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 800,
+     "text": "ENVOIE-LUI !",
+     "bg": "#FF4FA3",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": {
+      "w": 249
+     },
+     "rot": -5,
+     "layer": "screen"
+    }
+   ]
+  }
+ ]
+}

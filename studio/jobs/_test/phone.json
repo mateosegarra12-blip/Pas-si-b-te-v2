@@ -1,0 +1,4 @@
+{"audio":"","duration":2,"shots":[{"start":0,"end":2,"bg":{"type":"room","style":"bedroom","seed":2,"night":true},"elements":[
+ {"type":"phone","x":200,"y":600,"scale":0.8,"pose":{"heat":0.9,"charge":0.8},"face":true},{"type":"pillow","x":600,"y":600,"scale":0.6},
+ {"type":"thermometer","x":920,"y":620,"scale":0.8,"pose":{"level":0.85}},{"type":"battery","x":540,"y":1000,"scale":0.8,"pose":{"chain":0.6,"swollen":0.3}},
+ {"type":"shield","x":200,"y":1300,"scale":0.7},{"type":"smoke","x":540,"y":1300,"scale":0.8},{"type":"flames","x":540,"y":1320,"scale":0.8},{"type":"charger","x":880,"y":1300,"scale":1,"broken":true}]}]}

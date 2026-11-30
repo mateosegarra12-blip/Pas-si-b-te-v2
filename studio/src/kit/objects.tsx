@@ -451,3 +451,101 @@ export const SunIcon: React.FC<{t: number}> = ({t}) => (
     <circle r={80} fill="#FFD23F" stroke={C.ink} strokeWidth={STROKE} />
   </g>
 );
+
+// ---------- Bibliothèque : téléphone, charge, chaleur, batterie ----------
+// Téléphone vu de face : niveau de charge, éclair de charge, chaleur (0..1 : teinte rouge + vibration)
+export const Phone: React.FC<{t: number; charge?: number; heat?: number; charging?: boolean; cable?: boolean; face?: boolean}> = ({t, charge = 0.6, heat = 0, charging = true, cable = true, face}) => {
+  const jit = heat > 0.6 ? Math.sin(t * 40) * 3 * (heat - 0.6) : 0;
+  return (
+    <g transform={`translate(${jit},0)`}>
+      {cable && <path d="M0,170 C0,260 -90,250 -110,340 L-110,600" fill="none" stroke={C.ink} strokeWidth={14} strokeLinecap="round" />}
+      {cable && <path d="M0,170 C0,260 -90,250 -110,340 L-110,600" fill="none" stroke="#F4F1EA" strokeWidth={7} strokeLinecap="round" />}
+      {heat > 0 && <rect x={-110} y={-190} width={220} height={380} rx={44} fill="#FF4D5E" opacity={0.35 * heat} transform={`scale(${1 + heat * 0.12})`} />}
+      <rect x={-90} y={-170} width={180} height={340} rx={30} fill="#2B2E4A" stroke={C.ink} strokeWidth={STROKE} />
+      <rect x={-76} y={-150} width={152} height={300} rx={18} fill={heat > 0.5 ? '#FFB3A8' : '#9FD8FF'} />
+      <rect x={-20} y={-162} width={40} height={8} rx={4} fill="#5D6590" />
+      {/* jauge de batterie */}
+      <rect x={-38} y={-60} width={76} height={120} rx={12} fill="white" stroke={C.ink} strokeWidth={5} />
+      <rect x={-14} y={-72} width={28} height={12} rx={4} fill={C.ink} />
+      <rect x={-30} y={52 - 104 * charge} width={60} height={104 * charge} rx={6} fill={heat > 0.5 ? '#FF4D5E' : '#3DD68C'} />
+      {charging && <path d="M6,-40 L-14,6 L2,6 L-6,40 L16,-8 L0,-8 Z" fill="#FFD23F" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" opacity={0.6 + 0.4 * Math.sin(t * 5)} />}
+      {face && (
+        <g>
+          <circle cx={-26} cy={-100} r={9} fill={C.ink} />
+          <circle cx={26} cy={-100} r={9} fill={C.ink} />
+          <path d={heat > 0.5 ? 'M-20,110 Q0,96 20,110' : 'M-20,100 Q0,116 20,100'} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+        </g>
+      )}
+    </g>
+  );
+};
+
+export const Pillow: React.FC<{color?: string}> = ({color = '#F4F1EA'}) => (
+  <g>
+    <path d="M-260,-60 Q-280,-110 -220,-118 Q0,-150 220,-118 Q280,-110 260,-60 Q270,0 260,60 Q280,110 220,118 Q0,150 -220,118 Q-280,110 -260,60 Q-270,0 -260,-60 Z" fill={color} stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <path d="M-180,-60 Q-120,-20 -170,40 M180,-60 Q120,-20 170,40" fill="none" stroke="#D9D2C5" strokeWidth={8} strokeLinecap="round" />
+  </g>
+);
+
+export const Thermometer: React.FC<{level: number}> = ({level}) => {
+  const col = level > 0.7 ? '#FF4D5E' : level > 0.4 ? '#FFB23F' : '#3D7BFF';
+  return (
+    <g>
+      <rect x={-30} y={-220} width={60} height={260} rx={30} fill="white" stroke={C.ink} strokeWidth={STROKE} />
+      <circle cx={0} cy={60} r={52} fill={col} stroke={C.ink} strokeWidth={STROKE} />
+      <rect x={-14} y={40 - 240 * level} width={28} height={240 * level + 10} rx={14} fill={col} />
+      {[-180, -130, -80, -30].map((y) => <line key={y} x1={30} y1={y} x2={50} y2={y} stroke={C.ink} strokeWidth={5} />)}
+      <circle cx={-14} cy={44} r={12} fill="white" opacity={0.6} />
+    </g>
+  );
+};
+
+// Batterie en coupe : 4 cellules ; chain (0..1) = emballement thermique qui se propage de cellule en cellule
+export const BatteryCut: React.FC<{t: number; chain?: number; swollen?: number}> = ({t, chain = 0, swollen = 0}) => {
+  const n = 4;
+  return (
+    <g>
+      <rect x={-300} y={-150 - swollen * 40} width={600} height={300 + swollen * 80} rx={36 + swollen * 60} fill="#C0C6D8" stroke={C.ink} strokeWidth={STROKE} />
+      <rect x={300} y={-50} width={40} height={100} rx={10} fill="#9AA6C9" stroke={C.ink} strokeWidth={STROKE} />
+      {Array.from({length: n}).map((_, k) => {
+        const hot = Math.max(0, Math.min(1, chain * n - k));
+        const x = -255 + k * 130;
+        const pulse = hot > 0 ? Math.sin(t * 12 + k) * 4 * hot : 0;
+        return (
+          <g key={k} transform={`translate(${x + 55},0) scale(${1 + hot * 0.08 + pulse * 0.005})`}>
+            <rect x={-55} y={-110} width={110} height={220} rx={20} fill={hot > 0.5 ? '#FF6B3D' : hot > 0 ? '#FFB23F' : '#3DD68C'} stroke={C.ink} strokeWidth={5} />
+            <text y={14} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={40} fill="white" stroke={C.ink} strokeWidth={6} paintOrder="stroke">Li</text>
+            {hot > 0.6 && <circle r={70} fill="#FFD23F" opacity={0.25 + 0.15 * Math.sin(t * 15 + k)} />}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+export const Shield: React.FC<{t: number}> = ({t}) => (
+  <g transform={`scale(${1 + Math.sin(t * 3) * 0.02})`}>
+    <path d="M0,-150 L120,-100 Q120,60 0,150 Q-120,60 -120,-100 Z" fill="#3D7BFF" stroke={C.ink} strokeWidth={STROKE} strokeLinejoin="round" />
+    <path d="M0,-118 L92,-80 Q92,44 0,116 Z" fill="white" opacity={0.25} />
+    <path d="M-46,0 L-12,34 L52,-34" fill="none" stroke="white" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
+  </g>
+);
+
+export const Smoke: React.FC<{t: number}> = ({t}) => (
+  <g>
+    {Array.from({length: 7}).map((_, k) => {
+      const q = (t * 0.5 + k / 7) % 1;
+      return <circle key={k} cx={Math.sin(t * 1.5 + k) * 40 * q} cy={-q * 420} r={40 + q * 70} fill="#8E96A8" opacity={0.6 * (1 - q)} stroke={C.ink} strokeWidth={3} strokeOpacity={0.4 * (1 - q)} />;
+    })}
+  </g>
+);
+
+export const Charger: React.FC<{broken?: boolean}> = ({broken}) => (
+  <g>
+    <rect x={-70} y={-60} width={140} height={120} rx={22} fill="white" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-36} y={60} width={16} height={40} rx={4} fill="#9AA6C9" stroke={C.ink} strokeWidth={4} />
+    <rect x={20} y={60} width={16} height={40} rx={4} fill="#9AA6C9" stroke={C.ink} strokeWidth={4} />
+    {broken && <path d="M-60,-40 L-10,0 L-30,10 L30,50" fill="none" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />}
+    {broken && <path d="M50,-80 L60,-110 M70,-70 L100,-90 M76,-46 L106,-46" stroke="#FFD23F" strokeWidth={8} strokeLinecap="round" />}
+  </g>
+);
