@@ -340,6 +340,12 @@ export const HumanV4: React.FC<{p: Params; t: number; f: FaceP; look: LookV4; ui
   const leg = (sg: 1 | -1) => {
     const hx = sg * g.hipW * 0.45;
     const hy0 = g.hipY + bob;
+    // coup de pied (kickR / kickL : 0..1) — jambe tendue vers l'avant
+    const kick = sg === 1 ? p.kickR ?? 0 : p.kickL ?? 0;
+    if (kick > 0) {
+      const ln = (a: number, b: number) => a + (b - a) * kick;
+      return [[hx, hy0], [ln(hx, hx + sg * 70), ln(hy0 + 80, hy0 + 10)], [ln(hx, hx + sg * 150), ln(-18, hy0 - 40)]];
+    }
     if (crouch > 0.5) return [[hx, hy0], [hx + sg * 52, hy0 + 10], [hx + sg * 30, -18]];
     if (sit > 0.5) return [[hx, hy0], [hx + sg * 10, hy0 + 40], [hx + sg * 14, -18]];
     if (tread > 0) {

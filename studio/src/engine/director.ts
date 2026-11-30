@@ -71,7 +71,7 @@ export const directorOffset = (shot: Shot, idx: number, words: Word[], t: number
 
   // 1. profil de fond (varié d'un plan à l'autre)
   const prof = cam.profile ?? PROFILES[(hash(shot.start + idx * 7.3) + idx) % PROFILES.length];
-  const Z = 0.07 * amp, X = 46 * amp, Y = 40 * amp;
+  const Z = 0.09 * amp, X = 56 * amp, Y = 48 * amp;
   switch (prof) {
     case 'push': out.zoom *= 1 + Z * k; break;
     case 'pull': out.zoom *= 1 + Z * (1 - k); break;
@@ -100,20 +100,20 @@ export const directorOffset = (shot: Shot, idx: number, words: Word[], t: number
   let side = idx % 2 ? 1 : -1;
   for (let i = 1; i < all.length; i++) {
     const a = all[i - 1], b = all[i];
-    if (b - a < 1.6) continue;
-    const n = Math.floor((b - a) / 1.2);
+    if (b - a < 1.1) continue;
+    const n = Math.max(1, Math.floor((b - a) / 0.9));
     for (let j = 1; j <= n; j++) {
       const tj = a + ((b - a) * j) / (n + 1);
       const p = easeOut((t - tj) / 0.45);
       if (t >= tj) {
-        out.dx += side * 22 * amp * p;
-        out.zoom *= 1 + 0.025 * amp * p;
+        out.dx += side * 32 * amp * p;
+        out.zoom *= 1 + 0.035 * amp * p;
       }
       side = -side;
     }
   }
   // 4. caméra à l'épaule (très légère)
-  out.dx += noise(t, idx * 3.1) * 5 * amp;
-  out.dy += noise(t + 11, idx * 1.7) * 4 * amp;
+  out.dx += noise(t, idx * 3.1) * 7 * amp;
+  out.dy += noise(t + 11, idx * 1.7) * 6 * amp;
   return out;
 };

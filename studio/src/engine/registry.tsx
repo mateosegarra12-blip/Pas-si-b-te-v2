@@ -86,7 +86,10 @@ export const anchorPos = (ref: string | {x: number; y: number}, c: Ctx, depth = 
       an = [px + dx * Math.cos(a) - dy * Math.sin(a), py + dx * Math.sin(a) + dy * Math.cos(a)];
     }
   }
-  return {x: pl.x + an[0] * s * pl.dir, y: pl.y + an[1] * s};
+  // rotation propre de l'élément (personnage couché, penché…) appliquée à l'ancre
+  const r = ((el.rot ?? 0) * Math.PI) / 180;
+  const ax = an[0] * s * pl.dir, ay = an[1] * s;
+  return {x: pl.x + ax * Math.cos(r) - ay * Math.sin(r), y: pl.y + ax * Math.sin(r) + ay * Math.cos(r)};
 };
 
 // ---------- Registre des objets / schémas ----------
