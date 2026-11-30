@@ -1,0 +1,2478 @@
+{
+ "audio": "jobs/sursaut/voice.mp3",
+ "duration": 77.2,
+ "subtitleFix": {
+  "#42": "p*tain",
+  "#43": "invisible.",
+  "#141": "trébuches"
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 4.159,
+   "title": {
+    "text": "Pourquoi tu sursautes ?",
+    "hl": [
+     "sursautes"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 330,
+     "y": 1250,
+     "zoom": 2.6
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 4
+      },
+      "x": 520,
+      "y": 1150,
+      "zoom": 1.35,
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "w": 8
+      },
+      "x": 380,
+      "y": 1220,
+      "zoom": 1.9,
+      "dur": 0.8
+     }
+    ],
+    "shakes": [
+     {
+      "w": 3
+     },
+     {
+      "w": 7
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 3
+       },
+       "pose": {
+        "sleep": 0,
+        "lid": 0,
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "kickR": 1,
+        "armL": "up"
+       },
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "w": 5
+       },
+       "pose": {
+        "kickR": 0,
+        "armL": "down",
+        "mouth": "o",
+        "lid": 0.4
+       }
+      },
+      {
+       "at": {
+        "w": 7
+       },
+       "pose": {
+        "kickL": 1,
+        "mouth": "scream",
+        "lid": 0,
+        "armR": "up"
+       },
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "w": 8
+       },
+       "pose": {
+        "kickL": 0,
+        "armR": "down",
+        "sleep": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 3
+       },
+       "type": "take",
+       "height": 60
+      },
+      {
+       "at": {
+        "w": 7
+       },
+       "type": "take",
+       "height": 40
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8",
+     "moves": [
+      {
+       "at": {
+        "w": 3
+       },
+       "to": {
+        "x": 620,
+        "y": 1380
+       },
+       "dur": 0.5,
+       "style": "throw",
+       "height": 120
+      }
+     ]
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.7,
+     "enter": {
+      "w": 10
+     },
+     "z": 4
+    }
+   ]
+  },
+  {
+   "start": 4.159,
+   "end": 7.246,
+   "transition": "reveal",
+   "title": {
+    "text": "Presque endormi…",
+    "hl": [
+     "endormi…"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1200,
+     "zoom": 1.2
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 22
+      },
+      "x": 360,
+      "y": 1250,
+      "zoom": 1.8,
+      "dur": 1.2
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 0,
+      "lid": 0.5,
+      "mouth": "smile"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 21
+       },
+       "pose": {
+        "lid": 0.8
+       }
+      },
+      {
+       "at": {
+        "w": 22
+       },
+       "pose": {
+        "sleep": 1
+       }
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.7,
+     "enter": {
+      "w": 22
+     },
+     "z": 4
+    }
+   ]
+  },
+  {
+   "start": 7.246,
+   "end": 11.808,
+   "transition": "cut",
+   "title": {
+    "text": "Coup de pied dans le vide !",
+    "hl": [
+     "vide"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1.05
+    },
+    "punches": [
+     {
+      "w": 26
+     },
+     {
+      "w": 33
+     },
+     {
+      "w": 40
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "k",
+     "type": "human",
+     "x": 460,
+     "y": 1380,
+     "scale": 1.2,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "mouth": "grimace",
+      "brow": -1,
+      "lid": 0.2,
+      "armL": "defend",
+      "armR": "defend"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 26
+       },
+       "pose": {
+        "kickR": 1,
+        "armR": "point"
+       },
+       "dur": 0.12
+      },
+      {
+       "at": {
+        "w": 28
+       },
+       "pose": {
+        "kickR": 0
+       }
+      },
+      {
+       "at": {
+        "w": 33
+       },
+       "pose": {
+        "kickL": 1,
+        "armL": "point",
+        "mouth": "scream"
+       },
+       "dur": 0.12
+      },
+      {
+       "at": {
+        "w": 37
+       },
+       "pose": {
+        "kickL": 0
+       }
+      },
+      {
+       "at": {
+        "w": 40
+       },
+       "pose": {
+        "kickR": 1,
+        "armR": "up",
+        "mouth": "grin"
+       },
+       "dur": 0.12
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 820,
+     "y": 860,
+     "text": "POW!",
+     "bg": "#FFD23F",
+     "fontSize": 70,
+     "enter": {
+      "w": 26
+     },
+     "exit": {
+      "w": 30
+     },
+     "rot": -8,
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 240,
+     "y": 820,
+     "text": "BAM!",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 70,
+     "enter": {
+      "w": 33
+     },
+     "exit": {
+      "w": 38
+     },
+     "rot": 8,
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 800,
+     "y": 900,
+     "text": "KARATE!",
+     "bg": "#3DD68C",
+     "fg": "#FFFFFF",
+     "fontSize": 60,
+     "enter": {
+      "w": 40
+     },
+     "rot": -5,
+     "layer": "screen"
+    },
+    {
+     "type": "sparkle",
+     "x": 780,
+     "y": 1150,
+     "scale": 0.6,
+     "enter": {
+      "w": 26,
+      "d": 0.05
+     }
+    },
+    {
+     "type": "sparkle",
+     "x": 260,
+     "y": 1100,
+     "scale": 0.5,
+     "enter": {
+      "w": 33,
+      "d": 0.05
+     },
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "start": 11.808,
+   "end": 14.828,
+   "transition": "whipUp",
+   "title": {
+    "text": "Tomber d'un immeuble ?",
+    "hl": [
+     "immeuble"
+    ]
+   },
+   "bg": {
+    "type": "street",
+    "seed": 3
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 700,
+     "zoom": 1.15
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 53
+      },
+      "follow": "f",
+      "dy": -200,
+      "zoom": 1.2,
+      "dur": 0.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "f",
+     "type": "human",
+     "x": 540,
+     "y": 250,
+     "scale": 0.8,
+     "rot": -20,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "air": true,
+     "pose": {
+      "mouth": "scream",
+      "pupil": 0.45,
+      "brow": 1,
+      "armL": "up",
+      "armR": "up",
+      "kickL": 0.6
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 53
+       },
+       "to": {
+        "x": 540,
+        "y": 1160
+       },
+       "dur": 1.2,
+       "style": "fall",
+       "spin": 40,
+       "bounce": 0
+      }
+     ]
+    },
+    {
+     "type": "glyph",
+     "x": 820,
+     "y": 700,
+     "ch": "!",
+     "size": 190,
+     "enter": {
+      "w": 53
+     },
+     "layer": "screen",
+     "color": "#FF4D5E"
+    }
+   ]
+  },
+  {
+   "start": 14.828,
+   "end": 17.807,
+   "transition": "cut",
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1150,
+     "zoom": 1.25
+    },
+    "punches": [
+     {
+      "w": 62
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 0,
+      "lid": 0,
+      "mouth": "o",
+      "pupil": 0.5,
+      "brow": 1,
+      "sweat": 1
+     },
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 620,
+     "text": "SECOUSSE HYPNIQUE",
+     "color": "#B07BFF",
+     "enter": {
+      "w": 62,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen",
+     "scale": 0.68
+    }
+   ]
+  },
+  {
+   "start": 17.807,
+   "end": 22.502,
+   "transition": "reveal",
+   "title": {
+    "text": "Éveil → sommeil",
+    "hl": [
+     "sommeil"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 330,
+     "y": 1250,
+     "zoom": 2.2
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 76
+      },
+      "x": 520,
+      "y": 1150,
+      "zoom": 1.3,
+      "dur": 1.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 0,
+      "lid": 0,
+      "mouth": "smile"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 71
+       },
+       "pose": {
+        "lid": 0.5
+       },
+       "dur": 1.0,
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "w": 76
+       },
+       "pose": {
+        "lid": 0.85
+       },
+       "dur": 1.0,
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "w": 80
+       },
+       "pose": {
+        "sleep": 1
+       }
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "zzz",
+     "attach": "h.head",
+     "dx": 40,
+     "dy": -40,
+     "scale": 0.7,
+     "enter": {
+      "w": 80
+     },
+     "z": 4
+    }
+   ]
+  },
+  {
+   "start": 22.502,
+   "end": 27.54,
+   "transition": "zoomthrough",
+   "zoomFrom": {
+    "x": 330,
+    "y": 1250
+   },
+   "titles": [
+    {
+     "at": 22.502,
+     "text": "Les muscles se détendent",
+     "hl": [
+      "détendent"
+     ]
+    },
+    {
+     "at": {
+      "w": 89
+     },
+     "text": "Le système nerveux ralentit",
+     "hl": [
+      "ralentit"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 89
+      },
+      "x": 540,
+      "y": 900,
+      "zoom": 1.2,
+      "dur": 2.0
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "br",
+     "type": "brain",
+     "x": 540,
+     "y": 900,
+     "scale": 1.4,
+     "enter": 22.44
+    },
+    {
+     "type": "neuron",
+     "x": 240,
+     "y": 700,
+     "scale": 0.8,
+     "enter": {
+      "w": 82
+     },
+     "exit": {
+      "w": 94
+     }
+    },
+    {
+     "type": "neuron",
+     "x": 840,
+     "y": 700,
+     "scale": 0.8,
+     "enter": {
+      "w": 84
+     },
+     "exit": {
+      "w": 94,
+      "d": 0.2
+     }
+    },
+    {
+     "type": "neuron",
+     "x": 240,
+     "y": 1150,
+     "scale": 0.8,
+     "enter": {
+      "w": 86
+     },
+     "exit": {
+      "w": 95
+     }
+    },
+    {
+     "type": "neuron",
+     "x": 840,
+     "y": 1150,
+     "scale": 0.8,
+     "enter": {
+      "w": 87
+     },
+     "exit": {
+      "w": 95,
+      "d": 0.3
+     }
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1260,
+     "text": "ACTIVITÉ ↓",
+     "bg": "#3D7BFF",
+     "fg": "#FFFFFF",
+     "fontSize": 52,
+     "enter": {
+      "w": 94
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 27.54,
+   "end": 32.914,
+   "transition": "cut",
+   "title": {
+    "text": "Soudain : le muscle sursaute !",
+    "hl": [
+     "sursaute"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 500,
+     "y": 1170,
+     "zoom": 1.2
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 101
+      },
+      "x": 520,
+      "y": 1200,
+      "zoom": 1.35,
+      "dur": 0.6
+     }
+    ],
+    "shakes": [
+     {
+      "w": 103
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 103
+       },
+       "pose": {
+        "kickR": 1,
+        "sleep": 0,
+        "lid": 0,
+        "mouth": "scream",
+        "pupil": 0.5,
+        "brow": 1
+       },
+       "dur": 0.12
+      },
+      {
+       "at": {
+        "w": 108,
+        "d": 0.3
+       },
+       "pose": {
+        "kickR": 0,
+        "sleep": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 103
+       },
+       "type": "take",
+       "height": 40
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "brain",
+     "attach": "h.head",
+     "dx": -10,
+     "dy": -10,
+     "scale": 0.35,
+     "enter": {
+      "w": 100
+     },
+     "z": 4,
+     "fx": [
+      {
+       "at": {
+        "w": 101
+       },
+       "type": "pulse",
+       "count": 3,
+       "amount": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 32.914,
+   "end": 37.691,
+   "transition": "cut",
+   "titles": [
+    {
+     "at": 32.914,
+     "text": "Ta jambe…",
+     "hl": [
+      "jambe…"
+     ]
+    },
+    {
+     "at": {
+      "w": 111
+     },
+     "text": "Ton bras…",
+     "hl": [
+      "bras…"
+     ]
+    },
+    {
+     "at": {
+      "w": 114
+     },
+     "text": "…tout ton corps !",
+     "hl": [
+      "corps !"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 760,
+     "y": 1250,
+     "zoom": 2.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 111
+      },
+      "x": 480,
+      "y": 1200,
+      "zoom": 2.0,
+      "dur": 0.35
+     },
+     {
+      "at": {
+       "w": 115
+      },
+      "x": 540,
+      "y": 1180,
+      "zoom": 1.1,
+      "dur": 0.4
+     }
+    ],
+    "shakes": [
+     {
+      "w": 110
+     },
+     {
+      "w": 112
+     },
+     {
+      "w": 119
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 110
+       },
+       "pose": {
+        "kickR": 1
+       },
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "w": 111
+       },
+       "pose": {
+        "kickR": 0
+       }
+      },
+      {
+       "at": {
+        "w": 112
+       },
+       "pose": {
+        "armR": "up"
+       },
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "w": 114
+       },
+       "pose": {
+        "armR": "down"
+       }
+      },
+      {
+       "at": {
+        "w": 119
+       },
+       "pose": {
+        "kickR": 1,
+        "kickL": 0.7,
+        "armL": "up",
+        "armR": "up",
+        "sleep": 0,
+        "lid": 0,
+        "mouth": "scream",
+        "pupil": 0.5
+       },
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "w": 123
+       },
+       "pose": {
+        "kickR": 0,
+        "kickL": 0,
+        "armL": "down",
+        "armR": "down",
+        "sleep": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 119
+       },
+       "type": "take",
+       "height": 70
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8",
+     "moves": [
+      {
+       "at": {
+        "w": 119
+       },
+       "to": {
+        "x": 640,
+        "y": 1380
+       },
+       "dur": 0.5,
+       "style": "throw",
+       "height": 140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 37.691,
+   "end": 41.31,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 37.691,
+     "text": "Une brève image de rêve",
+     "hl": [
+      "rêve"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "street",
+    "seed": 5
+   },
+   "camera": {
+    "start": {
+     "shot": "full",
+     "on": "d"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 145
+      },
+      "follow": "d",
+      "dy": -150,
+      "zoom": 1.25,
+      "dur": 0.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "d",
+     "type": "human",
+     "x": 150,
+     "y": 1110,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.3
+     },
+     "moves": [
+      {
+       "at": 37.763,
+       "to": {
+        "x": 560,
+        "y": 1110
+       },
+       "dur": 3.6,
+       "style": "walk"
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 127
+       },
+       "pose": {
+        "lookX": 0.8,
+        "mouth": "grin"
+       }
+      },
+      {
+       "at": {
+        "w": 132
+       },
+       "pose": {
+        "armR": "wave",
+        "lookX": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 141
+       },
+       "type": "stumble",
+       "deg": 24,
+       "amount": 40
+      }
+     ],
+     "allowClip": true
+    }
+   ]
+  },
+  {
+   "start": 41.31,
+   "end": 43.605,
+   "transition": "cut",
+   "title": {
+    "text": "Tu trébuches… et tu tombes !",
+    "hl": [
+     "tombes"
+    ]
+   },
+   "bg": {
+    "type": "street",
+    "seed": 5
+   },
+   "camera": {
+    "start": {
+     "shot": "full",
+     "on": "d"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 145
+      },
+      "follow": "d",
+      "dy": -150,
+      "zoom": 1.25,
+      "dur": 0.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "d",
+     "type": "human",
+     "x": 560,
+     "y": 1110,
+     "scale": 0.85,
+     "allowClip": true,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.3
+     },
+     "moves": [
+      {
+       "at": 41.31,
+       "to": {
+        "x": 700,
+        "y": 1110
+       },
+       "dur": 0.8,
+       "style": "walk"
+      },
+      {
+       "at": {
+        "w": 145
+       },
+       "to": {
+        "x": 760,
+        "y": 1700
+       },
+       "dur": 0.9,
+       "style": "fall",
+       "spin": -60,
+       "bounce": 0
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 141
+       },
+       "pose": {
+        "mouth": "o",
+        "brow": 1,
+        "pupil": 0.5,
+        "armL": "up",
+        "armR": "up",
+        "lid": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 141
+       },
+       "type": "stumble",
+       "deg": 24,
+       "amount": 40
+      }
+     ]
+    },
+    {
+     "type": "glyph",
+     "x": 820,
+     "y": 760,
+     "ch": "?!",
+     "size": 170,
+     "enter": {
+      "w": 141
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 43.605,
+   "end": 47.758,
+   "transition": "cut",
+   "title": {
+    "text": "Pas encore compris",
+    "hl": [
+     "compris"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "living",
+    "seed": 5
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "sc",
+     "side": "left"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 158
+      },
+      "shot": "close",
+      "on": "sc.face",
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "sc",
+     "type": "human",
+     "x": 380,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#FFFFFF",
+      "hairStyle": "curly",
+      "hair": "#9AA0B0",
+      "age": "old"
+     },
+     "pose": {
+      "armR": "hold",
+      "mouth": "flat",
+      "lid": 0.2,
+      "lookX": 0.5
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 152
+       },
+       "pose": {
+        "lookY": 0.6,
+        "lookX": 0.6,
+        "brow": 0.4
+       }
+      },
+      {
+       "at": {
+        "w": 153
+       },
+       "pose": {
+        "lookY": 0,
+        "lookX": 0,
+        "mouth": "o"
+       }
+      },
+      {
+       "at": {
+        "w": 156
+       },
+       "pose": {
+        "armL": "shrug",
+        "armR": "shrug",
+        "mouth": "frown",
+        "brow": 0.6,
+        "browTilt": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 153
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "paper",
+     "attach": "sc.handR",
+     "dx": 30,
+     "dy": -60,
+     "scale": 0.4,
+     "exit": {
+      "w": 156
+     },
+     "z": 3
+    },
+    {
+     "type": "glyph",
+     "x": 800,
+     "y": 800,
+     "ch": "?",
+     "size": 220,
+     "enter": {
+      "w": 158
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 47.758,
+   "end": 53.806,
+   "transition": "whip",
+   "title": {
+    "text": "Stress, manque de sommeil, caféine",
+    "hl": [
+     "Stress,",
+     "caféine"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "elements": [
+    {
+     "type": "human",
+     "x": 230,
+     "y": 1300,
+     "scale": 1.0,
+     "enter": {
+      "w": 164
+     },
+     "enterFx": "pop",
+     "look": {
+      "shirt": "#2EC4B6"
+     },
+     "pose": {
+      "mouth": "grimace",
+      "sweat": 1,
+      "red": 0.7,
+      "brow": -1,
+      "armL": "facepalm"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 164
+       },
+       "type": "shake",
+       "amount": 6,
+       "dur": 30
+      }
+     ]
+    },
+    {
+     "type": "stopwatch",
+     "x": 540,
+     "y": 950,
+     "scale": 1.0,
+     "enter": {
+      "w": 166
+     },
+     "runFrom": {
+      "w": 166
+     },
+     "speed": 6
+    },
+    {
+     "type": "zzz",
+     "x": 600,
+     "y": 740,
+     "scale": 0.8,
+     "enter": {
+      "w": 166,
+      "d": 0.2
+     }
+    },
+    {
+     "type": "cup",
+     "x": 850,
+     "y": 1150,
+     "scale": 1.3,
+     "label": "CAFÉ",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 174
+     }
+    }
+   ]
+  },
+  {
+   "start": 53.806,
+   "end": 59.057,
+   "transition": "cut",
+   "title": {
+    "text": "8 cafés…",
+    "hl": [
+     "8"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "kitchen",
+    "seed": 3
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "c"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 193
+      },
+      "shot": "close",
+      "on": "c.face",
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "c",
+     "type": "human",
+     "x": 380,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "eating": 1,
+      "lid": 0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 191
+       },
+       "pose": {
+        "eating": 0,
+        "lid": 0,
+        "pupil": 0.45,
+        "brow": 1,
+        "mouth": "grin",
+        "sweat": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 187
+       },
+       "type": "shake",
+       "amount": 5,
+       "dur": 60
+      }
+     ]
+    },
+    {
+     "type": "cup",
+     "attach": "c.handR",
+     "dx": 10,
+     "dy": -30,
+     "scale": 0.35,
+     "label": "",
+     "color": "#7A4A2A",
+     "exit": {
+      "w": 191
+     },
+     "z": 3
+    },
+    {
+     "type": "cup",
+     "x": 700,
+     "y": 1020,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 0.0
+     }
+    },
+    {
+     "type": "cup",
+     "x": 790,
+     "y": 1020,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 0.18
+     }
+    },
+    {
+     "type": "cup",
+     "x": 880,
+     "y": 1020,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 0.36
+     }
+    },
+    {
+     "type": "cup",
+     "x": 970,
+     "y": 1020,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 0.54
+     }
+    },
+    {
+     "type": "cup",
+     "x": 700,
+     "y": 880,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 0.72
+     }
+    },
+    {
+     "type": "cup",
+     "x": 790,
+     "y": 880,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 0.8999999999999999
+     }
+    },
+    {
+     "type": "cup",
+     "x": 880,
+     "y": 880,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 1.08
+     }
+    },
+    {
+     "type": "cup",
+     "x": 970,
+     "y": 880,
+     "scale": 0.4,
+     "label": "",
+     "color": "#7A4A2A",
+     "enter": {
+      "w": 184,
+      "d": 1.26
+     }
+    },
+    {
+     "type": "pill",
+     "x": 800,
+     "y": 760,
+     "text": "3 SEC. ?",
+     "bg": "#FFD23F",
+     "fontSize": 56,
+     "enter": {
+      "w": 196
+     },
+     "layer": "screen",
+     "rot": 5
+    }
+   ]
+  },
+  {
+   "start": 59.057,
+   "end": 61.841,
+   "transition": "cut",
+   "title": {
+    "text": "D'autres projets…",
+    "hl": [
+     "projets…"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 330,
+     "y": 1250,
+     "zoom": 2.4
+    },
+    "shakes": [
+     {
+      "w": 202
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 0,
+      "lid": 0,
+      "pupil": 0.45,
+      "brow": 1,
+      "mouth": "flat",
+      "sweat": 1
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 202
+       },
+       "type": "take",
+       "height": 50
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 202
+       },
+       "pose": {
+        "kickR": 1,
+        "mouth": "scream"
+       },
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "w": 204
+       },
+       "pose": {
+        "kickR": 0,
+        "mouth": "grimace"
+       }
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    }
+   ]
+  },
+  {
+   "start": 61.841,
+   "end": 66.105,
+   "transition": "reveal",
+   "title": {
+    "text": "Sans danger & fréquent",
+    "hl": [
+     "danger"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "mint"
+   },
+   "elements": [
+    {
+     "type": "human",
+     "x": 220,
+     "y": 1330,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "spiky",
+      "hair": "#3A2A1A"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.6
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 215
+       },
+       "type": "take",
+       "height": 40
+      }
+     ]
+    },
+    {
+     "type": "human",
+     "x": 540,
+     "y": 1330,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#B07BFF",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#3B2416",
+      "skin": "#C68B59"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.6
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 217
+       },
+       "type": "take",
+       "height": 40
+      }
+     ]
+    },
+    {
+     "type": "human",
+     "x": 860,
+     "y": 1330,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "bald",
+      "age": "old"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.6,
+      "beard": 1
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 218
+       },
+       "type": "take",
+       "height": 40
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "x": 540,
+     "y": 760,
+     "scale": 1.1,
+     "enter": {
+      "w": 213
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 66.105,
+   "end": 68.791,
+   "transition": "cut",
+   "title": {
+    "text": "Pas de démon sous le lit",
+    "hl": [
+     "démon"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 620,
+     "y": 1380,
+     "zoom": 1.6
+    },
+    "punches": [
+     {
+      "w": 228
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 520,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "allowClip": true
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "id": "dm",
+     "type": "microbe",
+     "x": 640,
+     "y": 1560,
+     "scale": 0.9,
+     "color": "#5B3A8C",
+     "dry": true,
+     "z": 4,
+     "enter": {
+      "w": 227,
+      "d": -0.2
+     },
+     "enterFx": "pop",
+     "pose": {
+      "mouth": "grin",
+      "brow": -1,
+      "lid": 0.3
+     }
+    },
+    {
+     "type": "cross",
+     "x": 640,
+     "y": 1460,
+     "scale": 0.8,
+     "enter": {
+      "w": 229
+     },
+     "z": 6
+    }
+   ]
+  },
+  {
+   "start": 68.791,
+   "end": 73.16,
+   "transition": "whip",
+   "title": {
+    "text": "Dernière séance de karaté !",
+    "hl": [
+     "karaté"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sun"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1.05
+    },
+    "punches": [
+     {
+      "w": 243
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "human",
+     "x": 470,
+     "y": 1380,
+     "scale": 1.25,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1,
+      "armL": "defend",
+      "armR": "defend"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 234
+       },
+       "pose": {
+        "armR": "up"
+       }
+      },
+      {
+       "at": {
+        "w": 236
+       },
+       "pose": {
+        "armR": "defend",
+        "armL": "up"
+       }
+      },
+      {
+       "at": {
+        "w": 238
+       },
+       "pose": {
+        "armL": "defend",
+        "kickR": 0.5
+       },
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "w": 240
+       },
+       "pose": {
+        "kickR": 0
+       }
+      },
+      {
+       "at": {
+        "w": 241
+       },
+       "pose": {
+        "kickR": 1,
+        "armR": "point"
+       },
+       "dur": 0.12
+      },
+      {
+       "at": {
+        "w": 243
+       },
+       "pose": {
+        "kickR": 0,
+        "kickL": 1,
+        "armL": "point",
+        "armR": "defend"
+       },
+       "dur": 0.12
+      },
+      {
+       "at": {
+        "w": 246
+       },
+       "pose": {
+        "kickL": 0,
+        "armL": "cheer",
+        "armR": "cheer"
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 236
+       },
+       "type": "nod"
+      },
+      {
+       "at": {
+        "w": 238
+       },
+       "type": "jump",
+       "height": 30
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 820,
+     "y": 820,
+     "text": "HIYA!",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 72,
+     "enter": {
+      "w": 243
+     },
+     "rot": -8,
+     "layer": "screen"
+    },
+    {
+     "type": "zzz",
+     "x": 600,
+     "y": 560,
+     "scale": 0.8,
+     "enter": 68.82
+    }
+   ]
+  },
+  {
+   "start": 73.16,
+   "end": 77.2,
+   "transition": "cut",
+   "title": {
+    "text": "Identifie-le !",
+    "hl": [
+     "Identifie-le"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "bedroom",
+    "seed": 2,
+    "night": true
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1180,
+     "zoom": 1.15
+    },
+    "shakes": [
+     {
+      "w": 252
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bed",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 0
+    },
+    {
+     "id": "h",
+     "type": "human",
+     "x": 420,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#7A8CFF",
+      "pants": "#5A68C8",
+      "hairStyle": "short",
+      "hair": "#5A3A26"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 248
+       },
+       "pose": {
+        "armR": "up"
+       },
+       "dur": 0.12
+      },
+      {
+       "at": {
+        "w": 250
+       },
+       "pose": {
+        "armR": "down"
+       }
+      },
+      {
+       "at": {
+        "w": 251
+       },
+       "pose": {
+        "kickL": 0.6
+       },
+       "dur": 0.12
+      },
+      {
+       "at": {
+        "w": 251
+       },
+       "pose": {
+        "kickL": 0
+       }
+      },
+      {
+       "at": {
+        "w": 252
+       },
+       "pose": {
+        "kickR": 1
+       },
+       "dur": 0.1
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 252
+       },
+       "type": "take",
+       "height": 30
+      }
+     ],
+     "allowClip": true
+    },
+    {
+     "id": "p",
+     "type": "human",
+     "x": 700,
+     "y": 1262,
+     "scale": 0.6,
+     "rot": -90,
+     "z": 1,
+     "look": {
+      "shirt": "#FFB23F",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#7A3E1D"
+     },
+     "pose": {
+      "sleep": 1
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 250
+       },
+       "pose": {
+        "sleep": 0,
+        "lid": 0.6,
+        "mouth": "frown"
+       }
+      },
+      {
+       "at": {
+        "w": 251
+       },
+       "pose": {
+        "sleep": 1
+       }
+      },
+      {
+       "at": {
+        "w": 252,
+        "d": 0.05
+       },
+       "pose": {
+        "sleep": 0,
+        "lid": 0,
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1
+       }
+      }
+     ],
+     "moves": [
+      {
+       "at": {
+        "w": 252,
+        "d": 0.05
+       },
+       "to": {
+        "x": 1000,
+        "y": 1500
+       },
+       "dur": 0.7,
+       "style": "throw",
+       "height": 220,
+       "spin": 90
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 250
+       },
+       "type": "flinch",
+       "amount": 20
+      }
+     ]
+    },
+    {
+     "type": "blanket",
+     "x": 560,
+     "y": 1450,
+     "scale": 1,
+     "enterFx": "none",
+     "z": 3,
+     "color": "#FF8FB8"
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 760,
+     "text": "IDENTIFIE-LE !",
+     "bg": "#FF4FA3",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": {
+      "w": 247
+     },
+     "rot": -5,
+     "layer": "screen"
+    }
+   ]
+  }
+ ]
+}
