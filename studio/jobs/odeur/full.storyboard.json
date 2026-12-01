@@ -1,0 +1,2094 @@
+{
+ "audio": "jobs/odeur/voice.mp3",
+ "duration": 90.6,
+ "subtitleFix": {
+  "#25": "corporelle",
+  "#27": "Faux,",
+  "pute": "p*te",
+  "#63": "corporelle",
+  "#76": "inodore",
+  "#147": "d'Asie",
+  "#148": "de l'Est,",
+  "#154": "axillaires",
+  "#192": "corporelle",
+  "#288": "pré-",
+  "#289": "jugés"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.74,
+   "title": {
+    "text": "Une odeur selon la couleur de peau ?",
+    "hl": [
+     "odeur",
+     "peau"
+    ]
+   },
+   "bg": {
+    "type": "street",
+    "seed": 4
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 990,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 7
+      },
+      "x": 540,
+      "y": 1000,
+      "zoom": 1.08,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "a",
+     "type": "human",
+     "x": 440,
+     "y": 1250,
+     "scale": 0.72,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short",
+      "hair": "#3A2A1A",
+      "skin": "#F2C3A0"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lookX": -0.4
+     },
+     "allowClip": false
+    },
+    {
+     "id": "b",
+     "type": "human",
+     "x": 660,
+     "y": 1250,
+     "scale": 0.72,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "curly",
+      "hair": "#1E1410",
+      "skin": "#6B4128"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lookX": -0.4
+     },
+     "allowClip": false
+    },
+    {
+     "id": "c",
+     "type": "human",
+     "x": 880,
+     "y": 1250,
+     "scale": 0.72,
+     "look": {
+      "shirt": "#B07BFF",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#D9A27A"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lookX": -0.4
+     },
+     "allowClip": false
+    },
+    {
+     "id": "s",
+     "type": "human",
+     "x": 200,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#FF6B5E",
+      "hairStyle": "spiky",
+      "hair": "#8A5A2B",
+      "skin": "#F5C6A5"
+     },
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.35,
+      "brow": -0.3,
+      "armL": "hips",
+      "armR": "scratch",
+      "lookX": 0.7
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 8
+       },
+       "pose": {
+        "brow": 0.5,
+        "browTilt": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "glyph",
+     "x": 330,
+     "y": 780,
+     "ch": "?",
+     "size": 170,
+     "enter": {
+      "w": 9
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 3.74,
+   "end": 7.3,
+   "transition": "cut",
+   "title": {
+    "text": "Couleur de peau = odeur ?",
+    "hl": [
+     "odeur"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sky"
+   },
+   "elements": [
+    {
+     "type": "skintones",
+     "x": 540,
+     "y": 900,
+     "scale": 1.4,
+     "enter": {
+      "w": 16
+     }
+    },
+    {
+     "type": "glyph",
+     "x": 540,
+     "y": 1110,
+     "ch": "=",
+     "size": 200,
+     "enter": {
+      "w": 22
+     }
+    },
+    {
+     "type": "glyph",
+     "x": 540,
+     "y": 1320,
+     "ch": "?",
+     "size": 220,
+     "enter": {
+      "w": 24
+     },
+     "color": "#FF4FA3"
+    }
+   ]
+  },
+  {
+   "start": 7.3,
+   "end": 8.86,
+   "transition": "push",
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "punches": [
+     {
+      "w": 30
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "a",
+     "type": "human",
+     "x": 240,
+     "y": 1330,
+     "scale": 0.9,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short",
+      "hair": "#3A2A1A",
+      "skin": "#F2C3A0"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.2,
+      "armL": "hips",
+      "armR": "hips"
+     }
+    },
+    {
+     "id": "b",
+     "type": "human",
+     "x": 540,
+     "y": 1330,
+     "scale": 0.9,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "curly",
+      "hair": "#1E1410",
+      "skin": "#6B4128"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.2,
+      "armL": "hips",
+      "armR": "hips"
+     }
+    },
+    {
+     "id": "c",
+     "type": "human",
+     "x": 840,
+     "y": 1330,
+     "scale": 0.9,
+     "look": {
+      "shirt": "#B07BFF",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#D9A27A"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.2,
+      "armL": "hips",
+      "armR": "hips"
+     }
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 580,
+     "text": "FAUX !",
+     "color": "#FF4D5E",
+     "enter": {
+      "w": 27,
+      "d": -0.05
+     },
+     "z": 10,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 8.86,
+   "end": 14.38,
+   "transition": "whip",
+   "title": {
+    "text": "Alors pourquoi on y croit ?",
+    "hl": [
+     "croit"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "living",
+    "seed": 5
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "s",
+     "side": "left"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 39
+      },
+      "shot": "close",
+      "on": "s.face",
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "s",
+     "type": "human",
+     "x": 420,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#FF6B5E",
+      "hairStyle": "spiky",
+      "hair": "#8A5A2B",
+      "skin": "#F5C6A5"
+     },
+     "pose": {
+      "armL": "cross",
+      "armR": "cross",
+      "mouth": "smirk",
+      "lid": 0.4,
+      "brow": -0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 39
+       },
+       "pose": {
+        "lid": 0.55,
+        "mouth": "flat",
+        "browTilt": 1
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 43
+       },
+       "type": "nod"
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 800,
+     "y": 800,
+     "text": "PERSUADÉ",
+     "bg": "#FFD23F",
+     "fontSize": 50,
+     "enter": {
+      "w": 39
+     },
+     "rot": 6,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 14.38,
+   "end": 18.44,
+   "transition": "cut",
+   "title": {
+    "text": "D'où vient l'odeur ?",
+    "hl": [
+     "odeur"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "living",
+    "seed": 5
+   },
+   "camera": {
+    "start": {
+     "shot": "full",
+     "on": "a"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 59
+      },
+      "x": 470,
+      "y": 900,
+      "zoom": 2.0,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "a",
+     "type": "human",
+     "x": 540,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short",
+      "hair": "#3A2A1A",
+      "skin": "#F2C3A0"
+     },
+     "pose": {
+      "armL": "up",
+      "mouth": "smile",
+      "lookX": -0.6,
+      "lookY": 0.3
+     }
+    },
+    {
+     "type": "magnifier",
+     "x": 330,
+     "y": 860,
+     "scale": 0.5,
+     "enter": {
+      "w": 56
+     },
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "start": 18.44,
+   "end": 22.96,
+   "transition": "zoomthrough",
+   "zoomFrom": {
+    "x": 420,
+    "y": 880
+   },
+   "title": {
+    "text": "La sueur : presque sans odeur",
+    "hl": [
+     "sueur"
+    ]
+   },
+   "bg": {
+    "type": "micro",
+    "texture": "skin"
+   },
+   "elements": [
+    {
+     "type": "drop",
+     "x": 340,
+     "y": 820,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enter": {
+      "w": 72,
+      "d": 0.0
+     },
+     "enterFx": "drop"
+    },
+    {
+     "type": "drop",
+     "x": 560,
+     "y": 760,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enter": {
+      "w": 72,
+      "d": 0.12
+     },
+     "enterFx": "drop"
+    },
+    {
+     "type": "drop",
+     "x": 760,
+     "y": 860,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enter": {
+      "w": 72,
+      "d": 0.24
+     },
+     "enterFx": "drop"
+    },
+    {
+     "type": "drop",
+     "x": 450,
+     "y": 1040,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enter": {
+      "w": 72,
+      "d": 0.36
+     },
+     "enterFx": "drop"
+    },
+    {
+     "type": "drop",
+     "x": 680,
+     "y": 1060,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enter": {
+      "w": 72,
+      "d": 0.48
+     },
+     "enterFx": "drop"
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1260,
+     "text": "INODORE",
+     "bg": "#3DD68C",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": {
+      "w": 76
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 22.96,
+   "end": 30.56,
+   "transition": "cut",
+   "titles": [
+    {
+     "at": 22.96,
+     "text": "Ce sont les bactéries",
+     "hl": [
+      "bactéries"
+     ]
+    },
+    {
+     "at": {
+      "w": 94
+     },
+     "text": "…qui produisent l'odeur",
+     "hl": [
+      "odeur"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "micro",
+    "texture": "skin"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 94
+      },
+      "x": 560,
+      "y": 960,
+      "zoom": 1.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "drop",
+     "x": 340,
+     "y": 820,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enterFx": "none",
+     "exit": {
+      "w": 88,
+      "d": 0.0
+     }
+    },
+    {
+     "type": "drop",
+     "x": 560,
+     "y": 760,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enterFx": "none",
+     "exit": {
+      "w": 88,
+      "d": 0.15
+     }
+    },
+    {
+     "type": "drop",
+     "x": 760,
+     "y": 860,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enterFx": "none",
+     "exit": {
+      "w": 88,
+      "d": 0.3
+     }
+    },
+    {
+     "type": "drop",
+     "x": 450,
+     "y": 1040,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enterFx": "none",
+     "exit": {
+      "w": 88,
+      "d": 0.44999999999999996
+     }
+    },
+    {
+     "type": "drop",
+     "x": 680,
+     "y": 1060,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enterFx": "none",
+     "exit": {
+      "w": 88,
+      "d": 0.6
+     }
+    },
+    {
+     "type": "microbe",
+     "x": -80,
+     "y": 900,
+     "scale": 0.6,
+     "color": "#7BD66B",
+     "small": true,
+     "moves": [
+      {
+       "at": {
+        "w": 81
+       },
+       "to": {
+        "x": 380,
+        "y": 900
+       },
+       "dur": 0.7,
+       "style": "hop",
+       "height": 60
+      }
+     ],
+     "pose": {
+      "mouth": "grin"
+     }
+    },
+    {
+     "type": "microbe",
+     "x": 1160,
+     "y": 1000,
+     "scale": 0.55,
+     "color": "#B07BFF",
+     "small": true,
+     "moves": [
+      {
+       "at": {
+        "w": 81,
+        "d": 0.2
+       },
+       "to": {
+        "x": 700,
+        "y": 980
+       },
+       "dur": 0.7,
+       "style": "hop",
+       "height": 60
+      }
+     ],
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.3
+     }
+    },
+    {
+     "type": "microbe",
+     "x": 540,
+     "y": 1400,
+     "scale": 0.5,
+     "color": "#FFD23F",
+     "small": true,
+     "moves": [
+      {
+       "at": {
+        "w": 81,
+        "d": 0.4
+       },
+       "to": {
+        "x": 540,
+        "y": 1050
+       },
+       "dur": 0.7,
+       "style": "hop",
+       "height": 60
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 700,
+     "text": "MIAM",
+     "bg": "#FFD23F",
+     "fontSize": 50,
+     "enter": {
+      "w": 87
+     },
+     "exit": {
+      "w": 94
+     },
+     "layer": "screen"
+    },
+    {
+     "type": "waves",
+     "x": 380,
+     "y": 800,
+     "scale": 0.9,
+     "enter": {
+      "w": 96
+     },
+     "color": "#8FD14F"
+    },
+    {
+     "type": "waves",
+     "x": 700,
+     "y": 880,
+     "scale": 0.9,
+     "enter": {
+      "w": 96,
+      "d": 0.15
+     },
+     "color": "#8FD14F"
+    },
+    {
+     "type": "molecule",
+     "x": 540,
+     "y": 620,
+     "scale": 0.4,
+     "center": "#8FD14F",
+     "enter": {
+      "w": 97
+     }
+    }
+   ]
+  },
+  {
+   "start": 30.56,
+   "end": 36.54,
+   "transition": "whip",
+   "title": {
+    "text": "Chacun sa génétique",
+    "hl": [
+     "génétique"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "elements": [
+    {
+     "id": "a",
+     "type": "human",
+     "x": 240,
+     "y": 1320,
+     "scale": 0.8,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short",
+      "hair": "#3A2A1A",
+      "skin": "#F2C3A0"
+     },
+     "pose": {
+      "mouth": "smile"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 104
+       },
+       "pose": {
+        "lookY": -0.8,
+        "mouth": "o",
+        "brow": 0.6
+       }
+      },
+      {
+       "at": {
+        "w": 116
+       },
+       "pose": {
+        "lookY": 0,
+        "mouth": "grin",
+        "brow": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 104
+       },
+       "type": "jump",
+       "height": 30
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "type": "human",
+     "x": 540,
+     "y": 1320,
+     "scale": 0.8,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "curly",
+      "hair": "#1E1410",
+      "skin": "#6B4128"
+     },
+     "pose": {
+      "mouth": "smile"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 104
+       },
+       "pose": {
+        "lookY": -0.8,
+        "mouth": "o",
+        "brow": 0.6
+       }
+      },
+      {
+       "at": {
+        "w": 116
+       },
+       "pose": {
+        "lookY": 0,
+        "mouth": "grin",
+        "brow": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 104
+       },
+       "type": "jump",
+       "height": 30
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "type": "human",
+     "x": 840,
+     "y": 1320,
+     "scale": 0.8,
+     "look": {
+      "shirt": "#B07BFF",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#D9A27A"
+     },
+     "pose": {
+      "mouth": "smile"
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 104
+       },
+       "pose": {
+        "lookY": -0.8,
+        "mouth": "o",
+        "brow": 0.6
+       }
+      },
+      {
+       "at": {
+        "w": 116
+       },
+       "pose": {
+        "lookY": 0,
+        "mouth": "grin",
+        "brow": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": {
+        "w": 104
+       },
+       "type": "jump",
+       "height": 30
+      }
+     ]
+    },
+    {
+     "type": "dna",
+     "x": 240,
+     "y": 760,
+     "scale": 0.7,
+     "enter": {
+      "w": 115,
+      "d": 0.0
+     }
+    },
+    {
+     "type": "dna",
+     "x": 540,
+     "y": 760,
+     "scale": 0.7,
+     "enter": {
+      "w": 115,
+      "d": 0.15
+     }
+    },
+    {
+     "type": "dna",
+     "x": 840,
+     "y": 760,
+     "scale": 0.7,
+     "enter": {
+      "w": 115,
+      "d": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "start": 36.54,
+   "end": 43.56,
+   "transition": "cut",
+   "titles": [
+    {
+     "at": 36.54,
+     "text": "Le gène ABCC11",
+     "hl": [
+      "ABCC11"
+     ]
+    },
+    {
+     "at": {
+      "w": 130
+     },
+     "text": "Odeur des aisselles",
+     "hl": [
+      "aisselles"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "sky"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 960,
+     "zoom": 1
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 130
+      },
+      "x": 540,
+      "y": 1050,
+      "zoom": 1.1,
+      "dur": 1
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "dna",
+     "x": 540,
+     "y": 900,
+     "scale": 1.6,
+     "enterFx": "none"
+    },
+    {
+     "type": "label",
+     "x": 830,
+     "y": 700,
+     "text": "ABCC11",
+     "bg": "#FFD23F",
+     "fontSize": 50,
+     "to": {
+      "x": 560,
+      "y": 880
+     },
+     "enter": {
+      "w": 121
+     },
+     "z": 5
+    },
+    {
+     "type": "flow",
+     "pts": [
+      {
+       "x": 540,
+       "y": 1060
+      },
+      {
+       "x": 540,
+       "y": 1250
+      }
+     ],
+     "enter": {
+      "w": 126
+     },
+     "colorA": "#FFD23F",
+     "speed": 1,
+     "n": 3,
+     "width": 18
+    },
+    {
+     "type": "drop",
+     "x": 540,
+     "y": 1340,
+     "scale": 0.4,
+     "color": "#BFEFFF",
+     "enter": {
+      "w": 129
+     }
+    }
+   ]
+  },
+  {
+   "start": 43.56,
+   "end": 50.52,
+   "transition": "cut",
+   "titles": [
+    {
+     "at": 43.56,
+     "text": "Une variante du gène",
+     "hl": [
+      "variante"
+     ]
+    },
+    {
+     "at": {
+      "w": 152
+     },
+     "text": "Moins d'odeur",
+     "hl": [
+      "Moins"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "mint"
+   },
+   "elements": [
+    {
+     "type": "split",
+     "enter": 43.5,
+     "left": "#FFF1C2",
+     "right": "#D6ECFF",
+     "y0": 580,
+     "y1": 1260
+    },
+    {
+     "type": "dna",
+     "x": 290,
+     "y": 880,
+     "scale": 0.9,
+     "enterFx": "none"
+    },
+    {
+     "type": "dna",
+     "x": 790,
+     "y": 880,
+     "scale": 0.9,
+     "enterFx": "none"
+    },
+    {
+     "type": "pill",
+     "x": 790,
+     "y": 660,
+     "text": "VARIANTE",
+     "bg": "#3D7BFF",
+     "fg": "#FFFFFF",
+     "fontSize": 44,
+     "enter": {
+      "w": 137
+     },
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 790,
+     "y": 1240,
+     "text": "ASIE DE L'EST",
+     "bg": "#FFD23F",
+     "fontSize": 40,
+     "enter": {
+      "w": 145
+     }
+    },
+    {
+     "type": "waves",
+     "x": 290,
+     "y": 1120,
+     "scale": 0.8,
+     "enter": {
+      "w": 152
+     },
+     "color": "#8FD14F"
+    },
+    {
+     "type": "waves",
+     "x": 790,
+     "y": 1120,
+     "scale": 0.35,
+     "enter": {
+      "w": 155
+     },
+     "color": "#8FD14F"
+    }
+   ]
+  },
+  {
+   "start": 50.52,
+   "end": 53.44,
+   "transition": "push",
+   "title": {
+    "text": "Pas le seul facteur",
+    "hl": [
+     "seul"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1
+    },
+    "punches": [
+     {
+      "w": 165
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "dna",
+     "x": 540,
+     "y": 960,
+     "scale": 1.3,
+     "enterFx": "none",
+     "fx": [
+      {
+       "at": {
+        "w": 161
+       },
+       "type": "shake",
+       "amount": 6,
+       "dur": 14
+      }
+     ]
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 960,
+     "scale": 0.9,
+     "enter": {
+      "w": 165
+     },
+     "z": 4
+    }
+   ]
+  },
+  {
+   "start": 53.44,
+   "end": 63.24,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 53.44,
+     "text": "Tout ça compte aussi",
+     "hl": [
+      "aussi"
+     ]
+    },
+    {
+     "at": {
+      "w": 187
+     },
+     "text": "Ça change tout",
+     "hl": [
+      "tout"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "sun"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1000,
+     "zoom": 1.05
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 186
+      },
+      "x": 540,
+      "y": 1000,
+      "zoom": 0.95,
+      "dur": 1.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "cookie",
+     "x": 230,
+     "y": 820,
+     "scale": 0.45,
+     "enter": {
+      "w": 168
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 188
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.18
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 230,
+     "y": 970,
+     "text": "ALIMENTATION",
+     "bg": "#FFFFFF",
+     "fontSize": 32,
+     "enter": {
+      "w": 168,
+      "d": 0.1
+     }
+    },
+    {
+     "type": "molecule",
+     "x": 540,
+     "y": 820,
+     "scale": 0.45,
+     "enter": {
+      "w": 170
+     },
+     "center": "#FF4FA3",
+     "label": "H",
+     "fx": [
+      {
+       "at": {
+        "w": 188
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.18
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 970,
+     "text": "HORMONES",
+     "bg": "#FFFFFF",
+     "fontSize": 32,
+     "enter": {
+      "w": 170,
+      "d": 0.1
+     }
+    },
+    {
+     "type": "stopwatch",
+     "x": 850,
+     "y": 820,
+     "scale": 0.45,
+     "enter": {
+      "w": 172
+     },
+     "runFrom": 55.7,
+     "speed": 6,
+     "fx": [
+      {
+       "at": {
+        "w": 188
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.18
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 850,
+     "y": 970,
+     "text": "STRESS",
+     "bg": "#FFFFFF",
+     "fontSize": 32,
+     "enter": {
+      "w": 172,
+      "d": 0.1
+     }
+    },
+    {
+     "type": "pill",
+     "x": 230,
+     "y": 1180,
+     "scale": 1,
+     "enter": {
+      "w": 174
+     },
+     "text": "T-SHIRT",
+     "bg": "#2EC4B6",
+     "fontSize": 44
+    },
+    {
+     "type": "pill",
+     "x": 230,
+     "y": 1330,
+     "text": "VÊTEMENTS",
+     "bg": "#FFFFFF",
+     "fontSize": 32,
+     "enter": {
+      "w": 174,
+      "d": 0.1
+     }
+    },
+    {
+     "type": "soap",
+     "x": 540,
+     "y": 1180,
+     "scale": 0.45,
+     "enter": {
+      "w": 178
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 188
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.18
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1330,
+     "text": "HYGIÈNE",
+     "bg": "#FFFFFF",
+     "fontSize": 32,
+     "enter": {
+      "w": 178,
+      "d": 0.1
+     }
+    },
+    {
+     "type": "microbe",
+     "x": 850,
+     "y": 1240,
+     "scale": 0.7,
+     "enter": {
+      "w": 181
+     },
+     "color": "#7BD66B",
+     "pose": {
+      "mouth": "grin"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 188
+       },
+       "type": "pulse",
+       "count": 2,
+       "amount": 0.18
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 850,
+     "y": 1330,
+     "text": "BACTÉRIES",
+     "bg": "#FFFFFF",
+     "fontSize": 32,
+     "enter": {
+      "w": 181,
+      "d": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "start": 63.24,
+   "end": 67.12,
+   "transition": "cut",
+   "title": {
+    "text": "Le biais de confirmation",
+    "hl": [
+     "biais"
+    ]
+   },
+   "bg": {
+    "type": "room",
+    "style": "living",
+    "seed": 5
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "s"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 200
+      },
+      "shot": "close",
+      "on": "s.face",
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "s",
+     "type": "human",
+     "x": 540,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#FF6B5E",
+      "hairStyle": "spiky",
+      "hair": "#8A5A2B",
+      "skin": "#F5C6A5"
+     },
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 200
+       },
+       "pose": {
+        "brow": 0.7,
+        "mouth": "o",
+        "lid": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "brain",
+     "x": 860,
+     "y": 620,
+     "scale": 0.6,
+     "enter": {
+      "w": 197
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 67.12,
+   "end": 75.5,
+   "transition": "cut",
+   "titles": [
+    {
+     "at": 67.12,
+     "text": "Il voit ce qui confirme…",
+     "hl": [
+      "confirme…"
+     ]
+    },
+    {
+     "at": {
+      "w": 223
+     },
+     "text": "…et ignore le reste",
+     "hl": [
+      "ignore"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "street",
+    "seed": 4
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 980,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 215
+      },
+      "x": 420,
+      "y": 980,
+      "zoom": 1.15,
+      "dur": 0.7
+     },
+     {
+      "at": {
+       "w": 225
+      },
+      "x": 640,
+      "y": 980,
+      "zoom": 1.1,
+      "dur": 0.7
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "s",
+     "type": "human",
+     "x": 200,
+     "y": 1250,
+     "scale": 0.8,
+     "look": {
+      "shirt": "#FF6B5E",
+      "hairStyle": "spiky",
+      "hair": "#8A5A2B",
+      "skin": "#F5C6A5"
+     },
+     "pose": {
+      "mouth": "smirk",
+      "lid": 0.3,
+      "armR": "hold",
+      "lookX": 0.8
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 215
+       },
+       "pose": {
+        "armR": "reach"
+       }
+      },
+      {
+       "at": {
+        "w": 225
+       },
+       "pose": {
+        "lid": 1,
+        "armR": "down",
+        "mouth": "flat",
+        "lookX": -0.8
+       }
+      }
+     ]
+    },
+    {
+     "type": "magnifier",
+     "attach": "s.handR",
+     "dx": 60,
+     "dy": -40,
+     "scale": 0.45,
+     "enter": {
+      "w": 213
+     },
+     "exit": {
+      "w": 225
+     },
+     "z": 3
+    },
+    {
+     "type": "check",
+     "x": 520,
+     "y": 800,
+     "scale": 0.6,
+     "enter": {
+      "w": 220
+     },
+     "layer": "screen"
+    },
+    {
+     "type": "cross",
+     "x": 740,
+     "y": 800,
+     "scale": 0.45,
+     "enter": {
+      "w": 225,
+      "d": 0.1
+     },
+     "layer": "screen"
+    },
+    {
+     "type": "cross",
+     "x": 900,
+     "y": 800,
+     "scale": 0.45,
+     "enter": {
+      "w": 226
+     },
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 820,
+     "y": 960,
+     "text": "IGNORÉ",
+     "bg": "#8E96A8",
+     "fg": "#FFFFFF",
+     "fontSize": 40,
+     "enter": {
+      "w": 227
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 75.5,
+   "end": 79.42,
+   "transition": "push",
+   "title": {
+    "text": "La peau ne dit rien de l'odeur",
+    "hl": [
+     "peau",
+     "odeur"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "mint"
+   },
+   "elements": [
+    {
+     "id": "a",
+     "type": "human",
+     "x": 240,
+     "y": 1300,
+     "scale": 0.9,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short",
+      "hair": "#3A2A1A",
+      "skin": "#F2C3A0"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.1,
+      "armL": "cheer",
+      "armR": "cheer"
+     }
+    },
+    {
+     "id": "b",
+     "type": "human",
+     "x": 540,
+     "y": 1300,
+     "scale": 0.9,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "curly",
+      "hair": "#1E1410",
+      "skin": "#6B4128"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.1,
+      "armL": "cheer",
+      "armR": "cheer"
+     }
+    },
+    {
+     "id": "c",
+     "type": "human",
+     "x": 840,
+     "y": 1300,
+     "scale": 0.9,
+     "look": {
+      "shirt": "#B07BFF",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#D9A27A"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.1,
+      "armL": "cheer",
+      "armR": "cheer"
+     }
+    },
+    {
+     "type": "skintones",
+     "x": 540,
+     "y": 720,
+     "scale": 1.1,
+     "enterFx": "none"
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 720,
+     "scale": 0.9,
+     "enter": {
+      "w": 237
+     },
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 79.42,
+   "end": 86.62,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 79.42,
+     "text": "Pas de douche depuis 4 jours ?",
+     "hl": [
+      "4"
+     ]
+    },
+    {
+     "at": {
+      "w": 272
+     },
+     "text": "Le problème : le savon",
+     "hl": [
+      "savon"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "room",
+    "style": "bathroom",
+    "seed": 2
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "g"
+    },
+    "keys": [
+     {
+      "at": {
+       "w": 265
+      },
+      "shot": "medium",
+      "on": "g",
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "w": 274
+      },
+      "shot": "medium",
+      "on": "g",
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "g",
+     "type": "human",
+     "x": 480,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#FF6B5E",
+      "hairStyle": "spiky",
+      "hair": "#8A5A2B",
+      "skin": "#F5C6A5"
+     },
+     "pose": {
+      "mouth": "grin",
+      "lid": 0.2,
+      "armL": "hips",
+      "armR": "hips",
+      "beard": 0.3
+     },
+     "keys": [
+      {
+       "at": {
+        "w": 263
+       },
+       "pose": {
+        "mouth": "o",
+        "brow": 1,
+        "pupil": 0.6,
+        "armR": "scratch"
+       }
+      },
+      {
+       "at": {
+        "w": 276
+       },
+       "pose": {
+        "mouth": "grimace",
+        "sweat": 1,
+        "armR": "reach"
+       }
+      }
+     ]
+    },
+    {
+     "type": "waves",
+     "x": 760,
+     "y": 1180,
+     "scale": 0.8,
+     "enter": {
+      "w": 257
+     },
+     "color": "#8FD14F"
+    },
+    {
+     "type": "mosquito",
+     "x": 480,
+     "y": 820,
+     "scale": 0.25,
+     "enter": {
+      "w": 258
+     },
+     "orbit": {
+      "cx": 480,
+      "cy": 800,
+      "rx": 200,
+      "ry": 60,
+      "speed": 4,
+      "from": {
+       "w": 258
+      }
+     },
+     "pose": {
+      "mouth": "o",
+      "brow": 1,
+      "lid": 0
+     }
+    },
+    {
+     "type": "pill",
+     "x": 820,
+     "y": 760,
+     "text": "4 JOURS",
+     "bg": "#8FD14F",
+     "fontSize": 52,
+     "enter": {
+      "w": 257
+     },
+     "rot": 5,
+     "layer": "screen"
+    },
+    {
+     "type": "soap",
+     "x": 800,
+     "y": 200,
+     "scale": 0.6,
+     "enterFx": "none",
+     "enter": {
+      "w": 276,
+      "d": -0.3
+     },
+     "moves": [
+      {
+       "at": {
+        "w": 276,
+        "d": -0.3
+       },
+       "to": {
+        "x": 800,
+        "y": 1220
+       },
+       "dur": 0.6,
+       "style": "fall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 86.62,
+   "end": 90.6,
+   "transition": "cut",
+   "title": {
+    "text": "Préjugés ≠ science",
+    "hl": [
+     "science"
+    ]
+   },
+   "bg": {
+    "type": "street",
+    "seed": 4
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 980,
+     "zoom": 1.05
+    }
+   },
+   "elements": [
+    {
+     "id": "a",
+     "type": "human",
+     "x": 240,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#2EC4B6",
+      "hairStyle": "short",
+      "hair": "#3A2A1A",
+      "skin": "#F2C3A0"
+     },
+     "pose": {
+      "mouth": "smile",
+      "armR": "wave"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 285
+       },
+       "type": "jump",
+       "height": 40
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 285
+       },
+       "pose": {
+        "armR": "cheer",
+        "armL": "cheer",
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "type": "human",
+     "x": 540,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#FFB23F",
+      "hairStyle": "curly",
+      "hair": "#1E1410",
+      "skin": "#6B4128"
+     },
+     "pose": {
+      "mouth": "smile",
+      "armR": "wave"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 285
+       },
+       "type": "jump",
+       "height": 40
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 285
+       },
+       "pose": {
+        "armR": "cheer",
+        "armL": "cheer",
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "type": "human",
+     "x": 840,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#B07BFF",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#D9A27A"
+     },
+     "pose": {
+      "mouth": "smile",
+      "armR": "wave"
+     },
+     "fx": [
+      {
+       "at": {
+        "w": 285
+       },
+       "type": "jump",
+       "height": 40
+      }
+     ],
+     "keys": [
+      {
+       "at": {
+        "w": 285
+       },
+       "pose": {
+        "armR": "cheer",
+        "armL": "cheer",
+        "mouth": "grin"
+       }
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 780,
+     "text": "PARTAGE !",
+     "bg": "#FF4FA3",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": {
+      "w": 278
+     },
+     "rot": -4,
+     "layer": "screen"
+    },
+    {
+     "type": "check",
+     "x": 540,
+     "y": 620,
+     "scale": 0.7,
+     "enter": {
+      "w": 291
+     },
+     "layer": "screen"
+    }
+   ]
+  }
+ ]
+}

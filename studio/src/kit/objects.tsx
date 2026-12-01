@@ -549,3 +549,22 @@ export const Charger: React.FC<{broken?: boolean}> = ({broken}) => (
     {broken && <path d="M50,-80 L60,-110 M70,-70 L100,-90 M76,-46 L106,-46" stroke="#FFD23F" strokeWidth={8} strokeLinecap="round" />}
   </g>
 );
+
+// ---------- Savon, nuancier de teintes de peau ----------
+export const Soap: React.FC<{t: number}> = ({t}) => (
+  <g>
+    <rect x={-120} y={-60} width={240} height={120} rx={46} fill="#FFB3D1" stroke={C.ink} strokeWidth={STROKE} />
+    <rect x={-90} y={-40} width={120} height={22} rx={11} fill="white" opacity={0.55} />
+    {[0, 1, 2].map((k) => {
+      const q = (t * 0.7 + k / 3) % 1;
+      return <circle key={k} cx={-60 + k * 60 + Math.sin(t * 2 + k) * 10} cy={-80 - q * 160} r={14 + k * 4} fill="rgba(200,240,255,0.5)" stroke={C.ink} strokeWidth={3} opacity={1 - q} />;
+    })}
+  </g>
+);
+export const SkinTones: React.FC = () => (
+  <g>
+    {['#FCE0CB', '#F2C3A0', '#D9A27A', '#B07A52', '#7A4E30', '#4E2F1C'].map((c, k) => (
+      <circle key={k} cx={-250 + k * 100} cy={0} r={44} fill={c} stroke={C.ink} strokeWidth={STROKE} />
+    ))}
+  </g>
+);
