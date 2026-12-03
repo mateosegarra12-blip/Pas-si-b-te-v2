@@ -162,7 +162,75 @@ export const floorH = (PYR.bottom - PYR.top) / 7;
 export const floorY = (lvl: number) => PYR.bottom - (lvl - 0.5) * floorH; // centre de l'étage
 const half = (y: number) => PYR.halfTop + ((y - PYR.top) / (PYR.bottom - PYR.top)) * (PYR.halfBottom - PYR.halfTop);
 
-const FLOOR_BG = ['', '#B98A5E', '#D3B285', '#B9BAC0', '#DCC9A5', '#8CC56B', '#E9EEF2', '#F2D35B'];
+const FLOOR_BG = ['', '#C49A6C', '#D8BE93', '#C9C1B4', '#E6D5B3', '#9CCB72', '#DDE8F1', '#F4D763'];
+
+// objets propres à la pyramide
+const Tent: React.FC<{color?: string}> = ({color = '#5f8fb8'}) => (
+  <g>
+    <path d="M-90,0 L0,-120 L90,0 Z" fill={color} {...S} />
+    <path d="M0,-120 L-18,0 L18,0 Z" fill="#3a3a3a" {...S} strokeWidth={3} />
+  </g>
+);
+const Jerrycans: React.FC = () => (
+  <g>
+    {[-34, 10].map((x, i) => (
+      <g key={i}>
+        <rect x={x} y={-56} width={34} height={56} rx={5} fill={i ? '#E0B63A' : '#3E9B4F'} {...S} strokeWidth={3} />
+        <rect x={x + 8} y={-66} width={14} height={10} fill="#555" {...S} strokeWidth={2} />
+      </g>
+    ))}
+  </g>
+);
+const Cart: React.FC = () => (
+  <g>
+    <rect x={-70} y={-80} width={140} height={50} fill="#9a6a42" {...S} />
+    {[-40, 0, 40].map((x) => <circle key={x} cx={x} cy={-92} r={16} fill={x ? '#E0563F' : '#F3C531'} {...S} strokeWidth={3} />)}
+    <circle cx={-40} cy={-20} r={20} fill="#3a3a3a" {...S} />
+    <circle cx={40} cy={-20} r={20} fill="#3a3a3a" {...S} />
+  </g>
+);
+const Stall: React.FC = () => (
+  <g>
+    <rect x={-110} y={-90} width={220} height={90} fill="#E9D8B4" {...S} />
+    <path d="M-130,-150 L130,-150 L120,-110 L-120,-110 Z" fill="#E0563F" {...S} />
+    {[-80, -26, 28, 82].map((x) => <rect key={x} x={x - 14} y={-150} width={26} height={40} fill="#fff" opacity={0.85} />)}
+    <path d="M-110,-110 L-110,-90 M110,-110 L110,-90" {...S} />
+    {[-60, -20, 20, 60].map((x, i) => <circle key={x} cx={x} cy={-102 + 10} r={13} fill={['#F28B1F', '#4CA35A', '#E0563F', '#F3C531'][i]} {...S} strokeWidth={2} />)}
+  </g>
+);
+const Garage: React.FC = () => (
+  <g>
+    <rect x={-70} y={-120} width={140} height={120} fill="#F4E9D2" {...S} />
+    <rect x={-52} y={-96} width={104} height={96} fill="#b9bec6" {...S} />
+    {[0, 1, 2, 3].map((i) => <path key={i} d={`M-52,${-74 + i * 22} L52,${-74 + i * 22}`} stroke="#7d828a" strokeWidth={3} />)}
+  </g>
+);
+const Palm: React.FC = () => (
+  <g>
+    <path d="M0,0 Q-8,-90 10,-170" fill="none" stroke="#8a5a33" strokeWidth={16} strokeLinecap="round" />
+    {[-150, -110, -60, -20, 20].map((a, i) => (
+      <path key={i} transform={`translate(10,-170) rotate(${a})`} d="M0,0 Q40,-20 80,6 Q40,-4 0,0 Z" fill="#3f8f45" {...S} strokeWidth={3} />
+    ))}
+  </g>
+);
+const Tower: React.FC = () => (
+  <g>
+    <rect x={-70} y={-220} width={140} height={220} fill="#9CC3E4" {...S} />
+    {[0, 1, 2, 3, 4, 5].map((r) => <path key={r} d={`M-70,${-190 + r * 32} L70,${-190 + r * 32}`} stroke="#5d7fa3" strokeWidth={3} />)}
+    {[-35, 0, 35].map((x) => <path key={x} d={`M${x},-220 L${x},0`} stroke="#5d7fa3" strokeWidth={3} />)}
+    <rect x={-40} y={-246} width={80} height={26} fill="#F2C12E" {...S} />
+    <text y={-226} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={20} fill={K.ink}>$</text>
+  </g>
+);
+const Heli: React.FC<{t: number}> = ({t}) => (
+  <g transform={`translate(0,${Math.sin(t * 3) * 6})`}>
+    <ellipse cx={0} cy={0} rx={46} ry={26} fill="#2E3C66" {...S} />
+    <path d="M40,-4 L110,-10 L116,-28" fill="none" {...S} />
+    <ellipse cx={-10} cy={-4} rx={18} ry={13} fill="#a9d2ee" {...S} strokeWidth={3} />
+    <path d={`M${-70 * Math.cos(t * 30)},-34 L${70 * Math.cos(t * 30)},-34 M0,-26 L0,-34`} {...S} />
+    <path d="M-30,30 L30,30" {...S} />
+  </g>
+);
 
 // petit personnage (échelle pyramide)
 const Mini: React.FC<{x: number; y: number; shirt: string; t: number; s?: number; hair?: any; seed?: number}> = ({x, y, shirt, t, s = 0.19, hair = 'short', seed = 0}) =>
@@ -188,79 +256,74 @@ export const Pyramid: React.FC<{t: number; highlight?: number}> = ({t}) => {
           <rect x={0} y={g - 4} width={W} height={10} fill="rgba(0,0,0,.18)" />
           {l === 1 && (
             <>
-              {at(cx - 380, g, <D.Shack w={0.75} color="#a8865f" />)}
-              {at(cx - 210, g, <D.Shack w={0.75} />)}
-              {at(cx + 20, g, <D.Flags w={260} />)}
-              {at(cx + 220, g, <D.Fire t={t} />, 0.9)}
-              <Mini x={cx + 320} y={g} shirt="#8b6b4a" t={t} seed={1} />
-              <Mini x={cx + 400} y={g} shirt="#c46a3a" t={t} seed={2} s={0.15} />
-              <Mini x={cx + 460} y={g} shirt="#556b8a" t={t} seed={3} s={0.13} />
-              {at(cx - 110, g - 2, <ellipse rx={40} ry={8} fill="#8f6a46" />)}
+              {at(cx - 400, g, <Tent color="#5f8fb8" />)}
+              {at(cx - 230, g, <D.Shack w={0.7} color="#9a8a72" />)}
+              {at(cx - 60, g, <Jerrycans />)}
+              {at(cx + 90, g, <D.Fire t={t} />, 0.85)}
+              <Mini x={cx + 210} y={g} shirt="#a0522d" t={t} seed={11} />
+              <Mini x={cx + 290} y={g} shirt="#5b7d5a" t={t} seed={12} s={0.14} hair="bun" />
+              {at(cx + 400, g, <Tent color="#c9784a" />, 0.8)}
             </>
           )}
           {l === 2 && (
             <>
               <g>
-                <rect x={cx - 470} y={g - 150} width={200} height={150} fill="#B4553C" {...S} />
-                {[0, 1, 2, 3].map((r) => (
-                  <path key={r} d={`M${cx - 470},${g - 150 + r * 38} L${cx - 270},${g - 150 + r * 38}`} stroke="#7b3627" strokeWidth={3} />
-                ))}
+                <rect x={cx - 450} y={g - 140} width={210} height={140} fill="#CFC4B0" {...S} />
+                <path d={`M${cx - 470},${g - 140} L${cx - 220},${g - 160} L${cx - 220},${g - 138} L${cx - 470},${g - 122} Z`} fill="#8a99ab" {...S} />
+                <rect x={cx - 400} y={g - 90} width={44} height={90} fill="#5b4636" {...S} />
+                <rect x={cx - 320} y={g - 110} width={50} height={40} fill="#a9d2ee" {...S} />
               </g>
-              {at(cx - 140, g, <D.Bike w={0.85} />)}
-              {at(cx + 60, g, <D.Car color="#D9774A" w={0.9} />)}
-              <Mini x={cx + 250} y={g} shirt="#4CA35A" t={t} seed={4} />
+              <Mini x={cx - 130} y={g} shirt="#E0563F" t={t} seed={13} hair="bun" />
+              {at(cx + 40, g, <Cart />)}
+              {at(cx + 230, g, <D.Bike w={0.8} />)}
             </>
           )}
           {l === 3 && (
             <>
-              <g>
-                <rect x={cx - 420} y={g - 170} width={220} height={170} fill="#E9E1D0" {...S} />
-                <rect x={cx - 380} y={g - 130} width={70} height={56} fill="#a9d2ee" {...S} />
-                <rect x={cx - 280} y={g - 100} width={46} height={100} fill="#8a5a33" {...S} />
-              </g>
-              {at(cx - 20, g, <D.Moto w={0.9} />)}
-              <Mini x={cx + 140} y={g} shirt="#E0563F" t={t} seed={5} hair="long" />
-              {at(cx + 300, g, <D.SignPost w={0.9} />)}
+              {at(cx - 300, g, <Stall />)}
+              <Mini x={cx - 110} y={g} shirt="#3D7FD1" t={t} seed={14} />
+              {at(cx + 60, g, <D.Moto w={0.85} color="#2f7d4f" />)}
+              {at(cx + 260, g, <D.Building w={0.55} color="#C9B28C" />)}
             </>
           )}
           {l === 4 && (
             <>
-              {at(cx - 250, g, <D.Building w={0.75} />)}
-              <Mini x={cx - 40} y={g} shirt="#F4F4F4" t={t} seed={6} hair="long" />
-              {at(cx + 130, g, <D.Car w={0.9} />)}
-              {at(cx + 280, g, <D.SignPost w={0.9} color="#3d7fd1" />)}
+              {at(cx - 280, g, <D.Building w={0.72} color="#7FA6C9" />)}
+              {at(cx - 40, g, <D.Car color="#E0563F" w={0.85} />)}
+              <Mini x={cx + 120} y={g} shirt="#F3C531" t={t} seed={15} hair="long" />
+              <Mini x={cx + 190} y={g} shirt="#4CA35A" t={t} seed={16} s={0.14} />
+              {at(cx + 300, g, <D.SignPost w={0.9} color="#2F6DB5" />)}
             </>
           )}
           {l === 5 && (
             <>
-              {at(cx - 250, g, <D.Tree w={0.8} />)}
-              {at(cx - 120, g, <D.Fence w={240} />)}
-              {at(cx - 110, g, <D.Car color="#2f5fb0" w={0.9} />)}
-              <Mini x={cx - 90} y={g - 30} shirt="#4CA35A" t={t} seed={7} s={0.16} />
-              {at(cx + 130, g, <D.House w={0.75} />)}
+              {at(cx - 210, g, <D.House w={0.72} color="#F4E9D2" head="#3f6fa8" />)}
+              {at(cx - 20, g, <Garage />)}
+              {at(cx + 130, g, <D.Car color="#9a9a9a" w={0.85} />)}
+              {at(cx + 280, g, <D.Tree w={0.7} />)}
+              <Mini x={cx + 230} y={g} shirt="#8A62C9" t={t} seed={17} s={0.15} />
             </>
           )}
           {l === 6 && (
             <>
-              {at(cx - 80, g, <D.GlassHouse w={0.8} />)}
-              <Mini x={cx - 150} y={g} shirt="#2E3C66" t={t} seed={8} />
-              {at(cx + 110, g, <D.Car color="#222" w={0.8} />)}
-              {at(cx + 110, g + 2, <D.Pool w={0.7} />)}
+              {at(cx - 110, g, <D.GlassHouse w={0.75} />)}
+              {at(cx + 90, g + 2, <D.Pool w={0.6} />)}
+              {at(cx + 200, g, <Palm />)}
+              <Mini x={cx + 60} y={g - 40} shirt="#F4F4F4" t={t} seed={18} s={0.15} hair="long" />
             </>
           )}
           {l === 7 && (
             <>
-              {at(cx - 20, g, <D.Mansion w={0.62} />)}
-              {at(cx - 20, g - 170, <D.Plane w={0.55} />)}
-              {at(cx - 120, g, <D.Tree w={0.5} />)}
-              {at(cx + 110, g, <D.Money w={0.6} />)}
-              <Mini x={cx + 40} y={g} shirt="#2E3C66" t={t} seed={9} s={0.15} />
+              {at(cx - 60, g, <Tower />)}
+              {at(cx + 80, g - 150, <Heli t={t} />)}
+              {at(cx + 90, g, <D.Money w={0.55} />)}
+              <Mini x={cx + 20} y={g} shirt="#1f1f1f" t={t} seed={19} s={0.14} />
             </>
           )}
         </g>
         <path d={`M${cx - h0},${y0} L${cx + h0},${y0} L${cx + h1},${y1} L${cx - h1},${y1} Z`} fill="none" {...S} />
         {/* numéro d'étage */}
-        <g transform={`translate(${cx + (h0 + h1) / 2 + 2},${y0 + floorH * 0.5})`}>
+        <g transform={`translate(${cx - (h0 + h1) / 2 - 2},${y0 + floorH * 0.5})`}>
           <circle r={19} fill="#fff" {...S} strokeWidth={3} />
           <text y={8} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={22} fill={K.ink}>
             {l}
@@ -274,24 +337,11 @@ export const Pyramid: React.FC<{t: number; highlight?: number}> = ({t}) => {
       <rect x={-3000} y={-3000} width={7000} height={7000} fill="#B8D6EC" />
       <Sky top="#9DC7E6" bottom="#CFE3EE" />
       <rect x={-3000} y={PYR.bottom - 2} width={7000} height={2000} fill="#A57A50" stroke={K.ink} strokeWidth={K.lw} />
-      {/* étoiles au sommet */}
-      {[
-        [-70, 60],
-        [-30, 30],
-        [10, 50],
-        [50, 25],
-        [90, 55],
-        [130, 40],
-      ].map(([x, y], i) => (
-        <path
-          key={i}
-          transform={`translate(${W / 2 + x - 30},${PYR.top - 110 + y}) scale(${1 + 0.15 * Math.sin(t * 4 + i)})`}
-          d="M0,-14 L4,-4 L14,-4 L6,3 L9,14 L0,7 L-9,14 L-6,3 L-14,-4 L-4,-4 Z"
-          fill="#F6C41C"
-          stroke={K.ink}
-          strokeWidth={2}
-        />
-      ))}
+      {/* couronne au sommet */}
+      <g transform={`translate(${W / 2},${PYR.top - 40}) rotate(${Math.sin(t * 2) * 4})`}>
+        <path d="M-60,30 L-70,-30 L-35,0 L0,-45 L35,0 L70,-30 L60,30 Z" fill="#F6C41C" stroke={K.ink} strokeWidth={4} strokeLinejoin="round" />
+        {[-70, 0, 70].map((x, i) => <circle key={i} cx={x} cy={i === 1 ? -48 : -33} r={9} fill="#E0332F" stroke={K.ink} strokeWidth={3} />)}
+      </g>
       {floors}
     </g>
   );
