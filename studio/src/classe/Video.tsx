@@ -2,7 +2,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame} from 'remotion';
 import {FONT, FPS, H, K, W, isKeyword} from './theme';
-import {PROPS, Person} from './draw';
+import {PROPS as P1, Person, Cross} from './draw';
+import {PROPS2} from './draw2';
+const PROPS: Record<string, React.FC<any>> = {...P1, ...PROPS2};
 import {SETS, floorY} from './sets';
 
 export type Word = {w: string; s: number; e?: number; k?: boolean; cap?: boolean};
@@ -150,6 +152,37 @@ const Subscribe: React.FC<{x: number; y: number; sc: number; t: number}> = ({x, 
   );
 };
 
+
+// objet animé : bob (flotte), move [t0,t1,x1,y1], outAt (disparaît), crossAt (barré), spin
+const ItemG: React.FC<{it: Item; t: number; sp: number; C: React.FC<any>; p?: number}> = ({it, t, sp, C, p}) => {
+  let x = it.x;
+  let y = it.y;
+  if (it.move) {
+    const [t0, t1, x1, y1] = it.move;
+    const u = easeInOut(clamp((t - t0) / (t1 - t0)));
+    x += (x1 - x) * u;
+    y += (y1 - y) * u;
+  }
+  if (it.bob) y += Math.sin((t - it.at) * 5) * it.bob;
+  const out = it.outAt !== undefined ? 1 - clamp((t - it.outAt) / 0.2) : 1;
+  if (out <= 0) return null;
+  const rot = (it.rot ?? 0) + (it.spin ? t * it.spin : 0) + (it.wiggle ? Math.sin(t * 8) * it.wiggle : 0);
+  const Inner = it.inner ? PROPS[it.inner] : undefined;
+  const cp = it.crossAt !== undefined ? pop(t - it.crossAt, 0.18) : 0;
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <g transform={`rotate(${rot}) scale(${(it.s ?? 1) * sp * out})`}>
+        <C {...it} p={p} t={t} Inner={Inner} />
+      </g>
+      {cp > 0 && (
+        <g transform={`translate(0,${it.crossY ?? 0}) scale(${cp})`}>
+          <Cross w={it.crossW ?? 170} />
+        </g>
+      )}
+    </g>
+  );
+};
+
 // ------------------------------------------------------------- scène
 const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, words}) => {
   const Set = SETS[sc.set] ?? SETS.living;
@@ -182,11 +215,7 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
             const sp = it.noPop ? 1 : pop(t - it.at);
             let p = it.p;
             if (it.fill) p = it.fill[2] + (it.fill[3] - it.fill[2]) * easeInOut(clamp((t - it.fill[0]) / (it.fill[1] - it.fill[0])));
-            return (
-              <g key={i} transform={`translate(${it.x},${it.y}) rotate(${it.rot ?? 0}) scale(${(it.s ?? 1) * sp})`}>
-                <C {...it} p={p} t={t} />
-              </g>
-            );
+            return <ItemG key={i} it={it} t={t} sp={sp} C={C} p={p} />;
           })}
         </g>
       </svg>
@@ -201,11 +230,7 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
           if (it.type === 'subscribe') return <Subscribe key={i} x={it.x} y={it.y} sc={sp} t={t} />;
           if (it.type === 'text') return <Outlined key={i} text={it.text} x={it.x} y={it.y} size={it.size ?? 70} fill={COLORS[it.color ?? 'white'] ?? it.color} sc={0.5 + 0.5 * sp} />;
           const C = PROPS[it.type];
-          return C ? (
-            <g key={i} transform={`translate(${it.x},${it.y}) scale(${(it.s ?? 1) * pop(t - it.at)})`}>
-              <C {...it} t={t} />
-            </g>
-          ) : null;
+          return C ? <ItemG key={i} it={it} t={t} sp={pop(t - it.at)} C={C} p={it.p} /> : null;
         })}
         <Caption words={words} t={t} y={sc.captionY ?? 1650} />
       </svg>

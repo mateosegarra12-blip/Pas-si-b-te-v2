@@ -347,4 +347,39 @@ export const Pyramid: React.FC<{t: number; highlight?: number}> = ({t}) => {
   );
 };
 
-export const SETS: Record<string, React.FC<any>> = {living: Living, office: Office, street: Street, favela: Favela, hills: Hills, pyramid: Pyramid};
+// ---------------------------------------------------------------- pavillon (vie « normale », pour le hook)
+export const Suburb: React.FC = () => (
+  <g>
+    <Sky clouds />
+    <rect x={-10} y={1180} width={W + 20} height={300} fill="#8CC56B" {...S} />
+    {at(330, 1250, <D.House w={2.1} color="#F4E9D2" head="#d9553b" />)}
+    {at(880, 1250, <D.Tree w={1.6} />)}
+    {at(540, 1250, <D.Fence w={1100} />)}
+    <rect x={-10} y={1480} width={W + 20} height={H - 1480} fill="#BFC3C9" {...S} />
+    {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${i * 170},1480 L${i * 170 - 60},${H}`} stroke="#8d9198" strokeWidth={3} />)}
+  </g>
+);
+
+// ---------------------------------------------------------------- pièce en tôle (intérieur pauvre)
+export const TinRoom: React.FC<{night?: boolean}> = ({night}) => {
+  const cols = ['#C9765A', '#8FA3B8', '#D9A066', '#7d8e9e', '#B85C4A', '#A3B1BF', '#C98E62', '#6f8296'];
+  return (
+    <g>
+      {Array.from({length: 12}).map((_, i) => (
+        <g key={i}>
+          <rect x={i * 92 - 10} y={-10} width={92} height={1530} fill={cols[i % cols.length]} {...S} strokeWidth={3} />
+          {[18, 36, 54, 72].map((dx) => <path key={dx} d={`M${i * 92 - 10 + dx},-10 L${i * 92 - 10 + dx},1520`} stroke="rgba(0,0,0,.18)" strokeWidth={4} />)}
+        </g>
+      ))}
+      <rect x={-10} y={1500} width={W + 20} height={H - 1500} fill="#9B7A57" {...S} />
+      {Array.from({length: 14}).map((_, i) => <circle key={i} cx={(i * 173) % W} cy={1560 + ((i * 89) % 320)} r={6} fill="#7d5e40" />)}
+      <path d="M540,0 L540,150" stroke={K.ink} strokeWidth={4} />
+      <circle cx={540} cy={180} r={30} fill={night ? '#6b6b6b' : '#FFF3A8'} {...S} />
+      <rect x={760} y={480} width={220} height={18} fill="#8a5a33" {...S} />
+      {[790, 850, 910].map((x, i) => <rect key={x} x={x} y={430} width={36} height={50} fill={['#E0563F', '#F3C531', '#4CA35A'][i]} {...S} strokeWidth={3} />)}
+      {night && <rect width={W} height={H} fill="#0d1440" opacity={0.45} />}
+    </g>
+  );
+};
+
+export const SETS: Record<string, React.FC<any>> = {suburb: Suburb, tinroom: TinRoom, living: Living, office: Office, street: Street, favela: Favela, hills: Hills, pyramid: Pyramid};
