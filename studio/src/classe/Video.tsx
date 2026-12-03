@@ -92,7 +92,9 @@ const Caption: React.FC<{words: Word[]; t: number; y: number}> = ({words, t, y})
   if (w.e !== undefined && t > w.e + 0.6) return null;
   const yellow = w.k ?? isKeyword(w.w);
   const sc = 0.55 + 0.45 * pop(t - w.s, 0.12);
-  return <Outlined text={w.w} x={W / 2} y={y} size={92} fill={yellow ? K.yellow : K.white} sc={sc} />;
+  // mots longs (allemand…) : la taille baisse pour que le mot tienne toujours dans l'écran
+  const size = Math.min(92, Math.floor(960 / (w.w.length * 0.78)));
+  return <Outlined text={w.w} x={W / 2} y={y} size={size} fill={yellow ? K.yellow : K.white} sc={sc} />;
 };
 
 // bandeau (ruban) — texte blanc sur couleur, extrémités repliées
@@ -133,14 +135,14 @@ const Ribbon: React.FC<{text: string; color?: string; x: number; y: number; rot?
 };
 
 // bouton ABONNE-TOI + main
-const Subscribe: React.FC<{x: number; y: number; sc: number; t: number}> = ({x, y, sc, t}) => {
+const Subscribe: React.FC<{x: number; y: number; sc: number; t: number; label?: string}> = ({x, y, sc, t, label = 'ABONNE-TOI'}) => {
   const press = Math.sin(t * 5) > 0.6 ? 0.94 : 1;
   return (
     <g transform={`translate(${x},${y}) scale(${sc * press})`}>
       <rect x={-200} y={-58} width={400} height={116} rx={22} fill="#E0332F" stroke={K.ink} strokeWidth={5} />
       <path d="M-160,-18 L-132,0 L-160,18 Z" fill="#fff" />
       <text x={20} y={18} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill="#fff">
-        ABONNE-TOI
+        {label}
       </text>
       <path
         transform="translate(40,40)"
@@ -258,7 +260,7 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
         {screenItems.map((it, i) => {
           const sp = pop(t - it.at, 0.14);
-          if (it.type === 'subscribe') return <Subscribe key={i} x={it.x} y={it.y} sc={sp} t={t} />;
+          if (it.type === 'subscribe') return <Subscribe key={i} x={it.x} y={it.y} sc={sp} t={t} label={it.label} />;
           if (it.type === 'text') return <Outlined key={i} text={it.text} x={it.x} y={it.y} size={it.size ?? 70} fill={COLORS[it.color ?? 'white'] ?? it.color} sc={0.5 + 0.5 * sp} />;
           const C = PROPS[it.type];
           return C ? <ItemG key={i} it={it} t={t} sp={pop(t - it.at)} C={C} p={it.p} /> : null;

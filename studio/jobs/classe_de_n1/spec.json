@@ -1,0 +1,2701 @@
+{
+ "audio": "classe/classe_de_n1.mp3",
+ "duration": 78.52,
+ "words": [
+  {
+   "w": "Wie",
+   "s": 0.0,
+   "e": 0.22,
+   "k": false
+  },
+  {
+   "w": "sieht",
+   "s": 0.22,
+   "e": 0.36,
+   "k": true
+  },
+  {
+   "w": "dein",
+   "s": 0.36,
+   "e": 0.5,
+   "k": false
+  },
+  {
+   "w": "Leben",
+   "s": 0.5,
+   "e": 0.78,
+   "k": true
+  },
+  {
+   "w": "aus",
+   "s": 0.78,
+   "e": 1.12,
+   "k": false
+  },
+  {
+   "w": "wenn",
+   "s": 1.26,
+   "e": 1.34,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 1.34,
+   "e": 1.46,
+   "k": false
+  },
+  {
+   "w": "dir",
+   "s": 1.46,
+   "e": 1.6,
+   "k": false
+  },
+  {
+   "w": "nicht",
+   "s": 1.6,
+   "e": 1.78,
+   "k": false
+  },
+  {
+   "w": "einmal",
+   "s": 1.78,
+   "e": 2.08,
+   "k": true
+  },
+  {
+   "w": "die",
+   "s": 2.08,
+   "e": 2.24,
+   "k": false
+  },
+  {
+   "w": "grundlegendsten",
+   "s": 2.24,
+   "e": 3.06,
+   "k": true
+  },
+  {
+   "w": "Dinge",
+   "s": 3.06,
+   "e": 3.28,
+   "k": true
+  },
+  {
+   "w": "leisten",
+   "s": 3.28,
+   "e": 3.6,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 3.6,
+   "e": 3.96,
+   "k": true
+  },
+  {
+   "w": "Willkommen",
+   "s": 4.68,
+   "e": 5.08,
+   "k": true
+  },
+  {
+   "w": "auf",
+   "s": 5.08,
+   "e": 5.3,
+   "k": false
+  },
+  {
+   "w": "Stufe",
+   "s": 5.3,
+   "e": 5.64,
+   "k": true
+  },
+  {
+   "w": "1",
+   "s": 5.64,
+   "e": 5.84,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 5.84,
+   "e": 6.1,
+   "k": false
+  },
+  {
+   "w": "gesellschaftlichen",
+   "s": 6.1,
+   "e": 6.78,
+   "k": true
+  },
+  {
+   "w": "Pyramide",
+   "s": 6.78,
+   "e": 7.3,
+   "k": true
+  },
+  {
+   "w": "extreme",
+   "s": 7.68,
+   "e": 8.2,
+   "k": true
+  },
+  {
+   "w": "Armut",
+   "s": 8.2,
+   "e": 8.82,
+   "k": true
+  },
+  {
+   "w": "Auf",
+   "s": 9.28,
+   "e": 9.42,
+   "k": false
+  },
+  {
+   "w": "dieser",
+   "s": 9.42,
+   "e": 9.64,
+   "k": false
+  },
+  {
+   "w": "Stufe",
+   "s": 9.64,
+   "e": 10.04,
+   "k": true
+  },
+  {
+   "w": "ist",
+   "s": 10.04,
+   "e": 10.18,
+   "k": false
+  },
+  {
+   "w": "dein",
+   "s": 10.18,
+   "e": 10.34,
+   "k": false
+  },
+  {
+   "w": "größter",
+   "s": 10.34,
+   "e": 10.74,
+   "k": true
+  },
+  {
+   "w": "Traum",
+   "s": 10.74,
+   "e": 11.02,
+   "k": true
+  },
+  {
+   "w": "kein",
+   "s": 11.02,
+   "e": 11.22,
+   "k": false
+  },
+  {
+   "w": "Sportwagen",
+   "s": 11.22,
+   "e": 11.96,
+   "k": true
+  },
+  {
+   "w": "keine",
+   "s": 12.2,
+   "e": 12.4,
+   "k": false
+  },
+  {
+   "w": "Villa",
+   "s": 12.4,
+   "e": 12.64,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 12.64,
+   "e": 13.12,
+   "k": false
+  },
+  {
+   "w": "auch",
+   "s": 13.12,
+   "e": 13.28,
+   "k": false
+  },
+  {
+   "w": "kein",
+   "s": 13.28,
+   "e": 13.46,
+   "k": false
+  },
+  {
+   "w": "Urlaub",
+   "s": 13.46,
+   "e": 13.82,
+   "k": true
+  },
+  {
+   "w": "auf",
+   "s": 13.82,
+   "e": 13.98,
+   "k": false
+  },
+  {
+   "w": "den",
+   "s": 13.98,
+   "e": 14.12,
+   "k": false
+  },
+  {
+   "w": "Malediven",
+   "s": 14.12,
+   "e": 14.56,
+   "k": true
+  },
+  {
+   "w": "Du",
+   "s": 14.96,
+   "e": 15.08,
+   "k": false
+  },
+  {
+   "w": "willst",
+   "s": 15.08,
+   "e": 15.2,
+   "k": true
+  },
+  {
+   "w": "einfach",
+   "s": 15.2,
+   "e": 15.64,
+   "k": true
+  },
+  {
+   "w": "nur",
+   "s": 15.64,
+   "e": 15.84,
+   "k": false
+  },
+  {
+   "w": "ein",
+   "s": 15.84,
+   "e": 16.02,
+   "k": false
+  },
+  {
+   "w": "Leben",
+   "s": 16.02,
+   "e": 16.24,
+   "k": true
+  },
+  {
+   "w": "führen",
+   "s": 16.24,
+   "e": 16.58,
+   "k": true
+  },
+  {
+   "w": "ohne",
+   "s": 16.58,
+   "e": 17.02,
+   "k": false
+  },
+  {
+   "w": "dir",
+   "s": 17.02,
+   "e": 17.22,
+   "k": false
+  },
+  {
+   "w": "jeden",
+   "s": 17.22,
+   "e": 17.48,
+   "k": true
+  },
+  {
+   "w": "Tag",
+   "s": 17.48,
+   "e": 17.74,
+   "k": true
+  },
+  {
+   "w": "Sorgen",
+   "s": 17.74,
+   "e": 18.12,
+   "k": true
+  },
+  {
+   "w": "ums",
+   "s": 18.12,
+   "e": 18.34,
+   "k": true
+  },
+  {
+   "w": "Geld",
+   "s": 18.34,
+   "e": 18.46,
+   "k": true
+  },
+  {
+   "w": "machen",
+   "s": 18.46,
+   "e": 18.74,
+   "k": true
+  },
+  {
+   "w": "zu",
+   "s": 18.74,
+   "e": 18.9,
+   "k": false
+  },
+  {
+   "w": "müssen",
+   "s": 18.9,
+   "e": 19.12,
+   "k": false
+  },
+  {
+   "w": "Dein",
+   "s": 19.52,
+   "e": 19.7,
+   "k": false
+  },
+  {
+   "w": "Kühlschrank",
+   "s": 19.7,
+   "e": 20.08,
+   "k": true
+  },
+  {
+   "w": "ist",
+   "s": 20.08,
+   "e": 20.28,
+   "k": false
+  },
+  {
+   "w": "fast",
+   "s": 20.28,
+   "e": 20.6,
+   "k": true
+  },
+  {
+   "w": "leer",
+   "s": 20.6,
+   "e": 20.9,
+   "k": true
+  },
+  {
+   "w": "deine",
+   "s": 21.26,
+   "e": 21.4,
+   "k": false
+  },
+  {
+   "w": "Kleidung",
+   "s": 21.4,
+   "e": 21.82,
+   "k": true
+  },
+  {
+   "w": "trägst",
+   "s": 21.82,
+   "e": 22.16,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 22.16,
+   "e": 22.3,
+   "k": false
+  },
+  {
+   "w": "bis",
+   "s": 22.3,
+   "e": 22.5,
+   "k": false
+  },
+  {
+   "w": "sie",
+   "s": 22.5,
+   "e": 22.66,
+   "k": false
+  },
+  {
+   "w": "auseinanderfällt",
+   "s": 22.66,
+   "e": 23.42,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 23.42,
+   "e": 23.9,
+   "k": false
+  },
+  {
+   "w": "jeder",
+   "s": 23.9,
+   "e": 24.2,
+   "k": false
+  },
+  {
+   "w": "Einkauf",
+   "s": 24.2,
+   "e": 24.68,
+   "k": true
+  },
+  {
+   "w": "wird",
+   "s": 24.68,
+   "e": 24.88,
+   "k": false
+  },
+  {
+   "w": "zur",
+   "s": 24.88,
+   "e": 25.02,
+   "k": false
+  },
+  {
+   "w": "mathematischen",
+   "s": 25.02,
+   "e": 25.7,
+   "k": true
+  },
+  {
+   "w": "Herausforderung",
+   "s": 25.7,
+   "e": 26.52,
+   "k": true
+  },
+  {
+   "w": "Während",
+   "s": 26.52,
+   "e": 27.06,
+   "k": true
+  },
+  {
+   "w": "andere",
+   "s": 27.06,
+   "e": 27.42,
+   "k": true
+  },
+  {
+   "w": "darüber",
+   "s": 27.42,
+   "e": 27.66,
+   "k": true
+  },
+  {
+   "w": "nachdenken",
+   "s": 27.66,
+   "e": 28.28,
+   "k": true
+  },
+  {
+   "w": "welches",
+   "s": 28.28,
+   "e": 28.68,
+   "k": true
+  },
+  {
+   "w": "Restaurant",
+   "s": 28.68,
+   "e": 29.2,
+   "k": true
+  },
+  {
+   "w": "sie",
+   "s": 29.2,
+   "e": 29.36,
+   "k": false
+  },
+  {
+   "w": "am",
+   "s": 29.36,
+   "e": 29.5,
+   "k": false
+  },
+  {
+   "w": "Wochenende",
+   "s": 29.5,
+   "e": 29.88,
+   "k": true
+  },
+  {
+   "w": "besuchen",
+   "s": 29.88,
+   "e": 30.28,
+   "k": true
+  },
+  {
+   "w": "überlegst",
+   "s": 30.28,
+   "e": 31.14,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 31.14,
+   "e": 31.32,
+   "k": false
+  },
+  {
+   "w": "ob",
+   "s": 31.32,
+   "e": 31.56,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 31.56,
+   "e": 31.68,
+   "k": false
+  },
+  {
+   "w": "dir",
+   "s": 31.68,
+   "e": 31.8,
+   "k": false
+  },
+  {
+   "w": "überhaupt",
+   "s": 31.8,
+   "e": 32.16,
+   "k": true
+  },
+  {
+   "w": "drei",
+   "s": 32.16,
+   "e": 32.58,
+   "k": true
+  },
+  {
+   "w": "Mahlzeiten",
+   "s": 32.58,
+   "e": 33.12,
+   "k": true
+  },
+  {
+   "w": "am",
+   "s": 33.12,
+   "e": 33.26,
+   "k": false
+  },
+  {
+   "w": "Tag",
+   "s": 33.26,
+   "e": 33.46,
+   "k": true
+  },
+  {
+   "w": "leisten",
+   "s": 33.46,
+   "e": 33.76,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 33.76,
+   "e": 34.16,
+   "k": true
+  },
+  {
+   "w": "Doch",
+   "s": 34.48,
+   "e": 34.72,
+   "k": false
+  },
+  {
+   "w": "das",
+   "s": 34.72,
+   "e": 34.9,
+   "k": false
+  },
+  {
+   "w": "wirklich",
+   "s": 34.9,
+   "e": 35.2,
+   "k": true
+  },
+  {
+   "w": "Perfide",
+   "s": 35.2,
+   "e": 35.8,
+   "k": true
+  },
+  {
+   "w": "an",
+   "s": 35.8,
+   "e": 36.0,
+   "k": false
+  },
+  {
+   "w": "der",
+   "s": 36.0,
+   "e": 36.1,
+   "k": false
+  },
+  {
+   "w": "Armut",
+   "s": 36.1,
+   "e": 36.42,
+   "k": true
+  },
+  {
+   "w": "ist",
+   "s": 36.42,
+   "e": 36.64,
+   "k": false
+  },
+  {
+   "w": "dass",
+   "s": 36.8,
+   "e": 36.94,
+   "k": false
+  },
+  {
+   "w": "sie",
+   "s": 36.94,
+   "e": 37.06,
+   "k": false
+  },
+  {
+   "w": "sich",
+   "s": 37.06,
+   "e": 37.22,
+   "k": false
+  },
+  {
+   "w": "selbst",
+   "s": 37.22,
+   "e": 37.5,
+   "k": true
+  },
+  {
+   "w": "verstärken",
+   "s": 37.5,
+   "e": 38.06,
+   "k": true
+  },
+  {
+   "w": "kann",
+   "s": 38.06,
+   "e": 38.3,
+   "k": false
+  },
+  {
+   "w": "Geht",
+   "s": 38.62,
+   "e": 38.8,
+   "k": true
+  },
+  {
+   "w": "deine",
+   "s": 38.8,
+   "e": 38.94,
+   "k": false
+  },
+  {
+   "w": "Waschmaschine",
+   "s": 38.94,
+   "e": 39.5,
+   "k": true
+  },
+  {
+   "w": "kaputt",
+   "s": 39.5,
+   "e": 39.94,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 40.14,
+   "e": 40.22,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 40.22,
+   "e": 40.38,
+   "k": false
+  },
+  {
+   "w": "dir",
+   "s": 40.38,
+   "e": 40.46,
+   "k": false
+  },
+  {
+   "w": "möglicherweise",
+   "s": 40.46,
+   "e": 41.14,
+   "k": true
+  },
+  {
+   "w": "keine",
+   "s": 41.14,
+   "e": 41.42,
+   "k": false
+  },
+  {
+   "w": "neue",
+   "s": 41.42,
+   "e": 41.8,
+   "k": true
+  },
+  {
+   "w": "leisten",
+   "s": 41.8,
+   "e": 42.16,
+   "k": true
+  },
+  {
+   "w": "Also",
+   "s": 42.5,
+   "e": 42.8,
+   "k": true
+  },
+  {
+   "w": "musst",
+   "s": 42.8,
+   "e": 43.04,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 43.04,
+   "e": 43.18,
+   "k": false
+  },
+  {
+   "w": "regelmäßig",
+   "s": 43.18,
+   "e": 43.68,
+   "k": true
+  },
+  {
+   "w": "in",
+   "s": 43.68,
+   "e": 43.92,
+   "k": false
+  },
+  {
+   "w": "einen",
+   "s": 43.92,
+   "e": 44.08,
+   "k": false
+  },
+  {
+   "w": "Waschsalon",
+   "s": 44.08,
+   "e": 44.66,
+   "k": true
+  },
+  {
+   "w": "was",
+   "s": 44.9,
+   "e": 45.0,
+   "k": false
+  },
+  {
+   "w": "dich",
+   "s": 45.0,
+   "e": 45.16,
+   "k": false
+  },
+  {
+   "w": "langfristig",
+   "s": 45.16,
+   "e": 45.82,
+   "k": true
+  },
+  {
+   "w": "sogar",
+   "s": 45.82,
+   "e": 46.02,
+   "k": false
+  },
+  {
+   "w": "mehr",
+   "s": 46.02,
+   "e": 46.32,
+   "k": false
+  },
+  {
+   "w": "Geld",
+   "s": 46.32,
+   "e": 46.56,
+   "k": true
+  },
+  {
+   "w": "kosten",
+   "s": 46.56,
+   "e": 46.86,
+   "k": true
+  },
+  {
+   "w": "kann",
+   "s": 46.86,
+   "e": 47.16,
+   "k": false
+  },
+  {
+   "w": "Ohne",
+   "s": 47.44,
+   "e": 47.68,
+   "k": false
+  },
+  {
+   "w": "finanzielle",
+   "s": 47.68,
+   "e": 48.16,
+   "k": true
+  },
+  {
+   "w": "Rücklagen",
+   "s": 48.16,
+   "e": 48.64,
+   "k": true
+  },
+  {
+   "w": "kann",
+   "s": 48.64,
+   "e": 48.9,
+   "k": false
+  },
+  {
+   "w": "selbst",
+   "s": 48.9,
+   "e": 49.16,
+   "k": true
+  },
+  {
+   "w": "eine",
+   "s": 49.16,
+   "e": 49.38,
+   "k": false
+  },
+  {
+   "w": "kleine",
+   "s": 49.38,
+   "e": 49.66,
+   "k": true
+  },
+  {
+   "w": "Rechnung",
+   "s": 49.66,
+   "e": 50.18,
+   "k": true
+  },
+  {
+   "w": "zur",
+   "s": 50.18,
+   "e": 50.34,
+   "k": false
+  },
+  {
+   "w": "Katastrophe",
+   "s": 50.34,
+   "e": 50.92,
+   "k": true
+  },
+  {
+   "w": "werden",
+   "s": 50.92,
+   "e": 51.24,
+   "k": false
+  },
+  {
+   "w": "Und",
+   "s": 51.64,
+   "e": 51.7,
+   "k": false
+  },
+  {
+   "w": "während",
+   "s": 51.7,
+   "e": 51.9,
+   "k": true
+  },
+  {
+   "w": "wohlhabende",
+   "s": 51.9,
+   "e": 52.54,
+   "k": true
+  },
+  {
+   "w": "Menschen",
+   "s": 52.54,
+   "e": 52.84,
+   "k": true
+  },
+  {
+   "w": "ihr",
+   "s": 52.84,
+   "e": 53.08,
+   "k": false
+  },
+  {
+   "w": "Geld",
+   "s": 53.08,
+   "e": 53.28,
+   "k": true
+  },
+  {
+   "w": "investieren",
+   "s": 53.28,
+   "e": 53.94,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 53.94,
+   "e": 54.16,
+   "k": false
+  },
+  {
+   "w": "dadurch",
+   "s": 54.16,
+   "e": 54.38,
+   "k": true
+  },
+  {
+   "w": "weiteres",
+   "s": 54.38,
+   "e": 54.9,
+   "k": true
+  },
+  {
+   "w": "Vermögen",
+   "s": 54.9,
+   "e": 55.24,
+   "k": true
+  },
+  {
+   "w": "aufbauen",
+   "s": 55.24,
+   "e": 55.68,
+   "k": true
+  },
+  {
+   "w": "können",
+   "s": 55.68,
+   "e": 55.92,
+   "k": false
+  },
+  {
+   "w": "musst",
+   "s": 55.92,
+   "e": 56.4,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 56.4,
+   "e": 56.6,
+   "k": false
+  },
+  {
+   "w": "fast",
+   "s": 56.6,
+   "e": 56.82,
+   "k": true
+  },
+  {
+   "w": "jeden",
+   "s": 56.82,
+   "e": 57.16,
+   "k": true
+  },
+  {
+   "w": "verdienten",
+   "s": 57.16,
+   "e": 57.8,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 57.8,
+   "e": 58.06,
+   "k": true
+  },
+  {
+   "w": "sofort",
+   "s": 58.06,
+   "e": 58.52,
+   "k": true
+  },
+  {
+   "w": "wieder",
+   "s": 58.52,
+   "e": 58.78,
+   "k": false
+  },
+  {
+   "w": "ausgeben",
+   "s": 58.78,
+   "e": 59.32,
+   "k": true
+  },
+  {
+   "w": "Du",
+   "s": 59.66,
+   "e": 59.74,
+   "k": false
+  },
+  {
+   "w": "arbeitest",
+   "s": 59.74,
+   "e": 60.18,
+   "k": true
+  },
+  {
+   "w": "also",
+   "s": 60.18,
+   "e": 60.4,
+   "k": true
+  },
+  {
+   "w": "nicht",
+   "s": 60.4,
+   "e": 60.56,
+   "k": false
+  },
+  {
+   "w": "daran",
+   "s": 60.56,
+   "e": 60.84,
+   "k": true
+  },
+  {
+   "w": "reich",
+   "s": 60.84,
+   "e": 61.18,
+   "k": true
+  },
+  {
+   "w": "zu",
+   "s": 61.18,
+   "e": 61.36,
+   "k": false
+  },
+  {
+   "w": "werden",
+   "s": 61.36,
+   "e": 61.58,
+   "k": false
+  },
+  {
+   "w": "sondern",
+   "s": 61.9,
+   "e": 62.04,
+   "k": false
+  },
+  {
+   "w": "daran",
+   "s": 62.04,
+   "e": 62.52,
+   "k": true
+  },
+  {
+   "w": "nicht",
+   "s": 62.52,
+   "e": 62.88,
+   "k": false
+  },
+  {
+   "w": "noch",
+   "s": 62.88,
+   "e": 63.18,
+   "k": false
+  },
+  {
+   "w": "tiefer",
+   "s": 63.18,
+   "e": 63.58,
+   "k": true
+  },
+  {
+   "w": "abzurutschen",
+   "s": 63.58,
+   "e": 64.24,
+   "k": true
+  },
+  {
+   "w": "Auf",
+   "s": 64.82,
+   "e": 64.94,
+   "k": false
+  },
+  {
+   "w": "Stufe",
+   "s": 64.94,
+   "e": 65.26,
+   "k": true
+  },
+  {
+   "w": "2",
+   "s": 65.26,
+   "e": 65.52,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 65.52,
+   "e": 65.7,
+   "k": false
+  },
+  {
+   "w": "gesellschaftlichen",
+   "s": 65.7,
+   "e": 66.36,
+   "k": true
+  },
+  {
+   "w": "Pyramide",
+   "s": 66.36,
+   "e": 66.92,
+   "k": true
+  },
+  {
+   "w": "hast",
+   "s": 66.92,
+   "e": 67.16,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 67.16,
+   "e": 67.34,
+   "k": false
+  },
+  {
+   "w": "endlich",
+   "s": 67.34,
+   "e": 67.72,
+   "k": true
+  },
+  {
+   "w": "ein",
+   "s": 67.72,
+   "e": 68.02,
+   "k": false
+  },
+  {
+   "w": "regelmäßiges",
+   "s": 68.02,
+   "e": 68.74,
+   "k": true
+  },
+  {
+   "w": "Einkommen",
+   "s": 68.74,
+   "e": 69.24,
+   "k": true
+  },
+  {
+   "w": "Doch",
+   "s": 69.52,
+   "e": 69.6,
+   "k": false
+  },
+  {
+   "w": "zwischen",
+   "s": 69.6,
+   "e": 69.82,
+   "k": true
+  },
+  {
+   "w": "finanzieller",
+   "s": 69.82,
+   "e": 70.48,
+   "k": true
+  },
+  {
+   "w": "Stabilität",
+   "s": 70.48,
+   "e": 71.14,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 71.14,
+   "e": 71.46,
+   "k": false
+  },
+  {
+   "w": "echter",
+   "s": 71.46,
+   "e": 71.84,
+   "k": true
+  },
+  {
+   "w": "Freiheit",
+   "s": 71.84,
+   "e": 72.32,
+   "k": true
+  },
+  {
+   "w": "liegen",
+   "s": 72.32,
+   "e": 72.7,
+   "k": true
+  },
+  {
+   "w": "noch",
+   "s": 72.7,
+   "e": 72.94,
+   "k": false
+  },
+  {
+   "w": "Welten",
+   "s": 72.94,
+   "e": 73.4,
+   "k": true
+  },
+  {
+   "w": "Folge",
+   "s": 73.72,
+   "e": 73.92,
+   "k": true
+  },
+  {
+   "w": "mir",
+   "s": 73.92,
+   "e": 74.16,
+   "k": false
+  },
+  {
+   "w": "um",
+   "s": 74.16,
+   "e": 74.34,
+   "k": false
+  },
+  {
+   "w": "herauszufinden",
+   "s": 74.34,
+   "e": 75.1,
+   "k": true
+  },
+  {
+   "w": "auf",
+   "s": 75.1,
+   "e": 75.36,
+   "k": false
+  },
+  {
+   "w": "welcher",
+   "s": 75.36,
+   "e": 75.7,
+   "k": true
+  },
+  {
+   "w": "Stufe",
+   "s": 75.7,
+   "e": 76.06,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 76.06,
+   "e": 76.16,
+   "k": false
+  },
+  {
+   "w": "gesellschaftlichen",
+   "s": 76.16,
+   "e": 76.8,
+   "k": true
+  },
+  {
+   "w": "Pyramide",
+   "s": 76.8,
+   "e": 77.38,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 77.38,
+   "e": 77.54,
+   "k": false
+  },
+  {
+   "w": "wirklich",
+   "s": 77.54,
+   "e": 77.86,
+   "k": true
+  },
+  {
+   "w": "stehst",
+   "s": 77.86,
+   "e": 78.32,
+   "k": true
+  }
+ ],
+ "scenes": [
+  {
+   "t0": 0,
+   "t1": 4.67,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 0,
+     "level": 6.6,
+     "s": 2.4
+    },
+    {
+     "t": 0.12,
+     "level": "all",
+     "d": 0.45
+    },
+    {
+     "t": 1.59,
+     "level": 1,
+     "y": 1696.4285714285713,
+     "s": 2.2,
+     "d": 0.45
+    }
+   ],
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "screen": true,
+     "x": 800,
+     "y": 1600,
+     "s": 0.95,
+     "at": 0.05,
+     "mood": "sad",
+     "moods": [
+      {
+       "t": 2.2300000000000004,
+       "mood": "surprised",
+       "pose": "both"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "WIE SIEHT",
+     "x": 540,
+     "y": 330,
+     "size": 100,
+     "color": "yellow",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "DEIN LEBEN AUS?",
+     "x": 540,
+     "y": 450,
+     "size": 92,
+     "color": "white",
+     "at": 0.35
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 530,
+     "y": 1230,
+     "w": 100,
+     "rot": 90,
+     "at": 0.3,
+     "bob": 12,
+     "until": 1.59
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1756.4285714285713,
+     "w": 760,
+     "h": 230,
+     "at": 1.25,
+     "until": 1.59
+    },
+    {
+     "type": "faucet",
+     "screen": true,
+     "x": 150,
+     "y": 950,
+     "s": 1.3,
+     "at": 2.2300000000000004,
+     "crossAt": 3.27,
+     "crossW": 150,
+     "crossY": -60
+    },
+    {
+     "type": "plate",
+     "screen": true,
+     "x": 380,
+     "y": 950,
+     "s": 1.3,
+     "at": 2.3800000000000003,
+     "crossAt": 3.37,
+     "crossW": 150,
+     "crossY": -40
+    },
+    {
+     "type": "bulb",
+     "screen": true,
+     "x": 620,
+     "y": 950,
+     "s": 1.3,
+     "at": 2.5300000000000002,
+     "crossAt": 3.47,
+     "crossW": 150,
+     "crossY": -70
+    }
+   ]
+  },
+  {
+   "t0": 4.67,
+   "t1": 9.27,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 4.67,
+     "level": "all"
+    },
+    {
+     "t": 5.63,
+     "level": 1,
+     "y": 1626.4285714285713,
+     "s": 2.3,
+     "d": 0.45
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "WILLKOMMEN",
+     "x": 540,
+     "y": 420,
+     "size": 96,
+     "color": "yellow",
+     "at": 4.67
+    },
+    {
+     "type": "text",
+     "text": "STUFE 1",
+     "x": 540,
+     "y": 880,
+     "size": 80,
+     "color": "white",
+     "at": 5.93
+    },
+    {
+     "type": "ribbon",
+     "text": "gesellschaftliche Pyramide",
+     "color": "navy",
+     "x": 540,
+     "y": 560,
+     "at": 6.7700000000000005
+    },
+    {
+     "type": "text",
+     "text": "EXTREME",
+     "x": 540,
+     "y": 1030,
+     "size": 120,
+     "color": "yellow",
+     "at": 7.67
+    },
+    {
+     "type": "text",
+     "text": "ARMUT",
+     "x": 540,
+     "y": 1180,
+     "size": 130,
+     "color": "red",
+     "at": 8.19
+    }
+   ]
+  },
+  {
+   "t0": 9.27,
+   "t1": 14.95,
+   "set": "suburb",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 300,
+     "y": 1660,
+     "s": 0.9,
+     "mood": "happy",
+     "moods": [
+      {
+       "t": 13.11,
+       "mood": "neutral"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "ribbon",
+     "text": "dein größter Traum",
+     "color": "purple",
+     "x": 540,
+     "y": 400,
+     "at": 10.33
+    },
+    {
+     "type": "bubble",
+     "inner": "car",
+     "inner_s": 1.9,
+     "x": 690,
+     "y": 880,
+     "w": 420,
+     "at": 11.01,
+     "until": 12.19,
+     "crossAt": 11.610000000000001,
+     "crossW": 240,
+     "crossY": 0
+    },
+    {
+     "type": "bubble",
+     "inner": "mansion",
+     "inner_s": 0.75,
+     "x": 690,
+     "y": 880,
+     "w": 420,
+     "at": 12.19,
+     "until": 13.27,
+     "crossAt": 12.790000000000001,
+     "crossW": 240,
+     "crossY": 0
+    },
+    {
+     "type": "bubble",
+     "inner": "beach",
+     "inner_s": 0.9,
+     "x": 690,
+     "y": 880,
+     "w": 420,
+     "at": 13.27,
+     "crossAt": 14.41,
+     "crossW": 240,
+     "crossY": 0
+    },
+    {
+     "type": "ribbon",
+     "text": "Sportwagen",
+     "color": "red",
+     "x": 690,
+     "y": 1190,
+     "size": 28,
+     "at": 11.21,
+     "until": 12.19
+    },
+    {
+     "type": "ribbon",
+     "text": "Villa",
+     "color": "orange",
+     "x": 690,
+     "y": 1190,
+     "size": 28,
+     "at": 12.39,
+     "until": 13.27
+    },
+    {
+     "type": "ribbon",
+     "text": "Malediven",
+     "color": "blue",
+     "x": 690,
+     "y": 1190,
+     "size": 28,
+     "at": 14.11
+    }
+   ]
+  },
+  {
+   "t0": 14.95,
+   "t1": 19.51,
+   "set": "tinroom",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 540,
+     "y": 1720,
+     "s": 0.9,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 17.729999999999997,
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "ribbon",
+     "text": "einfach nur leben",
+     "color": "green",
+     "x": 540,
+     "y": 400,
+     "at": 15.19
+    },
+    {
+     "type": "calendar",
+     "label": "JEDEN TAG",
+     "value": "",
+     "x": 250,
+     "y": 760,
+     "w": 230,
+     "at": 17.209999999999997
+    },
+    {
+     "type": "storm",
+     "x": 700,
+     "y": 760,
+     "s": 0.9,
+     "at": 17.729999999999997
+    },
+    {
+     "type": "coin",
+     "label": "1€",
+     "x": 700,
+     "y": 1000,
+     "w": 90,
+     "at": 18.33,
+     "bob": 8
+    },
+    {
+     "type": "ribbon",
+     "text": "Sorgen ums Geld",
+     "color": "red",
+     "x": 540,
+     "y": 500,
+     "at": 17.729999999999997
+    }
+   ]
+  },
+  {
+   "t0": 19.51,
+   "t1": 21.25,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 800,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "sad"
+    }
+   ],
+   "items": [
+    {
+     "type": "fridgeopen",
+     "x": 380,
+     "y": 1640,
+     "s": 1.5,
+     "at": 19.689999999999998
+    },
+    {
+     "type": "text",
+     "text": "FAST LEER",
+     "x": 420,
+     "y": 880,
+     "size": 110,
+     "color": "red",
+     "at": 20.27
+    }
+   ]
+  },
+  {
+   "t0": 21.25,
+   "t1": 23.41,
+   "set": "tinroom",
+   "items": [
+    {
+     "type": "tshirt",
+     "x": 540,
+     "y": 1150,
+     "s": 2.2,
+     "at": 21.25,
+     "holes": 0,
+     "until": 21.81
+    },
+    {
+     "type": "tshirt",
+     "x": 540,
+     "y": 1150,
+     "s": 2.2,
+     "at": 21.81,
+     "holes": 1,
+     "noPop": true,
+     "until": 22.29
+    },
+    {
+     "type": "tshirt",
+     "x": 540,
+     "y": 1150,
+     "s": 2.2,
+     "at": 22.29,
+     "holes": 2,
+     "noPop": true,
+     "wiggle": 1,
+     "until": 22.65
+    },
+    {
+     "type": "tshirt",
+     "x": 540,
+     "y": 1150,
+     "s": 2.2,
+     "at": 22.65,
+     "holes": 3,
+     "noPop": true,
+     "wiggle": 2
+    },
+    {
+     "type": "ribbon",
+     "text": "bis sie auseinanderfällt",
+     "color": "orange",
+     "x": 540,
+     "y": 430,
+     "at": 22.29
+    }
+   ]
+  },
+  {
+   "t0": 23.41,
+   "t1": 26.51,
+   "set": "market",
+   "setProps": {
+    "label": "SUPERMARKT"
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 330,
+     "y": 1720,
+     "s": 0.85,
+     "pose": "hold",
+     "mood": "surprised"
+    }
+   ],
+   "items": [
+    {
+     "type": "ribbon",
+     "text": "jeder Einkauf",
+     "color": "red",
+     "x": 540,
+     "y": 330,
+     "at": 23.889999999999997
+    },
+    {
+     "type": "calc",
+     "x": 740,
+     "y": 1180,
+     "s": 1.2,
+     "at": 24.869999999999997
+    },
+    {
+     "type": "pricetag",
+     "value": "2,49 €",
+     "x": 650,
+     "y": 650,
+     "s": 1.1,
+     "at": 25.009999999999998,
+     "bob": 6
+    },
+    {
+     "type": "pricetag",
+     "value": "0,99 €",
+     "x": 860,
+     "y": 760,
+     "s": 1.1,
+     "at": 25.209999999999997,
+     "bob": 6
+    },
+    {
+     "type": "text",
+     "text": "+  −  = ?",
+     "x": 540,
+     "y": 520,
+     "size": 90,
+     "color": "yellow",
+     "at": 25.689999999999998
+    }
+   ]
+  },
+  {
+   "t0": 26.51,
+   "t1": 30.27,
+   "set": "office",
+   "setProps": {
+    "city": true
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "navy",
+      "tie": true,
+      "glasses": true,
+      "skin": 0,
+      "hair": "short"
+     },
+     "x": 360,
+     "y": 1650,
+     "s": 0.85,
+     "mood": "happy"
+    }
+   ],
+   "items": [
+    {
+     "type": "bubble",
+     "inner": "cake",
+     "inner_s": 1.0,
+     "x": 720,
+     "y": 820,
+     "w": 420,
+     "at": 27.65
+    },
+    {
+     "type": "ribbon",
+     "text": "welches Restaurant?",
+     "color": "blue",
+     "x": 540,
+     "y": 420,
+     "at": 28.669999999999998
+    },
+    {
+     "type": "ribbon",
+     "text": "am Wochenende",
+     "color": "purple",
+     "x": 720,
+     "y": 1130,
+     "size": 28,
+     "at": 29.49
+    }
+   ]
+  },
+  {
+   "t0": 30.27,
+   "t1": 34.47,
+   "set": "tinroom",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 540,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "sad",
+     "pose": "shrug"
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "UND DU?",
+     "x": 540,
+     "y": 440,
+     "size": 100,
+     "color": "white",
+     "at": 31.13,
+     "until": 32.15
+    },
+    {
+     "type": "plate",
+     "x": 230,
+     "y": 950,
+     "s": 1.9,
+     "at": 32.15
+    },
+    {
+     "type": "plate",
+     "x": 540,
+     "y": 950,
+     "s": 1.9,
+     "at": 32.57
+    },
+    {
+     "type": "plate",
+     "x": 850,
+     "y": 950,
+     "s": 1.9,
+     "at": 32.82,
+     "crossAt": 33.45,
+     "crossW": 230,
+     "crossY": -40
+    },
+    {
+     "type": "text",
+     "text": "3 MAHLZEITEN?",
+     "x": 540,
+     "y": 560,
+     "size": 90,
+     "color": "yellow",
+     "at": 32.15
+    },
+    {
+     "type": "question",
+     "x": 850,
+     "y": 700,
+     "w": 0.7,
+     "at": 33.75,
+     "bob": 8
+    }
+   ]
+  },
+  {
+   "t0": 34.47,
+   "t1": 38.61,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 34.47,
+     "level": 1.5,
+     "y": 1572.857142857143,
+     "s": 2.0
+    },
+    {
+     "t": 36.09,
+     "level": 1.5,
+     "y": 1572.857142857143,
+     "s": 2.25,
+     "d": 0.5
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "DAS PERFIDE",
+     "x": 540,
+     "y": 520,
+     "size": 100,
+     "color": "white",
+     "at": 35.190000000000005
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1756.4285714285713,
+     "w": 760,
+     "h": 230,
+     "at": 36.09
+    },
+    {
+     "type": "text",
+     "text": "AN DER ARMUT",
+     "x": 540,
+     "y": 640,
+     "size": 84,
+     "color": "red",
+     "at": 36.09
+    },
+    {
+     "type": "cyclearrow",
+     "screen": true,
+     "x": 540,
+     "y": 1000,
+     "w": 1.1,
+     "at": 37.21,
+     "spin": 1
+    },
+    {
+     "type": "ribbon",
+     "text": "sie verstärkt sich selbst",
+     "color": "red",
+     "x": 540,
+     "y": 1180,
+     "at": 37.49
+    }
+   ]
+  },
+  {
+   "t0": 38.61,
+   "t1": 42.49,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 800,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 39.49,
+       "mood": "surprised",
+       "pose": "both"
+      },
+      {
+       "t": 41.13,
+       "mood": "sad",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "washer",
+     "x": 360,
+     "y": 1520,
+     "s": 1.6,
+     "at": 38.79,
+     "wiggle": 3
+    },
+    {
+     "type": "storm",
+     "x": 360,
+     "y": 800,
+     "s": 0.8,
+     "at": 39.49
+    },
+    {
+     "type": "text",
+     "text": "KAPUTT",
+     "x": 540,
+     "y": 520,
+     "size": 120,
+     "color": "red",
+     "at": 39.49
+    },
+    {
+     "type": "ribbon",
+     "text": "keine neue",
+     "color": "navy",
+     "x": 540,
+     "y": 650,
+     "at": 41.13
+    }
+   ]
+  },
+  {
+   "t0": 42.49,
+   "t1": 47.43,
+   "set": "street",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 260,
+     "y": 1700,
+     "s": 0.8,
+     "pose": "hold",
+     "mood": "sad"
+    }
+   ],
+   "items": [
+    {
+     "type": "ribbon",
+     "text": "Waschsalon",
+     "color": "blue",
+     "x": 540,
+     "y": 380,
+     "at": 44.07
+    },
+    {
+     "type": "washer",
+     "x": 560,
+     "y": 1200,
+     "s": 1.4,
+     "at": 43.67
+    },
+    {
+     "type": "washer",
+     "x": 860,
+     "y": 1200,
+     "s": 1.4,
+     "at": 44.07
+    },
+    {
+     "type": "calendar",
+     "label": "JEDE WOCHE",
+     "value": "",
+     "x": 700,
+     "y": 650,
+     "w": 230,
+     "at": 43.17
+    },
+    {
+     "type": "coin",
+     "label": "4€",
+     "x": 300,
+     "y": 1050,
+     "w": 80,
+     "at": 44.07,
+     "move": [
+      44.89,
+      45.39,
+      560,
+      1000
+     ],
+     "outAt": 45.44
+    },
+    {
+     "type": "coin",
+     "label": "4€",
+     "x": 300,
+     "y": 1050,
+     "w": 80,
+     "at": 44.99,
+     "move": [
+      45.15,
+      45.65,
+      850,
+      1000
+     ],
+     "outAt": 45.699999999999996
+    },
+    {
+     "type": "text",
+     "text": "MEHR GELD",
+     "x": 540,
+     "y": 520,
+     "size": 110,
+     "color": "red",
+     "at": 46.010000000000005
+    }
+   ]
+  },
+  {
+   "t0": 47.43,
+   "t1": 51.63,
+   "set": "hills",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 760,
+     "y": 1660,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 50.330000000000005,
+       "mood": "surprised",
+       "pose": "both"
+      },
+      {
+       "t": 51.010000000000005,
+       "mood": "sad",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "piggy",
+     "x": 280,
+     "y": 900,
+     "s": 1.1,
+     "at": 48.15,
+     "crossAt": 48.55,
+     "crossW": 170,
+     "crossY": -80,
+     "outAt": 49.370000000000005
+    },
+    {
+     "type": "ribbon",
+     "text": "keine Rücklagen",
+     "color": "red",
+     "x": 540,
+     "y": 420,
+     "at": 48.15,
+     "until": 49.370000000000005
+    },
+    {
+     "type": "contract",
+     "label": "RECHNUNG",
+     "x": 300,
+     "y": 900,
+     "w": 190,
+     "at": 49.65,
+     "wiggle": 3
+    },
+    {
+     "type": "storm",
+     "x": 560,
+     "y": 640,
+     "s": 1.2,
+     "at": 50.330000000000005
+    },
+    {
+     "type": "text",
+     "text": "KATASTROPHE",
+     "x": 540,
+     "y": 380,
+     "size": 96,
+     "color": "red",
+     "at": 50.330000000000005
+    }
+   ]
+  },
+  {
+   "t0": 51.63,
+   "t1": 55.91,
+   "set": "office",
+   "setProps": {
+    "city": true
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "navy",
+      "tie": true,
+      "glasses": true,
+      "skin": 0,
+      "hair": "short"
+     },
+     "x": 300,
+     "y": 1650,
+     "s": 0.85,
+     "mood": "happy"
+    }
+   ],
+   "items": [
+    {
+     "type": "ribbon",
+     "text": "wohlhabende Menschen",
+     "color": "navy",
+     "x": 540,
+     "y": 380,
+     "at": 51.89
+    },
+    {
+     "type": "money",
+     "x": 640,
+     "y": 1060,
+     "w": 1.0,
+     "at": 53.07
+    },
+    {
+     "type": "chart",
+     "x": 760,
+     "y": 820,
+     "s": 1.1,
+     "at": 53.27
+    },
+    {
+     "type": "arrow",
+     "x": 920,
+     "y": 1000,
+     "w": 110,
+     "at": 54.89,
+     "bob": 8
+    },
+    {
+     "type": "ribbon",
+     "text": "Vermögen aufbauen",
+     "color": "green",
+     "x": 700,
+     "y": 520,
+     "at": 54.89
+    }
+   ]
+  },
+  {
+   "t0": 55.91,
+   "t1": 59.65,
+   "set": "market",
+   "setProps": {
+    "label": "SUPERMARKT"
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 300,
+     "y": 1720,
+     "s": 0.85,
+     "pose": "hold",
+     "mood": "sad"
+    }
+   ],
+   "items": [
+    {
+     "type": "coin",
+     "label": "1€",
+     "x": 330,
+     "y": 1000,
+     "w": 120,
+     "at": 57.79,
+     "move": [
+      58.050000000000004,
+      58.650000000000006,
+      800,
+      1050
+     ],
+     "outAt": 58.510000000000005
+    },
+    {
+     "type": "pasta",
+     "value": "1,29 €",
+     "x": 800,
+     "y": 1250,
+     "s": 1.2,
+     "at": 58.050000000000004
+    },
+    {
+     "type": "text",
+     "text": "SOFORT WEG",
+     "x": 540,
+     "y": 520,
+     "size": 110,
+     "color": "red",
+     "at": 58.050000000000004
+    }
+   ]
+  },
+  {
+   "t0": 59.65,
+   "t1": 64.81,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 59.65,
+     "level": 1.5,
+     "y": 1572.857142857143,
+     "s": 2.1
+    },
+    {
+     "t": 61.89,
+     "level": 1,
+     "y": 1716.4285714285713,
+     "s": 2.4,
+     "d": 0.6
+    },
+    {
+     "t": 64.17,
+     "level": 1,
+     "y": 1716.4285714285713,
+     "s": 2.7,
+     "d": 0.5
+    }
+   ],
+   "items": [
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 540,
+     "y": 1000,
+     "w": 150,
+     "at": 60.830000000000005,
+     "bob": 10,
+     "until": 61.89
+    },
+    {
+     "type": "text",
+     "text": "REICH WERDEN?",
+     "x": 540,
+     "y": 560,
+     "size": 100,
+     "color": "yellow",
+     "at": 60.830000000000005,
+     "until": 61.89
+    },
+    {
+     "type": "cross",
+     "screen": true,
+     "x": 540,
+     "y": 900,
+     "w": 280,
+     "at": 61.17,
+     "until": 61.89
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 540,
+     "y": 1000,
+     "w": 150,
+     "rot": 180,
+     "at": 63.17,
+     "bob": 10
+    },
+    {
+     "type": "text",
+     "text": "NICHT TIEFER",
+     "x": 540,
+     "y": 560,
+     "size": 100,
+     "color": "red",
+     "at": 62.510000000000005
+    },
+    {
+     "type": "text",
+     "text": "ABRUTSCHEN",
+     "x": 540,
+     "y": 680,
+     "size": 100,
+     "color": "red",
+     "at": 63.57
+    }
+   ]
+  },
+  {
+   "t0": 64.81,
+   "t1": 69.51,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 64.80999999999999,
+     "level": 1,
+     "y": 1656.4285714285713,
+     "s": 2.2
+    },
+    {
+     "t": 65.25,
+     "level": 2,
+     "y": 1449.2857142857142,
+     "s": 2.2,
+     "d": 0.5
+    }
+   ],
+   "items": [
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 1000,
+     "y": 1180,
+     "w": 100,
+     "at": 65.25,
+     "bob": 8
+    },
+    {
+     "type": "text",
+     "text": "STUFE 2",
+     "x": 540,
+     "y": 820,
+     "size": 110,
+     "color": "yellow",
+     "at": 65.55
+    },
+    {
+     "type": "ribbon",
+     "text": "gesellschaftliche Pyramide",
+     "color": "navy",
+     "x": 540,
+     "y": 700,
+     "at": 65.69
+    },
+    {
+     "type": "coin",
+     "label": "€",
+     "screen": true,
+     "x": 300,
+     "y": 1180,
+     "w": 100,
+     "at": 66.35
+    },
+    {
+     "type": "coin",
+     "label": "€",
+     "screen": true,
+     "x": 780,
+     "y": 1180,
+     "w": 100,
+     "at": 67.33
+    },
+    {
+     "type": "envelope",
+     "label": "LOHN",
+     "screen": true,
+     "x": 540,
+     "y": 1100,
+     "w": 230,
+     "at": 68.00999999999999
+    },
+    {
+     "type": "ribbon",
+     "text": "regelmäßiges Einkommen",
+     "color": "green",
+     "x": 540,
+     "y": 940,
+     "at": 68.72999999999999
+    }
+   ]
+  },
+  {
+   "t0": 69.51,
+   "t1": 73.71,
+   "set": "office",
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "long",
+      "skin": 3
+     },
+     "x": 540,
+     "y": 1700,
+     "s": 0.8,
+     "mood": "neutral"
+    }
+   ],
+   "items": [
+    {
+     "type": "shield",
+     "x": 250,
+     "y": 900,
+     "s": 1.2,
+     "at": 70.47
+    },
+    {
+     "type": "ribbon",
+     "text": "Stabilität",
+     "color": "blue",
+     "x": 250,
+     "y": 620,
+     "size": 28,
+     "at": 70.47
+    },
+    {
+     "type": "notequal",
+     "x": 540,
+     "y": 900,
+     "at": 71.13
+    },
+    {
+     "type": "plane",
+     "x": 830,
+     "y": 900,
+     "w": 0.8,
+     "at": 71.83,
+     "bob": 8
+    },
+    {
+     "type": "ribbon",
+     "text": "Freiheit",
+     "color": "green",
+     "x": 830,
+     "y": 620,
+     "size": 28,
+     "at": 71.83
+    },
+    {
+     "type": "text",
+     "text": "WELTEN",
+     "x": 540,
+     "y": 430,
+     "size": 110,
+     "color": "yellow",
+     "at": 72.92999999999999
+    }
+   ]
+  },
+  {
+   "t0": 73.71,
+   "t1": 78.52,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 73.71,
+     "level": "all"
+    },
+    {
+     "t": 75.35,
+     "level": "all",
+     "s": 1.06,
+     "d": 0.6
+    },
+    {
+     "t": 76.05,
+     "level": "all",
+     "s": 1.12,
+     "d": 0.6
+    }
+   ],
+   "items": [
+    {
+     "type": "subscribe",
+     "label": "FOLGEN",
+     "x": 540,
+     "y": 1120,
+     "at": 73.71
+    },
+    {
+     "type": "text",
+     "text": "AUF WELCHER STUFE",
+     "x": 540,
+     "y": 430,
+     "size": 72,
+     "color": "white",
+     "at": 75.08999999999999
+    },
+    {
+     "type": "ribbon",
+     "text": "gesellschaftliche Pyramide",
+     "color": "purple",
+     "x": 540,
+     "y": 660,
+     "at": 76.78999999999999
+    },
+    {
+     "type": "text",
+     "text": "STEHST DU?",
+     "x": 540,
+     "y": 790,
+     "size": 110,
+     "color": "yellow",
+     "at": 77.36999999999999
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 930,
+     "y": 1180,
+     "w": 90,
+     "at": 74.33,
+     "bob": 10
+    },
+    {
+     "type": "box",
+     "screen": true,
+     "x": 540,
+     "y": 1120,
+     "w": 470,
+     "h": 170,
+     "at": 77.53
+    }
+   ]
+  }
+ ],
+ "lang": "de"
+}

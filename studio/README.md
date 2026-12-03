@@ -30,3 +30,6 @@ transitions, titres, sous-titres, registre des éléments).
 1. `node scripts/classe-prep.mjs <job> <voix.mp3> <texte> <fr|de>` pour chaque voix (crée le dossier, cale chaque mot sur la voix, couleurs jaune/blanc selon la langue).
 2. Écrire `jobs/<job>/make_spec.py` (titres dans la langue de la voix, mise en scène différente pour chaque version).
 3. `node scripts/render-many.mjs jobs/a/spec.json out/a.mp4 jobs/b/spec.json out/b.mp4` : rendu simultané + version TikTok compressée `_tiktok.mp4`.
+- Sous-titres : un mot long (allemand…) rétrécit tout seul pour tenir dans l'écran.
+- Décor supermarché : `setProps=dict(label='SUPERMARKT')` pour changer l'enseigne selon la langue.
+- Fiches : `tools/classe_spec.py` (classe Job) lit words.json + job.json créés par classe-prep, plus besoin de recopier la durée ni le nom de la voix.

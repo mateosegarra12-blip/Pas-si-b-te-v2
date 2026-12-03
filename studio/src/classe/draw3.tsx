@@ -139,7 +139,29 @@ export const Bed: React.FC<P> = () => (
   </g>
 );
 
+// billet de banque (valeur au choix : « 1 000 € »)
+export const Banknote: React.FC<P> = ({value = '1 000 €', w = 1}) => (
+  <g transform={`scale(${w}) rotate(-6)`}>
+    <rect x={-190} y={-95} width={380} height={190} rx={14} fill="#8FD19E" {...S} />
+    <rect x={-160} y={-68} width={320} height={136} rx={10} fill="none" stroke="#3E9B4F" strokeWidth={5} />
+    <circle cx={-105} cy={0} r={42} fill="#C8EBCF" {...S} strokeWidth={4} />
+    <Txt x={-105} y={14} size={40} fill="#2F8A4C">€</Txt>
+    <Txt x={55} y={20} size={58} fill={K.ink}>{value}</Txt>
+  </g>
+);
+// calculatrice (les courses deviennent un calcul)
+export const Calc: React.FC<P> = ({t = 0}) => (
+  <g>
+    <rect x={-120} y={-330} width={240} height={330} rx={22} fill="#4a5363" {...S} />
+    <rect x={-95} y={-305} width={190} height={70} rx={8} fill="#cfe8c4" {...S} strokeWidth={3} />
+    <Txt x={20} y={-253} size={40}>{String(Math.floor((t * 7) % 10)) + ',' + String(Math.floor((t * 13) % 100)).padStart(2, '0')}</Txt>
+    {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => (
+      <rect key={r * 3 + c} x={-90 + c * 64} y={-215 + r * 52} width={52} height={40} rx={8} fill={c === 2 && r === 3 ? '#E0563F' : '#eef0f3'} {...S} strokeWidth={3} />
+    )))}
+  </g>
+);
+
 export const PROPS3: Record<string, React.FC<any>> = {
   fridgeopen: FridgeOpen, chart: Chart, tooth: Tooth, balance: Balance, cage: Cage, cake: Cake, pasta: Pasta,
-  pricetag: PriceTag, bigpack: BigPack, wallet: Wallet, draft: Draft, alarm: AlarmClock, bed: Bed,
+  pricetag: PriceTag, bigpack: BigPack, wallet: Wallet, draft: Draft, alarm: AlarmClock, bed: Bed, banknote: Banknote, calc: Calc,
 };
