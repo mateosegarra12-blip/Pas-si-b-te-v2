@@ -396,4 +396,31 @@ export const TinRoom: React.FC<{night?: boolean; t?: number}> = ({night, t = 0})
   );
 };
 
-export const SETS: Record<string, React.FC<any>> = {suburb: Suburb, tinroom: TinRoom, living: Living, office: Office, street: Street, favela: Favela, hills: Hills, pyramid: Pyramid};
+// ---------------------------------------------------------------- supermarché (rayons)
+export const Market: React.FC = () => {
+  const cols = ['#E0563F', '#3D7FD1', '#F3C531', '#4CA35A', '#8A62C9', '#F28B1F', '#EE8A8A'];
+  return (
+    <g>
+      <rect width={W} height={H} fill="#EEF1F4" />
+      <rect x={-10} y={60} width={W + 20} height={90} fill="#E0332F" {...S} />
+      <text x={W / 2} y={125} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={54} fill="#fff">SUPERMARCHÉ</text>
+      {[0, 1].map((side) => (
+        <g key={side} transform={`translate(${side ? 640 : 20},0)`}>
+          <rect x={0} y={260} width={420} height={1160} fill="#d5dbe2" {...S} />
+          {[0, 1, 2, 3, 4].map((r) => (
+            <g key={r}>
+              <rect x={0} y={420 + r * 230} width={420} height={18} fill="#9aa3ad" {...S} strokeWidth={3} />
+              {[0, 1, 2, 3, 4, 5].map((c) => (
+                <rect key={c} x={16 + c * 66} y={420 + r * 230 - 120 + ((c * 37 + r * 11) % 30)} width={52} height={120 - ((c * 37 + r * 11) % 30)} fill={cols[(c + r * 2 + side) % cols.length]} {...S} strokeWidth={3} />
+              ))}
+            </g>
+          ))}
+        </g>
+      ))}
+      <rect x={-10} y={1420} width={W + 20} height={H - 1400} fill="#D9DEE4" {...S} />
+      {Array.from({length: 8}).map((_, i) => <path key={i} d={`M${i * 150},1420 L${i * 150 - 80},${H}`} stroke="#b9c0c8" strokeWidth={3} />)}
+    </g>
+  );
+};
+
+export const SETS: Record<string, React.FC<any>> = {market: Market, suburb: Suburb, tinroom: TinRoom, living: Living, office: Office, street: Street, favela: Favela, hills: Hills, pyramid: Pyramid};

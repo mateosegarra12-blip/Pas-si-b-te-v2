@@ -4,7 +4,8 @@ import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame} from 'remotion';
 import {FONT, FPS, H, K, W, isKeyword} from './theme';
 import {PROPS as P1, Person, Cross} from './draw';
 import {PROPS2} from './draw2';
-const PROPS: Record<string, React.FC<any>> = {...P1, ...PROPS2};
+import {PROPS3} from './draw3';
+const PROPS: Record<string, React.FC<any>> = {...P1, ...PROPS2, ...PROPS3};
 import {SETS, floorY} from './sets';
 
 export type Word = {w: string; s: number; e?: number; k?: boolean; cap?: boolean};

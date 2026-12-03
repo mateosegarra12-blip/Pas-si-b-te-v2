@@ -27,7 +27,7 @@ export const K = {
     orange: '#C9612C',
     purple: '#6A4FA3',
   } as Record<string, string>,
-  skin: ['#8B5A3C', '#6E4429', '#A8714A', '#C98E62', '#5A3620'],
+  skin: ['#8B5A3C', '#6E4429', '#A8714A', '#C98E62', '#5A3620', '#F1C9A5'],
   shirt: {
     orange: '#F39A2B', teal: '#2E9C95', green: '#4CA35A', blue: '#3D7FD1', purple: '#8A62C9',
     red: '#E0563F', yellow: '#F3C531', white: '#F4F4F4', navy: '#2E3C66', grey: '#9AA0A8', pink: '#EE8A8A',

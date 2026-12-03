@@ -14,6 +14,8 @@ export type PersonLook = {
   pants?: string;
   tie?: boolean;
   kid?: boolean;
+  hairColor?: string;
+  jacket?: string; // veste par-dessus le t-shirt
 };
 export type Pose = 'idle' | 'wave' | 'both' | 'shrug' | 'hold';
 export type Mood = 'neutral' | 'happy' | 'sad' | 'surprised' | 'eyesClosed';
@@ -63,6 +65,14 @@ export const Person: React.FC<{look?: PersonLook; pose?: Pose; mood?: Mood; t: n
         </g>
         {/* t-shirt */}
         <path d="M-70,-368 L70,-368 L98,-318 L76,-304 L66,-318 L62,-196 L-62,-196 L-66,-318 L-76,-304 L-98,-318 Z" fill={shirt} {...S} />
+        {look.jacket && (
+          <>
+            <path d="M-70,-368 L-6,-368 L-6,-196 L-62,-196 L-66,-318 L-76,-304 L-98,-318 Z" fill={look.jacket} {...S} />
+            <path d="M70,-368 L6,-368 L6,-196 L62,-196 L66,-318 L76,-304 L98,-318 Z" fill={look.jacket} {...S} />
+            <circle cx={-18} cy={-300} r={5} fill={K.ink} />
+            <circle cx={-18} cy={-250} r={5} fill={K.ink} />
+          </>
+        )}
         {look.tie && <path d="M0,-362 L-10,-338 L0,-262 L10,-338 Z" fill="#B23A3A" {...S} strokeWidth={3} />}
         {look.glasses === undefined && shirt === K.shirt.white && <path d="M-14,-366 Q0,-330 14,-366" fill="none" {...S} strokeWidth={3} />}
         {/* cou */}
@@ -81,7 +91,7 @@ export const Person: React.FC<{look?: PersonLook; pose?: Pose; mood?: Mood; t: n
                   ? 'M-92,-6 Q-100,-96 0,-98 Q100,-96 92,-6 Q80,-30 66,-40 Q50,-24 34,-44 Q18,-26 0,-46 Q-18,-26 -34,-44 Q-50,-24 -66,-40 Q-80,-30 -92,-6 Z'
                   : 'M-90,-10 Q-96,-94 0,-95 Q96,-94 90,-10 Q84,-44 60,-52 Q40,-38 18,-56 Q-6,-40 -30,-56 Q-56,-40 -74,-50 Q-88,-36 -90,-10 Z'
               }
-              fill="#1f1a18"
+              fill={look.hairColor ?? '#1f1a18'}
               {...S}
             />
           )}
