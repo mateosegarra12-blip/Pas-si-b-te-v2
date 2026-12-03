@@ -1,0 +1,457 @@
+{
+ "audio": "classe/demo/voice_ref.m4a",
+ "duration": 14.13,
+ "words": [
+  {
+   "w": "Dans",
+   "s": 0.13,
+   "cap": false
+  },
+  {
+   "w": "quelle",
+   "s": 0.27,
+   "cap": false
+  },
+  {
+   "w": "classe",
+   "s": 0.57,
+   "cap": false
+  },
+  {
+   "w": "sociale",
+   "s": 0.73,
+   "cap": false
+  },
+  {
+   "w": "es-tu ?",
+   "s": 1.27,
+   "cap": false
+  },
+  {
+   "w": "Cette",
+   "s": 3.23,
+   "e": 3.5
+  },
+  {
+   "w": "classe",
+   "s": 3.5,
+   "e": 3.93
+  },
+  {
+   "w": "est",
+   "s": 3.93,
+   "e": 4.17
+  },
+  {
+   "w": "sortie",
+   "s": 4.17,
+   "e": 4.43
+  },
+  {
+   "w": "de",
+   "s": 4.43,
+   "e": 4.6
+  },
+  {
+   "w": "la",
+   "s": 4.6,
+   "e": 4.73
+  },
+  {
+   "w": "pauvreté",
+   "s": 4.73,
+   "e": 5.37
+  },
+  {
+   "w": "mais",
+   "s": 5.37,
+   "e": 5.67
+  },
+  {
+   "w": "elle",
+   "s": 5.67,
+   "e": 5.8
+  },
+  {
+   "w": "n'est",
+   "s": 5.8,
+   "e": 6.0
+  },
+  {
+   "w": "pas",
+   "s": 6.0,
+   "e": 6.13
+  },
+  {
+   "w": "à",
+   "s": 6.13,
+   "e": 6.27
+  },
+  {
+   "w": "l'abri",
+   "s": 6.27,
+   "e": 6.77
+  },
+  {
+   "w": "elle",
+   "s": 6.77,
+   "e": 7.0
+  },
+  {
+   "w": "vit",
+   "s": 7.0,
+   "e": 7.13
+  },
+  {
+   "w": "avec",
+   "s": 7.13,
+   "e": 7.47
+  },
+  {
+   "w": "entre",
+   "s": 7.47,
+   "e": 7.73
+  },
+  {
+   "w": "8",
+   "s": 7.73,
+   "e": 8.0
+  },
+  {
+   "w": "et",
+   "s": 8.0,
+   "e": 8.3
+  },
+  {
+   "w": "17",
+   "s": 8.3,
+   "e": 8.8
+  },
+  {
+   "w": "dollars",
+   "s": 8.8,
+   "e": 9.27
+  },
+  {
+   "w": "par",
+   "s": 9.27,
+   "e": 9.5
+  },
+  {
+   "w": "jour",
+   "s": 9.5,
+   "e": 9.63
+  },
+  {
+   "w": "et",
+   "s": 9.63,
+   "e": 9.77
+  },
+  {
+   "w": "par",
+   "s": 9.77,
+   "e": 9.97
+  },
+  {
+   "w": "personne",
+   "s": 9.97,
+   "e": 10.6
+  },
+  {
+   "w": "soit",
+   "s": 10.6,
+   "e": 10.87
+  },
+  {
+   "w": "environ",
+   "s": 10.87,
+   "e": 11.37
+  },
+  {
+   "w": "entre",
+   "s": 11.37,
+   "e": 11.53
+  },
+  {
+   "w": "250",
+   "s": 11.53,
+   "e": 12.3
+  },
+  {
+   "w": "et",
+   "s": 12.3,
+   "e": 12.57
+  },
+  {
+   "w": "500",
+   "s": 12.57,
+   "e": 12.97
+  },
+  {
+   "w": "dollars",
+   "s": 12.97,
+   "e": 13.33
+  },
+  {
+   "w": "par",
+   "s": 13.33,
+   "e": 13.63
+  },
+  {
+   "w": "mois",
+   "s": 13.63,
+   "e": 14.1
+  }
+ ],
+ "scenes": [
+  {
+   "t0": 0,
+   "t1": 6.77,
+   "set": "pyramid",
+   "captionY": 1450,
+   "cam": [
+    {
+     "t": 0,
+     "level": 1.6,
+     "s": 1.9
+    },
+    {
+     "t": 0.13,
+     "level": "all",
+     "d": 0.4
+    },
+    {
+     "t": 1.73,
+     "level": 3,
+     "y": 1179.142857142857,
+     "s": 2.25,
+     "d": 0
+    },
+    {
+     "t": 3.23,
+     "level": 3,
+     "y": 1361.0,
+     "s": 1.45,
+     "d": 0.35
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "DANS",
+     "x": 540,
+     "y": 700,
+     "size": 96,
+     "color": "yellow",
+     "at": 0.13,
+     "until": 0.27
+    },
+    {
+     "type": "text",
+     "text": "DANS QUELLE",
+     "x": 540,
+     "y": 700,
+     "size": 96,
+     "color": "yellow",
+     "at": 0.27,
+     "until": 1.73
+    },
+    {
+     "type": "text",
+     "text": "CLASSE",
+     "x": 540,
+     "y": 812,
+     "size": 96,
+     "color": "yellow",
+     "at": 0.57,
+     "until": 0.73
+    },
+    {
+     "type": "text",
+     "text": "CLASSE SOCIALE",
+     "x": 540,
+     "y": 812,
+     "size": 96,
+     "color": "yellow",
+     "at": 0.73,
+     "until": 1.73
+    },
+    {
+     "type": "text",
+     "text": "ES-TU ?",
+     "x": 540,
+     "y": 924,
+     "size": 96,
+     "color": "yellow",
+     "at": 1.27,
+     "until": 1.73
+    },
+    {
+     "type": "text",
+     "text": "NIVEAU 3",
+     "x": 540,
+     "y": 1125,
+     "size": 62,
+     "color": "white",
+     "at": 1.73,
+     "until": 3.23
+    },
+    {
+     "type": "text",
+     "text": "VULNÉRABLE",
+     "x": 540,
+     "y": 1290,
+     "size": 128,
+     "color": "yellow",
+     "at": 2.27,
+     "until": 3.23
+    },
+    {
+     "type": "text",
+     "text": "SORTIE DE LA PAUVRETÉ",
+     "x": 540,
+     "y": 415,
+     "size": 54,
+     "color": "white",
+     "at": 4.17
+    },
+    {
+     "type": "text",
+     "text": "MAIS PAS À L'ABRI",
+     "x": 540,
+     "y": 505,
+     "size": 54,
+     "color": "red",
+     "at": 6.0
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 1035,
+     "y": 1560,
+     "w": 95,
+     "at": 4.17
+    }
+   ]
+  },
+  {
+   "t0": 6.77,
+   "t1": 10.6,
+   "set": "living",
+   "captionY": 1660,
+   "actors": [
+    {
+     "look": {
+      "shirt": "teal",
+      "hair": "bun",
+      "skin": 1
+     },
+     "x": 465,
+     "y": 1830,
+     "s": 0.85
+    },
+    {
+     "look": {
+      "shirt": "orange",
+      "skin": 0
+     },
+     "x": 615,
+     "y": 1830,
+     "moods": [
+      {
+       "t": 8.8,
+       "mood": "eyesClosed"
+      },
+      {
+       "t": 9.1,
+       "mood": "neutral"
+      }
+     ],
+     "s": 0.85
+    }
+   ],
+   "items": [
+    {
+     "type": "bar",
+     "x": 500,
+     "y": 810,
+     "w": 720,
+     "left": "8 $",
+     "right": "17 $",
+     "at": 7.0,
+     "fill": [
+      7.73,
+      8.6,
+      0,
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "text": "PAR JOUR",
+     "x": 500,
+     "y": 690,
+     "size": 46,
+     "color": "white",
+     "at": 9.5
+    },
+    {
+     "type": "ribbon",
+     "text": "et par personne",
+     "color": "blue",
+     "x": 520,
+     "y": 1010,
+     "size": 30,
+     "at": 9.97
+    }
+   ]
+  },
+  {
+   "t0": 10.6,
+   "t1": 14.13,
+   "set": "living",
+   "captionY": 1660,
+   "actors": [
+    {
+     "look": {
+      "shirt": "orange",
+      "skin": 0
+     },
+     "x": 540,
+     "y": 1830,
+     "s": 0.85
+    }
+   ],
+   "items": [
+    {
+     "type": "calendar",
+     "label": "PAR MOIS",
+     "value": "250 $",
+     "x": 270,
+     "y": 880,
+     "w": 270,
+     "at": 11.53
+    },
+    {
+     "type": "text",
+     "text": "–",
+     "x": 540,
+     "y": 905,
+     "size": 70,
+     "color": "white",
+     "at": 12.3
+    },
+    {
+     "type": "calendar",
+     "label": "PAR MOIS",
+     "value": "500 $",
+     "head": "#3E9B4F",
+     "x": 800,
+     "y": 880,
+     "w": 270,
+     "at": 12.57
+    }
+   ]
+  }
+ ]
+}

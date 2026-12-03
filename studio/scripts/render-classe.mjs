@@ -1,0 +1,31 @@
+// Rendu du style « Classe sociale »
+// Usage : node scripts/render-classe.mjs <fiche.json> <sortie.mp4> [--still=0,2.5] [--scale=0.5]
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [specPath, out, ...rest] = process.argv.slice(2);
+const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
+const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+if (spec.wordsFile) spec.words = JSON.parse(fs.readFileSync(path.resolve(path.dirname(specPath), spec.wordsFile), 'utf8'));
+const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+const root = path.resolve(import.meta.dirname, '..');
+const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public')});
+const inputProps = {spec};
+const composition = await selectComposition({serveUrl, id: 'Classe', inputProps, browserExecutable});
+if (opts.still !== undefined) {
+  for (const s of String(opts.still).split(',').map(Number)) {
+    const o = out.replace(/\.png$/, '') + `_${s.toFixed(2)}.png`;
+    await renderStill({serveUrl, composition, output: o, frame: Math.round(s * 30), inputProps, browserExecutable, scale: Number(opts.scale ?? 0.5)});
+    console.log('image', o);
+  }
+} else {
+  const t0 = Date.now();
+  await renderMedia({
+    serveUrl, composition, outputLocation: out, codec: 'h264', audioCodec: 'aac', inputProps, browserExecutable,
+    crf: 18, pixelFormat: 'yuv420p', concurrency: Number(opts.conc ?? 4),
+    onProgress: ({progress}) => { if (Math.round(progress * 100) % 20 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); },
+  });
+  console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
