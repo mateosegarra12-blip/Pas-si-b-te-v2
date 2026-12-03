@@ -1,6 +1,7 @@
 // Contrôle réalisation du style Classe sociale :
 //  - le 1er plan doit être la pyramide (hook visuel)
 //  - sous-titres présents dès le premier mot (jamais masqués)
+//  - rien d'écrit (texte, bandeau) sur la ligne des sous-titres (y 1290-1440)
 //  - aucune période de plus de 1,2 s sans nouveauté (coupe, objet, bandeau, réaction, caméra)
 const KEYW = (w) => w.k ?? !/^(le|la|les|l'|un|une|des|du|de|d'|au|aux|à|et|ou|mais|que|qui|ce|cette|ces|il|ils|elle|tu|te|ton|ta|tes|ne|n'|pas|par|pour|avec|sans|dans|en|y|se|est|a|as)$/i.test(w.w);
 export function lintClasse(spec) {
@@ -8,6 +9,10 @@ export function lintClasse(spec) {
   if (spec.scenes[0]?.set !== 'pyramid') out.push('HOOK : le premier plan doit montrer la pyramide');
   const hidden = spec.words.filter((w) => w.cap === false);
   if (hidden.length) out.push(`SOUS-TITRES : ${hidden.length} mot(s) masqué(s), ex. « ${hidden[0].w} » à ${hidden[0].s.toFixed(2)} s — les sous-titres doivent être visibles dès le début`);
+  for (const sc of spec.scenes) for (const it of sc.items ?? []) {
+    const txt = ['text', 'ribbon', 'subscribe', 'arrow', 'box'].includes(it.type);
+    if (txt && it.y > 1290 && it.y < 1440) out.push(`SOUS-TITRES : « ${it.text ?? it.type} » (${it.at?.toFixed(2)} s) est sur la ligne des sous-titres, le monter ou le descendre`);
+  }
   const ev = [];
   for (const sc of spec.scenes) {
     ev.push(sc.t0);

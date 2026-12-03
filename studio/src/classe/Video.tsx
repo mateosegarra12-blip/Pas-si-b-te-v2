@@ -1,7 +1,7 @@
 // Monteur du style « Classe sociale » : lit une fiche (spec) et produit la vidéo.
 import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame} from 'remotion';
-import {FONT, FPS, H, K, W, isKeyword} from './theme';
+import {CAPTION_MAX, CAPTION_Y, FONT, FPS, H, K, W, isKeyword} from './theme';
 import {PROPS as P1, Person, Cross} from './draw';
 import {PROPS2} from './draw2';
 import {PROPS3} from './draw3';
@@ -263,7 +263,7 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
           const C = PROPS[it.type];
           return C ? <ItemG key={i} it={it} t={t} sp={pop(t - it.at)} C={C} p={it.p} /> : null;
         })}
-        <Caption words={words} t={t} y={sc.captionY ?? 1650} />
+        <Caption words={words} t={t} y={Math.min(sc.captionY ?? CAPTION_Y, CAPTION_MAX)} />
       </svg>
     </AbsoluteFill>
   );

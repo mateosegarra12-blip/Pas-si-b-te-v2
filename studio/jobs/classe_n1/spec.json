@@ -5,44 +5,37 @@
   {
    "w": "Et",
    "s": 0.0,
-   "e": 0.08,
-   "cap": false
+   "e": 0.08
   },
   {
    "w": "si",
    "s": 0.08,
-   "e": 0.22,
-   "cap": false
+   "e": 0.22
   },
   {
    "w": "tu",
    "s": 0.22,
-   "e": 0.36,
-   "cap": false
+   "e": 0.36
   },
   {
    "w": "perdais",
    "s": 0.36,
-   "e": 0.72,
-   "cap": false
+   "e": 0.72
   },
   {
    "w": "absolument",
    "s": 0.72,
-   "e": 1.12,
-   "cap": false
+   "e": 1.12
   },
   {
    "w": "tout",
    "s": 1.12,
-   "e": 1.54,
-   "cap": false
+   "e": 1.54
   },
   {
    "w": "demain",
    "s": 1.54,
-   "e": 1.82,
-   "cap": false
+   "e": 1.82
   },
   {
    "w": "combien",
@@ -1400,7 +1393,6 @@
    "t0": 0,
    "t1": 2.04,
    "set": "pyramid",
-   "captionY": 1700,
    "cam": [
     {
      "t": 0,
@@ -1445,7 +1437,7 @@
      "type": "arrow",
      "screen": true,
      "x": 900,
-     "y": 1320,
+     "y": 1180,
      "w": 90,
      "rot": 180,
      "at": 0.3,
@@ -1485,7 +1477,6 @@
    "t0": 2.04,
    "t1": 5.98,
    "set": "hills",
-   "captionY": 1720,
    "actors": [
     {
      "look": {
@@ -1536,7 +1527,6 @@
    "t0": 5.98,
    "t1": 9.52,
    "set": "pyramid",
-   "captionY": 1700,
    "cam": [
     {
      "t": 5.98,
@@ -1604,7 +1594,6 @@
    "t0": 9.52,
    "t1": 11.38,
    "set": "hills",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -1647,7 +1636,6 @@
    "t0": 11.38,
    "t1": 13.5,
    "set": "tinroom",
-   "captionY": 1760,
    "actors": [
     {
      "look": {
@@ -1693,7 +1681,6 @@
    "t0": 13.5,
    "t1": 15.42,
    "set": "hills",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -1727,7 +1714,6 @@
    "t0": 15.42,
    "t1": 17.44,
    "set": "tinroom",
-   "captionY": 1760,
    "actors": [
     {
      "look": {
@@ -1776,7 +1762,6 @@
    "t0": 17.44,
    "t1": 20.92,
    "set": "hills",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -1834,7 +1819,6 @@
    "t0": 20.92,
    "t1": 25.2,
    "set": "street",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -1918,7 +1902,6 @@
    "t0": 25.2,
    "t1": 28.7,
    "set": "tinroom",
-   "captionY": 1760,
    "actors": [
     {
      "look": {
@@ -1976,7 +1959,6 @@
    "t0": 28.7,
    "t1": 30.38,
    "set": "hills",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -2014,7 +1996,6 @@
    "setProps": {
     "night": true
    },
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -2050,7 +2031,6 @@
    "t0": 32.26,
    "t1": 33.8,
    "set": "tinroom",
-   "captionY": 1760,
    "actors": [
     {
      "look": {
@@ -2086,7 +2066,6 @@
    "t0": 33.8,
    "t1": 36.88,
    "set": "tinroom",
-   "captionY": 1760,
    "actors": [
     {
      "look": {
@@ -2160,7 +2139,6 @@
    "t0": 36.88,
    "t1": 39.4,
    "set": "tinroom",
-   "captionY": 1760,
    "items": [
     {
      "type": "tshirt",
@@ -2216,7 +2194,6 @@
    "t0": 39.4,
    "t1": 42.7,
    "set": "street",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -2288,7 +2265,6 @@
    "t0": 42.7,
    "t1": 46.48,
    "set": "pyramid",
-   "captionY": 1700,
    "cam": [
     {
      "t": 42.7,
@@ -2361,7 +2337,6 @@
    "t0": 46.48,
    "t1": 48.86,
    "set": "office",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -2419,7 +2394,6 @@
    "t0": 48.86,
    "t1": 50.94,
    "set": "office",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -2468,7 +2442,6 @@
    "t0": 50.94,
    "t1": 53.9,
    "set": "office",
-   "captionY": 1740,
    "items": [
     {
      "type": "clock",
@@ -2531,7 +2504,7 @@
      "text": "sans travailler ?",
      "color": "navy",
      "x": 540,
-     "y": 1420,
+     "y": 1230,
      "at": 52.56
     }
    ]
@@ -2540,7 +2513,6 @@
    "t0": 53.9,
    "t1": 55.34,
    "set": "tinroom",
-   "captionY": 1760,
    "actors": [
     {
      "look": {
@@ -2584,7 +2556,6 @@
    "setProps": {
     "city": true
    },
-   "captionY": 1720,
    "actors": [
     {
      "look": {
@@ -2623,7 +2594,6 @@
    "t0": 57.98,
    "t1": 60.34,
    "set": "hills",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -2668,7 +2638,6 @@
    "t0": 60.34,
    "t1": 64.56,
    "set": "pyramid",
-   "captionY": 1700,
    "cam": [
     {
      "t": 60.34,
@@ -2689,7 +2658,7 @@
      "type": "arrow",
      "screen": true,
      "x": 1000,
-     "y": 1420,
+     "y": 1180,
      "w": 100,
      "at": 60.56,
      "bob": 8
@@ -2749,7 +2718,6 @@
    "t0": 64.56,
    "t1": 69.0,
    "set": "favela",
-   "captionY": 1740,
    "actors": [
     {
      "look": {
@@ -2798,7 +2766,6 @@
    "t0": 69.0,
    "t1": 72.41,
    "set": "pyramid",
-   "captionY": 1720,
    "cam": [
     {
      "t": 69.0,
@@ -2833,7 +2800,7 @@
     {
      "type": "subscribe",
      "x": 540,
-     "y": 1260,
+     "y": 1120,
      "at": 69.0
     },
     {
@@ -2858,7 +2825,7 @@
      "type": "box",
      "screen": true,
      "x": 540,
-     "y": 1260,
+     "y": 1120,
      "w": 470,
      "h": 170,
      "at": 71.72

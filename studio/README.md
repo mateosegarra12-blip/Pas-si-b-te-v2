@@ -24,3 +24,4 @@ transitions, titres, sous-titres, registre des éléments).
 - Sous-titres visibles dès le premier mot, y compris pendant le hook (le lint refuse les mots masqués).
 - Le personnage principal de l'épisode apparaît dans le hook, devant la pyramide (acteur `screen: true`).
 - Texture crayon calée sur les vidéos source : hachures obliques courtes, claires et foncées (tools/classe_texture.py).
+- Sous-titres dans la zone sûre TikTok (y = 1360, jamais plus bas que 1380) : fixé dans theme.ts pour toutes les vidéos ; le lint refuse un texte, bandeau, flèche ou cadre posé sur cette ligne.
