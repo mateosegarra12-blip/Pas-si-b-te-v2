@@ -1,0 +1,7 @@
+{"audio":"","duration":2,"look":"crayon","shots":[{"start":0,"end":2,"bg":{"type":"slum"},"elements":[
+ {"type":"pyramid","x":330,"y":900,"scale":0.45,"hi":1},{"type":"arrow","x":800,"y":780,"scale":0.6,"rot":180},
+ {"type":"shack","x":800,"y":1180,"scale":0.8},{"type":"tap","x":150,"y":1250,"scale":0.7},{"type":"bulb","x":560,"y":500,"scale":0.7},
+ {"type":"coin","x":150,"y":300,"scale":0.8},{"type":"bowl","x":380,"y":340,"scale":0.6},{"type":"pills","x":600,"y":330,"scale":0.6},{"type":"calendar","x":820,"y":330,"scale":0.6},
+ {"type":"human","x":420,"y":1260,"scale":0.7,"look":{"shirt":"#C98B5B","sex":"f","hairStyle":"long","hair":"#2B1B12","skin":"#B07A52"},"pose":{"mouth":"frown"}},
+ {"type":"shirt","x":150,"y":1500,"scale":0.6},{"type":"suitcase","x":540,"y":1500,"scale":0.6},{"type":"cycle","x":880,"y":1550,"scale":0.4,"labels":["TRAVAIL","FORMATION","TEMPS"],"pose":{"lit":2}},
+ {"type":"toilet","x":1000,"y":1300,"scale":0.6}]}]}

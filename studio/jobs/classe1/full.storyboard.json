@@ -1,0 +1,1785 @@
+{
+ "audio": "jobs/classe1/voice.mp3",
+ "duration": 72.41,
+ "look": "crayon",
+ "subtitleFix": {
+  "toll": "tôle",
+  "disparait": "disparaît",
+  "économie,": "économies,"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 5.94,
+   "title": {
+    "text": "Et si tu perdais tout demain ?",
+    "hl": [
+     "tout"
+    ]
+   },
+   "bg": {
+    "type": "street",
+    "seed": 4
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1050,
+     "zoom": 1.05
+    },
+    "keys": [
+     {
+      "at": 3.3,
+      "x": 560,
+      "y": 1080,
+      "zoom": 1.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "r",
+     "type": "human",
+     "x": 380,
+     "y": 1300,
+     "scale": 1.0,
+     "look": {
+      "shirt": "#FF8FB8",
+      "pants": "#3A4A7A",
+      "hairStyle": "short",
+      "hair": "#E3B35E",
+      "skin": "#F5C6A5"
+     },
+     "pose": {
+      "mouth": "grin",
+      "armR": "hold",
+      "lid": 0.1
+     },
+     "keys": [
+      {
+       "at": 1.1,
+       "pose": {
+        "mouth": "o",
+        "brow": 1,
+        "pupil": 0.6
+       }
+      },
+      {
+       "at": 3.3,
+       "pose": {
+        "mouth": "scream",
+        "armR": "defend",
+        "armL": "defend",
+        "sweat": 1
+       }
+      },
+      {
+       "at": 5.0,
+       "pose": {
+        "mouth": "frown",
+        "armL": "down",
+        "armR": "down",
+        "lid": 0.4,
+        "sweat": 0
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": 3.3,
+       "type": "take",
+       "height": 50
+      }
+     ]
+    },
+    {
+     "type": "coin",
+     "attach": "r.handR",
+     "dx": 10,
+     "dy": -20,
+     "scale": 0.5,
+     "exit": 3.3,
+     "z": 3
+    },
+    {
+     "type": "box",
+     "x": 380,
+     "y": 1000,
+     "w": 360,
+     "h": 560,
+     "enter": 0.3,
+     "exit": 1.6,
+     "color": "#FF4D5E",
+     "layer": "screen"
+    },
+    {
+     "type": "arrow",
+     "x": 800,
+     "y": 900,
+     "scale": 0.55,
+     "rot": 180,
+     "enter": 0.35,
+     "exit": 1.6,
+     "layer": "screen"
+    },
+    {
+     "type": "suitcase",
+     "x": 760,
+     "y": 1200,
+     "scale": 0.55,
+     "enter": 0.6,
+     "moves": [
+      {
+       "at": 3.48,
+       "to": {
+        "x": 1400,
+        "y": 900
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 200,
+       "spin": 300
+      }
+     ]
+    },
+    {
+     "type": "phone",
+     "x": 820,
+     "y": 900,
+     "scale": 0.28,
+     "cable": false,
+     "enter": 0.9,
+     "moves": [
+      {
+       "at": 4.1,
+       "to": {
+        "x": 1400,
+        "y": 700
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 200,
+       "spin": -300
+      }
+     ]
+    },
+    {
+     "type": "coin",
+     "x": 560,
+     "y": 820,
+     "scale": 0.6,
+     "enter": 2.6,
+     "moves": [
+      {
+       "at": 3.48,
+       "to": {
+        "x": -300,
+        "y": 600
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 150,
+       "spin": 300
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 700,
+     "y": 720,
+     "text": "SANS ARGENT",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 44,
+     "enter": 3.48,
+     "layer": "screen",
+     "exit": 4.9
+    },
+    {
+     "type": "pill",
+     "x": 700,
+     "y": 800,
+     "text": "SANS LOGEMENT",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 44,
+     "enter": 4.22,
+     "layer": "screen",
+     "exit": 4.9
+    },
+    {
+     "type": "pill",
+     "x": 700,
+     "y": 880,
+     "text": "SEUL",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 44,
+     "enter": 5.04,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 5.94,
+   "end": 9.3,
+   "transition": "push",
+   "title": {
+    "text": "Niveau 1 : l'extrême pauvreté",
+    "hl": [
+     "1",
+     "pauvreté"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sun"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 980,
+     "zoom": 0.95
+    },
+    "keys": [
+     {
+      "at": 7.3,
+      "x": 520,
+      "y": 1150,
+      "zoom": 1.15,
+      "dur": 1.0
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "pyramid",
+     "x": 540,
+     "y": 1380,
+     "scale": 0.75,
+     "hi": 1,
+     "enterFx": "none",
+     "pose": {
+      "reveal": 0
+     },
+     "keys": [
+      {
+       "at": 5.95,
+       "pose": {
+        "reveal": 1
+       },
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "type": "arrow",
+     "x": 190,
+     "y": 1320.0,
+     "scale": 0.6,
+     "rot": 0,
+     "enter": 6.76
+    }
+   ]
+  },
+  {
+   "start": 9.3,
+   "end": 13.46,
+   "transition": "cut",
+   "title": {
+    "text": "Travailler pour survivre",
+    "hl": [
+     "survivre"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "shot": "full",
+     "on": "m",
+     "side": "left"
+    },
+    "keys": [
+     {
+      "at": 12.8,
+      "shot": "medium",
+      "on": "m",
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "m",
+     "type": "human",
+     "x": 200,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "moves": [
+      {
+       "at": 9.4,
+       "to": {
+        "x": 620,
+        "y": 1250
+       },
+       "dur": 2.6,
+       "style": "walk"
+      }
+     ],
+     "pose": {
+      "armR": "hold",
+      "mouth": "flat",
+      "lid": 0.3,
+      "sweat": 1
+     }
+    },
+    {
+     "type": "bowl",
+     "attach": "m.handR",
+     "dx": 0,
+     "dy": -10,
+     "scale": 0.25,
+     "z": 3,
+     "pose": {
+      "full": 0.2
+     }
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 780,
+     "text": "CONFORT",
+     "bg": "#8E96A8",
+     "fg": "#FFFFFF",
+     "fontSize": 44,
+     "enter": 10.98,
+     "layer": "screen"
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 780,
+     "scale": 0.45,
+     "enter": 11.4,
+     "z": 6
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 900,
+     "text": "RESTER EN VIE",
+     "bg": "#3C8C4F",
+     "fg": "#FFFFFF",
+     "fontSize": 48,
+     "enter": 12.82,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 13.46,
+   "end": 17.4,
+   "transition": "cut",
+   "title": {
+    "text": "Une pièce, un toit en tôle",
+    "hl": [
+     "tôle"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "x": 620,
+     "y": 1030,
+     "zoom": 1.1
+    },
+    "keys": [
+     {
+      "at": 15.5,
+      "x": 640,
+      "y": 930,
+      "zoom": 1.45,
+      "dur": 0.6
+     },
+     {
+      "at": 16.46,
+      "x": 560,
+      "y": 1080,
+      "zoom": 1.15,
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "shack",
+     "x": 640,
+     "y": 1250,
+     "scale": 1.15,
+     "enterFx": "none"
+    },
+    {
+     "id": "m",
+     "type": "human",
+     "x": 330,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "lookX": 0.8,
+      "mouth": "flat",
+      "lid": 0.3
+     }
+    },
+    {
+     "id": "k",
+     "type": "human",
+     "x": 210,
+     "y": 1250,
+     "scale": 0.55,
+     "look": {
+      "shirt": "#7FA6C9",
+      "pants": "#5A4A3A",
+      "hairStyle": "curly",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "lookX": 0.8,
+      "mouth": "smile"
+     }
+    },
+    {
+     "type": "box",
+     "x": 620,
+     "y": 960,
+     "w": 520,
+     "h": 160,
+     "enter": 15.5,
+     "exit": 16.46,
+     "color": "#FFD23F",
+     "layer": "mid"
+    },
+    {
+     "type": "pill",
+     "x": 820,
+     "y": 1340,
+     "text": "MEUBLES RÉCUPÉRÉS",
+     "bg": "#C98B5B",
+     "fg": "#FFFFFF",
+     "fontSize": 38,
+     "enter": 16.46,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 17.4,
+   "end": 20.9,
+   "transition": "cut",
+   "title": {
+    "text": "Ni eau, ni électricité",
+    "hl": [
+     "eau,",
+     "électricité"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1050,
+     "zoom": 1.05
+    }
+   },
+   "elements": [
+    {
+     "type": "tap",
+     "x": 220,
+     "y": 1260,
+     "scale": 1.1,
+     "enter": 18.5
+    },
+    {
+     "type": "cross",
+     "x": 170,
+     "y": 1050,
+     "scale": 0.55,
+     "enter": 18.7,
+     "z": 6
+    },
+    {
+     "type": "bulb",
+     "x": 540,
+     "y": 900,
+     "scale": 1.1,
+     "enter": 19.24
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 860,
+     "scale": 0.55,
+     "enter": 19.5,
+     "z": 6
+    },
+    {
+     "type": "toilet",
+     "x": 850,
+     "y": 1260,
+     "scale": 1.1,
+     "enter": 20.46
+    },
+    {
+     "type": "cross",
+     "x": 850,
+     "y": 1110,
+     "scale": 0.55,
+     "enter": 20.6,
+     "z": 6
+    },
+    {
+     "id": "k",
+     "type": "human",
+     "x": 420,
+     "y": 1290,
+     "scale": 0.55,
+     "look": {
+      "shirt": "#7FA6C9",
+      "pants": "#5A4A3A",
+      "hairStyle": "curly",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "mouth": "frown",
+      "lookX": -0.6
+     }
+    }
+   ]
+  },
+  {
+   "start": 20.9,
+   "end": 25.2,
+   "transition": "cut",
+   "title": {
+    "text": "Tout part dans la nourriture",
+    "hl": [
+     "nourriture"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "m"
+    },
+    "keys": [
+     {
+      "at": 23.3,
+      "x": 560,
+      "y": 1050,
+      "zoom": 1.3,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "m",
+     "type": "human",
+     "x": 380,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "armR": "reach",
+      "mouth": "smile",
+      "lookX": 0.6
+     }
+    },
+    {
+     "type": "coin",
+     "x": 420,
+     "y": 700,
+     "scale": 0.5,
+     "enter": 21.92,
+     "moves": [
+      {
+       "at": 23.3,
+       "to": {
+        "x": 700,
+        "y": 1130
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 120
+      }
+     ]
+    },
+    {
+     "type": "coin",
+     "x": 520,
+     "y": 680,
+     "scale": 0.5,
+     "enter": 22.14,
+     "moves": [
+      {
+       "at": 23.45,
+       "to": {
+        "x": 720,
+        "y": 1130
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 120
+      }
+     ]
+    },
+    {
+     "type": "coin",
+     "x": 620,
+     "y": 700,
+     "scale": 0.5,
+     "enter": 22.34,
+     "moves": [
+      {
+       "at": 23.6,
+       "to": {
+        "x": 740,
+        "y": 1130
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 120
+      }
+     ]
+    },
+    {
+     "type": "bowl",
+     "x": 720,
+     "y": 1200,
+     "scale": 0.7,
+     "enter": 20.95,
+     "pose": {
+      "full": 0.1
+     },
+     "keys": [
+      {
+       "at": 24.4,
+       "pose": {
+        "full": 1
+       },
+       "dur": 0.6,
+       "ease": "smooth"
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 820,
+     "y": 880,
+     "text": "99 %",
+     "bg": "#FFD23F",
+     "fg": "#1E1B3A",
+     "fontSize": 60,
+     "enter": 24.66,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 25.2,
+   "end": 28.7,
+   "transition": "whip",
+   "title": {
+    "text": "Aucun filet de sécurité",
+    "hl": [
+     "sécurité"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "elements": [
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 820,
+     "text": "ÉCONOMIES",
+     "bg": "#FFFFFF",
+     "fg": "#1E1B3A",
+     "fontSize": 64,
+     "enter": 25.52,
+     "layer": "screen"
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 820,
+     "scale": 0.6,
+     "enter": 25.75,
+     "z": 6,
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1020,
+     "text": "ASSURANCE",
+     "bg": "#FFFFFF",
+     "fg": "#1E1B3A",
+     "fontSize": 64,
+     "enter": 26.38,
+     "layer": "screen"
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 1020,
+     "scale": 0.6,
+     "enter": 26.6,
+     "z": 6,
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1220,
+     "text": "SÉCURITÉ",
+     "bg": "#FFFFFF",
+     "fg": "#1E1B3A",
+     "fontSize": 64,
+     "enter": 27.62,
+     "layer": "screen"
+    },
+    {
+     "type": "cross",
+     "x": 540,
+     "y": 1220,
+     "scale": 0.6,
+     "enter": 27.85,
+     "z": 6,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 28.7,
+   "end": 32.26,
+   "transition": "cut",
+   "title": {
+    "text": "Le moindre imprévu…",
+    "hl": [
+     "imprévu…"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "m"
+    },
+    "keys": [
+     {
+      "at": 31.0,
+      "shot": "close",
+      "on": "m.face",
+      "dur": 0.4
+     }
+    ],
+    "shakes": [
+     31.04
+    ]
+   },
+   "elements": [
+    {
+     "id": "m",
+     "type": "human",
+     "x": 540,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lid": 0.2
+     },
+     "keys": [
+      {
+       "at": 31.04,
+       "pose": {
+        "mouth": "scream",
+        "pupil": 0.45,
+        "brow": 1,
+        "sweat": 1,
+        "armL": "up",
+        "armR": "facepalm"
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": 31.04,
+       "type": "take",
+       "height": 60
+      }
+     ]
+    },
+    {
+     "type": "glyph",
+     "x": 840,
+     "y": 800,
+     "ch": "!",
+     "size": 220,
+     "enter": 29.26,
+     "color": "#FF4D5E",
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 700,
+     "text": "CAUCHEMAR",
+     "bg": "#1E1B3A",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": 31.52,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 32.26,
+   "end": 36.88,
+   "transition": "cut",
+   "title": {
+    "text": "Médicaments ou nourriture ?",
+    "hl": [
+     "Médicaments",
+     "nourriture"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "elements": [
+    {
+     "type": "split",
+     "enter": 34.3,
+     "left": "#D6ECFF",
+     "right": "#FFF1C2",
+     "y0": 580,
+     "y1": 1180
+    },
+    {
+     "id": "k",
+     "type": "human",
+     "x": 540,
+     "y": 1380,
+     "scale": 0.8,
+     "look": {
+      "shirt": "#7FA6C9",
+      "pants": "#5A4A3A",
+      "hairStyle": "curly",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "mouth": "frown",
+      "red": 0.8,
+      "sweat": 1,
+      "lid": 0.5
+     },
+     "fx": [
+      {
+       "at": 32.64,
+       "type": "shake",
+       "amount": 4,
+       "dur": 40
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "x": 290,
+     "y": 950,
+     "scale": 0.9,
+     "enter": 34.88
+    },
+    {
+     "type": "bowl",
+     "x": 790,
+     "y": 950,
+     "scale": 0.8,
+     "enter": 35.56
+    },
+    {
+     "type": "glyph",
+     "x": 540,
+     "y": 1240,
+     "ch": "?",
+     "size": 120,
+     "enter": 33.8,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 36.88,
+   "end": 39.42,
+   "transition": "cut",
+   "title": {
+    "text": "Des vêtements usés",
+    "hl": [
+     "usés"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "shot": "full",
+     "on": "k"
+    },
+    "keys": [
+     {
+      "at": 38.2,
+      "shot": "medium",
+      "on": "k",
+      "dur": 0.6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "k",
+     "type": "human",
+     "x": 540,
+     "y": 1250,
+     "scale": 0.85,
+     "look": {
+      "shirt": "#7FA6C9",
+      "pants": "#5A4A3A",
+      "hairStyle": "curly",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "mouth": "smile",
+      "lookX": -0.4
+     }
+    },
+    {
+     "type": "shirt",
+     "x": 850,
+     "y": 850,
+     "scale": 0.9,
+     "enter": 36.94
+    },
+    {
+     "type": "pill",
+     "x": 850,
+     "y": 1040,
+     "text": "RÉPARÉ 10 FOIS",
+     "bg": "#C98B5B",
+     "fg": "#FFFFFF",
+     "fontSize": 36,
+     "enter": 38.48,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 39.42,
+   "end": 42.7,
+   "transition": "cut",
+   "title": {
+    "text": "Un téléphone = des semaines",
+    "hl": [
+     "semaines"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sky"
+   },
+   "elements": [
+    {
+     "type": "phone",
+     "x": 540,
+     "y": 820,
+     "scale": 0.8,
+     "cable": false,
+     "enter": 39.84
+    },
+    {
+     "type": "glyph",
+     "x": 540,
+     "y": 1110,
+     "ch": "=",
+     "size": 160,
+     "enter": 40.84
+    },
+    {
+     "type": "calendar",
+     "x": 260,
+     "y": 1330,
+     "scale": 0.7,
+     "n": 7,
+     "enter": 41.3
+    },
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 1330,
+     "scale": 0.7,
+     "n": 7,
+     "enter": 41.5
+    },
+    {
+     "type": "calendar",
+     "x": 820,
+     "y": 1330,
+     "scale": 0.7,
+     "n": 7,
+     "enter": 41.74
+    }
+   ]
+  },
+  {
+   "start": 42.7,
+   "end": 46.48,
+   "transition": "push",
+   "title": {
+    "text": "La pauvreté t'empêche d'en sortir",
+    "hl": [
+     "pauvreté",
+     "sortir"
+    ],
+    "impact": true
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sun"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 1080,
+     "zoom": 1.05
+    },
+    "shakes": [
+     45.48
+    ]
+   },
+   "elements": [
+    {
+     "type": "pyramid",
+     "x": 540,
+     "y": 1380,
+     "scale": 0.75,
+     "hi": 1,
+     "enterFx": "none"
+    },
+    {
+     "id": "m",
+     "type": "human",
+     "x": 500,
+     "y": 1240,
+     "scale": 0.45,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "keys": [
+      {
+       "at": 44.4,
+       "pose": {
+        "armL": "up",
+        "armR": "up",
+        "mouth": "grimace"
+       }
+      }
+     ],
+     "fx": [
+      {
+       "at": 44.4,
+       "type": "jump",
+       "height": 60
+      },
+      {
+       "at": 45.48,
+       "type": "stumble",
+       "deg": -20,
+       "amount": -20
+      }
+     ],
+     "air": true
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1320,
+     "w": 820,
+     "h": 140,
+     "enter": 45.48,
+     "color": "#FF4D5E",
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "start": 46.48,
+   "end": 50.94,
+   "transition": "whip",
+   "titles": [
+    {
+     "at": 46.48,
+     "text": "Le cercle vicieux",
+     "hl": [
+      "vicieux"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "coral"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 980,
+     "zoom": 1.0
+    },
+    "keys": [
+     {
+      "at": 50.5,
+      "x": 540,
+      "y": 980,
+      "zoom": 1.1,
+      "dur": 2.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "cycle",
+     "x": 540,
+     "y": 1000,
+     "scale": 1.15,
+     "labels": [
+      "TRAVAIL",
+      "FORMATION",
+      "TEMPS"
+     ],
+     "enterFx": "pop",
+     "enter": 46.5,
+     "pose": {
+      "lit": 0
+     },
+     "keys": [
+      {
+       "at": 47.14,
+       "pose": {
+        "lit": 1
+       }
+      },
+      {
+       "at": 48.22,
+       "pose": {
+        "lit": 2
+       }
+      },
+      {
+       "at": 50.54,
+       "pose": {
+        "lit": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "m",
+     "type": "human",
+     "x": 540,
+     "y": 1210,
+     "scale": 0.55,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "mouth": "frown",
+      "lid": 0.4,
+      "sweat": 1
+     },
+     "fx": [
+      {
+       "at": 52.06,
+       "type": "shake",
+       "amount": 5,
+       "dur": 20
+      }
+     ],
+     "keys": [
+      {
+       "at": 52.06,
+       "pose": {
+        "mouth": "grimace",
+        "armL": "facepalm"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 50.94,
+   "end": 53.9,
+   "transition": "cut",
+   "title": {
+    "text": "Pas le temps de ne pas travailler",
+    "hl": [
+     "temps"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "m"
+    },
+    "keys": [
+     {
+      "at": 53.34,
+      "shot": "close",
+      "on": "m.face",
+      "dur": 0.4
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "m",
+     "type": "human",
+     "x": 540,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "armR": "hold",
+      "mouth": "flat",
+      "lid": 0.4,
+      "sweat": 1
+     },
+     "moves": [
+      {
+       "at": 50.94,
+       "to": {
+        "x": 700,
+        "y": 1250
+       },
+       "dur": 2.0,
+       "style": "walk"
+      }
+     ],
+     "keys": [
+      {
+       "at": 53.34,
+       "pose": {
+        "mouth": "frown",
+        "brow": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "type": "stopwatch",
+     "x": 250,
+     "y": 820,
+     "scale": 0.7,
+     "enter": 51.5,
+     "runFrom": 51.5,
+     "speed": 5,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 53.9,
+   "end": 55.34,
+   "transition": "cut",
+   "bg": {
+    "type": "concept",
+    "mood": "violet"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 980,
+     "zoom": 1.1
+    },
+    "punches": [
+     54.0
+    ]
+   },
+   "elements": [
+    {
+     "type": "cycle",
+     "x": 540,
+     "y": 1000,
+     "scale": 1.15,
+     "labels": [
+      "TRAVAIL",
+      "FORMATION",
+      "TEMPS"
+     ],
+     "enterFx": "none",
+     "pose": {
+      "lit": 3
+     }
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 620,
+     "text": "LUXE",
+     "color": "#7A4FA8",
+     "enter": 54.0,
+     "z": 10,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 55.34,
+   "end": 57.98,
+   "transition": "whip",
+   "title": {
+    "text": "Certains pensent vacances…",
+    "hl": [
+     "vacances…"
+    ]
+   },
+   "bg": {
+    "type": "shore",
+    "seed": 1
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "r"
+    }
+   },
+   "elements": [
+    {
+     "id": "r",
+     "type": "human",
+     "x": 300,
+     "y": 1150,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#FF8FB8",
+      "pants": "#3A4A7A",
+      "hairStyle": "short",
+      "hair": "#E3B35E",
+      "skin": "#F5C6A5"
+     },
+     "pose": {
+      "mouth": "grin",
+      "shades": 1,
+      "armL": "hips",
+      "armR": "wave"
+     }
+    },
+    {
+     "type": "suitcase",
+     "x": 600,
+     "y": 1150,
+     "scale": 0.6,
+     "enter": 56.94
+    }
+   ]
+  },
+  {
+   "start": 57.98,
+   "end": 60.34,
+   "transition": "cut",
+   "title": {
+    "text": "…toi, tu penses à manger demain",
+    "hl": [
+     "manger"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "m"
+    },
+    "keys": [
+     {
+      "at": 59.6,
+      "shot": "close",
+      "on": "m.face",
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "m",
+     "type": "human",
+     "x": 420,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "mouth": "frown",
+      "lid": 0.4,
+      "lookY": 0.6,
+      "armR": "hold"
+     }
+    },
+    {
+     "type": "bowl",
+     "attach": "m.handR",
+     "dx": 0,
+     "dy": -10,
+     "scale": 0.3,
+     "z": 3,
+     "pose": {
+      "full": 0
+     }
+    },
+    {
+     "type": "glyph",
+     "x": 760,
+     "y": 820,
+     "ch": "?",
+     "size": 180,
+     "enter": 59.68,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 60.34,
+   "end": 64.56,
+   "transition": "reveal",
+   "titles": [
+    {
+     "at": 60.34,
+     "text": "Niveau 2 : l'essentiel",
+     "hl": [
+      "2"
+     ]
+    }
+   ],
+   "bg": {
+    "type": "concept",
+    "mood": "mint"
+   },
+   "camera": {
+    "start": {
+     "x": 520,
+     "y": 1150,
+     "zoom": 1.15
+    },
+    "keys": [
+     {
+      "at": 60.56,
+      "x": 520,
+      "y": 1080,
+      "zoom": 1.1,
+      "dur": 0.8
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "pyramid",
+     "x": 540,
+     "y": 1380,
+     "scale": 0.75,
+     "hi": 1,
+     "enterFx": "none",
+     "keys": [
+      {
+       "at": 60.56,
+       "pose": {}
+      }
+     ]
+    },
+    {
+     "type": "pyramid",
+     "x": 540,
+     "y": 1380,
+     "scale": 0.75,
+     "hi": 2,
+     "enter": 60.56,
+     "enterFx": "none"
+    },
+    {
+     "type": "arrow",
+     "x": 190,
+     "y": 1200.0,
+     "scale": 0.6,
+     "rot": 0,
+     "enter": 60.56
+    },
+    {
+     "type": "coin",
+     "x": 300,
+     "y": 700,
+     "scale": 0.5,
+     "enter": 62.1
+    },
+    {
+     "type": "coin",
+     "x": 420,
+     "y": 650,
+     "scale": 0.5,
+     "enter": 62.3
+    },
+    {
+     "type": "coin",
+     "x": 540,
+     "y": 700,
+     "scale": 0.5,
+     "enter": 62.5
+    }
+   ]
+  },
+  {
+   "start": 64.56,
+   "end": 69.0,
+   "transition": "cut",
+   "title": {
+    "text": "Gagner ≠ sortir de la pauvreté",
+    "hl": [
+     "sortir"
+    ]
+   },
+   "bg": {
+    "type": "slum"
+   },
+   "camera": {
+    "start": {
+     "shot": "medium",
+     "on": "m"
+    },
+    "keys": [
+     {
+      "at": 67.34,
+      "shot": "close",
+      "on": "m.face",
+      "dur": 0.5
+     }
+    ]
+   },
+   "elements": [
+    {
+     "id": "m",
+     "type": "human",
+     "x": 450,
+     "y": 1250,
+     "scale": 0.95,
+     "look": {
+      "shirt": "#C98B5B",
+      "pants": "#6B5A4A",
+      "sex": "f",
+      "hairStyle": "long",
+      "hair": "#2B1B12",
+      "skin": "#B07A52"
+     },
+     "pose": {
+      "armR": "reach",
+      "mouth": "smile"
+     },
+     "keys": [
+      {
+       "at": 66.82,
+       "pose": {
+        "mouth": "o",
+        "brow": 0.8,
+        "armR": "down"
+       }
+      }
+     ]
+    },
+    {
+     "type": "coin",
+     "x": 750,
+     "y": 800,
+     "scale": 0.55,
+     "enter": 65.88,
+     "moves": [
+      {
+       "at": 66.6,
+       "to": {
+        "x": 1300,
+        "y": 600
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 120
+      }
+     ]
+    },
+    {
+     "type": "coin",
+     "x": 850,
+     "y": 880,
+     "scale": 0.55,
+     "enter": 66.0,
+     "moves": [
+      {
+       "at": 66.75,
+       "to": {
+        "x": 1300,
+        "y": 700
+       },
+       "dur": 0.6,
+       "style": "throw",
+       "height": 120
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 760,
+     "y": 700,
+     "text": "PAS SI SIMPLE",
+     "bg": "#FF4D5E",
+     "fg": "#FFFFFF",
+     "fontSize": 44,
+     "enter": 67.54,
+     "layer": "screen"
+    }
+   ]
+  },
+  {
+   "start": 69.0,
+   "end": 72.41,
+   "transition": "cut",
+   "title": {
+    "text": "Abonne-toi : à quel niveau es-tu ?",
+    "hl": [
+     "niveau"
+    ]
+   },
+   "bg": {
+    "type": "concept",
+    "mood": "sun"
+   },
+   "camera": {
+    "start": {
+     "x": 540,
+     "y": 900,
+     "zoom": 0.95
+    }
+   },
+   "elements": [
+    {
+     "type": "pyramid",
+     "x": 540,
+     "y": 1380,
+     "scale": 0.75,
+     "hi": 6,
+     "enterFx": "none"
+    },
+    {
+     "type": "glyph",
+     "x": 540,
+     "y": 1000,
+     "ch": "?",
+     "size": 220,
+     "enter": 70.36,
+     "layer": "screen"
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1580,
+     "text": "ABONNE-TOI",
+     "bg": "#FF4FA3",
+     "fg": "#FFFFFF",
+     "fontSize": 56,
+     "enter": 69.0,
+     "layer": "screen"
+    }
+   ]
+  }
+ ]
+}

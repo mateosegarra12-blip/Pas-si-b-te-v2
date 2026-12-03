@@ -8,6 +8,7 @@ import {HumanV4, humanV4Anchors, handV4} from '../actors/HumanV4';
 import {Mosquito, mosquitoAnchors, mosquitoDefaults} from '../actors/Mosquito';
 import {Burst, Check, Cross, Drop, Glyph, Heart, Pill, Sparkle, Stamp} from '../kit/props';
 import {BigNum, Flow, Gill, Label, Lungs, Split} from '../kit/diagram';
+import {Pyramid, Arrow, Box, Shack, Tap, Bulb, Toilet, Coin, Bowl, Pills, Calendar, Shirt, Suitcase, Cycle} from '../kit/wealth';
 import {Soap, SkinTones, Phone, Pillow, Thermometer, BatteryCut, Shield, Smoke, Charger, DNA, Fertilizer, HairSection, Razor, SunIcon, Buoy, Pain, Welts, Capsule, Cup, Flames, Medkit, Tower, WaterFront, Antennae, BedBack, Blanket, Brain, Cookie, Gamepad, Ingot, Lamp, Magnifier, Melon, Molecule, Neuron, Paper, Pizza, Stopwatch, Swatch, Table, Ufo, Waves, Web} from '../kit/objects';
 import {Jellyfish, jellyAnchors, jellyDefaults, Microbe, microbeAnchors, microbeDefaults, Spider, spiderAnchors, spiderDefaults} from '../actors/Critters';
 import {blinkAt, FaceP} from '../kit/face2';
@@ -153,6 +154,20 @@ const PROPS: Record<string, (el: Element, c: Ctx, p: Params, pos: {x: number; y:
   phone: (el, c, p) => <Phone t={c.t} charge={p.charge ?? el.charge} heat={p.heat ?? 0} charging={el.charging !== false} cable={el.cable !== false} face={el.face} />,
   pillow: (el) => <Pillow color={el.color} />,
   soap: (el, c) => <Soap t={c.t} />,
+  pyramid: (el, c, p) => <Pyramid hi={p.hi ?? el.hi ?? 1} t={c.t} reveal={p.reveal ?? 1} />,
+  arrow: (el, c) => <Arrow t={c.t} color={el.color} />,
+  box: (el, c) => <Box w={el.w ?? 300} h={el.h ?? 200} color={el.color} p={Math.max(0, (c.t - toSec(el.enter ?? 0, c.words)) / 0.5)} />,
+  shack: (el) => <Shack color={el.color} />,
+  tap: (el, c) => <Tap dry={el.dry !== false} t={c.t} />,
+  bulb: (el) => <Bulb on={!!el.on} />,
+  toilet: () => <Toilet />,
+  coin: () => <Coin />,
+  bowl: (el, c, p) => <Bowl full={p.full ?? 1} />,
+  pills: () => <Pills />,
+  calendar: (el) => <Calendar n={el.n} />,
+  shirt: (el) => <Shirt worn={el.worn !== false} />,
+  suitcase: () => <Suitcase />,
+  cycle: (el, c, p) => <Cycle t={c.t} labels={el.labels ?? []} lit={p.lit ?? 3} />,
   skintones: () => <SkinTones />,
   thermometer: (el, c, p) => <Thermometer level={p.level ?? 0.2} />,
   battery: (el, c, p) => <BatteryCut t={c.t} chain={p.chain ?? 0} swollen={p.swollen ?? 0} />,

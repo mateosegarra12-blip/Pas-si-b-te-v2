@@ -489,3 +489,36 @@ export const ShoreBg: React.FC<{t: number; seed?: number; shoreX?: number; shore
     </g>
   );
 };
+
+// ---------- Bidonville : collines, cabanes de tôle, sol de terre ----------
+export const SlumBg: React.FC<{t: number; floorY?: number; dusk?: boolean}> = ({t, floorY = 1180, dusk = false}) => {
+  const fy = floorY;
+  const sh = (x: number, y: number, s: number, c: string) => (
+    <g transform={`translate(${x},${y}) scale(${s})`}>
+      <rect x={-90} y={-110} width={180} height={110} fill={c} stroke={C.ink} strokeWidth={5} />
+      <path d="M-105,-105 L105,-125 L108,-108 L-102,-90 Z" fill="#B7BFCC" stroke={C.ink} strokeWidth={5} />
+      <rect x={-20} y={-70} width={40} height={70} fill="#6B4A2E" stroke={C.ink} strokeWidth={4} />
+    </g>
+  );
+  return (
+    <g>
+      <defs>
+        <linearGradient id="slumsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={dusk ? '#F2B27A' : '#8FCBF0'} />
+          <stop offset="1" stopColor={dusk ? '#F7DDB0' : '#DCEFF8'} />
+        </linearGradient>
+      </defs>
+      <rect x={-M} y={-M} width={W + 2 * M} height={H + 2 * M} fill="url(#slumsky)" />
+      <circle cx={830} cy={300} r={70} fill="#FFE27A" stroke={C.ink} strokeWidth={4} />
+      <path d={`M${-M},${fy - 330} L 120,${fy - 470} L 300,${fy - 360} L 520,${fy - 520} L 760,${fy - 380} L 980,${fy - 500} L ${W + M},${fy - 360} L ${W + M},${fy} L ${-M},${fy} Z`} fill="#A3896B" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
+      {[[-60, fy - 300, 0.55, '#9AA6B8'], [130, fy - 330, 0.5, '#C98B5B'], [330, fy - 290, 0.55, '#8E96A8'], [560, fy - 340, 0.5, '#B7A27A'], [780, fy - 300, 0.55, '#9AA6B8'], [990, fy - 330, 0.5, '#C98B5B'],
+        [40, fy - 170, 0.75, '#B7BFCC'], [300, fy - 190, 0.7, '#C98B5B'], [560, fy - 160, 0.75, '#9AA6B8'], [840, fy - 185, 0.72, '#8E96A8'], [1080, fy - 170, 0.75, '#B7A27A']].map(([x, y, s, c], k) => <g key={k}>{sh(x as number, y as number, s as number, c as string)}</g>)}
+      <rect x={-M} y={fy} width={W + 2 * M} height={H - fy + M} fill="#C9A878" />
+      <line x1={-M} y1={fy} x2={W + M} y2={fy} stroke={C.ink} strokeWidth={S} />
+      {[[120, 90], [420, 220], [760, 140], [930, 330], [260, 420], [640, 520]].map(([x, dy], i) => <ellipse key={i} cx={x} cy={fy + dy} rx={22} ry={7} fill="#A88A5E" />)}
+      {/* corde à linge */}
+      <path d={`M 60,${fy - 330} Q 300,${fy - 290} 520,${fy - 330}`} fill="none" stroke={C.ink} strokeWidth={3} />
+      {[140, 230, 330, 430].map((x, k) => <rect key={x} x={x} y={fy - 318 + Math.sin(t * 2 + k) * 3} width={40} height={50} fill={['#FF6B5E', '#3D7BFF', '#FFD23F', '#3DD68C'][k]} stroke={C.ink} strokeWidth={3} />)}
+    </g>
+  );
+};

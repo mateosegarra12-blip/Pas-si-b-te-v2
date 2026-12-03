@@ -432,7 +432,7 @@ export const HookTitle: React.FC<{text: string; t: number; tIn: number; tOut?: n
   if (tOut !== undefined && t > tOut) op = 1 - Math.min(1, ((t - tOut) * FPS) / 5);
   const fs = text.length > 22 ? 96 : 112;
   return (
-    <div style={{position: 'absolute', top: 620, left: 50, width: W - 100, textAlign: 'center', lineHeight: 1.0, opacity: op}}>
+    <div style={{position: 'absolute', top: 330, left: 50, width: W - 100, textAlign: 'center', lineHeight: 1.0, opacity: op}}>
       {ws.map((w, i) => {
         const f = (t - tIn) * FPS - i * 3;
         const p = f <= 0 ? 0 : spring({frame: f, fps: FPS, config: {stiffness: 380, damping: 12, mass: 0.6}});

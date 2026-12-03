@@ -61,6 +61,7 @@ export const lint = (sb, words) => {
       case 'beach': return bg.sandY ?? 1180;
       case 'shore': return (bg.shoreY ?? 760) - 40;
       case 'street': return (bg.floorY ?? 1150) - 40;
+      case 'slum': return bg.floorY ?? 1180;
       case 'garden': return bg.floorY ?? 1120;
       case 'concept': return 1100;
       default: return null;
