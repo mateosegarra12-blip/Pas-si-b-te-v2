@@ -13,6 +13,10 @@ transitions, titres, sous-titres, registre des éléments).
 
 # Style « DANS QUELLE CLASSE SOCIALE ES-TU ? » (moteur séparé : src/classe)
 1. Mettre la voix dans `public/classe/<nom>_voice.mp3` et le texte dans `jobs/<job>/texte.txt` (une phrase par ligne)
-2. Calage des mots : `python3 -I tools/classe_align.py public/classe/<nom>_voice.mp3 jobs/<job>/texte.txt jobs/<job>/words.json`
-3. Fiche de montage : `python3 -I jobs/<job>/make_spec.py` (modèle : jobs/classe_n1/make_spec.py — les temps sont pris sur les mots)
+2. Calage EXACT des mots (reconnaissance vocale + texte exact) :
+   `python3 -I tools/transcribe.py public/classe/<nom>_voice.mp3 /tmp/w.json fr "<sujet>"`
+   puis `python3 -I tools/classe_words.py /tmp/w.json jobs/<job>/texte.txt jobs/<job>/words.json`
+   (secours sans reconnaissance vocale, approximatif : tools/classe_align.py)
+3. Fiche de montage : `python3 -I jobs/<job>/make_spec.py` (modèle : jobs/classe_n1/make_spec.py — tous les temps sont pris sur les mots, jamais en secondes fixes)
+   Règles : 1er plan = pyramide (zoom, titre jaune) ; aucune période > 1,2 s sans nouveauté (contrôlé au rendu) ; pas d'image sombre au début
 4. Rendu : `node scripts/render-classe.mjs jobs/<job>/spec.json out/<job>.mp4` (images de contrôle : `--still=0.5,10 --scale=0.25`)

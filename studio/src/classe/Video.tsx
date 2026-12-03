@@ -244,7 +244,7 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
         // 3 textures en fondu continu : la matière « vit » à chaque image, sans saut
         const ph = (t * FPS) / 10 + (k * 2 * Math.PI) / 3;
         const wgt = (1 + Math.cos(ph)) / 2;
-        return <Img key={k} src={staticFile(`classe/tex_${k}.png`)} style={{position: 'absolute', width: W, height: H, opacity: 0.6 * wgt, transform: `translate(${Math.sin(ph) * 2}px,0)`}} />;
+        return <Img key={k} src={staticFile(`classe/tex_${k}.png`)} style={{position: 'absolute', width: W, height: H, opacity: 0.75 * wgt, transform: `translate(${Math.sin(ph) * 2}px,0)`}} />;
       })}
       {ribbons.map((r, i) => (
         <Ribbon key={i} text={r.text} color={r.color} x={r.x} y={r.y} rot={r.rot} size={r.size} sc={pop(t - r.at, 0.2)} />
