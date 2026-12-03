@@ -242,7 +242,15 @@ export const CycleArrow: React.FC<P> = ({w = 1, color = '#F6C41C'}) => (
 );
 export const Kid: React.FC<P> = ({t = 0}) => <Person look={{kid: true, shirt: 'yellow', hair: 'curly', skin: 1}} t={t} />;
 
+// cadre rouge qui se dessine (pour pointer un élément) — origine au centre
+export const Box: React.FC<P> = ({w = 400, h = 200, t = 0, at = 0, color = '#E0332F'}) => {
+  const per = 2 * (w + h);
+  const u = Math.max(0, Math.min(1, (t - at) / 0.35));
+  return <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={18} fill="none" stroke={color} strokeWidth={12} strokeDasharray={per} strokeDashoffset={per * (1 - u)} strokeLinecap="round" />;
+};
+
 export const PROPS2: Record<string, React.FC<any>> = {
+  box: Box,
   sun: Sun, sack: Sack, faucet: Faucet, bulb: Bulb, toilet: Toilet, bowl: Bowl, emptybowl: EmptyBowl, plate: Plate, piggy: Piggy,
   shield: Shield, safe: Safe, storm: Storm, rain: Rain, sickbed: SickBed, medbox: MedBox, tshirt: Tshirt, phone: Phone,
   briefcase: Briefcase, gradcap: GradCap, clock: Clock, gem: Gem, crate: Crate, oldchair: OldChair, question: Question,

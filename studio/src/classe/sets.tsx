@@ -146,12 +146,23 @@ export const Favela: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- collines + cabanes (extrême pauvreté)
-export const Hills: React.FC<{night?: boolean}> = ({night}) => (
+export const Hills: React.FC<{night?: boolean; t?: number}> = ({night, t = 0}) => (
   <g>
     <Sky top={night ? '#1E2A55' : '#9CC8EA'} bottom={night ? '#34407a' : '#D8E8F2'} />
     <path d="M-10,900 Q140,780 280,880 Q420,760 560,870 Q720,760 860,860 Q980,800 1100,860 L1100,1200 L-10,1200 Z" fill={night ? '#4a4a5e' : '#C7A887'} {...S} />
     <rect x={-10} y={1150} width={W + 20} height={H - 1150} fill={night ? '#3d3a45' : '#C49A6C'} {...S} />
     {[120, 360, 640, 900].map((x, i) => at(x, 1160, <D.Shack w={0.9} color={i % 2 ? '#8a9bb0' : '#b08f6a'} />))}
+    {[0, 1, 2].map((i) => {
+      const u = ((t * 0.5 + i / 3) % 1);
+      return <circle key={'s' + i} cx={360 + Math.sin(u * 6) * 14} cy={1010 - u * 260} r={14 + u * 26} fill={night ? '#777' : '#d9d9d9'} opacity={0.75 * (1 - u)} />;
+    })}
+    {!night &&
+      [0, 1].map((i) => {
+        const x = ((t * 120 + i * 520) % 1400) - 160;
+        const y = 420 + i * 90 + Math.sin(t * 2 + i) * 20;
+        const f = Math.sin(t * 12 + i) * 14;
+        return <path key={'b' + i} d={`M${x - 26},${y - f} Q${x - 12},${y - 10} ${x},${y} Q${x + 12},${y - 10} ${x + 26},${y - f}`} fill="none" stroke={K.ink} strokeWidth={4} strokeLinecap="round" />;
+      })}
   </g>
 );
 
@@ -361,7 +372,8 @@ export const Suburb: React.FC = () => (
 );
 
 // ---------------------------------------------------------------- pièce en tôle (intérieur pauvre)
-export const TinRoom: React.FC<{night?: boolean}> = ({night}) => {
+export const TinRoom: React.FC<{night?: boolean; t?: number}> = ({night, t = 0}) => {
+  const sw = Math.sin(t * 2.2) * 6;
   const cols = ['#C9765A', '#8FA3B8', '#D9A066', '#7d8e9e', '#B85C4A', '#A3B1BF', '#C98E62', '#6f8296'];
   return (
     <g>
@@ -373,8 +385,10 @@ export const TinRoom: React.FC<{night?: boolean}> = ({night}) => {
       ))}
       <rect x={-10} y={1500} width={W + 20} height={H - 1500} fill="#9B7A57" {...S} />
       {Array.from({length: 14}).map((_, i) => <circle key={i} cx={(i * 173) % W} cy={1560 + ((i * 89) % 320)} r={6} fill="#7d5e40" />)}
-      <path d="M540,0 L540,150" stroke={K.ink} strokeWidth={4} />
-      <circle cx={540} cy={180} r={30} fill={night ? '#6b6b6b' : '#FFF3A8'} {...S} />
+      <g transform={`rotate(${sw} 540 0)`}>
+        <path d="M540,0 L540,150" stroke={K.ink} strokeWidth={4} />
+        <circle cx={540} cy={180} r={30} fill={night ? '#6b6b6b' : '#FFF3A8'} {...S} />
+      </g>
       <rect x={760} y={480} width={220} height={18} fill="#8a5a33" {...S} />
       {[790, 850, 910].map((x, i) => <rect key={x} x={x} y={430} width={36} height={50} fill={['#E0563F', '#F3C531', '#4CA35A'][i]} {...S} strokeWidth={3} />)}
       {night && <rect width={W} height={H} fill="#0d1440" opacity={0.45} />}

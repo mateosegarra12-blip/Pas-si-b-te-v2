@@ -20,13 +20,19 @@ export type Mood = 'neutral' | 'happy' | 'sad' | 'surprised' | 'eyesClosed';
 
 const col = (c: string | undefined, table: Record<string, string>, d: string) => (c ? table[c] ?? c : d);
 
-export const Person: React.FC<{look?: PersonLook; pose?: Pose; mood?: Mood; t: number; seed?: number}> = ({
+// beat : réaction automatique sur un mot important (age = secondes depuis le mot, kind 0..3)
+export const Person: React.FC<{look?: PersonLook; pose?: Pose; mood?: Mood; t: number; seed?: number; beat?: {age: number; kind: number}}> = ({
   look = {},
   pose = 'idle',
   mood = 'neutral',
   t,
   seed = 0,
+  beat,
 }) => {
+  const bu = beat ? Math.min(1, beat.age / 0.7) : 1;
+  const env = beat ? Math.sin(Math.PI * bu) : 0;
+  const hop = beat && beat.kind === 0 ? -26 * Math.sin(Math.PI * Math.min(1, beat.age / 0.32)) : 0;
+  const tilt = beat && beat.kind === 2 ? 9 * env * (seed % 2 ? 1 : -1) : 0;
   const skin = typeof look.skin === 'string' ? look.skin : K.skin[(look.skin ?? 0) % K.skin.length];
   const shirt = col(look.shirt, K.shirt, K.shirt.orange);
   const pants = look.pants ?? K.pants;
@@ -34,11 +40,11 @@ export const Person: React.FC<{look?: PersonLook; pose?: Pose; mood?: Mood; t: n
   const bob = Math.sin((t + seed * 0.37) * Math.PI * 1.1) * 2.5;
   const ph = (t + seed * 0.91) % 3.4;
   const blink = mood === 'eyesClosed' || (ph > 3.25 && ph < 3.4);
-  const armL = pose === 'both' ? -150 : pose === 'shrug' ? -55 : 0;
-  const armR = pose === 'wave' || pose === 'both' ? 150 + Math.sin(t * 9) * 8 : pose === 'shrug' ? 55 : pose === 'hold' ? -70 : 0;
+  const armL = (pose === 'both' ? -150 : pose === 'shrug' ? -55 : 0) + (beat && beat.kind === 3 && pose === 'idle' ? -130 * env : 0);
+  const armR = (pose === 'wave' || pose === 'both' ? 150 + Math.sin(t * 9) * 8 : pose === 'shrug' ? 55 : pose === 'hold' ? -70 : 0) + (beat && beat.kind === 1 && pose === 'idle' ? 130 * env : 0);
   const k = look.kid ? 0.72 : 1;
   return (
-    <g transform={`scale(${k})`}>
+    <g transform={`scale(${k}) translate(0,${hop})`}>
       {/* chaussures */}
       <ellipse cx={-27} cy={-10} rx={29} ry={13} fill={K.shoes} {...S} />
       <ellipse cx={27} cy={-10} rx={29} ry={13} fill={K.shoes} {...S} />
@@ -62,7 +68,7 @@ export const Person: React.FC<{look?: PersonLook; pose?: Pose; mood?: Mood; t: n
         {/* cou */}
         <rect x={-14} y={-385} width={28} height={22} fill={skin} {...S} />
         {/* tête */}
-        <g transform="translate(0,-472)">
+        <g transform={`translate(0,-472) rotate(${tilt})`}>
           {look.hair === 'long' && <path d="M-98,-10 Q-104,-100 0,-104 Q104,-100 98,-10 L104,95 L66,95 L70,10 L-70,10 L-66,95 L-104,95 Z" fill="#1f1a18" {...S} />}
           <circle cx={-92} cy={8} r={17} fill={skin} {...S} />
           <circle cx={92} cy={8} r={17} fill={skin} {...S} />

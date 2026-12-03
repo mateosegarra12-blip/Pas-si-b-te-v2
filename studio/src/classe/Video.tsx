@@ -10,7 +10,7 @@ import {SETS, floorY} from './sets';
 export type Word = {w: string; s: number; e?: number; k?: boolean; cap?: boolean};
 type CamKey = {t: number; level?: number | 'all'; x?: number; y?: number; s?: number; d?: number};
 type Item = {type: string; at: number; until?: number; x: number; y: number; s?: number; rot?: number; [k: string]: any};
-type Actor = {look?: any; x: number; y: number; s?: number; at?: number; until?: number; pose?: any; mood?: any; moods?: {t: number; mood?: any; pose?: any}[]; flip?: boolean};
+type Actor = {react?: boolean; look?: any; x: number; y: number; s?: number; at?: number; until?: number; pose?: any; mood?: any; moods?: {t: number; mood?: any; pose?: any}[]; flip?: boolean};
 export type Scene = {t0: number; t1: number; set: string; setProps?: any; cam?: CamKey[]; captionY?: number; actors?: Actor[]; items?: Item[]};
 export type Spec = {audio?: string; duration: number; words: Word[]; scenes: Scene[]};
 
@@ -34,7 +34,8 @@ const camera = (keys: CamKey[] | undefined, t: number, sc: Scene) => {
   if (!keys || !keys.length) {
     // très légère poussée pour que l'image vive
     const u = clamp((t - sc.t0) / Math.max(0.5, sc.t1 - sc.t0));
-    return {x: W / 2, y: H / 2, s: 1 + 0.025 * u};
+    const settle = 1 - clamp((t - sc.t0) / 0.35);
+    return {x: W / 2, y: H / 2, s: 1 + 0.035 * u + 0.07 * settle * settle};
   }
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].t <= t) i++;
@@ -164,6 +165,12 @@ const ItemG: React.FC<{it: Item; t: number; sp: number; C: React.FC<any>; p?: nu
     y += (y1 - y) * u;
   }
   if (it.bob) y += Math.sin((t - it.at) * 5) * it.bob;
+  if (it.from) {
+    const k = 1 - easeInOut(clamp((t - it.at) / 0.3));
+    const d = {left: [-700, 0], right: [700, 0], top: [0, -900], bottom: [0, 900]}[it.from as 'left'] ?? [0, 0];
+    x += d[0] * k;
+    y += d[1] * k;
+  }
   const out = it.outAt !== undefined ? 1 - clamp((t - it.outAt) / 0.2) : 1;
   if (out <= 0) return null;
   const rot = (it.rot ?? 0) + (it.spin ? t * it.spin : 0) + (it.wiggle ? Math.sin(t * 8) * it.wiggle : 0);
@@ -203,16 +210,29 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
             let pose = a.pose;
             for (const m of a.moods ?? []) if (t >= m.t) ((mood = m.mood ?? mood), (pose = m.pose ?? pose));
             const sp = pop(t - (a.at ?? sc.t0 - 1), 0.25);
+            // réaction sur le dernier mot important (au plus un toutes les 0,7 s)
+            let beat: {age: number; kind: number} | undefined;
+            if (a.react !== false) {
+              let last = -9;
+              let n = 0;
+              for (const w of words) {
+                if (w.cap === false || w.s < Math.max(sc.t0, a.at ?? sc.t0) + 0.25 || w.s > t || w.s >= sc.t1) continue;
+                if (!(w.k ?? isKeyword(w.w)) || w.s - last < 0.7) continue;
+                last = w.s;
+                n++;
+              }
+              if (last > 0 && t - last < 0.75) beat = {age: t - last, kind: (n + i) % 4};
+            }
             return (
               <g key={i} transform={`translate(${a.x},${a.y}) scale(${(a.s ?? 1) * sp * (a.flip ? -1 : 1)},${(a.s ?? 1) * sp})`}>
-                <Person look={a.look} pose={pose} mood={mood} t={t} seed={i * 3 + 1} />
+                <Person look={a.look} pose={pose} mood={mood} t={t} seed={i * 3 + 1} beat={beat} />
               </g>
             );
           })}
           {worldItems.map((it, i) => {
             const C = PROPS[it.type];
             if (!C) return null;
-            const sp = it.noPop ? 1 : pop(t - it.at);
+            const sp = it.noPop || it.type === 'box' ? 1 : pop(t - it.at);
             let p = it.p;
             if (it.fill) p = it.fill[2] + (it.fill[3] - it.fill[2]) * easeInOut(clamp((t - it.fill[0]) / (it.fill[1] - it.fill[0])));
             return <ItemG key={i} it={it} t={t} sp={sp} C={C} p={p} />;
@@ -220,7 +240,12 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
         </g>
       </svg>
       {/* texture crayon (sous les textes) */}
-      <Img src={staticFile(`classe/tex_${Math.floor((t * FPS) / 3) % 3}.png`)} style={{position: 'absolute', width: W, height: H, opacity: 0.85}} />
+      {[0, 1, 2].map((k) => {
+        // 3 textures en fondu continu : la matière « vit » à chaque image, sans saut
+        const ph = (t * FPS) / 10 + (k * 2 * Math.PI) / 3;
+        const wgt = (1 + Math.cos(ph)) / 2;
+        return <Img key={k} src={staticFile(`classe/tex_${k}.png`)} style={{position: 'absolute', width: W, height: H, opacity: 0.6 * wgt, transform: `translate(${Math.sin(ph) * 2}px,0)`}} />;
+      })}
       {ribbons.map((r, i) => (
         <Ribbon key={i} text={r.text} color={r.color} x={r.x} y={r.y} rot={r.rot} size={r.size} sc={pop(t - r.at, 0.2)} />
       ))}

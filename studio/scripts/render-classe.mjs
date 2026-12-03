@@ -4,11 +4,15 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {lintClasse} from './lint-classe.mjs';
 
 const [specPath, out, ...rest] = process.argv.slice(2);
 const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 if (spec.wordsFile) spec.words = JSON.parse(fs.readFileSync(path.resolve(path.dirname(specPath), spec.wordsFile), 'utf8'));
+const warn = lintClasse(spec);
+console.log(warn.length ? 'CONTRÔLE RÉALISATION :\n' + warn.join('\n') : 'CONTRÔLE RÉALISATION : rien à signaler');
 const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const root = path.resolve(import.meta.dirname, '..');
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public')});
@@ -28,4 +32,9 @@ if (opts.still !== undefined) {
     onProgress: ({progress}) => { if (Math.round(progress * 100) % 20 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); },
   });
   console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  // dynamisme comparé aux vidéos de référence (89-92 % de mouvement, immobilité max ~1 s)
+  try {
+    const r = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/qa_rhythm.py'), out]).toString());
+    console.log(`RYTHME : mouvement ${r.pct_temps_en_mouvement} % (réf. ~90 %), plus longue immobilité ${r.plus_longue_immobilite_s} s, changements marqués ${r.secondes_avec_changement_marque_pct} % des secondes (réf. ~50 %)`);
+  } catch {}
 }

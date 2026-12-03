@@ -19,16 +19,19 @@ RICH = {"shirt": "navy", "tie": True, "glasses": True, "skin": 3}
 sc = []
 def scene(t0, t1, set_, **kw): sc.append(dict(t0=round(t0, 3), t1=round(t1, 3), set=set_, **kw))
 
-# 1. HOOK — vie normale qui s'effondre (lumineux, flèche dès 0,2 s)
+# 1. HOOK — PYRAMIDE dès la 1re image : zoom sur le sommet, dézoom, titre, puis chute jusqu'au niveau 1
 t_comb = T('combien')
-scene(0, t_comb, 'suburb', captionY=1700,
-      actors=[dict(look=HERO, x=560, y=1560, s=0.85, mood='happy', moods=[dict(t=T('tout'), mood='surprised')])],
-      items=[dict(type='car', x=830, y=1470, s=1.4, at=0),
-             dict(type='coin', x=180, y=1000, w=90, at=0.1, bob=8),
-             dict(type='arrow', x=560, y=930, w=85, rot=180, at=0.2, bob=12),
-             dict(type='cross', x=330, y=1050, w=420, at=T('tout')),
-             dict(type='cross', x=830, y=1420, w=230, at=T('tout') + 0.12),
-             dict(type='cross', x=180, y=1000, w=110, at=T('tout') + 0.24)])
+t_tout = T('tout')
+for w in words:
+    if w['s'] < t_comb - 0.01: w['cap'] = False   # le titre remplace les sous-titres
+scene(0, t_comb, 'pyramid', captionY=1700,
+      cam=[dict(t=0, level=6.6, s=2.4), dict(t=0.12, level='all', d=0.45), dict(t=t_tout, level=1, y=floorY(1) - 60, s=2.2, d=0.4)],
+      items=[dict(type='text', text='ET SI TU', x=540, y=640, size=100, color='yellow', at=0.05, until=t_tout),
+             dict(type='text', text='PERDAIS', x=540, y=760, size=100, color='yellow', at=T('perdais'), until=t_tout),
+             dict(type='arrow', screen=True, x=900, y=1320, w=90, rot=180, at=0.3, bob=12, until=t_tout),
+             dict(type='box', x=540, y=floorY(7), w=420, h=230, at=T('absolument'), until=t_tout),
+             dict(type='text', text='TOUT', x=540, y=700, size=190, color='red', at=t_tout),
+             dict(type='text', text='DEMAIN ?', x=540, y=840, size=110, color='yellow', at=T('demain'))])
 # 2. combien de temps... sans argent, sans logement, sans personne
 t_bien = T('bienvenue')
 scene(t_comb, t_bien, 'hills', captionY=1720,
@@ -129,7 +132,8 @@ scene(t_ch, t_tes, 'tinroom', captionY=1760,
 t_et = T('et', after=38.3)
 scene(t_tes, t_et, 'tinroom', captionY=1760,
       items=[dict(type='tshirt', x=540, y=1350, s=2.2, at=t_tes, holes=0, until=T('portés')),
-             dict(type='tshirt', x=540, y=1350, s=2.2, at=T('portés'), holes=1, noPop=True, until=T('inutilisables')),
+             dict(type='tshirt', x=540, y=1350, s=2.2, at=T('portés'), holes=1, noPop=True, until=T("qu'ils")),
+             dict(type='tshirt', x=540, y=1350, s=2.2, at=T("qu'ils"), holes=2, noPop=True, wiggle=1, until=T('inutilisables')),
              dict(type='tshirt', x=540, y=1350, s=2.2, at=T('inutilisables'), holes=3, noPop=True, wiggle=2),
              dict(type='ribbon', text="porté jusqu'à l'usure", color='orange', x=540, y=480, at=T('portés'))])
 # 12. téléphone = plusieurs semaines de revenus
@@ -145,9 +149,12 @@ scene(t_et, t_mais, 'street', captionY=1740,
 # 13. la pauvreté t'empêche d'en sortir — pyramide
 t_pour = T('pour', after=46.3)
 scene(t_mais, t_pour, 'pyramid', captionY=1700,
-      cam=[dict(t=t_mais, level=1.5, y=floorY(1.5) - 60, s=2.0)],
+      cam=[dict(t=t_mais, level=1.5, y=floorY(1.5) - 60, s=2.0), dict(t=T('pauvreté', after=44), level=1.5, y=floorY(1.5) - 60, s=2.25, d=0.5)],
       items=[dict(type='text', text='LE PLUS TERRIBLE…', x=540, y=520, size=70, color='white', at=T('terrible')),
-             dict(type='arrow', x=540, y=floorY(2) + 120, w=120, at=T('pauvreté', after=44), bob=6),
+             dict(type='box', x=540, y=floorY(1), w=760, h=230, at=T('niveau', after=43)),
+             dict(type='text', text='LA PAUVRETÉ', x=540, y=640, size=96, color='red', at=T('pauvreté', after=44)),
+             dict(type='text', text='T\'EMPÊCHE D\'EN SORTIR', x=540, y=740, size=64, color='yellow', at=T("t'empêcher")),
+             dict(type='arrow', x=540, y=floorY(2) + 120, w=120, at=T('elle-même'), bob=6),
              dict(type='cross', x=540, y=floorY(2) + 40, w=220, at=T('sortir', after=45))])
 # 14. cercle vicieux
 t_pour2 = T('pour', after=48.7)
@@ -199,7 +206,11 @@ scene(t_au, t_mais3, 'pyramid', captionY=1700,
       cam=[dict(t=t_au, level=1, y=floorY(1) - 100, s=2.2), dict(t=T('2'), level=2, y=floorY(2) - 60, s=2.2, d=0.5)],
       items=[dict(type='arrow', screen=True, x=1000, y=1420, w=100, at=T('2'), bob=8),
              dict(type='text', text='NIVEAU 2', x=540, y=820, size=96, color='yellow', at=T('2') + 0.3),
-             dict(type='ribbon', text='besoins essentiels couverts', color='green', x=540, y=940, at=T('besoins'))])
+             dict(type='ribbon', text='besoins essentiels couverts', color='green', x=540, y=940, at=T('besoins')),
+             dict(type='coin', screen=True, x=380, y=1080, w=90, at=T('gagner', after=62)),
+             dict(type='coin', screen=True, x=480, y=1080, w=90, at=T('suffisamment')),
+             dict(type='coin', screen=True, x=580, y=1080, w=90, at=T("d'argent", after=62)),
+             dict(type='coin', screen=True, x=680, y=1080, w=90, at=T('couvrir'))])
 # 18. gagner de l'argent != sortir de la pauvreté
 t_abo = T('abonne-toi')
 scene(t_mais3, t_abo, 'favela', captionY=1740,
@@ -209,10 +220,13 @@ scene(t_mais3, t_abo, 'favela', captionY=1740,
              dict(type='ribbon', text='sortir de la pauvreté', color='navy', x=800, y=820, size=26, at=T('sortir', after=67))])
 # 19. outro
 scene(t_abo, DUR, 'pyramid', captionY=1720,
-      cam=[dict(t=t_abo, level='all')],
+      cam=[dict(t=t_abo, level='all'), dict(t=T('quel'), level='all', s=1.06, d=0.6)],
       items=[dict(type='text', text='À QUEL NIVEAU', x=540, y=560, size=88, color='white', at=T('quel')),
              dict(type='text', text='ES-TU ?', x=540, y=670, size=110, color='yellow', at=T('richesse', after=70)),
-             dict(type='subscribe', x=540, y=1260, at=t_abo)])
+             dict(type='subscribe', x=540, y=1260, at=t_abo),
+             dict(type='text', text='DÉCOUVRE TON NIVEAU', x=540, y=430, size=60, color='white', at=T('découvrir', after=69)),
+             dict(type='arrow', screen=True, x=930, y=1500, w=90, at=T('appartiens'), bob=10),
+             dict(type='box', screen=True, x=540, y=1260, w=470, h=170, at=T('réellement'))])
 
 spec = dict(audio='classe/n1_voice.mp3', duration=DUR, words=words, scenes=sc)
 json.dump(spec, open(f'{D}/spec.json', 'w'), ensure_ascii=False, indent=1)
