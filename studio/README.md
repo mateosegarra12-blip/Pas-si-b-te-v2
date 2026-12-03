@@ -20,3 +20,7 @@ transitions, titres, sous-titres, registre des éléments).
 3. Fiche de montage : `python3 -I jobs/<job>/make_spec.py` (modèle : jobs/classe_n1/make_spec.py — tous les temps sont pris sur les mots, jamais en secondes fixes)
    Règles : 1er plan = pyramide (zoom, titre jaune) ; aucune période > 1,2 s sans nouveauté (contrôlé au rendu) ; pas d'image sombre au début
 4. Rendu : `node scripts/render-classe.mjs jobs/<job>/spec.json out/<job>.mp4` (images de contrôle : `--still=0.5,10 --scale=0.25`)
+
+- Sous-titres visibles dès le premier mot, y compris pendant le hook (le lint refuse les mots masqués).
+- Le personnage principal de l'épisode apparaît dans le hook, devant la pyramide (acteur `screen: true`).
+- Texture crayon calée sur les vidéos source : hachures obliques courtes, claires et foncées (tools/classe_texture.py).

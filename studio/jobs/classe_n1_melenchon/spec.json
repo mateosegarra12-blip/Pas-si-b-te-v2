@@ -5,92 +5,77 @@
   {
    "w": "Et",
    "s": 0.0,
-   "e": 0.06,
-   "cap": false
+   "e": 0.06
   },
   {
    "w": "si",
    "s": 0.06,
-   "e": 0.24,
-   "cap": false
+   "e": 0.24
   },
   {
    "w": "Jean-Luc",
    "s": 0.24,
-   "e": 0.5,
-   "cap": false
+   "e": 0.5
   },
   {
    "w": "Mélenchon",
    "s": 0.5,
-   "e": 0.94,
-   "cap": false
+   "e": 0.94
   },
   {
    "w": "devait",
    "s": 0.94,
-   "e": 1.2,
-   "cap": false
+   "e": 1.2
   },
   {
    "w": "vivre",
    "s": 1.2,
-   "e": 1.4,
-   "cap": false
+   "e": 1.4
   },
   {
    "w": "pendant",
    "s": 1.4,
-   "e": 1.68,
-   "cap": false
+   "e": 1.68
   },
   {
    "w": "un",
    "s": 1.68,
-   "e": 1.98,
-   "cap": false
+   "e": 1.98
   },
   {
    "w": "mois",
    "s": 1.98,
-   "e": 2.22,
-   "cap": false
+   "e": 2.22
   },
   {
    "w": "avec",
    "s": 2.22,
-   "e": 2.46,
-   "cap": false
+   "e": 2.46
   },
   {
    "w": "seulement",
    "s": 2.46,
-   "e": 2.8,
-   "cap": false
+   "e": 2.8
   },
   {
    "w": "quelques",
    "s": 2.8,
-   "e": 3.14,
-   "cap": false
+   "e": 3.14
   },
   {
    "w": "euros",
    "s": 3.14,
-   "e": 3.44,
-   "cap": false
+   "e": 3.44
   },
   {
    "w": "par",
    "s": 3.44,
-   "e": 3.64,
-   "cap": false
+   "e": 3.64
   },
   {
    "w": "jour",
    "s": 3.64,
-   "e": 3.84,
-   "cap": false
+   "e": 3.84
   },
   {
    "w": "à",
@@ -1328,7 +1313,7 @@
    "t0": 0,
    "t1": 4.01,
    "set": "pyramid",
-   "captionY": 1700,
+   "captionY": 1720,
    "cam": [
     {
      "t": 0,
@@ -1348,13 +1333,42 @@
      "d": 0.45
     }
    ],
+   "actors": [
+    {
+     "look": {
+      "shirt": "white",
+      "jacket": "#2E3C66",
+      "hair": "short",
+      "hairColor": "#C9C9C9",
+      "skin": 5
+     },
+     "screen": true,
+     "x": 790,
+     "y": 1590,
+     "s": 0.95,
+     "at": 0.05,
+     "mood": "surprised",
+     "moods": [
+      {
+       "t": 1.97,
+       "mood": "surprised",
+       "pose": "both"
+      },
+      {
+       "t": 3.1300000000000003,
+       "mood": "sad",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
    "items": [
     {
      "type": "text",
      "text": "ET SI",
      "x": 540,
-     "y": 560,
-     "size": 100,
+     "y": 330,
+     "size": 96,
      "color": "yellow",
      "at": 0.05,
      "until": 1.97
@@ -1363,8 +1377,8 @@
      "type": "text",
      "text": "MÉLENCHON",
      "x": 540,
-     "y": 690,
-     "size": 120,
+     "y": 460,
+     "size": 124,
      "color": "red",
      "at": 0.49,
      "until": 1.97
@@ -1372,10 +1386,10 @@
     {
      "type": "arrow",
      "screen": true,
-     "x": 900,
-     "y": 1320,
-     "w": 90,
-     "rot": 180,
+     "x": 520,
+     "y": 1330,
+     "w": 100,
+     "rot": 90,
      "at": 0.3,
      "bob": 12,
      "until": 1.97
@@ -1393,7 +1407,7 @@
      "type": "text",
      "text": "1 MOIS",
      "x": 540,
-     "y": 640,
+     "y": 400,
      "size": 170,
      "color": "yellow",
      "at": 1.97
@@ -1402,7 +1416,7 @@
      "type": "text",
      "text": "AVEC QUELQUES",
      "x": 540,
-     "y": 780,
+     "y": 540,
      "size": 76,
      "color": "white",
      "at": 2.79
@@ -1411,7 +1425,7 @@
      "type": "text",
      "text": "€ PAR JOUR",
      "x": 540,
-     "y": 880,
+     "y": 650,
      "size": 96,
      "color": "red",
      "at": 3.1300000000000003
@@ -1419,27 +1433,27 @@
     {
      "type": "coin",
      "label": "1€",
-     "x": 380,
-     "y": 1050,
-     "w": 90,
+     "x": 250,
+     "y": 1000,
+     "w": 100,
      "at": 3.1300000000000003,
      "screen": true
     },
     {
      "type": "coin",
      "label": "1€",
-     "x": 540,
-     "y": 1050,
-     "w": 90,
+     "x": 400,
+     "y": 1060,
+     "w": 100,
      "at": 3.43,
      "screen": true
     },
     {
      "type": "coin",
      "label": "1€",
-     "x": 700,
-     "y": 1050,
-     "w": 90,
+     "x": 550,
+     "y": 1000,
+     "w": 100,
      "at": 3.6300000000000003,
      "screen": true
     }

@@ -11,18 +11,21 @@ sc = []
 def scene(t0, t1, set_, **kw): sc.append(dict(t0=round(t0, 3), t1=round(t1, 3), set=set_, **kw))
 coin = lambda x, y, at, **k: dict(type='coin', label='1€', x=x, y=y, w=k.pop('w', 80), at=at, **k)
 
-# 1. HOOK — pyramide dès la 1re image, flèche + cadre dans la 1re seconde
-for w in words[:15]: w['cap'] = False          # le titre remplace les sous-titres
-scene(0, W[15], 'pyramid', captionY=1700,
+# 1. HOOK — pyramide dès la 1re image + Mélenchon devant, flèche + cadre dans la 1re seconde.
+#    Sous-titres visibles dès le 1er mot ; titres en haut, Mélenchon en bas à droite (fixe à l'écran),
+#    la caméra plonge derrière lui jusqu'au niveau 1 = là où il va vivre.
+scene(0, W[15], 'pyramid', captionY=1720,
       cam=[dict(t=0, level=6.6, s=2.4), dict(t=0.12, level='all', d=0.45), dict(t=W[8], level=1, y=floorY(1) - 60, s=2.2, d=0.45)],
-      items=[dict(type='text', text='ET SI', x=540, y=560, size=100, color='yellow', at=0.05, until=W[8]),
-             dict(type='text', text='MÉLENCHON', x=540, y=690, size=120, color='red', at=W[3], until=W[8]),
-             dict(type='arrow', screen=True, x=900, y=1320, w=90, rot=180, at=0.3, bob=12, until=W[8]),
+      actors=[dict(look=JLM, screen=True, x=790, y=1590, s=0.95, at=0.05, mood='surprised',
+                   moods=[dict(t=W[8], mood='surprised', pose='both'), dict(t=W[12], mood='sad', pose='shrug')])],
+      items=[dict(type='text', text='ET SI', x=540, y=330, size=96, color='yellow', at=0.05, until=W[8]),
+             dict(type='text', text='MÉLENCHON', x=540, y=460, size=124, color='red', at=W[3], until=W[8]),
+             dict(type='arrow', screen=True, x=520, y=1330, w=100, rot=90, at=0.3, bob=12, until=W[8]),
              dict(type='box', x=540, y=floorY(1), w=760, h=230, at=W[5], until=W[8]),
-             dict(type='text', text='1 MOIS', x=540, y=640, size=170, color='yellow', at=W[8]),
-             dict(type='text', text='AVEC QUELQUES', x=540, y=780, size=76, color='white', at=W[11]),
-             dict(type='text', text='€ PAR JOUR', x=540, y=880, size=96, color='red', at=W[12]),
-             coin(380, 1050, W[12], screen=True, w=90), coin(540, 1050, W[13], screen=True, w=90), coin(700, 1050, W[14], screen=True, w=90)])
+             dict(type='text', text='1 MOIS', x=540, y=400, size=170, color='yellow', at=W[8]),
+             dict(type='text', text='AVEC QUELQUES', x=540, y=540, size=76, color='white', at=W[11]),
+             dict(type='text', text='€ PAR JOUR', x=540, y=650, size=96, color='red', at=W[12]),
+             coin(250, 1000, W[12], screen=True, w=100), coin(400, 1060, W[13], screen=True, w=100), coin(550, 1000, W[14], screen=True, w=100)])
 # 2. à quoi ressemblerait son quotidien ?
 scene(W[15], W[20], 'suburb', captionY=1720,
       actors=[dict(look=JLM, x=540, y=1660, s=0.95, mood='surprised', pose='shrug')],

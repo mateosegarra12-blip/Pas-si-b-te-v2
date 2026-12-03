@@ -23,8 +23,6 @@ def scene(t0, t1, set_, **kw): sc.append(dict(t0=round(t0, 3), t1=round(t1, 3), 
 # 1. HOOK — PYRAMIDE dès la 1re image : zoom sur le sommet, dézoom, titre, puis chute jusqu'au niveau 1
 t_comb = T('combien')
 t_tout = T('tout')
-for w in words:
-    if w['s'] < t_comb - 0.01: w['cap'] = False   # le titre remplace les sous-titres
 scene(0, t_comb, 'pyramid', captionY=1700,
       cam=[dict(t=0, level=6.6, s=2.4), dict(t=0.12, level='all', d=0.45), dict(t=t_tout, level=1, y=floorY(1) - 60, s=2.2, d=0.4)],
       items=[dict(type='text', text='ET SI TU', x=540, y=640, size=100, color='yellow', at=0.05, until=t_tout),

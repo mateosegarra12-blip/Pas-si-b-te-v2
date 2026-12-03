@@ -11,7 +11,7 @@ import {SETS, floorY} from './sets';
 export type Word = {w: string; s: number; e?: number; k?: boolean; cap?: boolean};
 type CamKey = {t: number; level?: number | 'all'; x?: number; y?: number; s?: number; d?: number};
 type Item = {type: string; at: number; until?: number; x: number; y: number; s?: number; rot?: number; [k: string]: any};
-type Actor = {react?: boolean; look?: any; x: number; y: number; s?: number; at?: number; until?: number; pose?: any; mood?: any; moods?: {t: number; mood?: any; pose?: any}[]; flip?: boolean};
+type Actor = {react?: boolean; look?: any; x: number; y: number; s?: number; at?: number; until?: number; pose?: any; mood?: any; moods?: {t: number; mood?: any; pose?: any}[]; flip?: boolean; screen?: boolean};
 export type Scene = {t0: number; t1: number; set: string; setProps?: any; cam?: CamKey[]; captionY?: number; actors?: Actor[]; items?: Item[]};
 export type Spec = {audio?: string; duration: number; words: Word[]; scenes: Scene[]};
 
@@ -201,12 +201,7 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
   const worldItems = items.filter((it) => !['ribbon', 'text', 'subscribe'].includes(it.type) && !it.screen);
   const screenItems = items.filter((it) => ['text', 'subscribe'].includes(it.type) || (it.screen && it.type !== 'ribbon'));
   const ribbons = items.filter((it) => it.type === 'ribbon');
-  return (
-    <AbsoluteFill>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
-        <g transform={world}>
-          <Set t={t} {...(sc.setProps ?? {})} />
-          {(sc.actors ?? []).filter(live).map((a, i) => {
+  const renderActor = (a: Actor, i: number) => {
             let mood = a.mood;
             let pose = a.pose;
             for (const m of a.moods ?? []) if (t >= m.t) ((mood = m.mood ?? mood), (pose = m.pose ?? pose));
@@ -229,7 +224,13 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
                 <Person look={a.look} pose={pose} mood={mood} t={t} seed={i * 3 + 1} beat={beat} />
               </g>
             );
-          })}
+          };
+  return (
+    <AbsoluteFill>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
+        <g transform={world}>
+          <Set t={t} {...(sc.setProps ?? {})} />
+          {(sc.actors ?? []).filter((a) => live(a) && !a.screen).map(renderActor)}
           {worldItems.map((it, i) => {
             const C = PROPS[it.type];
             if (!C) return null;
@@ -239,6 +240,10 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
             return <ItemG key={i} it={it} t={t} sp={sp} C={C} p={p} />;
           })}
         </g>
+      </svg>
+      {/* personnages fixés à l'écran (ex. héros devant la pyramide pendant le hook) */}
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
+        {(sc.actors ?? []).filter((a) => live(a) && a.screen).map(renderActor)}
       </svg>
       {/* texture crayon (sous les textes) */}
       {[0, 1, 2].map((k) => {
