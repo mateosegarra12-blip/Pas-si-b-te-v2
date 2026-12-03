@@ -7,9 +7,10 @@ import {ease, clamp01, toSec, lerp} from './anim';
 import {easeInOut} from './rig';
 import {directorOffset} from './director';
 import {Ambient} from '../scenes/ambient';
+import {CrayonDefs, CrayonHatch, isCrayon, LOOK} from './look';
 import {planSfx, SFX_LEN} from './sfx';
 import {ElementView, placeOf, anchorPos, ACTOR_H, Ctx} from './registry';
-import {Subtitles, Title, buildTokens, chunk} from './Text';
+import {HookTitle, RibbonTitle, Subtitles, SubtitlesWord, Title, buildTokens, chunk} from './Text';
 import type {Shot, Storyboard, Word} from './types';
 
 const WH = 2; // demi-durée du glissement « whip » (images)
@@ -174,9 +175,11 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
             <stop offset="1" stopColor="#1E1B3A" stopOpacity="0.28" />
           </radialGradient>
         </defs>
+        {isCrayon() && <CrayonDefs frame={frame} />}
+        <g filter={isCrayon() ? 'url(#crayonLine)' : undefined}>
         <g transform={layerTf(cam, 0.85)}>
           <Background shot={shot} t={t} />
-          <Ambient t={t} bg={shot.bg} />
+          {!isCrayon() && <Ambient t={t} bg={shot.bg} />}
           {layer('back').map((el, j) => <ElementView key={el.id ?? 'b' + j} el={el} c={ctx} />)}
         </g>
         <g transform={layerTf(cam, 1)}>
@@ -186,14 +189,18 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
         <g transform={layerTf(cam, 1.2)}>
           {layer('front').map((el, j) => <ElementView key={el.id ?? 'f' + j} el={el} c={ctx} />)}
         </g>
-        <g transform={layerTf(cam, 1.35)}>
-          <FrontDecor t={t} kind={kind} seed={(shot.bg as any).seed ?? 0} />
+        {!isCrayon() && (
+          <g transform={layerTf(cam, 1.35)}>
+            <FrontDecor t={t} kind={kind} seed={(shot.bg as any).seed ?? 0} />
+          </g>
+        )}
         </g>
+        {isCrayon() && <CrayonHatch />}
         {/* couche écran : tampons/étiquettes indépendants du zoom */}
         {(shot.bg as any).night && <rect width={W} height={H} fill="#141a40" opacity={0.18} />}
         {shot.bg.type === 'micro' && <MicroLens />}
         <g>{layer('screen').map((el, j) => <ElementView key={el.id ?? 's' + j} el={el} c={ctx} />)}</g>
-        <rect width={W} height={H} fill="url(#vig)" />
+        {!isCrayon() && <rect width={W} height={H} fill="url(#vig)" />}
       </svg>
       {titlesOf(shot).map((tt, j, arr) => {
         const tIn = j === 0 ? (i === 0 ? -0.08 : shot.start) : toSec(tt.at, words);
@@ -203,6 +210,10 @@ const ShotView: React.FC<{shot: Shot; next?: Shot; i: number; words: Word[]; fro
         const hits = [...(((shot as any).camera?.shakes ?? []) as any[]), ...(((shot as any).camera?.punches ?? []) as any[]),
           // réactions fortes des personnages (sursaut, saut) : le titre encaisse aussi
           ...shot.elements.flatMap((e: any) => (e.fx ?? []).filter((x: any) => x.type === 'take' || x.type === 'jump').map((x: any) => x.at))].map((h) => toSec(h, words));
+        if (isCrayon()) {
+          if (i === 0 && j === 0) return <HookTitle key={j} text={tt.text} t={t} tIn={tIn} tOut={nextAt} />;
+          return <RibbonTitle key={j} text={tt.text} t={t} tIn={tIn} tOut={nextAt} idx={i + j} />;
+        }
         return <Title key={j} spec={{...tt, sync: tt.sync ?? (i === 0 && j === 0 ? false : true)}} t={t} tIn={tIn} tOut={nextAt} words={words} hits={hits} hook={i === 0 && j === 0} />;
       })}
     </AbsoluteFill>
@@ -213,10 +224,19 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
   const frame = useCurrentFrame();
   const [handle] = useState(() => delayRender('fonts'));
   useEffect(() => {
-    Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('700 100px "Baloo 2"')]).then(() => continueRender(handle));
+    Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('700 100px "Baloo 2"'), document.fonts.load('800 100px "Montserrat"'), document.fonts.load('900 100px "Montserrat"')]).then(() => continueRender(handle));
   }, [handle]);
-  const chunks = useMemo(() => chunk(buildTokens(sb.words, sb.subtitleFix)), [sb]);
+  const toks = useMemo(() => buildTokens(sb.words, sb.subtitleFix), [sb]);
+  const chunks = useMemo(() => chunk(toks), [toks]);
+  // mots importants (colorés dans les sous-titres) : mots-clés des titres
+  const hotWords = useMemo(() => {
+    const n = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9œ]/g, '');
+    const set = new Set<string>();
+    for (const sh of sb.shots as any[]) for (const tt of sh.titles ?? (sh.title ? [sh.title] : [])) for (const h of tt.hl ?? []) set.add(n(h));
+    return set;
+  }, [sb]);
   const sfx = useMemo(() => planSfx(sb), [sb]);
+  LOOK.name = (sb as any).look ?? 'pasibete';
   const n = sb.shots.length;
   return (
     <AbsoluteFill style={{backgroundColor: '#1E1B3A'}}>
@@ -230,7 +250,7 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
           </Sequence>
         );
       })}
-      <Subtitles chunks={chunks} t={frame / FPS} />
+      {isCrayon() ? <SubtitlesWord toks={toks} t={frame / FPS} keys={hotWords} color={(sb as any).subtitleColor ?? '#FF4FA3'} /> : <Subtitles chunks={chunks} t={frame / FPS} />}
       {sfx.map((e, k) => (
         <Sequence key={'sfx' + k} from={Math.max(0, Math.round(e.t * FPS))} durationInFrames={Math.max(2, Math.ceil((SFX_LEN[e.name] ?? 0.5) * FPS) + 2)} layout="none">
           <Audio src={staticFile(`sfx/${e.name}.wav`)} volume={e.vol} />

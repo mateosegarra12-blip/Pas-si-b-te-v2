@@ -2,6 +2,7 @@ import React from 'react';
 import {spring} from 'remotion';
 import {C, FONT, FPS, HIGHLIGHT, W} from '../brand';
 import type {Word} from './types';
+import {FONT_CRAYON} from './look';
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9œ]/g, '');
 
@@ -355,6 +356,89 @@ export const Subtitles: React.FC<{chunks: Tok[][]; t: number}> = ({chunks, t}) =
             }}
           >
             {tk.text}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+// ================= Look « crayon » : sous-titres mot par mot + bandeaux =================
+
+// un seul mot à la fois, MAJUSCULES, blanc contour noir ; mots importants colorés ; position fixe basse
+export const SubtitlesWord: React.FC<{toks: Tok[]; t: number; keys: Set<string>; color?: string}> = ({toks, t, keys, color = C.pink}) => {
+  let cur: Tok | null = null;
+  for (let i = 0; i < toks.length; i++) {
+    const nx = toks[i + 1];
+    const end = nx ? Math.min(nx.s, toks[i].e + 0.7) : toks[i].e + 0.6;
+    if (t >= toks[i].s - 0.04 && t < end) cur = toks[i];
+  }
+  if (!cur) return null;
+  const word = cur.text.replace(/[,.;:]+$/, '');
+  const n = norm(word);
+  const hot = /\d/.test(word) || keys.has(n);
+  const age = (t - cur.s) * FPS;
+  const p = Math.min(1, Math.max(0, age / 4));
+  const sc = 0.7 + 0.3 * (1 - Math.pow(1 - p, 3)) + (age < 6 ? Math.sin((age / 6) * Math.PI) * 0.08 : 0);
+  const size = word.length > 12 ? 78 : 92;
+  return (
+    <div style={{position: 'absolute', top: 1500, left: 0, width: W, textAlign: 'center'}}>
+      <span style={{display: 'inline-block', transform: `scale(${sc})`, fontFamily: FONT_CRAYON, fontWeight: 900, fontSize: size, letterSpacing: 1, color: hot ? color : '#FFFFFF', WebkitTextStroke: `${size * 0.16}px #111`, paintOrder: 'stroke fill', textShadow: `0 ${size * 0.06}px 0 #111`, textTransform: 'uppercase'}}>
+        {word}
+      </span>
+    </div>
+  );
+};
+
+const RIBBONS = ['#C8423B', '#2F5E9E', '#3C8C4F', '#7A4FA8', '#C9822E'];
+// titre en bandeau (ruban à bouts fourchus), petit, en haut de l'image
+export const RibbonTitle: React.FC<{text: string; t: number; tIn: number; tOut?: number; idx: number}> = ({text, t, tIn, tOut, idx}) => {
+  const f = (t - tIn) * FPS;
+  if (f < 0) return null;
+  const p = spring({frame: f, fps: FPS, config: {stiffness: 320, damping: 16, mass: 0.6}});
+  let op = Math.min(1, f / 3), sx = p;
+  if (tOut !== undefined && t > tOut) {
+    const e = Math.min(1, ((t - tOut) * FPS) / 5);
+    op *= 1 - e;
+    sx *= 1 - 0.3 * e;
+  }
+  const col = RIBBONS[idx % RIBBONS.length];
+  const fs = text.length > 26 ? 34 : 40;
+  const w = text.length * fs * 0.66 + 70;
+  const h = fs * 1.7;
+  return (
+    <div style={{position: 'absolute', top: 330, left: 0, width: W, display: 'flex', justifyContent: 'center', opacity: op}}>
+      <svg width={w + 90} height={h + 30} style={{transform: `scaleX(${sx}) rotate(-1.5deg)`, overflow: 'visible'}}>
+        <g transform="translate(45,8)">
+          <path d={`M-40,${h * 0.18} L10,${h * 0.18} L10,${h * 1.02} L-40,${h * 1.02} L-22,${h * 0.6} Z`} fill={shadeHex(col, 0.7)} stroke="#111" strokeWidth={3} />
+          <path d={`M${w + 40},${h * 0.18} L${w - 10},${h * 0.18} L${w - 10},${h * 1.02} L${w + 40},${h * 1.02} L${w + 22},${h * 0.6} Z`} fill={shadeHex(col, 0.7)} stroke="#111" strokeWidth={3} />
+          <rect x={0} y={0} width={w} height={h} fill={col} stroke="#111" strokeWidth={3.5} />
+          <text x={w / 2} y={h * 0.66} textAnchor="middle" fontFamily={FONT_CRAYON} fontWeight={800} fontSize={fs} fill="white" letterSpacing={1}>{text.toUpperCase()}</text>
+        </g>
+      </svg>
+    </div>
+  );
+};
+const shadeHex = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v: number) => Math.round(Math.min(255, v * k));
+  return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+};
+
+// gros titre d'accroche jaune, contour noir, mot à mot (comme les références)
+export const HookTitle: React.FC<{text: string; t: number; tIn: number; tOut?: number}> = ({text, t, tIn, tOut}) => {
+  const ws = text.split(' ');
+  let op = 1;
+  if (tOut !== undefined && t > tOut) op = 1 - Math.min(1, ((t - tOut) * FPS) / 5);
+  const fs = text.length > 22 ? 96 : 112;
+  return (
+    <div style={{position: 'absolute', top: 620, left: 50, width: W - 100, textAlign: 'center', lineHeight: 1.0, opacity: op}}>
+      {ws.map((w, i) => {
+        const f = (t - tIn) * FPS - i * 3;
+        const p = f <= 0 ? 0 : spring({frame: f, fps: FPS, config: {stiffness: 380, damping: 12, mass: 0.6}});
+        return (
+          <span key={i} style={{display: 'inline-block', margin: '0 12px', opacity: f > 0 ? 1 : 0, transform: `scale(${p})`, fontFamily: FONT_CRAYON, fontWeight: 900, fontSize: fs, color: '#FFD23F', WebkitTextStroke: `${fs * 0.15}px #111`, paintOrder: 'stroke fill', textShadow: `0 ${fs * 0.07}px 0 #111`, textTransform: 'uppercase'}}>
+            {w}
           </span>
         );
       })}

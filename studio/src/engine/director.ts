@@ -11,6 +11,7 @@
 import {FPS} from '../brand';
 import {toSec} from './anim';
 import type {Shot, Word} from './types';
+import {isCrayon} from './look';
 
 export type CamOffset = {dx: number; dy: number; zoom: number; shx: number; shy: number};
 
@@ -66,7 +67,7 @@ export const directorOffset = (shot: Shot, idx: number, words: Word[], t: number
   if (cam.auto === false) return out;
   const dur = Math.max(0.3, shot.end - shot.start);
   const k = ease((t - shot.start) / dur);
-  const amp = cam.autoAmp ?? 1;
+  const amp = cam.autoAmp ?? (isCrayon() ? 0.45 : 1); // références : caméra posée, la vie vient du trait et des objets
   const isMicro = (shot.bg as any)?.type === 'micro';
 
   // 1. profil de fond (varié d'un plan à l'autre)

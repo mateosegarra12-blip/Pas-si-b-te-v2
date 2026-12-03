@@ -1,6 +1,7 @@
 import React from 'react';
 import type {FaceP} from '../kit/face2';
 import type {Params} from '../engine/rig';
+import {isCrayon} from '../engine/look';
 
 // =====================================================================
 // Personnages V2.7 — quatre propositions entre la V1 (enfantine) et la V2.6 (semi-réaliste)
@@ -228,6 +229,12 @@ const Face: React.FC<{st: St; f: FaceP; p: Params; look: LookV4; skin: string; h
           <g clipPath={`url(#${uid}-h)`}>
             <ellipse cx={R * 0.95} cy={R * 0.2} rx={R * 0.5} ry={R * 1.2} fill={skinD} opacity={K === 'P4' ? 0.7 : 0.55} />
           </g>
+        </g>
+      )}
+      {isCrayon() && (
+        <g fill="#B86FA8" opacity={0.45}>
+          <ellipse cx={-R * 0.6} cy={R * 0.3} rx={R * 0.16} ry={R * 0.1} />
+          <ellipse cx={R * 0.6} cy={R * 0.3} rx={R * 0.16} ry={R * 0.1} />
         </g>
       )}
       {(p.red ?? 0) > 0 && <ellipse cx={0} cy={R * 0.2} rx={R * 0.8} ry={R * 0.4} fill="#E63946" opacity={0.2 * p.red} />}
