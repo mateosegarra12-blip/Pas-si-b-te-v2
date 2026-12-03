@@ -34,7 +34,10 @@ if (opts.still !== undefined) {
   console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   // version TikTok compressée (< 30 Mo) prête à envoyer
   const tk = out.replace(/\.mp4$/, '') + '_tiktok.mp4';
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-maxrate', '3M', '-bufsize', '6M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tk]);
+  for (const crf of [26, 28, 30, 32]) {   // on monte la compression jusqu'à passer sous 29,5 Mo
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-maxrate', '3M', '-bufsize', '6M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tk]);
+    if (fs.statSync(tk).size < 29.5e6) break;
+  }
   console.log(`version TikTok : ${tk} (${(fs.statSync(tk).size / 1e6).toFixed(1)} Mo)`);
   // dynamisme comparé aux vidéos de référence (89-92 % de mouvement, immobilité max ~1 s)
   try {
