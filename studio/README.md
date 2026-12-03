@@ -25,3 +25,8 @@ transitions, titres, sous-titres, registre des éléments).
 - Le personnage principal de l'épisode apparaît dans le hook, devant la pyramide (acteur `screen: true`).
 - Texture crayon calée sur les vidéos source : hachures obliques courtes, claires et foncées (tools/classe_texture.py).
 - Sous-titres dans la zone sûre TikTok (y = 1360, jamais plus bas que 1380) : fixé dans theme.ts pour toutes les vidéos ; le lint refuse un texte, bandeau, flèche ou cadre posé sur cette ligne.
+
+### Plusieurs langues / plusieurs vidéos en même temps
+1. `node scripts/classe-prep.mjs <job> <voix.mp3> <texte> <fr|de>` pour chaque voix (crée le dossier, cale chaque mot sur la voix, couleurs jaune/blanc selon la langue).
+2. Écrire `jobs/<job>/make_spec.py` (titres dans la langue de la voix, mise en scène différente pour chaque version).
+3. `node scripts/render-many.mjs jobs/a/spec.json out/a.mp4 jobs/b/spec.json out/b.mp4` : rendu simultané + version TikTok compressée `_tiktok.mp4`.

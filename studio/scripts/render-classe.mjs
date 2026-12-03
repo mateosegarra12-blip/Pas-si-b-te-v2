@@ -32,6 +32,10 @@ if (opts.still !== undefined) {
     onProgress: ({progress}) => { if (Math.round(progress * 100) % 20 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); },
   });
   console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  // version TikTok compressée (< 30 Mo) prête à envoyer
+  const tk = out.replace(/\.mp4$/, '') + '_tiktok.mp4';
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-maxrate', '3M', '-bufsize', '6M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tk]);
+  console.log(`version TikTok : ${tk} (${(fs.statSync(tk).size / 1e6).toFixed(1)} Mo)`);
   // dynamisme comparé aux vidéos de référence (89-92 % de mouvement, immobilité max ~1 s)
   try {
     const r = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/qa_rhythm.py'), out]).toString());

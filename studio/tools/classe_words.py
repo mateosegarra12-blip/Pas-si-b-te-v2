@@ -1,9 +1,12 @@
 # Timings exacts (reconnaissance vocale) appliqués au texte exact de l'utilisateur.
-# Usage : python3 -I tools/classe_words.py whisper.json texte.txt words.json
+# Usage : python3 -I tools/classe_words.py whisper.json texte.txt words.json [langue fr|de]
 import sys, re, json, difflib
 wj, txt, out = sys.argv[1:4]
+lang = sys.argv[4] if len(sys.argv) > 4 else 'fr'
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from classe_lang import keyword
 asr = json.load(open(wj))
-norm = lambda w: re.sub(r"[^a-z0-9àâäéèêëîïôöùûüç]", "", w.lower().replace("’", "'"))
+norm = lambda w: re.sub(r"[^a-z0-9àâäéèêëîïôöùûüçß]", "", w.lower().replace("’", "'"))
 toks = [re.sub(r"[,.:;?!]+$", "", p) for line in open(txt, encoding='utf8') for p in re.findall(r"[^\s,.:;?!]+[,.:;?!]*", line)]
 toks = [t for t in toks if t]
 A = [norm(w['w']) for w in asr]; B = [norm(t) for t in toks]
@@ -19,6 +22,6 @@ for i in miss:  # mots absents de la transcription : entre les voisins
     p = next((res[j][1] for j in range(i - 1, -1, -1) if res[j]), 0.0)
     n = next((res[j][0] for j in range(i + 1, len(res)) if res[j]), p + 0.3)
     res[i] = (p, max(p + 0.05, n))
-words = [{'w': t, 's': round(r[0], 3), 'e': round(r[1], 3)} for t, r in zip(toks, res)]
+words = [{'w': t, 's': round(r[0], 3), 'e': round(r[1], 3), 'k': keyword(t, lang)} for t, r in zip(toks, res)]
 json.dump(words, open(out, 'w'), ensure_ascii=False)
 print(f"{len(words)} mots ; {len(toks) - len(miss)} calés sur la voix, {len(miss)} interpolés")
