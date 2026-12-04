@@ -297,7 +297,9 @@ const SceneView: React.FC<{sc: Scene; t: number; words: Word[]}> = ({sc, t, word
           if (it.type === 'subscribe') return <Subscribe key={i} x={it.x} y={it.y} sc={sp} t={t} label={it.label} />;
           if (it.type === 'text') return <Outlined key={i} text={it.text} x={it.x} y={it.y} size={it.size ?? 70} fill={COLORS[it.color ?? 'white'] ?? it.color} sc={0.5 + 0.5 * sp} />;
           const C = PROPS[it.type];
-          return C ? <ItemG key={i} it={it} t={t} sp={pop(t - it.at)} C={C} p={it.p} /> : null;
+          let p = it.p;
+          if (it.fill) p = it.fill[2] + (it.fill[3] - it.fill[2]) * easeInOut(clamp((t - it.fill[0]) / (it.fill[1] - it.fill[0])));
+          return C ? <ItemG key={i} it={it} t={t} sp={pop(t - it.at)} C={C} p={p} /> : null;
         })}
         <Caption words={words} t={t} y={Math.min(sc.captionY ?? CAPTION_Y, CAPTION_MAX)} />
       </svg>

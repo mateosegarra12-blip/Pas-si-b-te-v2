@@ -33,9 +33,9 @@ export const Tooth: React.FC<P> = ({t = 0}) => (
   </g>
 );
 // balance du budget : penche quand tilt>0
-export const Balance: React.FC<P> = ({t = 0, at = 0, tiltAt}) => {
+export const Balance: React.FC<P> = ({t = 0, tiltAt, left = '€', right = 'DÉPENSES', tilt = -18}) => {
   const u = tiltAt === undefined ? 0 : Math.max(0, Math.min(1, (t - tiltAt) / 0.5));
-  const a = -18 * u + (u > 0 ? Math.sin((t - tiltAt) * 12) * 3 * (1 - u) : 0);
+  const a = tilt * u + (u > 0 ? Math.sin((t - tiltAt) * 12) * 3 * (1 - u) : 0);
   return (
     <g>
       <path d="M0,0 L0,-260" {...S} strokeWidth={10} />
@@ -45,12 +45,12 @@ export const Balance: React.FC<P> = ({t = 0, at = 0, tiltAt}) => {
         <g transform={`translate(-200,0) rotate(${-a})`}>
           <path d="M0,0 L-50,90 M0,0 L50,90" {...S} strokeWidth={3} />
           <path d="M-70,90 Q0,130 70,90 Z" fill="#F3C531" {...S} />
-          <Txt y={84} size={30}>€</Txt>
+          <Txt y={84} size={left.length > 4 ? 24 : 30}>{left}</Txt>
         </g>
         <g transform={`translate(200,0) rotate(${-a})`}>
           <path d="M0,0 L-50,90 M0,0 L50,90" {...S} strokeWidth={3} />
           <path d="M-70,90 Q0,130 70,90 Z" fill="#E0563F" {...S} />
-          <Txt y={84} size={26}>DÉPENSES</Txt>
+          <Txt y={84} size={right.length > 6 ? 24 : 30}>{right}</Txt>
         </g>
       </g>
       <circle cy={-260} r={14} fill="#888" {...S} />
@@ -146,7 +146,7 @@ export const Banknote: React.FC<P> = ({value = '1 000 €', w = 1}) => (
     <rect x={-160} y={-68} width={320} height={136} rx={10} fill="none" stroke="#3E9B4F" strokeWidth={5} />
     <circle cx={-105} cy={0} r={42} fill="#C8EBCF" {...S} strokeWidth={4} />
     <Txt x={-105} y={14} size={40} fill="#2F8A4C">€</Txt>
-    <Txt x={55} y={20} size={58} fill={K.ink}>{value}</Txt>
+    <Txt x={value.length > 7 ? 62 : 55} y={value.length > 7 ? 17 : 20} size={value.length > 7 ? 46 : 58} fill={K.ink}>{value}</Txt>
   </g>
 );
 // calculatrice (les courses deviennent un calcul)
@@ -161,7 +161,22 @@ export const Calc: React.FC<P> = ({t = 0}) => (
   </g>
 );
 
+// jauge « dégâts » : barre qui se remplit (p de 0 à 1), du jaune au rouge, avec le pourcentage
+export const Meter: React.FC<P> = ({p = 0, label = 'SCHADEN', final, w = 760}) => {
+  const q = Math.max(0, Math.min(1, p));
+  const col = q > 0.66 ? '#E0332F' : q > 0.3 ? '#F28B1F' : '#F2C12E';
+  const txt = final && q > 0 && q < 0.02 ? final : `${Math.round(q * 100)} %`;
+  return (
+    <g>
+      <Txt y={-58} size={44}>{label}</Txt>
+      <rect x={-w / 2} y={-34} width={w} height={68} rx={34} fill="#fff" {...S} />
+      <rect x={-w / 2} y={-34} width={Math.max(68, w * q)} height={68} rx={34} fill={col} {...S} />
+      <Txt x={w / 2 - 95} y={17} size={46}>{txt}</Txt>
+    </g>
+  );
+};
+
 export const PROPS3: Record<string, React.FC<any>> = {
   fridgeopen: FridgeOpen, chart: Chart, tooth: Tooth, balance: Balance, cage: Cage, cake: Cake, pasta: Pasta,
-  pricetag: PriceTag, bigpack: BigPack, wallet: Wallet, draft: Draft, alarm: AlarmClock, bed: Bed, banknote: Banknote, calc: Calc,
+  pricetag: PriceTag, bigpack: BigPack, wallet: Wallet, draft: Draft, alarm: AlarmClock, bed: Bed, banknote: Banknote, calc: Calc, meter: Meter,
 };

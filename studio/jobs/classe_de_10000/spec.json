@@ -1,0 +1,2819 @@
+{
+ "audio": "classe/classe_de_10000.mp3",
+ "duration": 77.58,
+ "words": [
+  {
+   "w": "Was",
+   "s": 0.0,
+   "e": 0.1,
+   "k": false
+  },
+  {
+   "w": "würde",
+   "s": 0.1,
+   "e": 0.28,
+   "k": false
+  },
+  {
+   "w": "passieren",
+   "s": 0.28,
+   "e": 0.7,
+   "k": true
+  },
+  {
+   "w": "wenn",
+   "s": 0.94,
+   "e": 1.04,
+   "k": false
+  },
+  {
+   "w": "fünf",
+   "s": 1.04,
+   "e": 1.4,
+   "k": true
+  },
+  {
+   "w": "Menschen",
+   "s": 1.4,
+   "e": 1.76,
+   "k": true
+  },
+  {
+   "w": "aus",
+   "s": 1.76,
+   "e": 2.02,
+   "k": false
+  },
+  {
+   "w": "fünf",
+   "s": 2.02,
+   "e": 2.36,
+   "k": true
+  },
+  {
+   "w": "verschiedenen",
+   "s": 2.36,
+   "e": 2.76,
+   "k": true
+  },
+  {
+   "w": "Gesellschaftsschichten",
+   "s": 2.76,
+   "e": 3.72,
+   "k": true
+  },
+  {
+   "w": "morgen",
+   "s": 3.72,
+   "e": 4.14,
+   "k": true
+  },
+  {
+   "w": "plötzlich",
+   "s": 4.14,
+   "e": 4.6,
+   "k": true
+  },
+  {
+   "w": "10.000",
+   "s": 4.6,
+   "e": 5.26,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 5.26,
+   "e": 5.58,
+   "k": true
+  },
+  {
+   "w": "verlieren",
+   "s": 5.58,
+   "e": 6.06,
+   "k": true
+  },
+  {
+   "w": "würden",
+   "s": 6.06,
+   "e": 6.28,
+   "k": true
+  },
+  {
+   "w": "Stufe",
+   "s": 6.46,
+   "e": 6.68,
+   "k": true
+  },
+  {
+   "w": "1",
+   "s": 6.68,
+   "e": 6.92,
+   "k": true
+  },
+  {
+   "w": "Die",
+   "s": 7.14,
+   "e": 7.14,
+   "k": false
+  },
+  {
+   "w": "Unterschicht",
+   "s": 7.14,
+   "e": 7.68,
+   "k": true
+  },
+  {
+   "w": "Auf",
+   "s": 7.74,
+   "e": 7.84,
+   "k": false
+  },
+  {
+   "w": "dieser",
+   "s": 7.84,
+   "e": 8.08,
+   "k": false
+  },
+  {
+   "w": "Stufe",
+   "s": 8.08,
+   "e": 8.54,
+   "k": true
+  },
+  {
+   "w": "können",
+   "s": 8.54,
+   "e": 8.74,
+   "k": false
+  },
+  {
+   "w": "10.000",
+   "s": 8.74,
+   "e": 9.34,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 9.34,
+   "e": 9.68,
+   "k": true
+  },
+  {
+   "w": "dein",
+   "s": 9.68,
+   "e": 9.88,
+   "k": false
+  },
+  {
+   "w": "gesamtes",
+   "s": 9.88,
+   "e": 10.44,
+   "k": true
+  },
+  {
+   "w": "Leben",
+   "s": 10.44,
+   "e": 10.72,
+   "k": true
+  },
+  {
+   "w": "auf",
+   "s": 10.72,
+   "e": 10.92,
+   "k": false
+  },
+  {
+   "w": "den",
+   "s": 10.92,
+   "e": 11.02,
+   "k": false
+  },
+  {
+   "w": "Kopf",
+   "s": 11.02,
+   "e": 11.2,
+   "k": true
+  },
+  {
+   "w": "stellen",
+   "s": 11.2,
+   "e": 11.44,
+   "k": true
+  },
+  {
+   "w": "Wenn",
+   "s": 11.62,
+   "e": 11.7,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 11.7,
+   "e": 11.78,
+   "k": false
+  },
+  {
+   "w": "plötzlich",
+   "s": 11.78,
+   "e": 12.14,
+   "k": true
+  },
+  {
+   "w": "so",
+   "s": 12.14,
+   "e": 12.4,
+   "k": false
+  },
+  {
+   "w": "viel",
+   "s": 12.4,
+   "e": 12.62,
+   "k": false
+  },
+  {
+   "w": "Geld",
+   "s": 12.62,
+   "e": 12.82,
+   "k": true
+  },
+  {
+   "w": "aufbringen",
+   "s": 12.82,
+   "e": 13.24,
+   "k": true
+  },
+  {
+   "w": "musst",
+   "s": 13.24,
+   "e": 13.5,
+   "k": true
+  },
+  {
+   "w": "drohen",
+   "s": 13.72,
+   "e": 13.84,
+   "k": true
+  },
+  {
+   "w": "dir",
+   "s": 13.84,
+   "e": 13.94,
+   "k": false
+  },
+  {
+   "w": "jahrelange",
+   "s": 13.94,
+   "e": 14.44,
+   "k": true
+  },
+  {
+   "w": "Schulden",
+   "s": 14.44,
+   "e": 15.06,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 15.12,
+   "e": 15.18,
+   "k": false
+  },
+  {
+   "w": "Verlust",
+   "s": 15.18,
+   "e": 15.46,
+   "k": true
+  },
+  {
+   "w": "deiner",
+   "s": 15.46,
+   "e": 15.72,
+   "k": true
+  },
+  {
+   "w": "Wohnung",
+   "s": 15.72,
+   "e": 15.98,
+   "k": true
+  },
+  {
+   "w": "oder",
+   "s": 15.98,
+   "e": 16.4,
+   "k": false
+  },
+  {
+   "w": "sogar",
+   "s": 16.4,
+   "e": 16.66,
+   "k": false
+  },
+  {
+   "w": "die",
+   "s": 16.66,
+   "e": 16.78,
+   "k": false
+  },
+  {
+   "w": "Obdachlosigkeit",
+   "s": 16.78,
+   "e": 17.56,
+   "k": true
+  },
+  {
+   "w": "Stufe",
+   "s": 17.78,
+   "e": 18.02,
+   "k": true
+  },
+  {
+   "w": "2",
+   "s": 18.02,
+   "e": 18.3,
+   "k": true
+  },
+  {
+   "w": "Die",
+   "s": 18.54,
+   "e": 18.6,
+   "k": false
+  },
+  {
+   "w": "Arbeiterklasse",
+   "s": 18.6,
+   "e": 19.3,
+   "k": true
+  },
+  {
+   "w": "Du",
+   "s": 19.54,
+   "e": 19.56,
+   "k": false
+  },
+  {
+   "w": "arbeitest",
+   "s": 19.56,
+   "e": 20.02,
+   "k": true
+  },
+  {
+   "w": "fünf",
+   "s": 20.02,
+   "e": 20.22,
+   "k": true
+  },
+  {
+   "w": "Tage",
+   "s": 20.22,
+   "e": 20.5,
+   "k": true
+  },
+  {
+   "w": "die",
+   "s": 20.5,
+   "e": 20.7,
+   "k": false
+  },
+  {
+   "w": "Woche",
+   "s": 20.7,
+   "e": 20.9,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 20.9,
+   "e": 21.16,
+   "k": false
+  },
+  {
+   "w": "versuchst",
+   "s": 21.16,
+   "e": 21.58,
+   "k": true
+  },
+  {
+   "w": "jeden",
+   "s": 21.58,
+   "e": 21.78,
+   "k": true
+  },
+  {
+   "w": "Monat",
+   "s": 21.78,
+   "e": 22.18,
+   "k": true
+  },
+  {
+   "w": "etwas",
+   "s": 22.18,
+   "e": 22.4,
+   "k": true
+  },
+  {
+   "w": "Geld",
+   "s": 22.4,
+   "e": 22.64,
+   "k": true
+  },
+  {
+   "w": "zur",
+   "s": 22.64,
+   "e": 22.82,
+   "k": false
+  },
+  {
+   "w": "Seite",
+   "s": 22.82,
+   "e": 23.04,
+   "k": true
+  },
+  {
+   "w": "zu",
+   "s": 23.04,
+   "e": 23.22,
+   "k": false
+  },
+  {
+   "w": "legen",
+   "s": 23.22,
+   "e": 23.42,
+   "k": true
+  },
+  {
+   "w": "Doch",
+   "s": 23.56,
+   "e": 23.66,
+   "k": false
+  },
+  {
+   "w": "10.000",
+   "s": 23.66,
+   "e": 24.22,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 24.22,
+   "e": 24.54,
+   "k": true
+  },
+  {
+   "w": "können",
+   "s": 24.54,
+   "e": 24.84,
+   "k": false
+  },
+  {
+   "w": "mehrere",
+   "s": 24.84,
+   "e": 25.2,
+   "k": true
+  },
+  {
+   "w": "Jahre",
+   "s": 25.2,
+   "e": 25.6,
+   "k": true
+  },
+  {
+   "w": "deiner",
+   "s": 25.6,
+   "e": 25.94,
+   "k": true
+  },
+  {
+   "w": "Ersparnisse",
+   "s": 25.94,
+   "e": 26.42,
+   "k": true
+  },
+  {
+   "w": "vernichten",
+   "s": 26.42,
+   "e": 26.72,
+   "k": true
+  },
+  {
+   "w": "Der",
+   "s": 26.72,
+   "e": 26.94,
+   "k": false
+  },
+  {
+   "w": "geplante",
+   "s": 26.94,
+   "e": 27.28,
+   "k": true
+  },
+  {
+   "w": "Urlaub",
+   "s": 27.28,
+   "e": 27.64,
+   "k": true
+  },
+  {
+   "w": "fällt",
+   "s": 27.64,
+   "e": 27.8,
+   "k": true
+  },
+  {
+   "w": "aus",
+   "s": 27.8,
+   "e": 28.08,
+   "k": false
+  },
+  {
+   "w": "und",
+   "s": 28.08,
+   "e": 28.32,
+   "k": false
+  },
+  {
+   "w": "beim",
+   "s": 28.32,
+   "e": 28.44,
+   "k": true
+  },
+  {
+   "w": "Einkaufen",
+   "s": 28.44,
+   "e": 28.9,
+   "k": true
+  },
+  {
+   "w": "wird",
+   "s": 28.9,
+   "e": 29.14,
+   "k": false
+  },
+  {
+   "w": "wieder",
+   "s": 29.14,
+   "e": 29.38,
+   "k": false
+  },
+  {
+   "w": "jeder",
+   "s": 29.38,
+   "e": 29.68,
+   "k": false
+  },
+  {
+   "w": "Cent",
+   "s": 29.68,
+   "e": 30.0,
+   "k": true
+  },
+  {
+   "w": "umgedreht",
+   "s": 30.0,
+   "e": 30.56,
+   "k": true
+  },
+  {
+   "w": "Stufe",
+   "s": 30.68,
+   "e": 30.82,
+   "k": true
+  },
+  {
+   "w": "3",
+   "s": 30.82,
+   "e": 31.08,
+   "k": true
+  },
+  {
+   "w": "Die",
+   "s": 31.34,
+   "e": 31.36,
+   "k": false
+  },
+  {
+   "w": "Mittelschicht",
+   "s": 31.36,
+   "e": 31.9,
+   "k": true
+  },
+  {
+   "w": "Du",
+   "s": 31.98,
+   "e": 32.02,
+   "k": false
+  },
+  {
+   "w": "hast",
+   "s": 32.02,
+   "e": 32.12,
+   "k": true
+  },
+  {
+   "w": "ein",
+   "s": 32.12,
+   "e": 32.3,
+   "k": false
+  },
+  {
+   "w": "regelmäßiges",
+   "s": 32.3,
+   "e": 32.9,
+   "k": true
+  },
+  {
+   "w": "Einkommen",
+   "s": 32.9,
+   "e": 33.38,
+   "k": true
+  },
+  {
+   "w": "ein",
+   "s": 33.6,
+   "e": 33.7,
+   "k": false
+  },
+  {
+   "w": "Auto",
+   "s": 33.7,
+   "e": 33.98,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 33.98,
+   "e": 34.32,
+   "k": false
+  },
+  {
+   "w": "finanzielle",
+   "s": 34.32,
+   "e": 34.8,
+   "k": true
+  },
+  {
+   "w": "Rücklagen",
+   "s": 34.8,
+   "e": 35.26,
+   "k": true
+  },
+  {
+   "w": "Der",
+   "s": 35.44,
+   "e": 35.48,
+   "k": false
+  },
+  {
+   "w": "Verlust",
+   "s": 35.48,
+   "e": 35.76,
+   "k": true
+  },
+  {
+   "w": "von",
+   "s": 35.76,
+   "e": 35.94,
+   "k": false
+  },
+  {
+   "w": "10.000",
+   "s": 35.94,
+   "e": 36.44,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 36.44,
+   "e": 36.74,
+   "k": true
+  },
+  {
+   "w": "tut",
+   "s": 36.74,
+   "e": 36.98,
+   "k": true
+  },
+  {
+   "w": "verdammt",
+   "s": 36.98,
+   "e": 37.48,
+   "k": true
+  },
+  {
+   "w": "weh",
+   "s": 37.48,
+   "e": 37.82,
+   "k": true
+  },
+  {
+   "w": "aber",
+   "s": 37.88,
+   "e": 38.08,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 38.08,
+   "e": 38.24,
+   "k": false
+  },
+  {
+   "w": "kannst",
+   "s": 38.24,
+   "e": 38.44,
+   "k": true
+  },
+  {
+   "w": "ihn",
+   "s": 38.44,
+   "e": 38.6,
+   "k": false
+  },
+  {
+   "w": "möglicherweise",
+   "s": 38.6,
+   "e": 39.22,
+   "k": true
+  },
+  {
+   "w": "verkraften",
+   "s": 39.22,
+   "e": 39.78,
+   "k": true
+  },
+  {
+   "w": "indem",
+   "s": 39.8,
+   "e": 39.9,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 39.9,
+   "e": 40.0,
+   "k": false
+  },
+  {
+   "w": "größere",
+   "s": 40.0,
+   "e": 40.44,
+   "k": true
+  },
+  {
+   "w": "Anschaffungen",
+   "s": 40.44,
+   "e": 40.92,
+   "k": true
+  },
+  {
+   "w": "verschiebst",
+   "s": 40.92,
+   "e": 41.38,
+   "k": true
+  },
+  {
+   "w": "Stufe",
+   "s": 41.56,
+   "e": 41.7,
+   "k": true
+  },
+  {
+   "w": "4",
+   "s": 41.7,
+   "e": 41.96,
+   "k": true
+  },
+  {
+   "w": "Die",
+   "s": 42.18,
+   "e": 42.26,
+   "k": false
+  },
+  {
+   "w": "Oberschicht",
+   "s": 42.26,
+   "e": 42.8,
+   "k": true
+  },
+  {
+   "w": "Du",
+   "s": 42.88,
+   "e": 42.94,
+   "k": false
+  },
+  {
+   "w": "verfügst",
+   "s": 42.94,
+   "e": 43.34,
+   "k": true
+  },
+  {
+   "w": "über",
+   "s": 43.34,
+   "e": 43.48,
+   "k": false
+  },
+  {
+   "w": "ein",
+   "s": 43.48,
+   "e": 43.64,
+   "k": false
+  },
+  {
+   "w": "hohes",
+   "s": 43.64,
+   "e": 43.96,
+   "k": true
+  },
+  {
+   "w": "Einkommen",
+   "s": 43.96,
+   "e": 44.42,
+   "k": true
+  },
+  {
+   "w": "ein",
+   "s": 44.66,
+   "e": 44.7,
+   "k": false
+  },
+  {
+   "w": "beträchtliches",
+   "s": 44.7,
+   "e": 45.22,
+   "k": true
+  },
+  {
+   "w": "Vermögen",
+   "s": 45.22,
+   "e": 45.72,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 45.72,
+   "e": 46.08,
+   "k": false
+  },
+  {
+   "w": "möglicherweise",
+   "s": 46.08,
+   "e": 46.74,
+   "k": true
+  },
+  {
+   "w": "mehrere",
+   "s": 46.74,
+   "e": 47.02,
+   "k": true
+  },
+  {
+   "w": "Immobilien",
+   "s": 47.02,
+   "e": 47.74,
+   "k": true
+  },
+  {
+   "w": "10.000",
+   "s": 47.88,
+   "e": 48.24,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 48.24,
+   "e": 48.52,
+   "k": true
+  },
+  {
+   "w": "zu",
+   "s": 48.52,
+   "e": 48.7,
+   "k": false
+  },
+  {
+   "w": "verlieren",
+   "s": 48.7,
+   "e": 49.08,
+   "k": true
+  },
+  {
+   "w": "ist",
+   "s": 49.08,
+   "e": 49.22,
+   "k": false
+  },
+  {
+   "w": "ärgerlich",
+   "s": 49.22,
+   "e": 49.76,
+   "k": true
+  },
+  {
+   "w": "verändert",
+   "s": 49.86,
+   "e": 50.08,
+   "k": true
+  },
+  {
+   "w": "deinen",
+   "s": 50.08,
+   "e": 50.32,
+   "k": true
+  },
+  {
+   "w": "Lebensstandard",
+   "s": 50.32,
+   "e": 51.06,
+   "k": true
+  },
+  {
+   "w": "aber",
+   "s": 51.06,
+   "e": 51.22,
+   "k": false
+  },
+  {
+   "w": "kaum",
+   "s": 51.22,
+   "e": 51.52,
+   "k": true
+  },
+  {
+   "w": "Stufe",
+   "s": 51.66,
+   "e": 51.9,
+   "k": true
+  },
+  {
+   "w": "5",
+   "s": 51.9,
+   "e": 52.16,
+   "k": true
+  },
+  {
+   "w": "Die",
+   "s": 52.32,
+   "e": 52.42,
+   "k": false
+  },
+  {
+   "w": "Superreichen",
+   "s": 52.42,
+   "e": 53.04,
+   "k": true
+  },
+  {
+   "w": "Stell",
+   "s": 53.16,
+   "e": 53.3,
+   "k": true
+  },
+  {
+   "w": "dir",
+   "s": 53.3,
+   "e": 53.42,
+   "k": false
+  },
+  {
+   "w": "vor",
+   "s": 53.42,
+   "e": 53.64,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 53.78,
+   "e": 53.8,
+   "k": false
+  },
+  {
+   "w": "besitzt",
+   "s": 53.8,
+   "e": 54.14,
+   "k": true
+  },
+  {
+   "w": "ein",
+   "s": 54.14,
+   "e": 54.26,
+   "k": false
+  },
+  {
+   "w": "Vermögen",
+   "s": 54.26,
+   "e": 54.66,
+   "k": true
+  },
+  {
+   "w": "von",
+   "s": 54.66,
+   "e": 54.86,
+   "k": false
+  },
+  {
+   "w": "100",
+   "s": 54.86,
+   "e": 55.42,
+   "k": true
+  },
+  {
+   "w": "Millionen",
+   "s": 55.42,
+   "e": 55.76,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 55.76,
+   "e": 56.32,
+   "k": true
+  },
+  {
+   "w": "Für",
+   "s": 56.32,
+   "e": 56.62,
+   "k": false
+  },
+  {
+   "w": "dich",
+   "s": 56.62,
+   "e": 56.76,
+   "k": false
+  },
+  {
+   "w": "entspricht",
+   "s": 56.76,
+   "e": 57.16,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 57.16,
+   "e": 57.26,
+   "k": false
+  },
+  {
+   "w": "Verlust",
+   "s": 57.26,
+   "e": 57.58,
+   "k": true
+  },
+  {
+   "w": "von",
+   "s": 57.58,
+   "e": 57.74,
+   "k": false
+  },
+  {
+   "w": "10.000",
+   "s": 57.74,
+   "e": 58.3,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 58.3,
+   "e": 58.62,
+   "k": true
+  },
+  {
+   "w": "verhältnismäßig",
+   "s": 58.62,
+   "e": 59.52,
+   "k": true
+  },
+  {
+   "w": "gerade",
+   "s": 59.52,
+   "e": 59.74,
+   "k": true
+  },
+  {
+   "w": "einmal",
+   "s": 59.74,
+   "e": 60.08,
+   "k": true
+  },
+  {
+   "w": "einem",
+   "s": 60.08,
+   "e": 60.46,
+   "k": false
+  },
+  {
+   "w": "Euro",
+   "s": 60.46,
+   "e": 60.9,
+   "k": true
+  },
+  {
+   "w": "für",
+   "s": 60.9,
+   "e": 61.1,
+   "k": false
+  },
+  {
+   "w": "jemanden",
+   "s": 61.1,
+   "e": 61.52,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 61.52,
+   "e": 61.64,
+   "k": false
+  },
+  {
+   "w": "10.000",
+   "s": 61.64,
+   "e": 62.24,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 62.24,
+   "e": 62.52,
+   "k": true
+  },
+  {
+   "w": "besitzt",
+   "s": 62.52,
+   "e": 62.92,
+   "k": true
+  },
+  {
+   "w": "Und",
+   "s": 62.98,
+   "e": 63.04,
+   "k": false
+  },
+  {
+   "w": "genau",
+   "s": 63.04,
+   "e": 63.36,
+   "k": true
+  },
+  {
+   "w": "hier",
+   "s": 63.36,
+   "e": 63.66,
+   "k": false
+  },
+  {
+   "w": "erkennst",
+   "s": 63.66,
+   "e": 64.1,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 64.1,
+   "e": 64.2,
+   "k": false
+  },
+  {
+   "w": "den",
+   "s": 64.2,
+   "e": 64.32,
+   "k": false
+  },
+  {
+   "w": "entscheidenden",
+   "s": 64.32,
+   "e": 64.86,
+   "k": true
+  },
+  {
+   "w": "Unterschied",
+   "s": 64.86,
+   "e": 65.28,
+   "k": true
+  },
+  {
+   "w": "zwischen",
+   "s": 65.28,
+   "e": 65.58,
+   "k": true
+  },
+  {
+   "w": "den",
+   "s": 65.58,
+   "e": 65.74,
+   "k": false
+  },
+  {
+   "w": "Gesellschaftsschichten",
+   "s": 65.74,
+   "e": 66.52,
+   "k": true
+  },
+  {
+   "w": "Wahrer",
+   "s": 66.58,
+   "e": 66.88,
+   "k": true
+  },
+  {
+   "w": "Reichtum",
+   "s": 66.88,
+   "e": 67.28,
+   "k": true
+  },
+  {
+   "w": "zeigt",
+   "s": 67.28,
+   "e": 67.5,
+   "k": true
+  },
+  {
+   "w": "sich",
+   "s": 67.5,
+   "e": 67.72,
+   "k": false
+  },
+  {
+   "w": "nicht",
+   "s": 67.72,
+   "e": 67.88,
+   "k": false
+  },
+  {
+   "w": "nur",
+   "s": 67.88,
+   "e": 68.06,
+   "k": false
+  },
+  {
+   "w": "darin",
+   "s": 68.06,
+   "e": 68.4,
+   "k": true
+  },
+  {
+   "w": "was",
+   "s": 68.42,
+   "e": 68.5,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 68.5,
+   "e": 68.66,
+   "k": false
+  },
+  {
+   "w": "dir",
+   "s": 68.66,
+   "e": 68.74,
+   "k": false
+  },
+  {
+   "w": "leisten",
+   "s": 68.74,
+   "e": 69.0,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 69.0,
+   "e": 69.42,
+   "k": true
+  },
+  {
+   "w": "sondern",
+   "s": 69.54,
+   "e": 69.66,
+   "k": false
+  },
+  {
+   "w": "auch",
+   "s": 69.66,
+   "e": 69.86,
+   "k": false
+  },
+  {
+   "w": "darin",
+   "s": 69.86,
+   "e": 70.28,
+   "k": true
+  },
+  {
+   "w": "wie",
+   "s": 70.36,
+   "e": 70.5,
+   "k": false
+  },
+  {
+   "w": "viel",
+   "s": 70.5,
+   "e": 70.72,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 70.72,
+   "e": 70.82,
+   "k": false
+  },
+  {
+   "w": "verlieren",
+   "s": 70.82,
+   "e": 71.3,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 71.3,
+   "e": 71.56,
+   "k": true
+  },
+  {
+   "w": "ohne",
+   "s": 71.68,
+   "e": 71.84,
+   "k": false
+  },
+  {
+   "w": "dass",
+   "s": 71.84,
+   "e": 72.04,
+   "k": false
+  },
+  {
+   "w": "sich",
+   "s": 72.04,
+   "e": 72.18,
+   "k": false
+  },
+  {
+   "w": "dein",
+   "s": 72.18,
+   "e": 72.3,
+   "k": false
+  },
+  {
+   "w": "Leben",
+   "s": 72.3,
+   "e": 72.54,
+   "k": true
+  },
+  {
+   "w": "verändert",
+   "s": 72.54,
+   "e": 72.92,
+   "k": true
+  },
+  {
+   "w": "Und",
+   "s": 73.12,
+   "e": 73.2,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 73.2,
+   "e": 73.4,
+   "k": false
+  },
+  {
+   "w": "Auf",
+   "s": 73.62,
+   "e": 73.7,
+   "k": false
+  },
+  {
+   "w": "welcher",
+   "s": 73.7,
+   "e": 73.98,
+   "k": true
+  },
+  {
+   "w": "Stufe",
+   "s": 73.98,
+   "e": 74.26,
+   "k": true
+  },
+  {
+   "w": "wärst",
+   "s": 74.26,
+   "e": 74.52,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 74.52,
+   "e": 74.68,
+   "k": false
+  },
+  {
+   "w": "wenn",
+   "s": 74.78,
+   "e": 74.86,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 74.86,
+   "e": 75.1,
+   "k": false
+  },
+  {
+   "w": "morgen",
+   "s": 75.1,
+   "e": 75.38,
+   "k": true
+  },
+  {
+   "w": "plötzlich",
+   "s": 75.38,
+   "e": 75.72,
+   "k": true
+  },
+  {
+   "w": "10.000",
+   "s": 75.72,
+   "e": 76.4,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 76.4,
+   "e": 76.7,
+   "k": true
+  },
+  {
+   "w": "verlieren",
+   "s": 76.7,
+   "e": 77.12,
+   "k": true
+  },
+  {
+   "w": "würdest",
+   "s": 77.12,
+   "e": 77.42,
+   "k": true
+  }
+ ],
+ "scenes": [
+  {
+   "t0": 0,
+   "t1": 6.45,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 0,
+     "level": "all",
+     "s": 1.3
+    },
+    {
+     "t": 0.1,
+     "level": "all",
+     "d": 0.5
+    }
+   ],
+   "items": [
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "x": 540,
+     "y": 330,
+     "at": 0.05,
+     "screen": true,
+     "w": 1.05,
+     "wiggle": 0,
+     "bob": 8,
+     "move": [
+      5.57,
+      6.35,
+      540,
+      2300
+     ]
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 900,
+     "y": 330,
+     "w": 90,
+     "rot": -90,
+     "at": 0.3,
+     "bob": 10,
+     "until": 5.57
+    },
+    {
+     "type": "box",
+     "screen": true,
+     "x": 540,
+     "y": 330,
+     "w": 470,
+     "h": 250,
+     "at": 0.7,
+     "until": 5.57
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1756.4285714285713,
+     "w": 1070,
+     "h": 230,
+     "at": 1.03,
+     "until": 4.59
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1509.2857142857142,
+     "w": 970,
+     "h": 230,
+     "at": 1.33,
+     "until": 4.59
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1262.142857142857,
+     "w": 870,
+     "h": 230,
+     "at": 1.63,
+     "until": 4.59
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1015.0,
+     "w": 770,
+     "h": 230,
+     "at": 1.93,
+     "until": 4.59
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 767.8571428571429,
+     "w": 670,
+     "h": 230,
+     "at": 2.23,
+     "until": 4.59
+    },
+    {
+     "type": "text",
+     "text": "5 MENSCHEN",
+     "x": 540,
+     "y": 560,
+     "size": 96,
+     "color": "white",
+     "at": 1.03,
+     "until": 3.7100000000000004
+    },
+    {
+     "type": "text",
+     "text": "5 SCHICHTEN",
+     "x": 540,
+     "y": 680,
+     "size": 96,
+     "color": "yellow",
+     "at": 2.75,
+     "until": 3.7100000000000004
+    },
+    {
+     "type": "text",
+     "text": "MORGEN",
+     "x": 540,
+     "y": 560,
+     "size": 110,
+     "color": "white",
+     "at": 3.7100000000000004
+    },
+    {
+     "type": "text",
+     "text": "PLÖTZLICH",
+     "x": 540,
+     "y": 680,
+     "size": 110,
+     "color": "white",
+     "at": 4.13
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 180,
+     "y": 330,
+     "w": 90,
+     "rot": 90,
+     "at": 4.59,
+     "bob": 10,
+     "until": 5.57
+    },
+    {
+     "type": "text",
+     "text": "10.000 € WEG?",
+     "x": 540,
+     "y": 760,
+     "size": 104,
+     "color": "red",
+     "at": 5.57
+    }
+   ]
+  },
+  {
+   "t0": 6.45,
+   "t1": 11.61,
+   "set": "favela",
+   "actors": [
+    {
+     "look": {
+      "shirt": "grey",
+      "hair": "long",
+      "skin": 2
+     },
+     "x": 800,
+     "y": 1700,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 8.73,
+       "mood": "surprised",
+       "pose": "both"
+      },
+      {
+       "t": 11.01,
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "STUFE 1",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 6.45
+    },
+    {
+     "type": "text",
+     "text": "UNTERSCHICHT",
+     "x": 540,
+     "y": 420,
+     "size": 96,
+     "color": "red",
+     "at": 6.75
+    },
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "x": 300,
+     "y": 800,
+     "at": 8.73,
+     "w": 0.9,
+     "wiggle": 3
+    },
+    {
+     "type": "meter",
+     "screen": true,
+     "x": 540,
+     "y": 1150,
+     "s": 1.25,
+     "at": 9.33,
+     "fill": [
+      9.67,
+      10.43,
+      0,
+      1.0
+     ]
+    },
+    {
+     "type": "text",
+     "text": "AUF DEN KOPF!",
+     "x": 540,
+     "y": 1000,
+     "size": 84,
+     "color": "red",
+     "at": 11.01
+    }
+   ]
+  },
+  {
+   "t0": 11.61,
+   "t1": 17.77,
+   "set": "street",
+   "actors": [
+    {
+     "look": {
+      "shirt": "grey",
+      "hair": "long",
+      "skin": 2
+     },
+     "x": 820,
+     "y": 1700,
+     "s": 0.85,
+     "mood": "sad",
+     "moods": [
+      {
+       "t": 16.77,
+       "mood": "surprised",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "contract",
+     "label": "SCHULDEN",
+     "x": 200,
+     "y": 760,
+     "w": 170,
+     "at": 14.43
+    },
+    {
+     "type": "contract",
+     "label": "SCHULDEN",
+     "x": 360,
+     "y": 790,
+     "w": 170,
+     "at": 14.629999999999999
+    },
+    {
+     "type": "contract",
+     "label": "SCHULDEN",
+     "x": 520,
+     "y": 760,
+     "w": 170,
+     "at": 14.83
+    },
+    {
+     "type": "ribbon",
+     "text": "jahrelange Schulden",
+     "color": "red",
+     "x": 540,
+     "y": 440,
+     "at": 13.93
+    },
+    {
+     "type": "house",
+     "x": 330,
+     "y": 1250,
+     "w": 1.1,
+     "at": 15.450000000000001,
+     "crossAt": 15.91,
+     "crossW": 210,
+     "crossY": -80
+    },
+    {
+     "type": "text",
+     "text": "OBDACHLOS",
+     "x": 540,
+     "y": 560,
+     "size": 110,
+     "color": "red",
+     "at": 16.77
+    }
+   ]
+  },
+  {
+   "t0": 17.77,
+   "t1": 23.55,
+   "set": "office",
+   "actors": [
+    {
+     "look": {
+      "shirt": "green",
+      "hair": "short",
+      "skin": 3
+     },
+     "x": 300,
+     "y": 1700,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 22.389999999999997,
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "STUFE 2",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 17.77
+    },
+    {
+     "type": "text",
+     "text": "ARBEITERKLASSE",
+     "x": 540,
+     "y": 420,
+     "size": 76,
+     "color": "yellow",
+     "at": 18.07
+    },
+    {
+     "type": "calendar",
+     "label": "MO",
+     "value": "✓",
+     "x": 180,
+     "y": 640,
+     "w": 160,
+     "at": 20.009999999999998
+    },
+    {
+     "type": "calendar",
+     "label": "DI",
+     "value": "✓",
+     "x": 360,
+     "y": 640,
+     "w": 160,
+     "at": 20.159999999999997
+    },
+    {
+     "type": "calendar",
+     "label": "MI",
+     "value": "✓",
+     "x": 540,
+     "y": 640,
+     "w": 160,
+     "at": 20.31
+    },
+    {
+     "type": "calendar",
+     "label": "DO",
+     "value": "✓",
+     "x": 720,
+     "y": 640,
+     "w": 160,
+     "at": 20.459999999999997
+    },
+    {
+     "type": "calendar",
+     "label": "FR",
+     "value": "✓",
+     "x": 900,
+     "y": 640,
+     "w": 160,
+     "at": 20.61
+    },
+    {
+     "type": "piggy",
+     "x": 740,
+     "y": 1060,
+     "s": 1.3,
+     "at": 21.77
+    },
+    {
+     "type": "coin",
+     "label": "€",
+     "x": 740,
+     "y": 800,
+     "w": 80,
+     "at": 22.389999999999997,
+     "move": [
+      22.81,
+      23.209999999999997,
+      740,
+      1000
+     ],
+     "outAt": 23.259999999999998
+    },
+    {
+     "type": "coin",
+     "label": "€",
+     "x": 780,
+     "y": 800,
+     "w": 80,
+     "at": 23.029999999999998,
+     "move": [
+      23.209999999999997,
+      23.609999999999996,
+      740,
+      1000
+     ],
+     "outAt": 23.659999999999997
+    }
+   ]
+  },
+  {
+   "t0": 23.55,
+   "t1": 26.71,
+   "set": "office",
+   "actors": [
+    {
+     "look": {
+      "shirt": "green",
+      "hair": "short",
+      "skin": 3
+     },
+     "x": 800,
+     "y": 1700,
+     "s": 0.85,
+     "mood": "surprised",
+     "moods": [
+      {
+       "t": 26.41,
+       "mood": "sad",
+       "pose": "both"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "x": 300,
+     "y": 640,
+     "at": 23.549999999999997,
+     "w": 0.85
+    },
+    {
+     "type": "piggy",
+     "x": 300,
+     "y": 980,
+     "s": 1.3,
+     "at": 23.749999999999996,
+     "crossAt": 26.41,
+     "crossW": 190,
+     "crossY": -70
+    },
+    {
+     "type": "ribbon",
+     "text": "mehrere Jahre Ersparnisse",
+     "color": "orange",
+     "x": 540,
+     "y": 420,
+     "at": 24.83
+    },
+    {
+     "type": "meter",
+     "screen": true,
+     "x": 540,
+     "y": 1150,
+     "s": 1.25,
+     "at": 24.529999999999998,
+     "fill": [
+      24.83,
+      25.59,
+      0,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "t0": 26.71,
+   "t1": 30.67,
+   "set": "market",
+   "setProps": {
+    "label": "SUPERMARKT"
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "green",
+      "hair": "short",
+      "skin": 3
+     },
+     "x": 330,
+     "y": 1720,
+     "s": 0.85,
+     "pose": "hold",
+     "mood": "sad"
+    }
+   ],
+   "items": [
+    {
+     "type": "bubble",
+     "inner": "beach",
+     "inner_s": 0.9,
+     "x": 720,
+     "y": 760,
+     "w": 400,
+     "at": 26.93,
+     "crossAt": 27.63,
+     "crossW": 230,
+     "crossY": 0,
+     "outAt": 28.31
+    },
+    {
+     "type": "ribbon",
+     "text": "Urlaub fällt aus",
+     "color": "blue",
+     "x": 540,
+     "y": 400,
+     "at": 27.27
+    },
+    {
+     "type": "coin",
+     "label": "1c",
+     "x": 740,
+     "y": 1000,
+     "w": 200,
+     "at": 29.369999999999997,
+     "spin": 360
+    },
+    {
+     "type": "text",
+     "text": "JEDER CENT",
+     "x": 540,
+     "y": 520,
+     "size": 100,
+     "color": "yellow",
+     "at": 29.369999999999997
+    }
+   ]
+  },
+  {
+   "t0": 30.67,
+   "t1": 35.43,
+   "set": "suburb",
+   "actors": [
+    {
+     "look": {
+      "shirt": "yellow",
+      "hair": "curly",
+      "skin": 1,
+      "glasses": true
+     },
+     "x": 860,
+     "y": 1660,
+     "s": 0.85,
+     "mood": "happy"
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "STUFE 3",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 30.669999999999998
+    },
+    {
+     "type": "text",
+     "text": "MITTELSCHICHT",
+     "x": 540,
+     "y": 420,
+     "size": 76,
+     "color": "yellow",
+     "at": 30.97
+    },
+    {
+     "type": "envelope",
+     "label": "GEHALT",
+     "x": 260,
+     "y": 820,
+     "w": 230,
+     "at": 32.29
+    },
+    {
+     "type": "car",
+     "x": 320,
+     "y": 1480,
+     "w": 1.1,
+     "at": 33.690000000000005
+    },
+    {
+     "type": "safe",
+     "x": 560,
+     "y": 1000,
+     "s": 0.9,
+     "at": 34.79
+    }
+   ]
+  },
+  {
+   "t0": 35.43,
+   "t1": 41.55,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "yellow",
+      "hair": "curly",
+      "skin": 1,
+      "glasses": true
+     },
+     "x": 800,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 36.97,
+       "mood": "sad",
+       "pose": "both"
+      },
+      {
+       "t": 39.21,
+       "mood": "neutral",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "x": 330,
+     "y": 640,
+     "at": 35.43,
+     "w": 0.8,
+     "move": [
+      36.43,
+      36.93,
+      330,
+      -200
+     ]
+    },
+    {
+     "type": "meter",
+     "screen": true,
+     "x": 540,
+     "y": 880,
+     "s": 1.25,
+     "at": 35.93,
+     "fill": [
+      36.43,
+      36.97,
+      0,
+      0.35
+     ]
+    },
+    {
+     "type": "text",
+     "text": "VERDAMMT WEH",
+     "x": 540,
+     "y": 460,
+     "size": 96,
+     "color": "red",
+     "at": 36.97
+    },
+    {
+     "type": "shield",
+     "x": 300,
+     "y": 1180,
+     "s": 1.1,
+     "at": 39.21
+    },
+    {
+     "type": "calendar",
+     "label": "ANSCHAFFUNG",
+     "value": "→",
+     "x": 560,
+     "y": 1180,
+     "w": 220,
+     "at": 40.43,
+     "move": [
+      40.910000000000004,
+      41.510000000000005,
+      700,
+      1180
+     ]
+    },
+    {
+     "type": "ribbon",
+     "text": "später kaufen",
+     "color": "navy",
+     "x": 540,
+     "y": 1380,
+     "at": 40.910000000000004
+    }
+   ]
+  },
+  {
+   "t0": 41.55,
+   "t1": 47.87,
+   "set": "office",
+   "setProps": {
+    "city": true
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "bun",
+      "skin": 3,
+      "glasses": true
+     },
+     "x": 300,
+     "y": 1650,
+     "s": 0.85,
+     "mood": "happy"
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "STUFE 4",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 41.550000000000004
+    },
+    {
+     "type": "text",
+     "text": "OBERSCHICHT",
+     "x": 540,
+     "y": 420,
+     "size": 96,
+     "color": "yellow",
+     "at": 41.85
+    },
+    {
+     "type": "money",
+     "x": 720,
+     "y": 760,
+     "w": 0.9,
+     "at": 43.95
+    },
+    {
+     "type": "chart",
+     "x": 760,
+     "y": 1080,
+     "s": 0.9,
+     "at": 45.21
+    },
+    {
+     "type": "building",
+     "x": 560,
+     "y": 1240,
+     "w": 0.6,
+     "at": 46.730000000000004
+    },
+    {
+     "type": "building",
+     "x": 900,
+     "y": 1240,
+     "w": 0.6,
+     "color": "#3D7FD1",
+     "at": 47.010000000000005
+    }
+   ]
+  },
+  {
+   "t0": 47.87,
+   "t1": 51.65,
+   "set": "office",
+   "setProps": {
+    "city": true
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "purple",
+      "hair": "bun",
+      "skin": 3,
+      "glasses": true
+     },
+     "x": 800,
+     "y": 1650,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 49.21,
+       "mood": "sad",
+       "pose": "shrug"
+      },
+      {
+       "t": 51.050000000000004,
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "x": 330,
+     "y": 640,
+     "at": 47.870000000000005,
+     "w": 0.7,
+     "move": [
+      48.690000000000005,
+      49.190000000000005,
+      330,
+      -200
+     ]
+    },
+    {
+     "type": "meter",
+     "screen": true,
+     "x": 540,
+     "y": 880,
+     "s": 1.25,
+     "at": 48.510000000000005,
+     "fill": [
+      48.690000000000005,
+      49.07,
+      0,
+      0.05
+     ]
+    },
+    {
+     "type": "text",
+     "text": "ÄRGERLICH",
+     "x": 540,
+     "y": 460,
+     "size": 110,
+     "color": "yellow",
+     "at": 49.21
+    },
+    {
+     "type": "check",
+     "x": 330,
+     "y": 1150,
+     "w": 120,
+     "at": 51.21
+    },
+    {
+     "type": "ribbon",
+     "text": "Lebensstandard bleibt",
+     "color": "green",
+     "x": 540,
+     "y": 1380,
+     "at": 50.31
+    }
+   ]
+  },
+  {
+   "t0": 51.65,
+   "t1": 56.31,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 51.65,
+     "level": 6.7,
+     "y": 307.7142857142858,
+     "s": 2.1
+    },
+    {
+     "t": 53.77,
+     "level": 6.7,
+     "y": 307.7142857142858,
+     "s": 2.4,
+     "d": 0.6
+    }
+   ],
+   "actors": [
+    {
+     "look": {
+      "shirt": "white",
+      "jacket": "#8A62C9",
+      "tie": true,
+      "hair": "short",
+      "hairColor": "#C9C9C9",
+      "skin": 5
+     },
+     "screen": true,
+     "x": 820,
+     "y": 1620,
+     "s": 0.9,
+     "at": 53.15,
+     "mood": "happy"
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "STUFE 5",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 51.65
+    },
+    {
+     "type": "text",
+     "text": "SUPERREICHEN",
+     "x": 540,
+     "y": 420,
+     "size": 96,
+     "color": "yellow",
+     "at": 51.949999999999996
+    },
+    {
+     "type": "text",
+     "text": "100 MILLIONEN €",
+     "x": 540,
+     "y": 880,
+     "size": 100,
+     "color": "yellow",
+     "at": 54.85
+    },
+    {
+     "type": "money",
+     "screen": true,
+     "x": 330,
+     "y": 1180,
+     "w": 1.1,
+     "at": 55.410000000000004,
+     "bob": 6
+    }
+   ]
+  },
+  {
+   "t0": 56.31,
+   "t1": 62.97,
+   "set": "office",
+   "items": [
+    {
+     "type": "text",
+     "text": "VERHÄLTNISMÄSSIG",
+     "x": 540,
+     "y": 380,
+     "size": 78,
+     "color": "white",
+     "at": 58.61
+    },
+    {
+     "type": "balance",
+     "x": 540,
+     "y": 1240,
+     "s": 1.5,
+     "at": 56.31,
+     "left": "10.000 €",
+     "right": "1 €",
+     "tilt": 0
+    },
+    {
+     "type": "text",
+     "text": "VON 100 MIO",
+     "x": 230,
+     "y": 1330,
+     "size": 52,
+     "color": "yellow",
+     "at": 57.25
+    },
+    {
+     "type": "text",
+     "text": "VON 10.000 €",
+     "x": 850,
+     "y": 1330,
+     "size": 52,
+     "color": "yellow",
+     "at": 61.63
+    },
+    {
+     "type": "text",
+     "text": "=",
+     "x": 540,
+     "y": 700,
+     "size": 170,
+     "color": "yellow",
+     "at": 56.75
+    },
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "screen": true,
+     "x": 230,
+     "y": 920,
+     "w": 0.55,
+     "at": 57.730000000000004,
+     "bob": 5
+    },
+    {
+     "type": "ribbon",
+     "text": "gerade einmal",
+     "color": "navy",
+     "x": 540,
+     "y": 520,
+     "at": 59.730000000000004
+    },
+    {
+     "type": "coin",
+     "label": "1€",
+     "screen": true,
+     "x": 850,
+     "y": 920,
+     "w": 130,
+     "at": 60.45,
+     "bob": 5
+    },
+    {
+     "type": "check",
+     "screen": true,
+     "x": 540,
+     "y": 900,
+     "w": 110,
+     "at": 62.510000000000005
+    }
+   ]
+  },
+  {
+   "t0": 62.97,
+   "t1": 66.57,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 62.97,
+     "level": "all",
+     "s": 1.0
+    },
+    {
+     "t": 65.57,
+     "level": "all",
+     "s": 1.08,
+     "d": 0.8
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "DER ENTSCHEIDENDE",
+     "x": 540,
+     "y": 150,
+     "size": 70,
+     "color": "white",
+     "at": 64.19
+    },
+    {
+     "type": "text",
+     "text": "UNTERSCHIED",
+     "x": 540,
+     "y": 250,
+     "size": 96,
+     "color": "yellow",
+     "at": 64.85
+    },
+    {
+     "type": "ribbon",
+     "text": "100 %",
+     "color": "red",
+     "x": 900,
+     "y": 1696.4285714285713,
+     "size": 34,
+     "at": 63.65
+    },
+    {
+     "type": "ribbon",
+     "text": "70 %",
+     "color": "orange",
+     "x": 900,
+     "y": 1449.2857142857142,
+     "size": 34,
+     "at": 64.0
+    },
+    {
+     "type": "ribbon",
+     "text": "35 %",
+     "color": "orange",
+     "x": 900,
+     "y": 1202.142857142857,
+     "size": 34,
+     "at": 64.35
+    },
+    {
+     "type": "ribbon",
+     "text": "5 %",
+     "color": "green",
+     "x": 900,
+     "y": 955.0,
+     "size": 34,
+     "at": 64.7
+    },
+    {
+     "type": "ribbon",
+     "text": "0,01 %",
+     "color": "green",
+     "x": 900,
+     "y": 707.8571428571429,
+     "size": 34,
+     "at": 65.05
+    }
+   ]
+  },
+  {
+   "t0": 66.57,
+   "t1": 69.53,
+   "set": "office",
+   "setProps": {
+    "city": true
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "white",
+      "jacket": "#8A62C9",
+      "tie": true,
+      "hair": "short",
+      "hairColor": "#C9C9C9",
+      "skin": 5
+     },
+     "x": 320,
+     "y": 1650,
+     "s": 0.85,
+     "mood": "happy"
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "WAHRER",
+     "x": 540,
+     "y": 360,
+     "size": 110,
+     "color": "white",
+     "at": 66.57
+    },
+    {
+     "type": "text",
+     "text": "REICHTUM",
+     "x": 540,
+     "y": 480,
+     "size": 130,
+     "color": "yellow",
+     "at": 66.86999999999999
+    },
+    {
+     "type": "money",
+     "x": 760,
+     "y": 1000,
+     "w": 1.0,
+     "at": 68.72999999999999
+    },
+    {
+     "type": "ribbon",
+     "text": "nicht nur kaufen…",
+     "color": "navy",
+     "x": 540,
+     "y": 620,
+     "at": 68.05
+    }
+   ]
+  },
+  {
+   "t0": 69.53,
+   "t1": 73.11,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 69.53,
+     "level": 5,
+     "y": 707.8571428571429,
+     "s": 1.9
+    },
+    {
+     "t": 70.80999999999999,
+     "level": 5,
+     "y": 707.8571428571429,
+     "s": 2.2,
+     "d": 0.5
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "SONDERN WIE VIEL",
+     "x": 540,
+     "y": 360,
+     "size": 84,
+     "color": "white",
+     "at": 69.53
+    },
+    {
+     "type": "text",
+     "text": "DU VERLIEREN KANNST",
+     "x": 540,
+     "y": 470,
+     "size": 78,
+     "color": "red",
+     "at": 70.71
+    },
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "x": 540,
+     "y": 820,
+     "at": 70.80999999999999,
+     "screen": true,
+     "w": 0.8,
+     "move": [
+      71.28999999999999,
+      71.97,
+      1100,
+      500
+     ]
+    },
+    {
+     "type": "shield",
+     "screen": true,
+     "x": 540,
+     "y": 1060,
+     "s": 1.3,
+     "at": 72.03
+    },
+    {
+     "type": "check",
+     "screen": true,
+     "x": 700,
+     "y": 980,
+     "w": 110,
+     "at": 72.53
+    }
+   ]
+  },
+  {
+   "t0": 73.11,
+   "t1": 77.58,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 73.11,
+     "level": "all"
+    },
+    {
+     "t": 75.08999999999999,
+     "level": "all",
+     "s": 1.06,
+     "d": 0.6
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "UND DU?",
+     "x": 540,
+     "y": 300,
+     "size": 140,
+     "color": "yellow",
+     "at": 73.11
+    },
+    {
+     "type": "text",
+     "text": "AUF WELCHER STUFE",
+     "x": 540,
+     "y": 440,
+     "size": 76,
+     "color": "white",
+     "at": 73.61
+    },
+    {
+     "type": "text",
+     "text": "WÄRST DU?",
+     "x": 540,
+     "y": 550,
+     "size": 96,
+     "color": "yellow",
+     "at": 74.25
+    },
+    {
+     "type": "banknote",
+     "value": "10.000 €",
+     "x": 540,
+     "y": 300,
+     "at": 75.08999999999999,
+     "screen": true,
+     "w": 0.7,
+     "move": [
+      75.71,
+      76.99,
+      540,
+      2300
+     ]
+    },
+    {
+     "type": "subscribe",
+     "label": "FOLGEN",
+     "x": 540,
+     "y": 1120,
+     "at": 74.77
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 930,
+     "y": 1180,
+     "w": 90,
+     "at": 75.71,
+     "bob": 10
+    },
+    {
+     "type": "box",
+     "screen": true,
+     "x": 540,
+     "y": 1120,
+     "w": 470,
+     "h": 170,
+     "at": 76.69
+    }
+   ]
+  }
+ ],
+ "lang": "de"
+}
