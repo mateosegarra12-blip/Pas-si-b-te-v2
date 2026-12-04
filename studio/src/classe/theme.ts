@@ -11,8 +11,9 @@ export const H = 1920;
 export const FPS = 30;
 // Sous-titres : jamais dans le bas de l'écran (TikTok y affiche la description, le pseudo, la musique).
 // Zone sûre = au-dessus de CAPTION_MAX ; toute valeur plus basse dans une fiche est remontée ici.
-export const CAPTION_Y = 1360;
-export const CAPTION_MAX = 1380;
+// 1540 : sous le visage des personnages (comme dans les vidéos source), au-dessus de la description TikTok.
+export const CAPTION_Y = 1540;
+export const CAPTION_MAX = 1560;
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 
 export const K = {

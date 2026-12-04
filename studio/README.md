@@ -33,3 +33,5 @@ transitions, titres, sous-titres, registre des éléments).
 - Sous-titres : un mot long (allemand…) rétrécit tout seul pour tenir dans l'écran.
 - Décor supermarché : `setProps=dict(label='SUPERMARKT')` pour changer l'enseigne selon la langue.
 - Fiches : `tools/classe_spec.py` (classe Job) lit words.json + job.json créés par classe-prep, plus besoin de recopier la durée ni le nom de la voix.
+- Fluidité (automatique, toutes les vidéos) : poussée lente continue sur chaque plan, la caméra glisse vers le dernier objet apparu, petit coup de zoom à chaque nouvel élément, objets qui « respirent » légèrement, la caméra continue de pousser après un mouvement prévu.
+- Sous-titres à y = 1540 : sous le visage des personnages, au-dessus de la description TikTok. Le lint signale un visage sur la ligne des sous-titres.

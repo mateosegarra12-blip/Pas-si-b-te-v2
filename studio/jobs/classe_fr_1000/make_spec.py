@@ -101,18 +101,18 @@ scene(W[146], W[157], 'office', setProps=dict(city=True),
              dict(type='ribbon', text='pas une menace', color='navy', x=540, y=560, at=W[155])])
 # 6. NIVEAU 5 — les ultra-riches
 level_card(W[157], W[161], 5, 'LES ULTRA-RICHES', 'yellow')
-scene(W[161], W[172], 'hills',
+scene(W[161], W[172], 'suburb',
       actors=[dict(look=P5, x=820, y=1660, s=0.85, mood='happy')],
       items=[dict(type='mansion', x=380, y=1560, w=2.0, at=W[161]),
              dict(type='pool', x=380, y=1640, w=0.8, at=W[164]),
              dict(type='text', text='100 MILLIONS €', x=540, y=430, size=100, color='yellow', at=W[169]),
              dict(type='money', x=820, y=1000, w=0.8, at=W[167])])
 scene(W[172], W[189], 'office',
-      items=[NOTE(270, 760, W[172], w=1.0),
-             dict(type='text', text='SUR 100 M€', x=270, y=920, size=60, color='white', at=W[175]),
-             dict(type='text', text='=', x=540, y=760, size=130, color='yellow', at=W[177]),
-             dict(type='coin', label='10c', x=810, y=760, w=200, at=W[182]),
-             dict(type='text', text='SUR 10 000 €', x=810, y=920, size=56, color='white', at=W[186]),
+      items=[NOTE(260, 900, W[172], w=1.0),
+             dict(type='text', text='SUR 100 M€', x=260, y=1120, size=64, color='white', at=W[175]),
+             dict(type='text', text='=', x=585, y=950, size=170, color='yellow', at=W[177]),
+             dict(type='coin', label='10c', x=850, y=900, w=230, at=W[182]),
+             dict(type='text', text='SUR 10 000 €', x=850, y=1120, size=60, color='white', at=W[186]),
              dict(type='text', text='PROPORTIONNELLEMENT', x=540, y=420, size=64, color='white', at=W[176])])
 # 7. la différence fondamentale — balayage des 5 niveaux
 scene(W[189], W[202], 'pyramid',
@@ -120,11 +120,13 @@ scene(W[189], W[202], 'pyramid',
       items=[dict(type='text', text='UNE DIFFÉRENCE', x=540, y=380, size=90, color='white', at=W[196]),
              dict(type='text', text='FONDAMENTALE', x=540, y=500, size=100, color='yellow', at=W[197])])
 # 8. la vraie richesse : ce que tu peux perdre sans que ta vie change
-scene(W[202], W[216], 'market',
-      actors=[dict(look=P5, x=320, y=1720, s=0.85, mood='happy')],
-      items=[dict(type='text', text='LA VÉRITABLE RICHESSE', x=540, y=420, size=76, color='yellow', at=W[203]),
-             dict(type='ribbon', text='pas seulement…', color='navy', x=540, y=560, at=W[208]),
-             dict(type='bigpack', x=760, y=1200, s=1.0, at=W[215])])
+scene(W[202], W[216], 'pyramid',
+      cam=[dict(t=W[202], level=5, y=floorY(5) - 80, s=1.5), dict(t=W[204], level=4.5, y=floorY(4.5), s=1.8, d=0.8)],
+      items=[dict(type='text', text='LA VÉRITABLE', x=540, y=380, size=96, color='white', at=W[202]),
+             dict(type='text', text='RICHESSE', x=540, y=510, size=130, color='yellow', at=W[204]),
+             dict(type='ribbon', text='pas seulement…', color='navy', x=540, y=640, at=W[208]),
+             dict(type='money', screen=True, x=540, y=1000, w=1.4, at=W[215], bob=6),
+             dict(type='text', text='ACHETER', x=540, y=1230, size=90, color='green', at=W[215])])
 scene(W[216], W[229], 'pyramid',
       cam=[dict(t=W[216], level=5, y=floorY(5) - 80, s=1.9), dict(t=W[223], level=5, y=floorY(5) - 80, s=2.2, d=0.5)],
       items=[dict(type='text', text='MAIS CE QUE TU PEUX', x=540, y=400, size=74, color='white', at=W[216]),

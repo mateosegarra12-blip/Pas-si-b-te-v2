@@ -31,22 +31,53 @@ const camOf = (k: CamKey) => {
   if (typeof k.level === 'number') return {x: W / 2, y: k.y ?? floorY(k.level), s: k.s ?? 2.3};
   return {x: k.x ?? W / 2, y: k.y ?? H / 2, s: k.s ?? 1};
 };
+// « coup de zoom » : la caméra réagit (+2,5 %) à chaque nouvel élément, puis se repose
+const punch = (t: number, times: number[]) => {
+  let k = 0;
+  for (const a of times) if (t >= a && t - a < 0.45) k = Math.max(k, Math.sin(Math.PI * clamp((t - a) / 0.45)));
+  return 1 + 0.025 * k;
+};
 const camera = (keys: CamKey[] | undefined, t: number, sc: Scene) => {
+  const items = (sc.items ?? []).filter((it) => it.at !== undefined && it.at > sc.t0 + 0.2 && it.at <= t);
+  const pk = punch(t, items.map((it) => it.at));
   if (!keys || !keys.length) {
-    // très légère poussée pour que l'image vive
-    const u = clamp((t - sc.t0) / Math.max(0.5, sc.t1 - sc.t0));
+    // mouvement continu : poussée lente sur tout le plan + la caméra glisse vers le dernier objet apparu
+    const u = easeInOut(clamp((t - sc.t0) / Math.max(0.5, sc.t1 - sc.t0)));
     const settle = 1 - clamp((t - sc.t0) / 0.35);
-    return {x: W / 2, y: H / 2, s: 1 + 0.035 * u + 0.07 * settle * settle};
+    const world = items.filter((it) => !it.screen && !['ribbon', 'text', 'subscribe'].includes(it.type));
+    let fx = W / 2;
+    let fy = H / 2;
+    if (world.length) {
+      // moyenne glissante des positions des objets récents (pas de saut)
+      let sw = 0;
+      fx = 0;
+      fy = 0;
+      for (const it of world) {
+        const w = clamp((t - it.at) / 0.8);
+        fx += (it.x ?? W / 2) * w;
+        fy += (it.y ?? H / 2) * w;
+        sw += w;
+      }
+      fx = sw ? fx / sw : W / 2;
+      fy = sw ? fy / sw : H / 2;
+      const g = clamp(sw);
+      fx = W / 2 + (fx - W / 2) * 0.14 * g;
+      fy = H / 2 + (fy - H / 2) * 0.08 * g;
+    }
+    return {x: fx, y: fy, s: (1 + 0.1 * u + 0.07 * settle * settle) * pk};
   }
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].t <= t) i++;
   const cur = camOf(keys[i]);
-  if (i === 0 || keys[i].d === 0) return cur;
+  // après le dernier mouvement prévu, la caméra continue de pousser doucement (jamais figée)
+  const since = Math.max(0, t - keys[i].t - (keys[i].d ?? 0.3));
+  const drift = 1 + Math.min(0.06, since * 0.018);
+  if (i === 0 || keys[i].d === 0) return {...cur, s: cur.s * drift * pk};
   const prev = camOf(keys[i - 1]);
   const u = easeInOut(clamp((t - keys[i].t) / (keys[i].d ?? 0.3)));
   // interpolation en échelle logarithmique (zoom naturel)
   const s = Math.exp(Math.log(prev.s) + (Math.log(cur.s) - Math.log(prev.s)) * u);
-  return {x: prev.x + (cur.x - prev.x) * u, y: prev.y + (cur.y - prev.y) * u, s};
+  return {x: prev.x + (cur.x - prev.x) * u, y: prev.y + (cur.y - prev.y) * u, s: s * drift * pk};
 };
 
 // ------------------------------------------------------------- textes
@@ -176,7 +207,10 @@ const ItemG: React.FC<{it: Item; t: number; sp: number; C: React.FC<any>; p?: nu
   }
   const out = it.outAt !== undefined ? 1 - clamp((t - it.outAt) / 0.2) : 1;
   if (out <= 0) return null;
-  const rot = (it.rot ?? 0) + (it.spin ? t * it.spin : 0) + (it.wiggle ? Math.sin(t * 8) * it.wiggle : 0);
+  const ph = ((it.x ?? 0) * 0.013 + (it.y ?? 0) * 0.007) % 6.28;
+  const idle = it.bob || it.wiggle || it.move || it.noPop ? 0 : 1;
+  const rot = (it.rot ?? 0) + (it.spin ? t * it.spin : 0) + (it.wiggle ? Math.sin(t * 8) * it.wiggle : 0) + idle * Math.sin(t * 2.1 + ph) * 1.2;
+  y += idle * Math.sin(t * 1.7 + ph) * 4;
   const Inner = it.inner ? PROPS[it.inner] : undefined;
   const cp = it.crossAt !== undefined ? pop(t - it.crossAt, 0.18) : 0;
   return (

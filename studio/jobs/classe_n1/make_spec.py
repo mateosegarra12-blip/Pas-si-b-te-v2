@@ -225,7 +225,7 @@ scene(t_abo, DUR, 'pyramid',
              dict(type='text', text='ES-TU ?', x=540, y=670, size=110, color='yellow', at=T('richesse', after=W[269])),
              dict(type='subscribe', x=540, y=1120, at=t_abo),
              dict(type='text', text='DÉCOUVRE TON NIVEAU', x=540, y=430, size=60, color='white', at=T('découvrir', after=W[266])),
-             dict(type='arrow', screen=True, x=930, y=1500, w=90, at=T('appartiens'), bob=10),
+             dict(type='arrow', screen=True, x=930, y=1180, w=90, at=T('appartiens'), bob=10),
              dict(type='box', screen=True, x=540, y=1120, w=470, h=170, at=T('réellement'))])
 
 spec = dict(audio='classe/n1_voice.mp3', duration=DUR, words=words, scenes=sc)

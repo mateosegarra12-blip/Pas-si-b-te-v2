@@ -1,7 +1,7 @@
 // Contrôle réalisation du style Classe sociale :
 //  - le 1er plan doit être la pyramide (hook visuel)
 //  - sous-titres présents dès le premier mot (jamais masqués)
-//  - rien d'écrit (texte, bandeau) sur la ligne des sous-titres (y 1290-1440)
+//  - rien d'écrit (texte, bandeau) sur la ligne des sous-titres (y 1470-1610)
 //  - aucune période de plus de 1,2 s sans nouveauté (coupe, objet, bandeau, réaction, caméra)
 const KEYW = (w) => w.k ?? !/^(le|la|les|l'|un|une|des|du|de|d'|au|aux|à|et|ou|mais|que|qui|ce|cette|ces|il|ils|elle|tu|te|ton|ta|tes|ne|n'|pas|par|pour|avec|sans|dans|en|y|se|est|a|as)$/i.test(w.w);
 export function lintClasse(spec) {
@@ -10,8 +10,12 @@ export function lintClasse(spec) {
   const hidden = spec.words.filter((w) => w.cap === false);
   if (hidden.length) out.push(`SOUS-TITRES : ${hidden.length} mot(s) masqué(s), ex. « ${hidden[0].w} » à ${hidden[0].s.toFixed(2)} s — les sous-titres doivent être visibles dès le début`);
   for (const sc of spec.scenes) for (const it of sc.items ?? []) {
-    const txt = ['text', 'ribbon', 'subscribe', 'arrow', 'box'].includes(it.type);
-    if (txt && it.y > 1290 && it.y < 1440) out.push(`SOUS-TITRES : « ${it.text ?? it.type} » (${it.at?.toFixed(2)} s) est sur la ligne des sous-titres, le monter ou le descendre`);
+    const txt = ['text', 'ribbon', 'subscribe'].includes(it.type) || (it.screen && ['arrow', 'box'].includes(it.type)) || (!sc.cam && ['arrow', 'box'].includes(it.type));
+    if (txt && it.y > 1470 && it.y < 1610) out.push(`SOUS-TITRES : « ${it.text ?? it.type} » (${it.at?.toFixed(2)} s) est sur la ligne des sous-titres, le monter ou le descendre`);
+  }
+  for (const sc of spec.scenes) for (const a of sc.actors ?? []) {
+    const head = a.y - 430 * (a.s ?? 1);
+    if (head > 1440 && head < 1640) out.push(`VISAGE : un personnage (${sc.t0.toFixed(2)} s) a la tête sur la ligne des sous-titres`);
   }
   const ev = [];
   for (const sc of spec.scenes) {

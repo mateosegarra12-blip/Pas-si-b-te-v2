@@ -190,10 +190,10 @@ scene(W[243], DUR, 'pyramid',
       cam=[dict(t=W[243], level='all'), dict(t=W[256], level='all', s=1.06, d=0.6)],
       items=[dict(type='subscribe', x=540, y=1120, at=W[243]),
              dict(type='text', text='DÉCOUVRE LES NIVEAUX', x=540, y=430, size=58, color='white', at=W[245]),
-             dict(type='ribbon', text='la pyramide sociale', color='purple', x=540, y=1560, at=W[251]),
+             dict(type='ribbon', text='la pyramide sociale', color='purple', x=540, y=1400, at=W[251]),
              dict(type='text', text='À QUELLE CLASSE', x=540, y=560, size=84, color='white', at=W[254]),
              dict(type='text', text='APPARTIENS-TU ?', x=540, y=670, size=96, color='yellow', at=W[259]),
-             dict(type='arrow', screen=True, x=930, y=1500, w=90, at=W[248], bob=10),
+             dict(type='arrow', screen=True, x=930, y=1180, w=90, at=W[248], bob=10),
              dict(type='box', screen=True, x=540, y=1120, w=470, h=170, at=W[260])])
 
 spec = dict(audio='classe/n1m_voice.mp3', duration=DUR, words=words, scenes=sc)
