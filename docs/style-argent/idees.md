@@ -37,7 +37,7 @@
 3. **3 cases des impôts que presque personne ne coche** — frais réels, dons, emploi à domicile : combien chaque case fait économiser.
 4. **Ta box internet te doit de l'argent** — résilier, faire jouer la concurrence, récupérer le dépôt de garantie de la box.
 5. **L'aide que ton employeur doit te payer et qu'il ne t'a jamais dite** — remboursement de la moitié du pass Navigo / abonnement transport.
-6. **Étudiant ? 4 aides à demander avant la rentrée** — bourse, APL, repas à 1 €, aide au permis selon la région.
+6. ~~**Étudiant ? 4 aides à demander avant la rentrée** — bourse, APL, repas à 1 €, aide au permis selon la région.~~ (utilisée)
 7. **Le prêt à 0 % que personne n'utilise pour isoler sa maison** — éco-PTZ + MaPrimeRénov' expliqués avec Mamie Jo.
 8. **Pourquoi ton voisin paie moins d'impôts que toi avec le même salaire** — le quotient familial et la demi-part (parent isolé, ancien combattant, invalidité).
 9. **Ton assurance te rembourse des choses que tu ne réclames jamais** — garantie panne, casse téléphone, protection juridique incluse dans le contrat.
@@ -54,4 +54,4 @@
 20. **Change d'assurance de prêt immo ou d'assurance auto et garde des centaines d'euros par an** — loi Lemoine, résiliation à tout moment, comment faire jouer la concurrence.
 
 ## 3. Idées déjà utilisées
-_(aucune pour l'instant)_
+- 6 — Étudiant : 4 aides avant la rentrée → scripts/06-etudiant-4-aides.md
