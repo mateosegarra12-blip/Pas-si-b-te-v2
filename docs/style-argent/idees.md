@@ -51,7 +51,7 @@
 17. **Ton permis de conduire peut te coûter 1 € par jour** — permis à 1 € / aide France Travail / CPF permis.
 18. **Les frais bancaires cachés que tu peux te faire rembourser** — commissions d'intervention, plafonds légaux, lettre de réclamation.
 19. **Retraité ? L'aide pour payer ton chauffage que la mairie ne t'annonce pas** — aides CCAS, chèque énergie, aide caisse de retraite avec Mamie Jo.
-20. **Changer de nom de banque, d'assurance auto ou de crédit immo et gagner 300 € par an** — loi Lemoine, résiliation à tout moment, comment faire jouer la concurrence.
+20. **Change d'assurance de prêt immo ou d'assurance auto et garde des centaines d'euros par an** — loi Lemoine, résiliation à tout moment, comment faire jouer la concurrence.
 
 ## 3. Idées déjà utilisées
 _(aucune pour l'instant)_
