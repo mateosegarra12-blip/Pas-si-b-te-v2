@@ -82,10 +82,12 @@ const render = (e: El, lt: number, t: number): React.ReactNode => {
 };
 
 // ------------------------------------------------------------- un élément (entrée, mouvements, sortie, vie)
-const Item: React.FC<{e: El; t: number; idx: number}> = ({e, t, idx}) => {
-  if (t < e.at) return null;
+const Item: React.FC<{e: El; t: number; idx: number; start: number}> = ({e, t, idx, start}) => {
+  // un élément prévu dès le début du plan arrive déjà à moitié animé : jamais d'image vide à la coupe
+  const at = e.at <= start + 0.05 ? Math.min(e.at, start - 0.14) : e.at;
+  if (t < at) return null;
   if (e.out !== undefined && t > e.out + 0.16) return null;
-  const lt = t - e.at;
+  const lt = t - at;
   let x = e.x, y = e.y, s = e.s ?? 1;
   for (const m of e.move ?? []) {
     if (t < m.at) break;
@@ -160,7 +162,7 @@ const Shot: React.FC<{sh: ShotA; t: number; punches: number[]}> = ({sh, t, punch
       <Img src={staticFile('argent/paper.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H}} />
       {sh.bg === 'burst' ? <Burst t={t} color={A.yellow} /> : sh.bg === 'burstRed' ? <Burst t={t} color={A.red} /> : sh.bg === 'green' ? <AbsoluteFill style={{background: A.greenLight, opacity: 0.85}} /> : null}
       <AbsoluteFill style={{transformOrigin: `${c.x}px ${c.y}px`, transform: `translate(${W / 2 - c.x + c.sx}px, ${CY - c.y + c.sy}px) scale(${c.z})`}}>
-        {sh.els.map((e, i) => <Item key={i} e={e} t={t} idx={i} />)}
+        {sh.els.map((e, i) => <Item key={i} e={e} t={t} idx={i} start={sh.start} />)}
       </AbsoluteFill>
     </AbsoluteFill>
   );
