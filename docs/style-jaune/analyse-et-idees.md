@@ -35,7 +35,7 @@
 
 Les 6 voix font **1 120 à 1 340 caractères**. Notre base est **≈ 1 400**. Le squelette est toujours le même :
 
-1. **La phrase choc** : la somme, à qui, et souvent la date. « Le 15 décembre, l'État verse 152 euros de prime de Noël, et toi, t'es pas au RSA. » / « Ta banque te doit 1 320 euros et tu le sais même pas. »
+1. **La phrase choc, dès le premier mot** (demande du 10/12) : on rentre direct dans l'info la plus forte (la somme + l'avantage), sans mise en contexte avant. Exemples tirés des refs : la somme, à qui, et souvent la date. « Le 15 décembre, l'État verse 152 euros de prime de Noël, et toi, t'es pas au RSA. » / « Ta banque te doit 1 320 euros et tu le sais même pas. »
 2. **La vie de la personne, en 3 verbes au « tu »** : « Tu regardes ton compte, tu refais tes calculs… » / « Tu vérifies ton salaire, tu valides, tu fermes l'onglet. » Puis la chute : **« Et tu lâches l'affaire. »** / « Et tu crois que c'est bon. »
 3. **« Attends. »** : le mot qui fait tout basculer, seul.
 4. **Le nom de la chose + « presque personne ne le sait »**.
