@@ -1,4 +1,5 @@
 // Usage : node scripts/render.mjs <storyboard.json> <words.json> <sortie.mp4> [--still=secondes]
+// Style « argent » (storyboard avec style: 'argent') : le 2e fichier est captions.json (texte exact recalé, tools/align_script.py)
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
@@ -9,8 +10,10 @@ import {lint} from './lint.mjs';
 const [sbPath, wordsPath, out, ...rest] = process.argv.slice(2);
 const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const sb = JSON.parse(fs.readFileSync(sbPath, 'utf8'));
-sb.words = JSON.parse(fs.readFileSync(wordsPath, 'utf8'));
-if (opts.still === undefined) {
+const ARGENT = sb.style === 'argent';
+if (ARGENT) sb.captions = JSON.parse(fs.readFileSync(wordsPath, 'utf8'));
+else sb.words = JSON.parse(fs.readFileSync(wordsPath, 'utf8'));
+if (opts.still === undefined && !ARGENT) {
   const warnings = lint(sb, sb.words);
   console.log(warnings.length ? 'CONTRÔLE RÉALISATION :\n' + warnings.join('\n') : 'CONTRÔLE RÉALISATION : rien à signaler');
 }
@@ -19,7 +22,7 @@ const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_
 const root = path.resolve(import.meta.dirname, '..');
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public')});
 const inputProps = {sb};
-const composition = await selectComposition({serveUrl, id: 'Episode', inputProps, browserExecutable});
+const composition = await selectComposition({serveUrl, id: ARGENT ? 'Argent' : 'Episode', inputProps, browserExecutable});
 
 if (opts.still !== undefined) {
   const times = String(opts.still).split(',').map(Number);

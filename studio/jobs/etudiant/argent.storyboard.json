@@ -1,0 +1,1469 @@
+{
+ "style": "argent",
+ "audio": "jobs/etudiant/voix.mp3",
+ "duration": 59.6,
+ "hl": {
+  "etudiant": "yellow",
+  "6000€": "green",
+  "quatrieme": "yellow",
+  "personne": "red",
+  "bourse": "yellow",
+  "crous": "yellow",
+  "janvier": "navy",
+  "31": "red",
+  "mai": "red",
+  "retard": "red",
+  "argent": "green",
+  "boursier": "yellow",
+  "zero": "green",
+  "cvec": "yellow",
+  "1€": "green",
+  "500€": "green",
+  "ville": "yellow",
+  "academie": "yellow",
+  "parcoursup": "yellow",
+  "lapl": "yellow",
+  "avoir": "red",
+  "retroactive": "red",
+  "perdre": "red",
+  "mois": "red",
+  "dapl": "red",
+  "caffr": "navy",
+  "signes": "yellow",
+  "visale": "green",
+  "garant": "yellow",
+  "gratuitement": "green",
+  "30": "yellow",
+  "studio": "green",
+  "milliers": "green",
+  "envoie": "green",
+  "abonnetoi": "yellow",
+  "minutes": "yellow"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.42,
+   "els": [
+    {
+     "k": "person",
+     "x": 290,
+     "y": 1020,
+     "at": -0.5,
+     "who": "sami",
+     "pose": "hold",
+     "face": "sad",
+     "h": 700,
+     "fx": "none"
+    },
+    {
+     "k": "wallet",
+     "x": 290,
+     "y": 1090,
+     "at": -0.5,
+     "w": 260,
+     "fx": "none",
+     "z": 20
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": -0.32,
+     "text": "ÉTUDIANT ?",
+     "size": 90
+    },
+    {
+     "k": "bill",
+     "x": 700,
+     "y": 1000,
+     "at": 1.46,
+     "w": 230,
+     "move": [
+      {
+       "at": 1.7,
+       "x": 1350,
+       "y": 820,
+       "dur": 0.9
+      }
+     ],
+     "rot": -12
+    },
+    {
+     "k": "bill",
+     "x": 780,
+     "y": 1170,
+     "at": 1.62,
+     "w": 200,
+     "move": [
+      {
+       "at": 1.85,
+       "x": 1400,
+       "y": 1050,
+       "dur": 0.9
+      }
+     ],
+     "rot": 10
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 560,
+     "at": -0.05,
+     "to": 6000,
+     "dur": 2.85,
+     "size": 175,
+     "circleAt": 2.95
+    },
+    {
+     "k": "arrow",
+     "x": 885,
+     "y": 760,
+     "at": 1.0,
+     "w": 230
+    },
+    {
+     "k": "label",
+     "x": 560,
+     "y": 760,
+     "at": 2.98,
+     "text": "PAR AN",
+     "bg": "red",
+     "size": 60,
+     "fx": "stamp",
+     "rot": -5
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 780
+   }
+  },
+  {
+   "start": 3.42,
+   "end": 6.04,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 3.38,
+     "text": "4 AIDES",
+     "bg": "green",
+     "size": 100
+    },
+    {
+     "k": "envelope",
+     "x": 320,
+     "y": 640,
+     "at": 3.46,
+     "n": 1,
+     "w": 300,
+     "fx": "drop"
+    },
+    {
+     "k": "envelope",
+     "x": 760,
+     "y": 640,
+     "at": 3.58,
+     "n": 2,
+     "w": 300,
+     "fx": "drop"
+    },
+    {
+     "k": "envelope",
+     "x": 320,
+     "y": 1060,
+     "at": 3.7,
+     "n": 3,
+     "w": 300,
+     "fx": "drop"
+    },
+    {
+     "k": "envelope",
+     "x": 760,
+     "y": 1060,
+     "at": 3.86,
+     "n": 4,
+     "w": 300,
+     "fx": "drop",
+     "mystery": true
+    },
+    {
+     "k": "rect",
+     "x": 760,
+     "y": 1060,
+     "at": 4.92,
+     "w": 380,
+     "h": 360
+    },
+    {
+     "k": "label",
+     "x": 760,
+     "y": 1300,
+     "at": 5.3,
+     "text": "PERSONNE NE LA CONNAÎT",
+     "bg": "red",
+     "size": 40,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.02,
+    "y": 800,
+    "keys": [
+     {
+      "at": 4.4,
+      "x": 760,
+      "y": 1110,
+      "z": 1.35,
+      "dur": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "start": 6.04,
+   "end": 9.26,
+   "els": [
+    {
+     "k": "pastille",
+     "x": 170,
+     "y": 290,
+     "at": 6.08,
+     "n": 1,
+     "size": 150
+    },
+    {
+     "k": "label",
+     "x": 600,
+     "y": 290,
+     "at": 6.36,
+     "text": "BOURSE CROUS",
+     "bg": "green",
+     "size": 72
+    },
+    {
+     "k": "crous",
+     "x": 420,
+     "y": 650,
+     "at": 6.66,
+     "w": 470,
+     "fx": "slideU"
+    },
+    {
+     "k": "person",
+     "x": 860,
+     "y": 720,
+     "at": 7.0,
+     "who": "sami",
+     "pose": "point",
+     "h": 400,
+     "flip": true
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 980,
+     "at": 7.88,
+     "text": "PLUS DE",
+     "size": 44
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 1110,
+     "at": 8.05,
+     "to": 6000,
+     "dur": 0.6,
+     "size": 165,
+     "circleAt": 8.75
+    },
+    {
+     "k": "label",
+     "x": 820,
+     "y": 1270,
+     "at": 8.82,
+     "text": "PAR AN",
+     "bg": "red",
+     "size": 52,
+     "fx": "stamp",
+     "rot": 4
+    }
+   ],
+   "tr": "slide",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 800
+   }
+  },
+  {
+   "start": 9.26,
+   "end": 12.5,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 290,
+     "at": 9.14,
+     "text": "DOSSIER SOCIAL ÉTUDIANT",
+     "size": 50
+    },
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 820,
+     "at": 9.14,
+     "w": 860,
+     "url": "messervices.etudiant.gouv.fr",
+     "typeAt": 9.9,
+     "typeDur": 1.8,
+     "title": "Dossier Social Étudiant",
+     "brand": "Mes services étudiant",
+     "button": "Faire ma demande",
+     "clickAt": 12.15,
+     "checkAt": 12.3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0,
+    "y": 800,
+    "keys": [
+     {
+      "at": 9.7,
+      "x": 540,
+      "y": 560,
+      "z": 1.22,
+      "dur": 0.5
+     },
+     {
+      "at": 11.7,
+      "x": 540,
+      "y": 820,
+      "z": 1.02,
+      "dur": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "start": 12.5,
+   "end": 16.5,
+   "els": [
+    {
+     "k": "calendar",
+     "x": 540,
+     "y": 740,
+     "at": 12.42,
+     "w": 560,
+     "month": "JANVIER",
+     "head": "navy",
+     "circle": null,
+     "pages": [
+      {
+       "at": 13.0,
+       "month": "MAI",
+       "head": "red",
+       "circle": 31,
+       "circleAt": 13.3
+      },
+      {
+       "at": 13.92,
+       "month": "JUIN",
+       "head": "grey",
+       "circle": null
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1200,
+     "at": 13.22,
+     "text": "JUSQU'AU 31 MAI",
+     "bg": "red",
+     "size": 64,
+     "fx": "stamp",
+     "out": 13.9
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 760,
+     "at": 15.08,
+     "text": "EN RETARD",
+     "size": 84,
+     "rot": -12,
+     "fx": "stamp"
+    },
+    {
+     "k": "hourglass",
+     "x": 230,
+     "y": 1180,
+     "at": 15.5,
+     "w": 150
+    },
+    {
+     "k": "envelope",
+     "x": 800,
+     "y": 1180,
+     "at": 15.8,
+     "w": 240,
+     "move": [
+      {
+       "at": 16.0,
+       "x": 1400,
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 820
+   }
+  },
+  {
+   "start": 16.5,
+   "end": 21.5,
+   "els": [
+    {
+     "k": "person",
+     "x": 260,
+     "y": 930,
+     "at": 16.45,
+     "who": "sami",
+     "pose": "happy",
+     "h": 520
+    },
+    {
+     "k": "label",
+     "x": 260,
+     "y": 540,
+     "at": 16.82,
+     "text": "BOURSIER",
+     "bg": "green",
+     "size": 56
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 560,
+     "at": 17.5,
+     "text": "0 € INSCRIPTION",
+     "size": 50,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 740,
+     "at": 18.78,
+     "text": "0 € CVEC",
+     "size": 50,
+     "fx": "slideR"
+    },
+    {
+     "k": "tray",
+     "x": 700,
+     "y": 1060,
+     "at": 20.0,
+     "w": 380,
+     "fx": "drop"
+    },
+    {
+     "k": "coin",
+     "x": 880,
+     "y": 990,
+     "at": 20.9,
+     "size": 160,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 700,
+     "y": 1250,
+     "at": 20.2,
+     "text": "REPAS CROUS",
+     "bg": "navy",
+     "size": 40
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04,
+    "y": 820,
+    "keys": [
+     {
+      "at": 19.75,
+      "x": 600,
+      "y": 920,
+      "z": 1.1,
+      "dur": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "start": 21.5,
+   "end": 23.98,
+   "els": [
+    {
+     "k": "pastille",
+     "x": 540,
+     "y": 300,
+     "at": 21.56,
+     "n": 2,
+     "size": 160
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 600,
+     "at": 21.95,
+     "to": 500,
+     "dur": 0.5,
+     "prefix": "+",
+     "size": 210,
+     "circleAt": 22.9
+    },
+    {
+     "k": "building",
+     "x": 190,
+     "y": 1060,
+     "at": 22.56,
+     "w": 230,
+     "fx": "slideL"
+    },
+    {
+     "k": "building",
+     "x": 890,
+     "y": 1060,
+     "at": 23.3,
+     "w": 230,
+     "fx": "slideR",
+     "color": "#3F6E5A"
+    },
+    {
+     "k": "person",
+     "x": 330,
+     "y": 1130,
+     "at": 22.4,
+     "who": "sami",
+     "pose": "stand",
+     "h": 380,
+     "move": [
+      {
+       "at": 23.36,
+       "x": 720,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "tr": "slide",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 820
+   }
+  },
+  {
+   "start": 23.98,
+   "end": 26.45,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 24.02,
+     "text": "LYCÉEN BOURSIER",
+     "size": 64
+    },
+    {
+     "k": "france",
+     "x": 540,
+     "y": 820,
+     "at": 23.92,
+     "w": 780,
+     "travelAt": 24.96
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1300,
+     "at": 25.44,
+     "text": "HORS DE TON ACADÉMIE",
+     "bg": "red",
+     "size": 44,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 800
+   }
+  },
+  {
+   "start": 26.45,
+   "end": 29.7,
+   "els": [
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 760,
+     "at": 26.38,
+     "w": 900,
+     "url": "parcoursup.fr",
+     "typeAt": 27.0,
+     "typeDur": 0.5,
+     "title": "Proposition d'admission",
+     "brand": "Parcoursup",
+     "theme": "navy2",
+     "button": "J'accepte",
+     "clickAt": 28.48,
+     "checkAt": 28.6
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1250,
+     "at": 28.8,
+     "text": "+500 € MOBILITÉ",
+     "bg": "green",
+     "size": 62
+    },
+    {
+     "k": "label",
+     "x": 820,
+     "y": 280,
+     "at": 29.16,
+     "text": "2 MINUTES",
+     "bg": "yellow",
+     "color": "navy",
+     "size": 56,
+     "fx": "stamp",
+     "rot": 4
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 820
+   }
+  },
+  {
+   "start": 29.7,
+   "end": 34.15,
+   "els": [
+    {
+     "k": "pastille",
+     "x": 170,
+     "y": 290,
+     "at": 29.74,
+     "n": 3,
+     "size": 150
+    },
+    {
+     "k": "label",
+     "x": 560,
+     "y": 290,
+     "at": 30.26,
+     "text": "L'APL",
+     "bg": "green",
+     "size": 96
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 500,
+     "at": 30.9,
+     "text": "ATTENTION",
+     "bg": "red",
+     "size": 84,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "person",
+     "x": 260,
+     "y": 1010,
+     "at": 31.3,
+     "who": "pote1",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 400,
+     "out": 32.88,
+     "poses": [
+      {
+       "at": 32.38,
+       "pose": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1010,
+     "at": 31.5,
+     "who": "pote2",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 400,
+     "out": 32.88,
+     "poses": [
+      {
+       "at": 32.38,
+       "pose": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "x": 820,
+     "y": 1010,
+     "at": 31.96,
+     "who": "sami",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 400,
+     "out": 32.88,
+     "poses": [
+      {
+       "at": 32.38,
+       "pose": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "k": "cross",
+     "x": 260,
+     "y": 740,
+     "at": 32.38,
+     "size": 100,
+     "out": 32.88
+    },
+    {
+     "k": "cross",
+     "x": 540,
+     "y": 740,
+     "at": 32.46,
+     "size": 100,
+     "out": 32.88
+    },
+    {
+     "k": "cross",
+     "x": 820,
+     "y": 740,
+     "at": 32.54,
+     "size": 100,
+     "out": 32.88
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 950,
+     "at": 33.42,
+     "text": "PAS RÉTROACTIVE",
+     "size": 78,
+     "rot": -8,
+     "fx": "stamp"
+    }
+   ],
+   "tr": "slide",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 800,
+    "shake": [
+     30.92,
+     33.44
+    ]
+   }
+  },
+  {
+   "start": 34.15,
+   "end": 38.15,
+   "els": [
+    {
+     "k": "month",
+     "x": 220,
+     "y": 600,
+     "at": 34.6,
+     "month": "SEPT.",
+     "head": "green",
+     "w": 270
+    },
+    {
+     "k": "label",
+     "x": 220,
+     "y": 810,
+     "at": 34.7,
+     "text": "EMMÉNAGE",
+     "bg": "green",
+     "size": 36
+    },
+    {
+     "k": "month",
+     "x": 540,
+     "y": 600,
+     "at": 35.2,
+     "month": "OCT.",
+     "w": 270
+    },
+    {
+     "k": "month",
+     "x": 860,
+     "y": 600,
+     "at": 35.88,
+     "month": "NOV.",
+     "w": 270
+    },
+    {
+     "k": "label",
+     "x": 860,
+     "y": 810,
+     "at": 35.95,
+     "text": "DEMANDE CAF",
+     "size": 36
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 610,
+     "at": 36.72,
+     "text": "PERDU",
+     "size": 52,
+     "rot": -14,
+     "fx": "stamp"
+    },
+    {
+     "k": "stamp",
+     "x": 860,
+     "y": 610,
+     "at": 36.96,
+     "text": "PERDU",
+     "size": 52,
+     "rot": -10,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1020,
+     "at": 37.4,
+     "text": "– 2 MOIS D'APL",
+     "bg": "red",
+     "size": 72,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1270,
+     "at": 34.15,
+     "who": "sami",
+     "pose": "hold",
+     "face": "smile",
+     "h": 300,
+     "poses": [
+      {
+       "at": 36.8,
+       "pose": "sad",
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 830,
+    "shake": [
+     37.42
+    ]
+   }
+  },
+  {
+   "start": 38.15,
+   "end": 40.33,
+   "els": [
+    {
+     "k": "monitor",
+     "x": 400,
+     "y": 650,
+     "at": 38.08,
+     "w": 680,
+     "url": "caf.fr",
+     "typeAt": 38.22,
+     "typeDur": 0.35,
+     "title": "Aide au logement",
+     "brand": "caf.fr",
+     "theme": "navy2",
+     "button": "Faire ma demande",
+     "clickAt": 39.75,
+     "checkAt": 39.9
+    },
+    {
+     "k": "doc",
+     "x": 790,
+     "y": 1040,
+     "at": 39.34,
+     "w": 280,
+     "title": "BAIL",
+     "signAt": 39.96,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 420,
+     "y": 1250,
+     "at": 39.4,
+     "text": "LE JOUR OÙ TU SIGNES",
+     "bg": "green",
+     "size": 46
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 830
+   }
+  },
+  {
+   "start": 40.33,
+   "end": 43.0,
+   "els": [
+    {
+     "k": "envelope",
+     "x": 230,
+     "y": 470,
+     "at": 40.3,
+     "n": 1,
+     "w": 190,
+     "check": 40.4
+    },
+    {
+     "k": "envelope",
+     "x": 540,
+     "y": 470,
+     "at": 40.36,
+     "n": 2,
+     "w": 190,
+     "check": 40.48
+    },
+    {
+     "k": "envelope",
+     "x": 850,
+     "y": 470,
+     "at": 40.42,
+     "n": 3,
+     "w": 190,
+     "check": 40.56
+    },
+    {
+     "k": "envelope",
+     "x": 540,
+     "y": 950,
+     "at": 40.48,
+     "n": 4,
+     "w": 420,
+     "mystery": true,
+     "revealAt": 42.5,
+     "reveal": "VISALE",
+     "fx": "drop"
+    },
+    {
+     "k": "rect",
+     "x": 540,
+     "y": 950,
+     "at": 41.46,
+     "w": 500,
+     "h": 470,
+     "out": 42.45
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1280,
+     "at": 42.62,
+     "text": "LA 4E AIDE",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "tr": "slideUp",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0,
+    "y": 800,
+    "keys": [
+     {
+      "at": 41.2,
+      "x": 540,
+      "y": 1000,
+      "z": 1.18,
+      "dur": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "start": 43.0,
+   "end": 46.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 43.04,
+     "text": "PAS DE GARANT ?",
+     "bg": "red",
+     "size": 68
+    },
+    {
+     "k": "building",
+     "x": 220,
+     "y": 770,
+     "at": 42.95,
+     "w": 300,
+     "sign": "À LOUER"
+    },
+    {
+     "k": "person",
+     "x": 520,
+     "y": 1010,
+     "at": 42.95,
+     "who": "sami",
+     "pose": "stand",
+     "face": "o",
+     "h": 440,
+     "poses": [
+      {
+       "at": 44.6,
+       "pose": "happy",
+       "face": "smile"
+      }
+     ]
+    },
+    {
+     "k": "doc",
+     "x": 850,
+     "y": 790,
+     "at": 43.56,
+     "w": 270,
+     "title": "GARANT",
+     "stamp": "VISALE",
+     "stampAt": 44.54,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 850,
+     "y": 1040,
+     "at": 43.84,
+     "text": "ACTION LOGEMENT",
+     "size": 30
+    },
+    {
+     "k": "label",
+     "x": 330,
+     "y": 1290,
+     "at": 45.6,
+     "text": "GRATUIT",
+     "bg": "green",
+     "size": 64,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "label",
+     "x": 790,
+     "y": 1290,
+     "at": 46.48,
+     "text": "– DE 30 ANS",
+     "size": 58,
+     "fx": "stamp",
+     "rot": 3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 820
+   }
+  },
+  {
+   "start": 46.85,
+   "end": 49.35,
+   "els": [
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 700,
+     "at": 46.78,
+     "w": 860,
+     "url": "visale.fr",
+     "typeAt": 47.52,
+     "typeDur": 0.4,
+     "title": "Mon garant gratuit",
+     "brand": "Visale",
+     "theme": "green",
+     "button": "Obtenir mon visa",
+     "clickAt": 48.2,
+     "checkAt": 48.35
+    },
+    {
+     "k": "doc",
+     "x": 860,
+     "y": 1170,
+     "at": 48.44,
+     "w": 230,
+     "title": "BAIL",
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 400,
+     "y": 1250,
+     "at": 48.6,
+     "text": "AVANT DE SIGNER",
+     "bg": "red",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 820
+   }
+  },
+  {
+   "start": 49.35,
+   "end": 53.2,
+   "els": [
+    {
+     "k": "person",
+     "x": 280,
+     "y": 960,
+     "at": 49.3,
+     "who": "sami",
+     "pose": "happy",
+     "h": 520,
+     "move": [
+      {
+       "at": 50.4,
+       "x": 250,
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 480,
+     "at": 49.38,
+     "text": "BOURSE",
+     "size": 46,
+     "fx": "slideR",
+     "out": 50.6
+    },
+    {
+     "k": "check",
+     "x": 930,
+     "y": 480,
+     "at": 49.480000000000004,
+     "size": 80,
+     "out": 50.6
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 610,
+     "at": 49.56,
+     "text": "MOBILITÉ",
+     "size": 46,
+     "fx": "slideR",
+     "out": 50.6
+    },
+    {
+     "k": "check",
+     "x": 930,
+     "y": 610,
+     "at": 49.660000000000004,
+     "size": 80,
+     "out": 50.6
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 740,
+     "at": 49.72,
+     "text": "VISALE",
+     "size": 46,
+     "fx": "slideR",
+     "out": 50.6
+    },
+    {
+     "k": "check",
+     "x": 930,
+     "y": 740,
+     "at": 49.82,
+     "size": 80,
+     "out": 50.6
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 870,
+     "at": 49.96,
+     "text": "APL",
+     "size": 46,
+     "fx": "slideR",
+     "out": 50.6
+    },
+    {
+     "k": "check",
+     "x": 930,
+     "y": 870,
+     "at": 50.06,
+     "size": 80,
+     "out": 50.6
+    },
+    {
+     "k": "studio",
+     "x": 720,
+     "y": 800,
+     "at": 50.9,
+     "w": 440
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 290,
+     "at": 51.6,
+     "text": "PLUSIEURS MILLIERS D'€",
+     "bg": "green",
+     "size": 54
+    },
+    {
+     "k": "bill",
+     "x": 600,
+     "y": 1180,
+     "at": 51.6,
+     "w": 200,
+     "fx": "drop",
+     "rot": -10
+    },
+    {
+     "k": "bill",
+     "x": 820,
+     "y": 1220,
+     "at": 51.75,
+     "w": 200,
+     "fx": "drop",
+     "rot": 8
+    },
+    {
+     "k": "bill",
+     "x": 700,
+     "y": 1290,
+     "at": 51.9,
+     "w": 200,
+     "fx": "drop",
+     "rot": -4
+    },
+    {
+     "k": "bill",
+     "x": 920,
+     "y": 1120,
+     "at": 52.05,
+     "w": 180,
+     "fx": "drop",
+     "rot": 14
+    }
+   ],
+   "tr": "slide",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 820
+   }
+  },
+  {
+   "start": 53.2,
+   "end": 55.0,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 53.24,
+     "text": "SES POTES",
+     "size": 64
+    },
+    {
+     "k": "building",
+     "x": 540,
+     "y": 690,
+     "at": 53.15,
+     "w": 340,
+     "sign": "À LOUER"
+    },
+    {
+     "k": "person",
+     "x": 330,
+     "y": 1030,
+     "at": 53.32,
+     "who": "pote1",
+     "pose": "sad",
+     "h": 420
+    },
+    {
+     "k": "person",
+     "x": 750,
+     "y": 1030,
+     "at": 53.45,
+     "who": "pote2",
+     "pose": "sad",
+     "h": 420
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1300,
+     "at": 54.66,
+     "text": "GARANT ?",
+     "bg": "red",
+     "size": 70,
+     "fx": "stamp",
+     "rot": -4
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 820
+   }
+  },
+  {
+   "start": 55.0,
+   "end": 56.8,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 55.02,
+     "text": "ENVOIE CETTE VIDÉO",
+     "bg": "green",
+     "size": 60
+    },
+    {
+     "k": "phone",
+     "x": 400,
+     "y": 800,
+     "at": 54.95,
+     "w": 290,
+     "fx": "slideU"
+    },
+    {
+     "k": "share",
+     "x": 690,
+     "y": 600,
+     "at": 55.4,
+     "size": 150
+    },
+    {
+     "k": "person",
+     "x": 820,
+     "y": 1010,
+     "at": 55.92,
+     "who": "pote2",
+     "pose": "wave",
+     "h": 400
+    },
+    {
+     "k": "label",
+     "x": 820,
+     "y": 1300,
+     "at": 56.2,
+     "text": "RENTRE EN FAC",
+     "bg": "yellow",
+     "color": "navy",
+     "size": 42
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 820
+   }
+  },
+  {
+   "start": 56.8,
+   "end": 59.6,
+   "els": [
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1060,
+     "at": 56.75,
+     "who": "nino",
+     "pose": "holdUp",
+     "h": 540,
+     "fx": "slideU"
+    },
+    {
+     "k": "sign",
+     "x": 540,
+     "y": 690,
+     "at": 56.9,
+     "text": "ABONNE-TOI",
+     "w": 540,
+     "fx": "drop"
+    },
+    {
+     "k": "envelope",
+     "x": 190,
+     "y": 1230,
+     "at": 57.54,
+     "w": 220,
+     "mystery": true
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 300,
+     "at": 58.26,
+     "text": "PERSONNE NE TE LA DIRA",
+     "bg": "red",
+     "size": 46,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "tr": "slideUp",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 820
+   }
+  }
+ ],
+ "captions": []
+}
