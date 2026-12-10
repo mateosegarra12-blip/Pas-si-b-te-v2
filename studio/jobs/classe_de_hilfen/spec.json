@@ -1,0 +1,2730 @@
+{
+ "audio": "classe/classe_de_hilfen.mp3",
+ "duration": 74.5,
+ "words": [
+  {
+   "w": "Hier",
+   "s": 0.0,
+   "e": 0.06,
+   "k": false
+  },
+  {
+   "w": "sind",
+   "s": 0.06,
+   "e": 0.22,
+   "k": false
+  },
+  {
+   "w": "vier",
+   "s": 0.22,
+   "e": 0.52,
+   "k": true
+  },
+  {
+   "w": "finanzielle",
+   "s": 0.52,
+   "e": 1.04,
+   "k": true
+  },
+  {
+   "w": "Hilfen",
+   "s": 1.04,
+   "e": 1.38,
+   "k": true
+  },
+  {
+   "w": "die",
+   "s": 1.54,
+   "e": 1.64,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 1.64,
+   "e": 1.74,
+   "k": false
+  },
+  {
+   "w": "in",
+   "s": 1.74,
+   "e": 1.86,
+   "k": false
+  },
+  {
+   "w": "Deutschland",
+   "s": 1.86,
+   "e": 2.24,
+   "k": true
+  },
+  {
+   "w": "noch",
+   "s": 2.24,
+   "e": 2.48,
+   "k": false
+  },
+  {
+   "w": "vor",
+   "s": 2.48,
+   "e": 2.7,
+   "k": false
+  },
+  {
+   "w": "Ende",
+   "s": 2.7,
+   "e": 2.96,
+   "k": true
+  },
+  {
+   "w": "des",
+   "s": 2.96,
+   "e": 3.16,
+   "k": false
+  },
+  {
+   "w": "Jahres",
+   "s": 3.16,
+   "e": 3.36,
+   "k": true
+  },
+  {
+   "w": "2026",
+   "s": 3.36,
+   "e": 4.48,
+   "k": true
+  },
+  {
+   "w": "beantragen",
+   "s": 4.48,
+   "e": 5.08,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 5.08,
+   "e": 5.44,
+   "k": true
+  },
+  {
+   "w": "Und",
+   "s": 5.56,
+   "e": 5.58,
+   "k": false
+  },
+  {
+   "w": "wenn",
+   "s": 5.58,
+   "e": 5.68,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 5.68,
+   "e": 5.8,
+   "k": false
+  },
+  {
+   "w": "zu",
+   "s": 5.8,
+   "e": 6.0,
+   "k": false
+  },
+  {
+   "w": "lange",
+   "s": 6.0,
+   "e": 6.18,
+   "k": true
+  },
+  {
+   "w": "wartest",
+   "s": 6.18,
+   "e": 6.66,
+   "k": true
+  },
+  {
+   "w": "könntest",
+   "s": 6.76,
+   "e": 7.02,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 7.02,
+   "e": 7.18,
+   "k": false
+  },
+  {
+   "w": "bares",
+   "s": 7.18,
+   "e": 7.52,
+   "k": true
+  },
+  {
+   "w": "Geld",
+   "s": 7.52,
+   "e": 7.78,
+   "k": true
+  },
+  {
+   "w": "verlieren",
+   "s": 7.78,
+   "e": 8.26,
+   "k": true
+  },
+  {
+   "w": "Nummer",
+   "s": 8.44,
+   "e": 8.44,
+   "k": true
+  },
+  {
+   "w": "1",
+   "s": 8.44,
+   "e": 8.78,
+   "k": true
+  },
+  {
+   "w": "Wohngeld",
+   "s": 8.92,
+   "e": 9.26,
+   "k": true
+  },
+  {
+   "w": "Wenn",
+   "s": 9.4,
+   "e": 9.48,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 9.48,
+   "e": 9.58,
+   "k": false
+  },
+  {
+   "w": "arbeitest",
+   "s": 9.58,
+   "e": 10.22,
+   "k": true
+  },
+  {
+   "w": "aber",
+   "s": 10.32,
+   "e": 10.46,
+   "k": false
+  },
+  {
+   "w": "einen",
+   "s": 10.46,
+   "e": 10.66,
+   "k": false
+  },
+  {
+   "w": "großen",
+   "s": 10.66,
+   "e": 10.94,
+   "k": true
+  },
+  {
+   "w": "Teil",
+   "s": 10.94,
+   "e": 11.24,
+   "k": true
+  },
+  {
+   "w": "deines",
+   "s": 11.24,
+   "e": 11.52,
+   "k": true
+  },
+  {
+   "w": "Gehalts",
+   "s": 11.52,
+   "e": 11.86,
+   "k": true
+  },
+  {
+   "w": "für",
+   "s": 11.86,
+   "e": 11.98,
+   "k": false
+  },
+  {
+   "w": "die",
+   "s": 11.98,
+   "e": 12.08,
+   "k": false
+  },
+  {
+   "w": "Miete",
+   "s": 12.08,
+   "e": 12.3,
+   "k": true
+  },
+  {
+   "w": "ausgeben",
+   "s": 12.3,
+   "e": 12.72,
+   "k": true
+  },
+  {
+   "w": "musst",
+   "s": 12.72,
+   "e": 13.0,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 13.14,
+   "e": 13.22,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 13.22,
+   "e": 13.4,
+   "k": false
+  },
+  {
+   "w": "möglicherweise",
+   "s": 13.4,
+   "e": 14.06,
+   "k": true
+  },
+  {
+   "w": "einen",
+   "s": 14.06,
+   "e": 14.24,
+   "k": false
+  },
+  {
+   "w": "staatlichen",
+   "s": 14.24,
+   "e": 14.68,
+   "k": true
+  },
+  {
+   "w": "Zuschuss",
+   "s": 14.68,
+   "e": 15.1,
+   "k": true
+  },
+  {
+   "w": "bekommen",
+   "s": 15.1,
+   "e": 15.42,
+   "k": true
+  },
+  {
+   "w": "Die",
+   "s": 15.6,
+   "e": 15.66,
+   "k": false
+  },
+  {
+   "w": "Höhe",
+   "s": 15.66,
+   "e": 15.92,
+   "k": true
+  },
+  {
+   "w": "hängt",
+   "s": 15.92,
+   "e": 16.08,
+   "k": true
+  },
+  {
+   "w": "von",
+   "s": 16.08,
+   "e": 16.26,
+   "k": false
+  },
+  {
+   "w": "deinem",
+   "s": 16.26,
+   "e": 16.5,
+   "k": true
+  },
+  {
+   "w": "Einkommen",
+   "s": 16.5,
+   "e": 16.92,
+   "k": true
+  },
+  {
+   "w": "deiner",
+   "s": 17.2,
+   "e": 17.34,
+   "k": true
+  },
+  {
+   "w": "Miete",
+   "s": 17.34,
+   "e": 17.6,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 17.6,
+   "e": 17.94,
+   "k": false
+  },
+  {
+   "w": "deiner",
+   "s": 17.94,
+   "e": 18.22,
+   "k": true
+  },
+  {
+   "w": "Haushaltsgröße",
+   "s": 18.22,
+   "e": 18.92,
+   "k": true
+  },
+  {
+   "w": "ab",
+   "s": 18.92,
+   "e": 19.1,
+   "k": true
+  },
+  {
+   "w": "Wichtig",
+   "s": 19.22,
+   "e": 19.42,
+   "k": true
+  },
+  {
+   "w": "Wohngeld",
+   "s": 19.68,
+   "e": 20.0,
+   "k": true
+  },
+  {
+   "w": "wird",
+   "s": 20.0,
+   "e": 20.2,
+   "k": false
+  },
+  {
+   "w": "normalerweise",
+   "s": 20.2,
+   "e": 20.86,
+   "k": true
+  },
+  {
+   "w": "erst",
+   "s": 20.86,
+   "e": 21.06,
+   "k": true
+  },
+  {
+   "w": "ab",
+   "s": 21.06,
+   "e": 21.32,
+   "k": true
+  },
+  {
+   "w": "dem",
+   "s": 21.32,
+   "e": 21.42,
+   "k": false
+  },
+  {
+   "w": "Monat",
+   "s": 21.42,
+   "e": 21.76,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 21.76,
+   "e": 21.86,
+   "k": false
+  },
+  {
+   "w": "Antragstellung",
+   "s": 21.86,
+   "e": 22.46,
+   "k": true
+  },
+  {
+   "w": "gezahlt",
+   "s": 22.46,
+   "e": 22.88,
+   "k": true
+  },
+  {
+   "w": "Nummer",
+   "s": 23.02,
+   "e": 23.12,
+   "k": true
+  },
+  {
+   "w": "2",
+   "s": 23.12,
+   "e": 23.5,
+   "k": true
+  },
+  {
+   "w": "Kinderzuschlag",
+   "s": 23.86,
+   "e": 24.3,
+   "k": true
+  },
+  {
+   "w": "Wenn",
+   "s": 24.42,
+   "e": 24.48,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 24.48,
+   "e": 24.58,
+   "k": false
+  },
+  {
+   "w": "Kinder",
+   "s": 24.58,
+   "e": 24.82,
+   "k": true
+  },
+  {
+   "w": "hast",
+   "s": 24.82,
+   "e": 25.16,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 25.16,
+   "e": 25.32,
+   "k": false
+  },
+  {
+   "w": "dein",
+   "s": 25.32,
+   "e": 25.46,
+   "k": false
+  },
+  {
+   "w": "Einkommen",
+   "s": 25.46,
+   "e": 25.86,
+   "k": true
+  },
+  {
+   "w": "nicht",
+   "s": 25.86,
+   "e": 26.08,
+   "k": false
+  },
+  {
+   "w": "für",
+   "s": 26.08,
+   "e": 26.26,
+   "k": false
+  },
+  {
+   "w": "die",
+   "s": 26.26,
+   "e": 26.36,
+   "k": false
+  },
+  {
+   "w": "gesamte",
+   "s": 26.36,
+   "e": 26.74,
+   "k": true
+  },
+  {
+   "w": "Familie",
+   "s": 26.74,
+   "e": 27.06,
+   "k": true
+  },
+  {
+   "w": "ausreicht",
+   "s": 27.06,
+   "e": 27.66,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 27.66,
+   "e": 27.86,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 27.86,
+   "e": 28.04,
+   "k": false
+  },
+  {
+   "w": "zusätzlich",
+   "s": 28.04,
+   "e": 28.62,
+   "k": true
+  },
+  {
+   "w": "zum",
+   "s": 28.62,
+   "e": 28.8,
+   "k": false
+  },
+  {
+   "w": "Kindergeld",
+   "s": 28.8,
+   "e": 29.3,
+   "k": true
+  },
+  {
+   "w": "bis",
+   "s": 29.3,
+   "e": 29.5,
+   "k": false
+  },
+  {
+   "w": "zu",
+   "s": 29.5,
+   "e": 29.66,
+   "k": false
+  },
+  {
+   "w": "297",
+   "s": 29.66,
+   "e": 30.72,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 30.72,
+   "e": 30.96,
+   "k": true
+  },
+  {
+   "w": "pro",
+   "s": 30.96,
+   "e": 31.3,
+   "k": true
+  },
+  {
+   "w": "Kind",
+   "s": 31.3,
+   "e": 31.56,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 31.56,
+   "e": 31.8,
+   "k": false
+  },
+  {
+   "w": "Monat",
+   "s": 31.8,
+   "e": 32.18,
+   "k": true
+  },
+  {
+   "w": "erhalten",
+   "s": 32.18,
+   "e": 32.52,
+   "k": true
+  },
+  {
+   "w": "Den",
+   "s": 32.62,
+   "e": 32.7,
+   "k": false
+  },
+  {
+   "w": "Antrag",
+   "s": 32.7,
+   "e": 33.0,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 33.0,
+   "e": 33.26,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 33.26,
+   "e": 33.42,
+   "k": false
+  },
+  {
+   "w": "online",
+   "s": 33.42,
+   "e": 33.76,
+   "k": true
+  },
+  {
+   "w": "bei",
+   "s": 33.76,
+   "e": 33.92,
+   "k": false
+  },
+  {
+   "w": "der",
+   "s": 33.92,
+   "e": 34.04,
+   "k": false
+  },
+  {
+   "w": "Familienkasse",
+   "s": 34.04,
+   "e": 34.68,
+   "k": true
+  },
+  {
+   "w": "stellen",
+   "s": 34.68,
+   "e": 34.98,
+   "k": true
+  },
+  {
+   "w": "Nummer",
+   "s": 35.24,
+   "e": 35.24,
+   "k": true
+  },
+  {
+   "w": "3",
+   "s": 35.24,
+   "e": 35.62,
+   "k": true
+  },
+  {
+   "w": "Kindergeld",
+   "s": 35.94,
+   "e": 36.24,
+   "k": true
+  },
+  {
+   "w": "2026",
+   "s": 36.92,
+   "e": 37.4,
+   "k": true
+  },
+  {
+   "w": "beträgt",
+   "s": 37.4,
+   "e": 37.88,
+   "k": true
+  },
+  {
+   "w": "das",
+   "s": 37.88,
+   "e": 38.02,
+   "k": false
+  },
+  {
+   "w": "Kindergeld",
+   "s": 38.02,
+   "e": 38.52,
+   "k": true
+  },
+  {
+   "w": "259",
+   "s": 38.52,
+   "e": 39.72,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 39.72,
+   "e": 40.04,
+   "k": true
+  },
+  {
+   "w": "pro",
+   "s": 40.04,
+   "e": 40.32,
+   "k": true
+  },
+  {
+   "w": "Kind",
+   "s": 40.32,
+   "e": 40.62,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 40.62,
+   "e": 40.86,
+   "k": false
+  },
+  {
+   "w": "Monat",
+   "s": 40.86,
+   "e": 41.28,
+   "k": true
+  },
+  {
+   "w": "Das",
+   "s": 41.36,
+   "e": 41.46,
+   "k": false
+  },
+  {
+   "w": "Interessante",
+   "s": 41.46,
+   "e": 41.96,
+   "k": true
+  },
+  {
+   "w": "daran",
+   "s": 41.96,
+   "e": 42.28,
+   "k": true
+  },
+  {
+   "w": "Wenn",
+   "s": 42.54,
+   "e": 42.62,
+   "k": false
+  },
+  {
+   "w": "du",
+   "s": 42.62,
+   "e": 42.72,
+   "k": false
+  },
+  {
+   "w": "bereits",
+   "s": 42.72,
+   "e": 42.94,
+   "k": true
+  },
+  {
+   "w": "Anspruch",
+   "s": 42.94,
+   "e": 43.4,
+   "k": true
+  },
+  {
+   "w": "darauf",
+   "s": 43.4,
+   "e": 43.62,
+   "k": true
+  },
+  {
+   "w": "hattest",
+   "s": 43.62,
+   "e": 44.08,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 44.18,
+   "e": 44.28,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 44.28,
+   "e": 44.44,
+   "k": false
+  },
+  {
+   "w": "die",
+   "s": 44.44,
+   "e": 44.54,
+   "k": false
+  },
+  {
+   "w": "Zahlung",
+   "s": 44.54,
+   "e": 44.92,
+   "k": true
+  },
+  {
+   "w": "für",
+   "s": 44.92,
+   "e": 45.06,
+   "k": false
+  },
+  {
+   "w": "bis",
+   "s": 45.06,
+   "e": 45.22,
+   "k": false
+  },
+  {
+   "w": "zu",
+   "s": 45.22,
+   "e": 45.42,
+   "k": false
+  },
+  {
+   "w": "sechs",
+   "s": 45.42,
+   "e": 45.66,
+   "k": true
+  },
+  {
+   "w": "Monate",
+   "s": 45.66,
+   "e": 46.0,
+   "k": true
+  },
+  {
+   "w": "rückwirkend",
+   "s": 46.0,
+   "e": 46.72,
+   "k": true
+  },
+  {
+   "w": "beantragen",
+   "s": 46.72,
+   "e": 47.24,
+   "k": true
+  },
+  {
+   "w": "Bei",
+   "s": 47.38,
+   "e": 47.48,
+   "k": false
+  },
+  {
+   "w": "einem",
+   "s": 47.48,
+   "e": 47.72,
+   "k": false
+  },
+  {
+   "w": "Kind",
+   "s": 47.72,
+   "e": 48.0,
+   "k": true
+  },
+  {
+   "w": "sind",
+   "s": 48.0,
+   "e": 48.18,
+   "k": false
+  },
+  {
+   "w": "das",
+   "s": 48.18,
+   "e": 48.32,
+   "k": false
+  },
+  {
+   "w": "bis",
+   "s": 48.32,
+   "e": 48.44,
+   "k": false
+  },
+  {
+   "w": "zu",
+   "s": 48.44,
+   "e": 48.7,
+   "k": false
+  },
+  {
+   "w": "1.554",
+   "s": 48.7,
+   "e": 49.98,
+   "k": true
+  },
+  {
+   "w": "Euro",
+   "s": 49.98,
+   "e": 50.8,
+   "k": true
+  },
+  {
+   "w": "Nummer",
+   "s": 50.98,
+   "e": 51.1,
+   "k": true
+  },
+  {
+   "w": "4",
+   "s": 51.1,
+   "e": 51.48,
+   "k": true
+  },
+  {
+   "w": "Grundsicherungsgeld",
+   "s": 52.04,
+   "e": 52.52,
+   "k": true
+  },
+  {
+   "w": "früher",
+   "s": 52.68,
+   "e": 52.82,
+   "k": true
+  },
+  {
+   "w": "Bürgergeld",
+   "s": 52.82,
+   "e": 53.48,
+   "k": true
+  },
+  {
+   "w": "Wenn",
+   "s": 53.6,
+   "e": 53.68,
+   "k": false
+  },
+  {
+   "w": "dein",
+   "s": 53.68,
+   "e": 53.8,
+   "k": false
+  },
+  {
+   "w": "Einkommen",
+   "s": 53.8,
+   "e": 54.22,
+   "k": true
+  },
+  {
+   "w": "nicht",
+   "s": 54.22,
+   "e": 54.44,
+   "k": false
+  },
+  {
+   "w": "ausreicht",
+   "s": 54.44,
+   "e": 55.02,
+   "k": true
+  },
+  {
+   "w": "um",
+   "s": 55.08,
+   "e": 55.14,
+   "k": false
+  },
+  {
+   "w": "deinen",
+   "s": 55.14,
+   "e": 55.3,
+   "k": true
+  },
+  {
+   "w": "Lebensunterhalt",
+   "s": 55.3,
+   "e": 56.02,
+   "k": true
+  },
+  {
+   "w": "zu",
+   "s": 56.02,
+   "e": 56.18,
+   "k": false
+  },
+  {
+   "w": "finanzieren",
+   "s": 56.18,
+   "e": 56.68,
+   "k": true
+  },
+  {
+   "w": "kannst",
+   "s": 56.68,
+   "e": 57.02,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 57.02,
+   "e": 57.22,
+   "k": false
+  },
+  {
+   "w": "unter",
+   "s": 57.22,
+   "e": 57.36,
+   "k": false
+  },
+  {
+   "w": "bestimmten",
+   "s": 57.36,
+   "e": 57.84,
+   "k": true
+  },
+  {
+   "w": "Voraussetzungen",
+   "s": 57.84,
+   "e": 58.58,
+   "k": true
+  },
+  {
+   "w": "Unterstützung",
+   "s": 58.58,
+   "e": 59.02,
+   "k": true
+  },
+  {
+   "w": "vom",
+   "s": 59.02,
+   "e": 59.4,
+   "k": true
+  },
+  {
+   "w": "Jobcenter",
+   "s": 59.4,
+   "e": 59.86,
+   "k": true
+  },
+  {
+   "w": "erhalten",
+   "s": 59.86,
+   "e": 60.3,
+   "k": true
+  },
+  {
+   "w": "Stellst",
+   "s": 60.42,
+   "e": 60.66,
+   "k": true
+  },
+  {
+   "w": "du",
+   "s": 60.66,
+   "e": 60.76,
+   "k": false
+  },
+  {
+   "w": "deinen",
+   "s": 60.76,
+   "e": 60.88,
+   "k": true
+  },
+  {
+   "w": "Antrag",
+   "s": 60.88,
+   "e": 61.28,
+   "k": true
+  },
+  {
+   "w": "noch",
+   "s": 61.28,
+   "e": 61.42,
+   "k": false
+  },
+  {
+   "w": "im",
+   "s": 61.42,
+   "e": 61.54,
+   "k": false
+  },
+  {
+   "w": "Dezember",
+   "s": 61.54,
+   "e": 62.0,
+   "k": true
+  },
+  {
+   "w": "kann",
+   "s": 62.2,
+   "e": 62.3,
+   "k": false
+  },
+  {
+   "w": "dein",
+   "s": 62.3,
+   "e": 62.44,
+   "k": false
+  },
+  {
+   "w": "Anspruch",
+   "s": 62.44,
+   "e": 62.86,
+   "k": true
+  },
+  {
+   "w": "grundsätzlich",
+   "s": 62.86,
+   "e": 63.5,
+   "k": true
+  },
+  {
+   "w": "bereits",
+   "s": 63.5,
+   "e": 63.74,
+   "k": true
+  },
+  {
+   "w": "ab",
+   "s": 63.74,
+   "e": 63.98,
+   "k": true
+  },
+  {
+   "w": "dem",
+   "s": 63.98,
+   "e": 64.12,
+   "k": false
+  },
+  {
+   "w": "ersten",
+   "s": 64.12,
+   "e": 64.32,
+   "k": true
+  },
+  {
+   "w": "Dezember",
+   "s": 64.52,
+   "e": 64.94,
+   "k": true
+  },
+  {
+   "w": "gelten",
+   "s": 64.94,
+   "e": 65.26,
+   "k": true
+  },
+  {
+   "w": "Du",
+   "s": 65.32,
+   "e": 65.38,
+   "k": false
+  },
+  {
+   "w": "musst",
+   "s": 65.38,
+   "e": 65.56,
+   "k": true
+  },
+  {
+   "w": "also",
+   "s": 65.56,
+   "e": 65.78,
+   "k": true
+  },
+  {
+   "w": "nicht",
+   "s": 65.78,
+   "e": 65.96,
+   "k": false
+  },
+  {
+   "w": "unbedingt",
+   "s": 65.96,
+   "e": 66.32,
+   "k": true
+  },
+  {
+   "w": "arbeitslos",
+   "s": 66.32,
+   "e": 66.92,
+   "k": true
+  },
+  {
+   "w": "sein",
+   "s": 66.92,
+   "e": 67.18,
+   "k": false
+  },
+  {
+   "w": "um",
+   "s": 67.24,
+   "e": 67.32,
+   "k": false
+  },
+  {
+   "w": "staatliche",
+   "s": 67.32,
+   "e": 67.76,
+   "k": true
+  },
+  {
+   "w": "Unterstützung",
+   "s": 67.76,
+   "e": 68.2,
+   "k": true
+  },
+  {
+   "w": "zu",
+   "s": 68.2,
+   "e": 68.46,
+   "k": false
+  },
+  {
+   "w": "bekommen",
+   "s": 68.46,
+   "e": 68.72,
+   "k": true
+  },
+  {
+   "w": "Prüfe",
+   "s": 68.9,
+   "e": 69.12,
+   "k": true
+  },
+  {
+   "w": "deine",
+   "s": 69.12,
+   "e": 69.28,
+   "k": false
+  },
+  {
+   "w": "Ansprüche",
+   "s": 69.28,
+   "e": 69.78,
+   "k": true
+  },
+  {
+   "w": "noch",
+   "s": 69.78,
+   "e": 69.92,
+   "k": false
+  },
+  {
+   "w": "vor",
+   "s": 69.92,
+   "e": 70.16,
+   "k": false
+  },
+  {
+   "w": "dem",
+   "s": 70.16,
+   "e": 70.3,
+   "k": false
+  },
+  {
+   "w": "Jahreswechsel",
+   "s": 70.3,
+   "e": 70.9,
+   "k": true
+  },
+  {
+   "w": "und",
+   "s": 70.9,
+   "e": 71.18,
+   "k": false
+  },
+  {
+   "w": "schick",
+   "s": 71.18,
+   "e": 71.4,
+   "k": true
+  },
+  {
+   "w": "dieses",
+   "s": 71.4,
+   "e": 71.6,
+   "k": false
+  },
+  {
+   "w": "Video",
+   "s": 71.6,
+   "e": 71.92,
+   "k": true
+  },
+  {
+   "w": "an",
+   "s": 71.92,
+   "e": 72.1,
+   "k": false
+  },
+  {
+   "w": "jemanden",
+   "s": 72.1,
+   "e": 72.58,
+   "k": true
+  },
+  {
+   "w": "der",
+   "s": 72.6,
+   "e": 72.66,
+   "k": false
+  },
+  {
+   "w": "diese",
+   "s": 72.66,
+   "e": 72.88,
+   "k": false
+  },
+  {
+   "w": "Informationen",
+   "s": 72.88,
+   "e": 73.46,
+   "k": true
+  },
+  {
+   "w": "gebrauchen",
+   "s": 73.46,
+   "e": 74.0,
+   "k": true
+  },
+  {
+   "w": "könnte",
+   "s": 74.0,
+   "e": 74.16,
+   "k": true
+  }
+ ],
+ "scenes": [
+  {
+   "t0": 0,
+   "t1": 5.55,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 0,
+     "level": "all",
+     "s": 1.25
+    },
+    {
+     "t": 0.1,
+     "level": "all",
+     "d": 0.6
+    }
+   ],
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "screen": true,
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "moods": [
+      {
+       "t": 4.470000000000001,
+       "mood": "surprised",
+       "pose": "both"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "4 HILFEN",
+     "x": 540,
+     "y": 330,
+     "size": 150,
+     "color": "yellow",
+     "at": 0.05
+    },
+    {
+     "type": "box",
+     "screen": true,
+     "x": 540,
+     "y": 275,
+     "w": 620,
+     "h": 190,
+     "at": 0.4,
+     "until": 1.85
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 110,
+     "y": 330,
+     "w": 90,
+     "rot": 90,
+     "at": 0.7,
+     "bob": 10,
+     "until": 1.85
+    },
+    {
+     "type": "text",
+     "text": "IN DEUTSCHLAND",
+     "x": 540,
+     "y": 470,
+     "size": 80,
+     "color": "white",
+     "at": 1.85
+    },
+    {
+     "type": "text",
+     "text": "VOR ENDE 2026",
+     "x": 540,
+     "y": 580,
+     "size": 96,
+     "color": "red",
+     "at": 2.6900000000000004
+    },
+    {
+     "type": "banknote",
+     "value": "HILFE 1",
+     "x": 200,
+     "y": 860,
+     "at": 0.45999999999999996,
+     "screen": true,
+     "w": 0.42,
+     "bob": 6
+    },
+    {
+     "type": "banknote",
+     "value": "HILFE 2",
+     "x": 430,
+     "y": 860,
+     "at": 0.71,
+     "screen": true,
+     "w": 0.42,
+     "bob": 6
+    },
+    {
+     "type": "banknote",
+     "value": "HILFE 3",
+     "x": 660,
+     "y": 860,
+     "at": 0.96,
+     "screen": true,
+     "w": 0.42,
+     "bob": 6
+    },
+    {
+     "type": "banknote",
+     "value": "HILFE 4",
+     "x": 890,
+     "y": 860,
+     "at": 1.21,
+     "screen": true,
+     "w": 0.42,
+     "bob": 6
+    },
+    {
+     "type": "contract",
+     "label": "ANTRAG",
+     "screen": true,
+     "x": 300,
+     "y": 1160,
+     "w": 200,
+     "at": 4.470000000000001
+    }
+   ]
+  },
+  {
+   "t0": 5.55,
+   "t1": 8.43,
+   "set": "street",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 800,
+     "y": 1700,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 6.17,
+       "mood": "surprised"
+      },
+      {
+       "t": 7.51,
+       "mood": "sad",
+       "pose": "both"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "clock",
+     "x": 300,
+     "y": 820,
+     "w": 1.3,
+     "at": 5.55
+    },
+    {
+     "type": "text",
+     "text": "ZU LANGE GEWARTET?",
+     "x": 540,
+     "y": 420,
+     "size": 84,
+     "color": "white",
+     "at": 5.79
+    },
+    {
+     "type": "banknote",
+     "value": "100 €",
+     "x": 300,
+     "y": 1150,
+     "at": 7.01,
+     "w": 0.6,
+     "move": [
+      7.51,
+      8.17,
+      -300,
+      600
+     ]
+    },
+    {
+     "type": "banknote",
+     "value": "50 €",
+     "x": 420,
+     "y": 1250,
+     "at": 7.17,
+     "w": 0.5,
+     "move": [
+      7.66,
+      8.27,
+      -300,
+      900
+     ]
+    },
+    {
+     "type": "text",
+     "text": "BARES GELD WEG",
+     "x": 540,
+     "y": 560,
+     "size": 96,
+     "color": "red",
+     "at": 7.17
+    }
+   ]
+  },
+  {
+   "t0": 8.43,
+   "t1": 15.59,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 12.07,
+       "mood": "sad",
+       "pose": "shrug"
+      },
+      {
+       "t": 14.23,
+       "mood": "happy",
+       "pose": "both"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "NUMMER 1",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 8.43
+    },
+    {
+     "type": "text",
+     "text": "WOHNGELD",
+     "x": 540,
+     "y": 420,
+     "size": 96,
+     "color": "yellow",
+     "at": 8.73
+    },
+    {
+     "type": "briefcase",
+     "x": 260,
+     "y": 760,
+     "s": 1.1,
+     "at": 9.57
+    },
+    {
+     "type": "envelope",
+     "label": "GEHALT",
+     "x": 260,
+     "y": 1020,
+     "w": 240,
+     "at": 11.23
+    },
+    {
+     "type": "house",
+     "x": 560,
+     "y": 1180,
+     "w": 0.9,
+     "at": 11.97
+    },
+    {
+     "type": "pricetag",
+     "value": "MIETE",
+     "color": "#E8483B",
+     "x": 560,
+     "y": 860,
+     "at": 12.07
+    },
+    {
+     "type": "coin",
+     "label": "€",
+     "x": 260,
+     "y": 1000,
+     "w": 80,
+     "at": 12.290000000000001,
+     "move": [
+      12.39,
+      12.71,
+      560,
+      1120
+     ],
+     "outAt": 12.760000000000002
+    },
+    {
+     "type": "coin",
+     "label": "€",
+     "x": 280,
+     "y": 1000,
+     "w": 80,
+     "at": 12.71,
+     "move": [
+      12.81,
+      13.13,
+      560,
+      1120
+     ],
+     "outAt": 13.180000000000001
+    },
+    {
+     "type": "text",
+     "text": "STAATLICHER ZUSCHUSS",
+     "x": 540,
+     "y": 560,
+     "size": 72,
+     "color": "green",
+     "at": 14.23
+    },
+    {
+     "type": "sack",
+     "x": 800,
+     "y": 920,
+     "s": 0.9,
+     "at": 14.67
+    },
+    {
+     "type": "check",
+     "x": 560,
+     "y": 900,
+     "w": 110,
+     "at": 15.09
+    }
+   ]
+  },
+  {
+   "t0": 15.59,
+   "t1": 19.21,
+   "set": "office",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 18.209999999999997,
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "look": {
+      "shirt": "yellow",
+      "hair": "curly",
+      "skin": 1,
+      "kid": true
+     },
+     "x": 600,
+     "y": 1720,
+     "s": 0.85,
+     "at": 18.209999999999997
+    },
+    {
+     "look": {
+      "shirt": "red",
+      "hair": "short",
+      "skin": 1,
+      "kid": true
+     },
+     "x": 420,
+     "y": 1720,
+     "s": 0.85,
+     "at": 18.409999999999997
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "DIE HÖHE HÄNGT AB VON",
+     "x": 540,
+     "y": 330,
+     "size": 70,
+     "color": "white",
+     "at": 15.59
+    },
+    {
+     "type": "calc",
+     "x": 300,
+     "y": 780,
+     "s": 1.1,
+     "at": 15.65
+    },
+    {
+     "type": "ribbon",
+     "text": "1. Einkommen",
+     "color": "blue",
+     "x": 640,
+     "y": 560,
+     "at": 16.49
+    },
+    {
+     "type": "ribbon",
+     "text": "2. Miete",
+     "color": "red",
+     "x": 640,
+     "y": 700,
+     "at": 17.33
+    },
+    {
+     "type": "ribbon",
+     "text": "3. Haushaltsgröße",
+     "color": "green",
+     "x": 640,
+     "y": 840,
+     "at": 18.209999999999997
+    }
+   ]
+  },
+  {
+   "t0": 19.21,
+   "t1": 23.01,
+   "set": "street",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1700,
+     "s": 0.85,
+     "mood": "surprised",
+     "moods": [
+      {
+       "t": 21.41,
+       "mood": "neutral",
+       "pose": "hold"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "WICHTIG!",
+     "x": 540,
+     "y": 330,
+     "size": 140,
+     "color": "red",
+     "at": 19.209999999999997
+    },
+    {
+     "type": "alarm",
+     "x": 300,
+     "y": 760,
+     "s": 1.1,
+     "at": 19.669999999999998
+    },
+    {
+     "type": "calendar",
+     "label": "MONAT",
+     "value": "ANTRAG",
+     "x": 320,
+     "y": 1120,
+     "w": 300,
+     "at": 21.41
+    },
+    {
+     "type": "arrow",
+     "x": 560,
+     "y": 1120,
+     "w": 90,
+     "rot": -90,
+     "at": 21.849999999999998,
+     "bob": 8
+    },
+    {
+     "type": "text",
+     "text": "ERST AB ANTRAG",
+     "x": 540,
+     "y": 480,
+     "size": 90,
+     "color": "yellow",
+     "at": 21.849999999999998
+    }
+   ]
+  },
+  {
+   "t0": 23.01,
+   "t1": 28.03,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 25.849999999999998,
+       "mood": "sad",
+       "pose": "shrug"
+      }
+     ]
+    },
+    {
+     "look": {
+      "shirt": "yellow",
+      "hair": "curly",
+      "skin": 1,
+      "kid": true
+     },
+     "x": 560,
+     "y": 1720,
+     "s": 0.85,
+     "at": 24.569999999999997
+    },
+    {
+     "look": {
+      "shirt": "red",
+      "hair": "short",
+      "skin": 1,
+      "kid": true
+     },
+     "x": 340,
+     "y": 1720,
+     "s": 0.85,
+     "at": 24.769999999999996
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "NUMMER 2",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 23.009999999999998
+    },
+    {
+     "type": "text",
+     "text": "KINDERZUSCHLAG",
+     "x": 540,
+     "y": 420,
+     "size": 68,
+     "color": "yellow",
+     "at": 23.31
+    },
+    {
+     "type": "wallet",
+     "x": 300,
+     "y": 760,
+     "s": 1.1,
+     "at": 25.45
+    },
+    {
+     "type": "text",
+     "text": "REICHT NICHT",
+     "x": 540,
+     "y": 560,
+     "size": 96,
+     "color": "red",
+     "at": 25.849999999999998
+    },
+    {
+     "type": "plate",
+     "x": 720,
+     "y": 800,
+     "s": 1.0,
+     "at": 26.729999999999997
+    }
+   ]
+  },
+  {
+   "t0": 28.03,
+   "t1": 32.61,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "pose": "both"
+    },
+    {
+     "look": {
+      "shirt": "yellow",
+      "hair": "curly",
+      "skin": 1,
+      "kid": true
+     },
+     "x": 560,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy"
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "+ ZUSÄTZLICH ZUM",
+     "x": 540,
+     "y": 330,
+     "size": 74,
+     "color": "white",
+     "at": 28.029999999999998
+    },
+    {
+     "type": "text",
+     "text": "KINDERGELD",
+     "x": 540,
+     "y": 440,
+     "size": 100,
+     "color": "yellow",
+     "at": 28.79
+    },
+    {
+     "type": "banknote",
+     "value": "297 €",
+     "x": 540,
+     "y": 840,
+     "at": 29.65,
+     "w": 1.0,
+     "wiggle": 3
+    },
+    {
+     "type": "text",
+     "text": "BIS ZU",
+     "x": 540,
+     "y": 640,
+     "size": 80,
+     "color": "white",
+     "at": 29.29
+    },
+    {
+     "type": "calendar",
+     "label": "PRO KIND",
+     "value": "MONAT",
+     "x": 260,
+     "y": 1160,
+     "w": 240,
+     "at": 31.29
+    }
+   ]
+  },
+  {
+   "t0": 32.61,
+   "t1": 35.23,
+   "set": "office",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 840,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "pose": "hold"
+    }
+   ],
+   "items": [
+    {
+     "type": "contract",
+     "label": "ANTRAG",
+     "x": 280,
+     "y": 760,
+     "w": 230,
+     "at": 32.690000000000005
+    },
+    {
+     "type": "phone",
+     "x": 560,
+     "y": 980,
+     "s": 1.5,
+     "at": 33.410000000000004
+    },
+    {
+     "type": "ribbon",
+     "text": "online",
+     "color": "blue",
+     "x": 540,
+     "y": 560,
+     "at": 33.410000000000004
+    },
+    {
+     "type": "building",
+     "x": 300,
+     "y": 1320,
+     "w": 1.3,
+     "color": "#3D7FD1",
+     "at": 34.03
+    },
+    {
+     "type": "text",
+     "text": "FAMILIENKASSE",
+     "x": 540,
+     "y": 400,
+     "size": 96,
+     "color": "yellow",
+     "at": 34.03
+    }
+   ]
+  },
+  {
+   "t0": 35.23,
+   "t1": 41.35,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy"
+    },
+    {
+     "look": {
+      "shirt": "yellow",
+      "hair": "curly",
+      "skin": 1,
+      "kid": true
+     },
+     "x": 560,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "at": 40.31
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "NUMMER 3",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 35.230000000000004
+    },
+    {
+     "type": "text",
+     "text": "KINDERGELD",
+     "x": 540,
+     "y": 420,
+     "size": 96,
+     "color": "yellow",
+     "at": 35.53
+    },
+    {
+     "type": "text",
+     "text": "2026",
+     "x": 540,
+     "y": 580,
+     "size": 120,
+     "color": "white",
+     "at": 36.910000000000004
+    },
+    {
+     "type": "banknote",
+     "value": "259 €",
+     "x": 540,
+     "y": 880,
+     "at": 38.510000000000005,
+     "w": 1.0,
+     "wiggle": 3
+    },
+    {
+     "type": "calendar",
+     "label": "PRO KIND",
+     "value": "MONAT",
+     "x": 260,
+     "y": 1180,
+     "w": 240,
+     "at": 40.31
+    }
+   ]
+  },
+  {
+   "t0": 41.35,
+   "t1": 47.37,
+   "set": "office",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 840,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "surprised",
+     "moods": [
+      {
+       "t": 44.17,
+       "mood": "happy",
+       "pose": "both"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "DAS INTERESSANTE",
+     "x": 540,
+     "y": 330,
+     "size": 84,
+     "color": "yellow",
+     "at": 41.45
+    },
+    {
+     "type": "check",
+     "x": 300,
+     "y": 700,
+     "w": 110,
+     "at": 42.93
+    },
+    {
+     "type": "ribbon",
+     "text": "Anspruch gehabt?",
+     "color": "blue",
+     "x": 540,
+     "y": 480,
+     "at": 42.93
+    },
+    {
+     "type": "calendar",
+     "label": "JUL",
+     "value": "€",
+     "x": 170,
+     "y": 820,
+     "w": 200,
+     "at": 45.410000000000004
+    },
+    {
+     "type": "calendar",
+     "label": "AUG",
+     "value": "€",
+     "x": 420,
+     "y": 820,
+     "w": 200,
+     "at": 45.53
+    },
+    {
+     "type": "calendar",
+     "label": "SEP",
+     "value": "€",
+     "x": 670,
+     "y": 820,
+     "w": 200,
+     "at": 45.650000000000006
+    },
+    {
+     "type": "calendar",
+     "label": "OKT",
+     "value": "€",
+     "x": 170,
+     "y": 1090,
+     "w": 200,
+     "at": 45.77
+    },
+    {
+     "type": "calendar",
+     "label": "NOV",
+     "value": "€",
+     "x": 420,
+     "y": 1090,
+     "w": 200,
+     "at": 45.89
+    },
+    {
+     "type": "calendar",
+     "label": "DEZ",
+     "value": "€",
+     "x": 670,
+     "y": 1090,
+     "w": 200,
+     "at": 46.010000000000005
+    },
+    {
+     "type": "text",
+     "text": "6 MONATE",
+     "x": 540,
+     "y": 600,
+     "size": 110,
+     "color": "white",
+     "at": 45.410000000000004
+    },
+    {
+     "type": "cyclearrow",
+     "x": 540,
+     "y": 1250,
+     "w": 1.0,
+     "at": 45.99
+    }
+   ]
+  },
+  {
+   "t0": 47.37,
+   "t1": 50.97,
+   "set": "living",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "pose": "both"
+    },
+    {
+     "look": {
+      "shirt": "yellow",
+      "hair": "curly",
+      "skin": 1,
+      "kid": true
+     },
+     "x": 580,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "at": 47.71
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "1 KIND =",
+     "x": 540,
+     "y": 330,
+     "size": 100,
+     "color": "white",
+     "at": 47.370000000000005
+    },
+    {
+     "type": "text",
+     "text": "BIS ZU",
+     "x": 540,
+     "y": 480,
+     "size": 80,
+     "color": "white",
+     "at": 48.31
+    },
+    {
+     "type": "banknote",
+     "value": "1.554 €",
+     "x": 540,
+     "y": 780,
+     "at": 48.690000000000005,
+     "w": 1.05,
+     "wiggle": 3
+    },
+    {
+     "type": "piggy",
+     "x": 300,
+     "y": 1140,
+     "s": 1.3,
+     "at": 49.39000000000001
+    }
+   ]
+  },
+  {
+   "t0": 50.97,
+   "t1": 58.57,
+   "set": "street",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 820,
+     "y": 1700,
+     "s": 0.85,
+     "mood": "neutral",
+     "moods": [
+      {
+       "t": 54.21,
+       "mood": "sad",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "NUMMER 4",
+     "x": 540,
+     "y": 300,
+     "size": 90,
+     "color": "white",
+     "at": 50.97
+    },
+    {
+     "type": "text",
+     "text": "GRUNDSICHERUNGSGELD",
+     "x": 540,
+     "y": 420,
+     "size": 68,
+     "color": "yellow",
+     "at": 51.269999999999996
+    },
+    {
+     "type": "text",
+     "text": "FRÜHER: BÜRGERGELD",
+     "x": 540,
+     "y": 540,
+     "size": 66,
+     "color": "white",
+     "at": 52.67
+    },
+    {
+     "type": "wallet",
+     "x": 720,
+     "y": 1000,
+     "s": 1.1,
+     "at": 53.79
+    },
+    {
+     "type": "text",
+     "text": "REICHT NICHT",
+     "x": 540,
+     "y": 680,
+     "size": 90,
+     "color": "red",
+     "at": 54.43
+    },
+    {
+     "type": "fridgeopen",
+     "x": 320,
+     "y": 1200,
+     "s": 0.8,
+     "at": 55.29
+    },
+    {
+     "type": "ribbon",
+     "text": "Lebensunterhalt",
+     "color": "orange",
+     "x": 540,
+     "y": 1380,
+     "at": 55.29
+    },
+    {
+     "type": "ribbon",
+     "text": "unter Voraussetzungen",
+     "color": "navy",
+     "x": 540,
+     "y": 1000,
+     "at": 57.35
+    }
+   ]
+  },
+  {
+   "t0": 58.57,
+   "t1": 65.31,
+   "set": "office",
+   "setProps": {
+    "city": true
+   },
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 840,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "moods": [
+      {
+       "t": 62.43,
+       "mood": "surprised",
+       "pose": "both"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "building",
+     "x": 300,
+     "y": 1000,
+     "w": 1.2,
+     "color": "#E8483B",
+     "at": 58.57
+    },
+    {
+     "type": "text",
+     "text": "JOBCENTER",
+     "x": 540,
+     "y": 330,
+     "size": 120,
+     "color": "yellow",
+     "at": 59.39
+    },
+    {
+     "type": "contract",
+     "label": "ANTRAG",
+     "x": 660,
+     "y": 930,
+     "w": 220,
+     "at": 60.870000000000005
+    },
+    {
+     "type": "calendar",
+     "label": "DEZEMBER",
+     "value": "1.",
+     "x": 320,
+     "y": 1200,
+     "w": 280,
+     "at": 64.11
+    },
+    {
+     "type": "text",
+     "text": "IM DEZEMBER",
+     "x": 540,
+     "y": 470,
+     "size": 90,
+     "color": "white",
+     "at": 61.53
+    },
+    {
+     "type": "text",
+     "text": "AB 1. DEZEMBER",
+     "x": 540,
+     "y": 600,
+     "size": 96,
+     "color": "green",
+     "at": 63.730000000000004
+    },
+    {
+     "type": "arrow",
+     "x": 560,
+     "y": 1200,
+     "w": 90,
+     "rot": -90,
+     "at": 64.11,
+     "bob": 8
+    },
+    {
+     "type": "check",
+     "x": 760,
+     "y": 1180,
+     "w": 110,
+     "at": 64.92999999999999
+    }
+   ]
+  },
+  {
+   "t0": 65.31,
+   "t1": 68.89,
+   "set": "office",
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "x": 840,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "pose": "hold"
+    }
+   ],
+   "items": [
+    {
+     "type": "briefcase",
+     "x": 300,
+     "y": 820,
+     "s": 1.4,
+     "at": 65.30999999999999
+    },
+    {
+     "type": "text",
+     "text": "NICHT ARBEITSLOS?",
+     "x": 540,
+     "y": 360,
+     "size": 88,
+     "color": "white",
+     "at": 65.77
+    },
+    {
+     "type": "check",
+     "x": 380,
+     "y": 700,
+     "w": 120,
+     "at": 66.30999999999999
+    },
+    {
+     "type": "shield",
+     "x": 320,
+     "y": 1180,
+     "s": 1.1,
+     "at": 67.30999999999999
+    },
+    {
+     "type": "text",
+     "text": "TROTZDEM HILFE",
+     "x": 540,
+     "y": 500,
+     "size": 96,
+     "color": "green",
+     "at": 67.30999999999999
+    }
+   ]
+  },
+  {
+   "t0": 68.89,
+   "t1": 74.5,
+   "set": "pyramid",
+   "cam": [
+    {
+     "t": 68.89,
+     "level": "all"
+    },
+    {
+     "t": 71.17,
+     "level": "all",
+     "s": 1.06,
+     "d": 0.6
+    }
+   ],
+   "actors": [
+    {
+     "look": {
+      "shirt": "blue",
+      "hair": "long",
+      "skin": 1
+     },
+     "screen": true,
+     "x": 820,
+     "y": 1720,
+     "s": 0.85,
+     "mood": "happy",
+     "pose": "wave"
+    }
+   ],
+   "items": [
+    {
+     "type": "text",
+     "text": "PRÜFE DEINE",
+     "x": 540,
+     "y": 300,
+     "size": 110,
+     "color": "white",
+     "at": 68.89
+    },
+    {
+     "type": "text",
+     "text": "ANSPRÜCHE",
+     "x": 540,
+     "y": 420,
+     "size": 130,
+     "color": "yellow",
+     "at": 69.27
+    },
+    {
+     "type": "calendar",
+     "label": "VOR",
+     "value": "2027",
+     "screen": true,
+     "x": 260,
+     "y": 760,
+     "w": 260,
+     "at": 70.28999999999999
+    },
+    {
+     "type": "phone",
+     "screen": true,
+     "x": 560,
+     "y": 860,
+     "s": 1.4,
+     "at": 71.17
+    },
+    {
+     "type": "arrow",
+     "screen": true,
+     "x": 780,
+     "y": 800,
+     "w": 90,
+     "rot": 90,
+     "at": 71.39,
+     "bob": 10
+    },
+    {
+     "type": "text",
+     "text": "SCHICK ES WEITER",
+     "x": 540,
+     "y": 1130,
+     "size": 90,
+     "color": "green",
+     "at": 71.17
+    },
+    {
+     "type": "subscribe",
+     "label": "FOLGEN",
+     "x": 540,
+     "y": 1300,
+     "at": 72.58999999999999
+    }
+   ]
+  }
+ ],
+ "lang": "de"
+}
