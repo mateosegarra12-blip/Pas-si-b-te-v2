@@ -1,0 +1,122 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<svg id="pp" width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- ===== MAX : le perso maison (pieds à 0,0) ===== -->
+  <g id="maxBody">
+    <!-- jambes (jean noir) -->
+    <path d="M-18 -228 L-24 -22 M18 -228 L24 -22" stroke="#141414" stroke-width="36" stroke-linecap="round" fill="none"/>
+    <path d="M-18 -228 L-24 -22 M18 -228 L24 -22" stroke="#2b2f3a" stroke-width="27" stroke-linecap="round" fill="none"/>
+    <!-- baskets blanches -->
+    <path d="M-52 -4 Q-52 -30 -30 -30 L-12 -30 Q-6 -16 -6 -4 Z" fill="#fff" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M52 -4 Q52 -30 30 -30 L12 -30 Q6 -16 6 -4 Z" fill="#fff" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-52 -4 L-6 -4 M6 -4 L52 -4" stroke="#e2463c" stroke-width="7" stroke-linecap="round"/>
+    <!-- t-shirt -->
+    <path d="M-30 -400 L30 -400 L34 -222 L-34 -222 Z" fill="#ffffff" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <!-- logo € sur le t-shirt -->
+    <circle cx="0" cy="-330" r="15" fill="#e2463c" stroke="#141414" stroke-width="3"/>
+    <text x="0" y="-323" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#fff">€</text>
+    <!-- veste en jean ouverte -->
+    <path d="M-58 -396 Q-64 -300 -50 -218 L-22 -218 L-24 -396 Z" fill="#3f73c4" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M58 -396 Q64 -300 50 -218 L22 -218 L24 -396 Z" fill="#3f73c4" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-52 -240 L-23 -240 M52 -240 L23 -240" stroke="#2c5698" stroke-width="5"/>
+    <path d="M-46 -350 L-30 -350 M46 -350 L30 -350" stroke="#2c5698" stroke-width="4"/>
+    <!-- col -->
+    <path d="M-24 -398 L-8 -372 L-30 -380 Z M24 -398 L8 -372 L30 -380 Z" fill="#2c5698" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+    <!-- cou -->
+    <rect x="-12" y="-428" width="24" height="30" fill="#e6ad83" stroke="#141414" stroke-width="5"/>
+    <!-- oreilles -->
+    <ellipse cx="-44" cy="-478" rx="10" ry="14" fill="#e6ad83" stroke="#141414" stroke-width="5"/>
+    <ellipse cx="44" cy="-478" rx="10" ry="14" fill="#e6ad83" stroke="#141414" stroke-width="5"/>
+    <!-- tête -->
+    <path d="M-42 -500 Q-44 -436 -20 -424 Q0 -416 20 -424 Q44 -436 42 -500 Q40 -540 0 -540 Q-40 -540 -42 -500 Z" fill="#f0bc93" stroke="#141414" stroke-width="5"/>
+    <!-- barbe courte -->
+    <path d="M-38 -470 Q-36 -432 -18 -424 Q0 -416 18 -424 Q36 -432 38 -470 Q30 -446 14 -446 Q0 -452 -14 -446 Q-30 -446 -38 -470 Z" fill="#4a2f1f" opacity=".85"/>
+    <!-- cheveux : houppe brune -->
+    <path d="M-46 -486 Q-56 -530 -30 -552 Q-20 -578 8 -570 Q30 -590 46 -566 Q62 -548 48 -520 Q50 -500 44 -486 Q40 -512 26 -522 Q8 -510 -12 -520 Q-30 -512 -38 -500 Z" fill="#3b2516" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-10 -560 Q10 -548 30 -562" stroke="#5b3a22" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- visage normal -->
+  <g id="faceHappy">
+    <path d="M-30 -500 Q-20 -508 -8 -502 M8 -502 Q20 -508 30 -500" stroke="#141414" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-18" cy="-486" rx="7" ry="8" fill="#fff" stroke="#141414" stroke-width="3"/>
+    <ellipse cx="18" cy="-486" rx="7" ry="8" fill="#fff" stroke="#141414" stroke-width="3"/>
+    <circle cx="-16" cy="-485" r="4" fill="#141414"/><circle cx="20" cy="-485" r="4" fill="#141414"/>
+    <path d="M0 -480 Q4 -470 -2 -466" stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-14 -452 Q0 -440 16 -454" stroke="#141414" stroke-width="4" fill="#fff" stroke-linecap="round"/>
+  </g>
+  <!-- visage malin (sourcil levé) -->
+  <g id="faceSmart">
+    <path d="M-30 -504 Q-20 -516 -8 -506 M8 -500 Q20 -502 30 -498" stroke="#141414" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-18" cy="-486" rx="7" ry="9" fill="#fff" stroke="#141414" stroke-width="3"/>
+    <ellipse cx="18" cy="-486" rx="7" ry="6" fill="#fff" stroke="#141414" stroke-width="3"/>
+    <circle cx="-15" cy="-485" r="4" fill="#141414"/><circle cx="21" cy="-485" r="3.5" fill="#141414"/>
+    <path d="M0 -480 Q4 -470 -2 -466" stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-12 -452 Q6 -448 18 -458" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- visage choqué -->
+  <g id="faceShock">
+    <path d="M-30 -512 Q-20 -520 -8 -512 M8 -512 Q20 -520 30 -512" stroke="#141414" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-18" cy="-488" rx="9" ry="11" fill="#fff" stroke="#141414" stroke-width="3"/>
+    <ellipse cx="18" cy="-488" rx="9" ry="11" fill="#fff" stroke="#141414" stroke-width="3"/>
+    <circle cx="-18" cy="-487" r="3.5" fill="#141414"/><circle cx="18" cy="-487" r="3.5" fill="#141414"/>
+    <ellipse cx="0" cy="-452" rx="9" ry="12" fill="#5a1c1c" stroke="#141414" stroke-width="4"/>
+  </g>
+
+  <!-- bras (manche en jean + main) : helper via strokes -->
+  <g id="armDownL">
+    <path d="M-52 -386 Q-66 -320 -62 -258" stroke="#141414" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <path d="M-52 -386 Q-66 -320 -62 -258" stroke="#3f73c4" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <circle cx="-62" cy="-244" r="14" fill="#f0bc93" stroke="#141414" stroke-width="5"/>
+  </g>
+  <g id="armDownR">
+    <path d="M52 -386 Q66 -320 62 -258" stroke="#141414" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <path d="M52 -386 Q66 -320 62 -258" stroke="#3f73c4" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <circle cx="62" cy="-244" r="14" fill="#f0bc93" stroke="#141414" stroke-width="5"/>
+  </g>
+  <g id="armPointR">
+    <path d="M52 -386 Q100 -380 142 -392" stroke="#141414" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <path d="M52 -386 Q100 -380 142 -392" stroke="#3f73c4" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <circle cx="158" cy="-394" r="14" fill="#f0bc93" stroke="#141414" stroke-width="5"/>
+    <path d="M168 -398 L194 -400" stroke="#141414" stroke-width="15" stroke-linecap="round"/>
+    <path d="M168 -398 L194 -400" stroke="#f0bc93" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- bras levé qui tient la loupe -->
+  <g id="armLoupeR">
+    <path d="M52 -386 Q104 -370 96 -446" stroke="#141414" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <path d="M52 -386 Q104 -370 96 -446" stroke="#3f73c4" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <path d="M100 -470 L120 -530" stroke="#141414" stroke-width="18" stroke-linecap="round"/>
+    <path d="M100 -470 L120 -530" stroke="#f08a1c" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="98" cy="-458" r="14" fill="#f0bc93" stroke="#141414" stroke-width="5"/>
+    <circle cx="132" cy="-566" r="38" fill="#cfeeff" fill-opacity=".85" stroke="#141414" stroke-width="7"/>
+    <circle cx="132" cy="-566" r="32" fill="none" stroke="#f08a1c" stroke-width="6"/>
+    <path d="M114 -584 Q124 -594 138 -592" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- mains sur les joues (choc) -->
+  <g id="armsShock">
+    <path d="M-52 -386 Q-92 -400 -58 -456" stroke="#141414" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <path d="M-52 -386 Q-92 -400 -58 -456" stroke="#3f73c4" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <path d="M52 -386 Q92 -400 58 -456" stroke="#141414" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <path d="M52 -386 Q92 -400 58 -456" stroke="#3f73c4" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <circle cx="-48" cy="-466" r="15" fill="#f0bc93" stroke="#141414" stroke-width="5"/>
+    <circle cx="48" cy="-466" r="15" fill="#f0bc93" stroke="#141414" stroke-width="5"/>
+  </g>
+
+  <!-- figurant gris (DA des refs : les « autres » en gris) -->
+  <g id="extra">
+    <path d="M-14 -190 L-16 -10 M14 -190 L16 -10" stroke="#3a3a3a" stroke-width="26" stroke-linecap="round"/>
+    <path d="M-14 -190 L-16 -10 M14 -190 L16 -10" stroke="#8d9096" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-40 -320 Q-44 -250 -34 -180 L34 -180 Q44 -250 40 -320 Q0 -332 -40 -320 Z" fill="#a9acb2" stroke="#3a3a3a" stroke-width="5"/>
+    <circle cx="0" cy="-360" r="34" fill="#c4c6ca" stroke="#3a3a3a" stroke-width="5"/>
+    <path d="M-34 -366 Q-30 -400 0 -398 Q30 -400 34 -366 Q20 -380 0 -378 Q-20 -380 -34 -366 Z" fill="#6c6f75" stroke="#3a3a3a" stroke-width="4"/>
+  </g>
+
+  <g id="cloud"><path d="M0 0 Q-4 -18 14 -20 Q20 -34 38 -28 Q52 -36 60 -20 Q76 -18 72 0 Z" fill="#fff" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></g>
+  <g id="house"><path d="M0 0 L0 -50 L30 -76 L60 -50 L60 0 Z" fill="#f7d77a" stroke="#d9a72c" stroke-width="3"/><rect x="22" y="-28" width="16" height="28" fill="#e9be4f"/></g>
+</defs>
+<rect width="1080" height="1080" fill="#f4c53d"/>
+<path d="M540 540 L1740.0 540.0 L1722.7017202914728 743.0188188803952 Z" fill="#f7d461"/><path d="M540 540 L1667.658169093641 950.349916140332 L1581.978750987752 1135.214484442377 Z" fill="#f7d461"/><path d="M540 540 L1459.3549105393708 1311.2240585375598 L1315.6246973307389 1455.645307360115 Z" fill="#f7d461"/><path d="M540 540 L1140.2052895164843 1579.1119335453873 L955.7537925052327 1665.6770336191087 Z" fill="#f7d461"/><path d="M540 540 L748.6890858880911 1721.7143755710144 L545.755570086241 1739.986197176027 Z" fill="#f7d461"/><path d="M540 540 L332.0112979874999 1721.837848368022 L135.06340020400194 1669.6133631228233 Z" fill="#f7d461"/><path d="M540 540 L-59.589350727389046 1579.4674648560713 L-226.80567796117373 1463.0433642286287 Z" fill="#f7d461"/><path d="M540 540 L-378.89768040298713 1311.7687820519884 L-496.2212116378439 1145.1822870439935 Z" fill="#f7d461"/><path d="M540 540 L-587.4147757186549 951.0181546978857 L-640.6998458580354 754.3545520645911 Z" fill="#f7d461"/><path d="M540 540 L-659.9997892570398 540.7111842661193 L-642.8218324111829 337.68214915274694 Z" fill="#f7d461"/><path d="M540 540 L-587.9011663919257 130.31846654781532 L-502.331323976598 -54.59684750021347 Z" fill="#f7d461"/><path d="M540 540 L-379.81181776312883 -230.679064139729 L-236.16722156281935 -375.18546982098303 Z" fill="#f7d461"/><path d="M540 540 L-60.82101749051333 -498.7560372588282 L123.57914401321977 -585.4304379655089 Z" fill="#f7d461"/><path d="M540 540 L330.610603535911 -641.5904877106977 L533.5332548387205 -659.9825753764173 Z" fill="#f7d461"/><path d="M540 540 L747.2882450833173 -641.9609060583512 L944.2670593058399 -589.8531518565624 Z" fill="#f7d461"/><path d="M540 540 L1138.9732013395692 -499.82263106600453 L1306.2584983641036 -383.49765223566715 Z" fill="#f7d461"/><path d="M540 540 L1458.4401275145747 -232.313234491687 L1575.8623662236728 -65.79630094735126 Z" fill="#f7d461"/><path d="M540 540 L1667.1709863524566 128.31375110986517 L1720.5726005172185 324.94573961901654 Z" fill="#f7d461"/>
+<circle cx="540" cy="540" r="330" fill="#fbe08a" opacity=".6"/>
+<g transform="translate(215 300) rotate(-18)"><circle r="62" fill="#ffc928" stroke="#141414" stroke-width="7"/><circle r="44.64" fill="none" stroke="#e0a400" stroke-width="5"/><text y="22.32" text-anchor="middle" font-family="Inter" font-weight="900" font-size="65.10000000000001" fill="#141414">€</text></g><g transform="translate(915 760) rotate(14)"><circle r="50" fill="#ffc928" stroke="#141414" stroke-width="7"/><circle r="36.0" fill="none" stroke="#e0a400" stroke-width="5"/><text y="18.0" text-anchor="middle" font-family="Inter" font-weight="900" font-size="52.5" fill="#141414">€</text></g><g transform="translate(900 560) rotate(-8)"><circle r="40" fill="#ffc928" stroke="#141414" stroke-width="7"/><circle r="28.799999999999997" fill="none" stroke="#e0a400" stroke-width="5"/><text y="14.399999999999999" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42.0" fill="#141414">€</text></g><g transform="translate(170 620) rotate(12)"><circle r="38" fill="#ffc928" stroke="#141414" stroke-width="7"/><circle r="27.36" fill="none" stroke="#e0a400" stroke-width="5"/><text y="13.68" text-anchor="middle" font-family="Inter" font-weight="900" font-size="39.9" fill="#141414">€</text></g>
+<g transform="translate(480,1780) scale(2.6)"><use href="#armDownL"/><use href="#maxBody"/><use href="#faceSmart"/><use href="#armLoupeR"/></g>
+</svg></body></html>
