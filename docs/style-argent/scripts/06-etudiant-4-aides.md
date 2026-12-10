@@ -1,33 +1,44 @@
-# Script 06 — Étudiant : 4 aides à demander avant la rentrée
+# Script 06 — Étudiant : 4 aides à demander avant la rentrée (v2, hook renforcé)
 
 ## Texte à coller dans ElevenLabs
 
-Si tu es étudiant, il y a 4 aides à demander avant la rentrée. Et la plupart des étudiants en ratent au moins une.
+Si t'es étudiant, tu passes peut-être à côté de plus de 6 000 € par an. Et la quatrième aide, presque personne ne la connaît.
 
-Un : la bourse du CROUS. Tu la demandes sur messervices.etudiant.gouv.fr, de janvier jusqu'au 31 mai. Selon les revenus de tes parents, ça peut monter à plus de 6 000 € par an. Et en bonus : pas de frais d'inscription, pas de CVEC, et tes repas au CROUS à 1 €.
+Un : la bourse du CROUS. Elle peut monter à plus de 6 000 € par an. Tu la demandes sur messervices.etudiant.gouv.fr, de janvier au 31 mai. Après, ton dossier passe en retard, et ton argent aussi. Et quand t'es boursier : zéro frais d'inscription, zéro CVEC, et tes repas au CROUS à 1 €.
 
-Deux : l'aide à la mobilité Parcoursup. Tu es lycéen boursier et tu pars étudier hors de ton académie ? Tu touches 500 €. Tu la demandes sur Parcoursup, au moment où tu acceptes ta formation.
+Deux : 500 € juste pour changer de ville. Lycéen boursier et tu pars étudier hors de ton académie ? Tu la demandes sur Parcoursup, au moment où tu acceptes ta formation. Deux minutes.
 
-Trois : Visale. Pas de garant pour ton appart ? Action Logement se porte garant pour toi, gratuitement, si tu as moins de 30 ans. Tout se fait sur visale.fr, avant de signer le bail.
+Trois : l'APL. Et là, presque tout le monde se fait avoir. Elle n'est pas rétroactive. Tu emménages en septembre et tu fais ta demande en novembre ? Tu viens de perdre deux mois d'APL. Donc caf.fr, le jour où tu signes.
 
-Quatre : l'APL. Bail signé ? Fais ta demande sur caf.fr le jour même. Attention : l'APL n'est pas rétroactive. Chaque mois où tu attends, c'est un mois d'aide perdu.
+Et la quatrième, celle que personne ne connaît : Visale. Pas de garant ? Action Logement se porte garant pour toi. Gratuitement. Si t'as moins de 30 ans. Tout se fait sur visale.fr, avant de signer.
 
-Sami a fait les 4. Bourse, 500 € de mobilité, Visale pour son studio, et l'APL dès le premier mois. Résultat : plusieurs milliers d'euros sur son année.
+Sami a fait les 4. Lui, il a son studio et plusieurs milliers d'euros sur son année. Ses potes, eux, cherchent encore un garant.
 
-Envoie cette vidéo à un pote qui rentre en fac, et abonne-toi pour ne rater aucune aide.
+Envoie cette vidéo à un pote qui rentre en fac. Et abonne-toi : la prochaine aide, personne ne te la dira.
+
+## Ce qui accroche (et pourquoi)
+- **0-1 s** : la somme + « tu passes à côté » → perte d'argent = on reste.
+- **1-3 s** : boucle ouverte « la 4e, personne ne la connaît » → on attend la fin pour la voir.
+- **Chaque partie démarre par le gain ou le piège**, pas par le nom de l'aide (« 500 € juste pour changer de ville »).
+- **Relance au milieu** : « Et là, presque tout le monde se fait avoir » → pic d'attention avant l'APL.
+- **Exemple concret chiffré** (septembre → novembre = 2 mois perdus) : on se sent concerné.
+- **Fin en contraste** (Sami a son studio / ses potes cherchent encore) + raison de s'abonner.
 
 ## Plan des images (pour le montage)
 
 | Voix | À l'écran |
 |---|---|
-| Hook « 4 aides… » | Titre vert « 4 AIDES ÉTUDIANT » + 4 enveloppes de billets numérotées qui tombent, bandeau rouge « AVANT LA RENTRÉE » |
-| « en ratent au moins une » | Sami (étudiant) avec téléphone, une enveloppe barrée d'une croix rouge |
-| 1 — Bourse | Pastille « 1 », bandeau « BOURSE CROUS », écran messervices.etudiant.gouv.fr, calendrier janvier → « 31 MAI » rouge, compteur « 6 000 € » entouré vert |
+| « tu passes peut-être à côté de… » (0 s) | Image claire dès la 1re frame : Sami avec un portefeuille vide, compteur vert qui défile vite 0 → « 6 000 € » |
+| « …6 000 € par an » (≈1 s) | Flèche rouge qui pointe le chiffre + chiffre entouré au feutre vert |
+| « la quatrième aide… » | 4 enveloppes numérotées qui tombent ; la 4e reste face cachée avec un gros « ? » dans un rectangle rouge |
+| 1 — Bourse | Pastille « 1 », bandeau « BOURSE CROUS », écran messervices.etudiant.gouv.fr, calendrier → « 31 MAI » en rouge |
+| « ton argent aussi » | Enveloppe qui s'éloigne, sablier |
 | Bonus boursier | 3 étiquettes qui tombent : « 0 € INSCRIPTION », « 0 € CVEC », plateau-repas « 1 € » |
-| 2 — Mobilité | Pastille « 2 », carte de France, Sami part d'une ville à l'autre (flèche), écran Parcoursup, billet « +500 € » |
-| 3 — Visale | Pastille « 3 », immeuble + bail, bandeau « PAS DE GARANT ? », tampon vert « GARANT : VISALE », étiquette « – 30 ANS » |
-| 4 — APL | Pastille « 4 », bail signé + écran caf.fr, bandeau rouge « ATTENTION », calendrier dont les mois se barrent « PERDU » |
-| Récap Sami | Sami devant son studio, 4 cases cochées, « PLUSIEURS MILLIERS D'€ » |
+| 2 — 500 € | Pastille « 2 », billet « +500 € » d'abord, puis carte de France avec flèche ville → ville, écran Parcoursup |
+| « presque tout le monde se fait avoir » | Bandeau rouge « ATTENTION » qui claque |
+| Exemple APL | Calendrier sept → nov, octobre et novembre tamponnés « PERDU », puis écran caf.fr |
+| 4 — Visale | La 4e enveloppe se retourne (le « ? » disparaît), bandeau « PAS DE GARANT ? », tampon vert « VISALE », étiquette « – 30 ANS » |
+| Récap | Écran coupé en deux : Sami devant son studio (vert, check) / ses potes devant « À LOUER » avec « GARANT ? » (rouge) |
 | Outro | « ENVOIE CETTE VIDÉO » + flèche partage, Nino avec panneau « ABONNE-TOI » |
 
 ## À revérifier juste avant de publier
