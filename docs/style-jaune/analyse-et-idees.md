@@ -56,7 +56,7 @@
 | 10 | **Tu donnes 100 € à une asso, ça te coûte 34 €** (réduction 66 % / 75 %) | billet de 100 → **34 €** | asso, boîte de dons, déclaration |
 | 11 | **Frais réels : tu fais 40 km par jour ? Tu paies peut-être trop d'impôts** | voiture + compteur km → **- € d'impôt** | route, voiture, case 1AK |
 | 12 | **Ton assurance de prêt immo : tu peux en changer quand tu veux** (loi Lemoine) | maison + **-10 000 €** sur le crédit | banque, maison, comparateur |
-| 13 | **Apprenti ? 500 € pour ton permis** (aide permis apprentis) | volant + **500 €** | auto-école, voiture, CFA |
+| 13 | ~~**Apprenti ? 500 € pour ton permis** (aide permis apprentis)~~ (utilisée) | volant + **500 €** | auto-école, voiture, CFA |
 | 14 | **Jeune en alternance : Action Logement paie une partie de ton loyer** (Mobili-Jeune) | clé d'appart + **€/mois** | studio, bailleur, site Action Logement |
 | 15 | **Retraité de plus de 65 ans ? Ta taxe foncière peut baisser de 100 €** (dégrèvement) | mamie + avis de taxe → **-100 €** | maison de mamie, centre des impôts |
 | 16 | **Ta CAF a oublié de te payer ? Tu peux réclamer 2 ans en arrière** | calendrier qui recule → **2 ANS** | CAF, téléphone, courrier |
@@ -66,4 +66,4 @@
 | 20 | **Ton abonnement (salle de sport, box, appli) : tu peux résilier en 3 clics, c'est la loi** | carte de salle de sport + **-40 €/mois** | salle de sport, téléphone, bouton « résilier » |
 
 ## 3. Idées déjà utilisées
-- (aucune pour l'instant)
+- 13 : Apprenti, 500 € pour le permis → scripts/13-permis-apprentis.md
