@@ -118,7 +118,7 @@ export const Max: React.FC<{x: number; y: number; s?: number; pose?: Pose; walk?
     </g>
   );
   return (
-    <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
+    <g transform={`translate(${x} ${y + bob}) scale(${s}) rotate(${walk ? 0 : Math.sin(t * 3.1) * 2.2} 0 0)`}>
       <ellipse cx={0} cy={0} rx={80} ry={12} fill="#000" opacity={0.15} />
       <Arms pose={pose} side="back" />
       {Leg(-1, swing)}

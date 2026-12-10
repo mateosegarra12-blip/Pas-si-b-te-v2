@@ -313,8 +313,9 @@ export const de01: Scene[] = [
     draw: (t) => (
       <>
         <Pop t={t} t0={73.1} x={540} y={420}><MaxAvatar x={0} y={0} r={130} t={t} /></Pop>
-        <Max x={300} y={GROUND} s={0.82} pose="point" t={t} />
-        <Pop t={t} t0={73.6} x={720} y={800}><Button text="Schick das weiter →" bg={RED} /></Pop>
+        <Max x={lerp(-120, 300, easeOut(prog(t, 73.06, 0.6)))} y={GROUND} s={0.82} pose={t < 73.66 ? 'idle' : 'point'} walk={t < 73.66 ? t * 2.6 : 0} t={t} />
+        <Pop t={t} t0={73.6} x={720} y={800}><g transform={`scale(${1 + 0.07 * Math.sin(t * 9)})`}><Button text="Schick das weiter →" bg={RED} /></g></Pop>
+        {t > 74 && <g transform={`translate(${880 + Math.sin(t * 9) * 14} ${900 + Math.cos(t * 9) * 10})`}><path d="M0 0 L0 70 L18 52 L32 82 L44 76 L30 46 L54 46 Z" fill="#fff" stroke="#141414" strokeWidth={5} strokeLinejoin="round" /></g>}
       </>
     ),
   },

@@ -23,3 +23,5 @@ node scripts/jaune.mjs <nom> <voix.mp3> <script.txt> "mots,en,rouge" [--lang=fr]
 - le montage de chaque vidéo est écrit dans `src/jaune/videos/<nom>.tsx` (décors, objets, apparitions au mot près) et déclaré dans `src/jaune/videos/index.ts` ;
 - le moteur `src/jaune/Jaune.tsx` gère les transitions en défilement latéral (Max marche), les sous-titres, la voix et les bruitages ; `Kit.tsx` = décors et objets ; `Max.tsx` = le personnage (poses : point, loupe, shock, idle, think, shrug, phone, cheer).
 - sortie : `out/<nom>.mp4`.
+
+Dynamisme (demande du 10/12 : jamais plus de 0,3 s d'image figée) : caméra automatique dans `Jaune.tsx` (nouveau cadrage à chaque sous-titre, glissement permanent, coup de zoom sur les mots en rouge), Max qui avance par pas et se balance, étiquettes qui flottent. `jaune.mjs` mesure la vidéo à la fin et affiche « ATTENTION » si un passage reste figé plus de 0,3 s.

@@ -39,4 +39,12 @@ if (opts.still) {
   await renderMedia({serveUrl, composition, outputLocation: out, codec: 'h264', audioCodec: 'aac', inputProps, browserExecutable, crf: 18, pixelFormat: 'yuv420p', concurrency: Number(opts.conc ?? 4),
     onProgress: ({progress}) => process.stdout.write(`\r${Math.round(progress * 100)}%   `)});
   console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  // son au niveau TikTok
+  const tmp = out.replace(/\.mp4$/, '_n.mp4');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', tmp]);
+  fs.renameSync(tmp, out);
+  // contrôle du dynamisme : aucune image figée plus de 0,3 s
+  const r = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/qa_rhythm.py'), out]).toString());
+  console.log(`RYTHME : en mouvement ${r.pct_temps_en_mouvement} % du temps, plus longue immobilité ${r.plus_longue_immobilite_s} s`);
+  if (r.plus_longue_immobilite_s > 0.3) console.log('ATTENTION : un passage reste figé plus de 0,3 s, à corriger');
 }

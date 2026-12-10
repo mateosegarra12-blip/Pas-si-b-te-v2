@@ -83,7 +83,10 @@ export const Pop: React.FC<{t: number; t0: number; x: number; y: number; t1?: nu
   let s = pop(t, t0);
   if (t1 !== undefined && t > t1) s *= 1 - easeOut(prog(t, t1, 0.18));
   if (s <= 0.001) return null;
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>{children}</g>;
+  const ph = (x * 0.013 + y * 0.007) % 6.28;
+  const fy = Math.sin(t * 3 + ph) * 7;
+  const fr = Math.sin(t * 2.2 + ph) * 1.6;
+  return <g transform={`translate(${x} ${y + fy}) rotate(${rot + fr}) scale(${s})`}>{children}</g>;
 };
 // mesure approximative d'un texte
 const tw = (txt: string, size: number, k = 0.56) => txt.length * size * k;
