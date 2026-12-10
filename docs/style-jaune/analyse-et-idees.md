@@ -31,6 +31,25 @@
   7. **Fin** : fond **bleu nuit**, avatar du compte, « Envoie ça à quelqu'un → » / bouton « Abonne-toi ».
 - **Voix** : tutoiement, phrases très courtes. Les références durent 60 à 68 s, mais **notre base est d'environ 1 400 caractères par script** (demande du 10/12, avec un exemple de perso qui donne vie au sujet).
 
+### L'écriture de la voix (relevée mot pour mot dans les 6 voix)
+
+Les 6 voix font **1 120 à 1 340 caractères**. Notre base est **≈ 1 400**. Le squelette est toujours le même :
+
+1. **La phrase choc** : la somme, à qui, et souvent la date. « Le 15 décembre, l'État verse 152 euros de prime de Noël, et toi, t'es pas au RSA. » / « Ta banque te doit 1 320 euros et tu le sais même pas. »
+2. **La vie de la personne, en 3 verbes au « tu »** : « Tu regardes ton compte, tu refais tes calculs… » / « Tu vérifies ton salaire, tu valides, tu fermes l'onglet. » Puis la chute : **« Et tu lâches l'affaire. »** / « Et tu crois que c'est bon. »
+3. **« Attends. »** : le mot qui fait tout basculer, seul.
+4. **Le nom de la chose + « presque personne ne le sait »**.
+5. **Les chiffres en rafale**, très courts : « Au lycée, case 7EC, 153 euros. » Un **exemple** concret en une phrase : « Exemple : ton fils a 20 ans, il cherche du boulot, il squatte toujours le canapé. »
+6. **Qui est concerné** sous forme de liste : « Petit salaire, retraité, parent solo, chômeur : ça te concerne aussi. »
+7. **« Attention, deux conditions. Un… Deux… »** et/ou **« Le piège : … »** (souvent une opposition : « L'État verse tout seul. Ta mairie, jamais. Pas de dossier, pas d'argent. »).
+8. **La date limite** : « T'as déjà validé ? T'as jusqu'au 30 novembre. »
+9. **« Alors trois gestes. Un… Deux… Trois… »** : avec **la phrase exacte à dire ou à écrire** entre guillemets (« Vous avez une aide de fin d'année ? Je veux déposer un dossier. »). Puis un punch : « 5 minutes. » / « Après le 30, c'est une réclamation. Bon courage. »
+10. **Le bonus** : « Et si t'es au RSA, tu demandes aussi : les deux s'additionnent. »
+11. **La pique finale en miroir** : « Quand toi tu dépasses de 10 euros, ta banque te facture dans la journée. Quand elle dépasse le plafond, elle attend que tu comptes. » / « Les impôts ne te volent pas. Ils attendent juste que t'oublies. »
+12. **« Envoie ça à quelqu'un qui… »** avec une cible très précise (« …pour qui Noël va être serré », « …qui finit ses mois à découvert »).
+
+Le ton est parlé (« t'as », « t'es », « y'a »). Les phrases font 3 à 12 mots, sans formules de politesse ni blabla. Le spectateur, c'est **toi** : pas de personnage inventé avec un prénom, l'exemple parle de « ton fils », « ton bébé »… Chaque chiffre doit être **exact et vérifié**.
+
 ### Ce qu'on change
 
 - **Le perso principal** devient **Max** (fiche ci-dessus, fichier `perso-max.html`). C'est un humain de 29 ans, avec une veste en jean, un t-shirt blanc logo €, un jean noir et des baskets blanches. Son objet signature est la **loupe orange** (les persos des références avaient un mégaphone rouge ou une tête de coq). Il a 3 poses de base : *il montre*, *il fouille (loupe)*, *« Quoi ?! »*.
@@ -39,7 +58,7 @@
 
 ## 2. Les 20 idées
 
-> Règle : chaque idée utilisée passe dans « déjà utilisées » en bas. Les montants et les dates sont à **revérifier au moment d'écrire le script** (ils changent chaque année).
+> Règle : chaque idée utilisée passe dans « déjà utilisées » en bas. **Chaque idée est revérifiée sur Internet avant d'écrire le script** : le budget 2026 a supprimé ou modifié plusieurs aides (exemple : l'aide permis des apprentis, et le CPF est limité depuis février 2026).
 > Ces idées évitent les sujets déjà traités dans les références (6EL, scolarité 7EA/7EC/7EF, prime de Noël, aide CCAS, frais bancaires).
 
 | # | Idée | Hook (les 2 premières secondes) | Décors principaux |
@@ -56,7 +75,7 @@
 | 10 | **Tu donnes 100 € à une asso, ça te coûte 34 €** (réduction 66 % / 75 %) | billet de 100 → **34 €** | asso, boîte de dons, déclaration |
 | 11 | **Frais réels : tu fais 40 km par jour ? Tu paies peut-être trop d'impôts** | voiture + compteur km → **- € d'impôt** | route, voiture, case 1AK |
 | 12 | **Ton assurance de prêt immo : tu peux en changer quand tu veux** (loi Lemoine) | maison + **-10 000 €** sur le crédit | banque, maison, comparateur |
-| 13 | ~~**Apprenti ? 500 € pour ton permis** (aide permis apprentis)~~ (utilisée) | volant + **500 €** | auto-école, voiture, CFA |
+| 13 | ~~**Apprenti ? 500 € pour ton permis**~~ → **aide supprimée en février 2026**, remplacée par **le permis à 1 € par jour** (utilisée) | volant + **500 €** | auto-école, voiture, CFA |
 | 14 | **Jeune en alternance : Action Logement paie une partie de ton loyer** (Mobili-Jeune) | clé d'appart + **€/mois** | studio, bailleur, site Action Logement |
 | 15 | **Retraité de plus de 65 ans ? Ta taxe foncière peut baisser de 100 €** (dégrèvement) | mamie + avis de taxe → **-100 €** | maison de mamie, centre des impôts |
 | 16 | **Ta CAF a oublié de te payer ? Tu peux réclamer 2 ans en arrière** | calendrier qui recule → **2 ANS** | CAF, téléphone, courrier |
@@ -66,4 +85,4 @@
 | 20 | **Ton abonnement (salle de sport, box, appli) : tu peux résilier en 3 clics, c'est la loi** | carte de salle de sport + **-40 €/mois** | salle de sport, téléphone, bouton « résilier » |
 
 ## 3. Idées déjà utilisées
-- 13 : Apprenti, 500 € pour le permis → scripts/13-permis-apprentis.md
+- 13 : le permis à 1 € par jour (prêt à taux zéro) → scripts/13-permis-1-euro.md
