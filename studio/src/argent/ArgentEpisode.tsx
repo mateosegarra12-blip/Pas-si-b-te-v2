@@ -9,7 +9,7 @@ import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'r
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/montserrat/900.css';
-import {Box, Chat, Livret, Magnifier, Piggy, Zzz} from './kit';
+import {Box, Chat, Livret, Magnifier, Piggy, Zzz, Garland, Tree, Gift, Mairie} from './kit';
 import {A, FONT_A, Arrow, BigNum, Bill, Building, Calendar, Check, Coin, Cross, Crous, Doc, Envelope, FranceMap, Hourglass, Label, Monitor, MonthCard, Pastille, Phone, RectHL, ShareIcon, Sign, Stamp, Studio, Tray, Wallet} from './kit';
 import {Person} from './person';
 
@@ -75,6 +75,10 @@ const render = (e: El, lt: number, t: number): React.ReactNode => {
     case 'box': return <Box w={p.w} />;
     case 'magnifier': return <Magnifier w={p.w} />;
     case 'chat': return <Chat w={p.w} lt={lt} title={p.title} msgs={p.msgs} every={p.every} />;
+    case 'garland': return <Garland w={p.w} lt={lt} />;
+    case 'tree': return <Tree w={p.w} lt={lt} />;
+    case 'gift': return <Gift w={p.w} color={p.color ? (A as any)[p.color] ?? p.color : undefined} />;
+    case 'mairie': return <Mairie w={p.w} lt={lt} glow={p.glowAt !== undefined && t >= p.glowAt} />;
     case 'panel': return <div style={{width: p.w, height: p.h, background: p.color ? (A as any)[p.color] ?? p.color : A.cream, borderRadius: 18, filter: `drop-shadow(0px 8px 0px ${A.shadow})`}} />;
     case 'text': return <div style={{fontFamily: FONT_A, fontWeight: 900, fontSize: p.size ?? 60, color: p.color ? (A as any)[p.color] ?? p.color : A.navy, whiteSpace: 'nowrap', textAlign: 'center'}}>{p.text}</div>;
     default: return null;

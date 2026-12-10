@@ -5,7 +5,12 @@ audio, out, lang, prompt = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 m = WhisperModel("small", device="cpu", compute_type="int8")
 pcm = subprocess.run(["ffmpeg","-v","error","-i",audio,"-ac","1","-ar","16000","-f","s16le","-"],capture_output=True,check=True).stdout
 samples = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
-segs, _ = m.transcribe(samples, language=lang, word_timestamps=True, initial_prompt=prompt)
+# le texte du script sert seulement d'indice pour les mots rares (hotwords) : en « initial_prompt »,
+# Whisper le recopiait parfois au lieu d'écouter la voix
+try:
+    segs, _ = m.transcribe(samples, language=lang, word_timestamps=True, condition_on_previous_text=False, hotwords=prompt[:200])
+except TypeError:
+    segs, _ = m.transcribe(samples, language=lang, word_timestamps=True, condition_on_previous_text=False)
 words = []
 for s in segs:
     print(f"[{s.start:6.2f}-{s.end:6.2f}] {s.text}", flush=True)
@@ -14,6 +19,14 @@ for s in segs:
 # Comblement des trous : Whisper saute parfois un passage (début ou phrase entière).
 # Tout silence de transcription > 1,2 s alors que la voix parle est retranscrit à part puis réinséré.
 dur = len(samples) / 16000
+# mots « écrasés » (durée quasi nulle, en série) = texte inventé : on les retire, le trou sera retranscrit
+bad = set()
+for i in range(len(words)):
+    run = [j for j in range(i, min(i + 3, len(words))) if words[j]["e"] - words[j]["s"] < 0.03]
+    if len(run) == 3: bad.update(run)
+if bad:
+    print(f"{len(bad)} mots douteux retirés", flush=True)
+    words = [w for k, w in enumerate(words) if k not in bad]
 def gaps(ws):
     g, prev = [], 0.0
     for w in ws:

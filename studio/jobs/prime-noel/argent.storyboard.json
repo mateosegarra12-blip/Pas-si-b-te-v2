@@ -1,0 +1,1657 @@
+{
+ "style": "argent",
+ "audio": "jobs/prime-noel/voix.mp3",
+ "duration": 67.2,
+ "hl": {
+  "15": "red",
+  "decembre": "red",
+  "152€": "green",
+  "noel": "red",
+  "rsa": "yellow",
+  "rien": "red",
+  "serre": "red",
+  "attends": "red",
+  "deuxieme": "yellow",
+  "caf": "navy",
+  "mairie": "green",
+  "personne": "red",
+  "laide": "green",
+  "ccas": "navy",
+  "50€": "green",
+  "mondeville": "yellow",
+  "270€": "green",
+  "piege": "red",
+  "automatiquement": "yellow",
+  "non": "red",
+  "dossier": "yellow",
+  "dargent": "red",
+  "attention": "red",
+  "limite": "red",
+  "trois": "yellow",
+  "appelles": "yellow",
+  "cumulables": "green",
+  "toi": "green",
+  "demarche": "yellow",
+  "envoie": "green",
+  "abonnetoi": "yellow",
+  "cadeaux": "red",
+  "concerner": "green"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.2,
+   "els": [
+    {
+     "k": "garland",
+     "x": 540,
+     "y": 130,
+     "at": -0.5,
+     "fx": "none",
+     "still": true,
+     "z": 200
+    },
+    {
+     "k": "calendar",
+     "x": 540,
+     "y": 620,
+     "at": -0.4,
+     "w": 640,
+     "month": "DÉCEMBRE",
+     "head": "red",
+     "circle": 15,
+     "circleAt": 0.15,
+     "fx": "none",
+     "move": [
+      {
+       "at": 0.85,
+       "x": 270,
+       "y": 470,
+       "s": 0.62,
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "k": "arrow",
+     "x": 380,
+     "y": 760,
+     "at": 0.4,
+     "w": 200,
+     "out": 0.82
+    },
+    {
+     "k": "tree",
+     "x": 120,
+     "y": 1170,
+     "at": -0.4,
+     "w": 200,
+     "fx": "none"
+    },
+    {
+     "k": "gift",
+     "x": 270,
+     "y": 1300,
+     "at": -0.4,
+     "w": 110,
+     "color": "green",
+     "fx": "none"
+    },
+    {
+     "k": "envelope",
+     "x": 780,
+     "y": 520,
+     "at": 0.95,
+     "w": 320,
+     "fx": "drop"
+    },
+    {
+     "k": "bignum",
+     "x": 640,
+     "y": 960,
+     "at": 1.4,
+     "to": 152,
+     "dur": 0.8,
+     "size": 200
+    },
+    {
+     "k": "label",
+     "x": 640,
+     "y": 1180,
+     "at": 2.48,
+     "text": "PRIME DE NOËL",
+     "bg": "red",
+     "size": 62,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 760
+   }
+  },
+  {
+   "start": 3.2,
+   "end": 5.7,
+   "els": [
+    {
+     "k": "panel",
+     "x": 540,
+     "y": 470,
+     "at": 3.0,
+     "w": 980,
+     "h": 520,
+     "color": "greenLight",
+     "still": true
+    },
+    {
+     "k": "person",
+     "x": 230,
+     "y": 500,
+     "at": 3.05,
+     "who": "pote2",
+     "pose": "hold",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 520,
+     "y": 290,
+     "at": 3.1,
+     "text": "ALLOCATAIRE RSA",
+     "bg": "green",
+     "size": 36
+    },
+    {
+     "k": "phone",
+     "x": 720,
+     "y": 500,
+     "at": 3.24,
+     "w": 170,
+     "screen": "balance",
+     "text": "+152 €"
+    },
+    {
+     "k": "check",
+     "x": 860,
+     "y": 360,
+     "at": 3.5,
+     "size": 90
+    },
+    {
+     "k": "panel",
+     "x": 540,
+     "y": 1030,
+     "at": 3.56,
+     "w": 980,
+     "h": 520,
+     "color": "redLight",
+     "fx": "slideR",
+     "still": true
+    },
+    {
+     "k": "person",
+     "x": 230,
+     "y": 1060,
+     "at": 3.6,
+     "who": "sami",
+     "pose": "hold",
+     "face": "neutral",
+     "h": 380,
+     "poses": [
+      {
+       "at": 5.3,
+       "pose": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 520,
+     "y": 850,
+     "at": 3.7,
+     "text": "TOI",
+     "size": 40
+    },
+    {
+     "k": "phone",
+     "x": 720,
+     "y": 1060,
+     "at": 3.9,
+     "w": 170,
+     "screen": "balance",
+     "text": "0 €"
+    },
+    {
+     "k": "cross",
+     "x": 860,
+     "y": 920,
+     "at": 5.32,
+     "size": 90
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760
+   }
+  },
+  {
+   "start": 5.7,
+   "end": 8.1,
+   "els": [
+    {
+     "k": "garland",
+     "x": 540,
+     "y": 130,
+     "at": 5.2,
+     "fx": "none",
+     "still": true,
+     "z": 200
+    },
+    {
+     "k": "person",
+     "x": 260,
+     "y": 980,
+     "at": 5.65,
+     "who": "sami",
+     "pose": "hold",
+     "face": "neutral",
+     "h": 520
+    },
+    {
+     "k": "phone",
+     "x": 700,
+     "y": 600,
+     "at": 5.72,
+     "w": 250,
+     "screen": "balance",
+     "text": "87,42 €",
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 960,
+     "at": 6.96,
+     "text": "COURSES  −32 €",
+     "bg": "red",
+     "size": 40,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 1080,
+     "at": 7.1,
+     "text": "ÉLECTRICITÉ  −22 €",
+     "bg": "red",
+     "size": 40,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 1200,
+     "at": 7.3,
+     "text": "LOYER  −450 €",
+     "bg": "red",
+     "size": 40,
+     "fx": "slideR"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 760
+   }
+  },
+  {
+   "start": 8.1,
+   "end": 11.25,
+   "els": [
+    {
+     "k": "garland",
+     "x": 540,
+     "y": 130,
+     "at": 7.6,
+     "fx": "none",
+     "still": true,
+     "z": 200
+    },
+    {
+     "k": "tree",
+     "x": 300,
+     "y": 820,
+     "at": 8.0,
+     "w": 330
+    },
+    {
+     "k": "person",
+     "x": 760,
+     "y": 900,
+     "at": 8.1,
+     "who": "sami",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 460,
+     "poses": [
+      {
+       "at": 10.8,
+       "pose": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 300,
+     "at": 9.54,
+     "text": "ÇA VA ÊTRE SERRÉ…",
+     "size": 56,
+     "fx": "stamp",
+     "rot": -2
+    },
+    {
+     "k": "gift",
+     "x": 220,
+     "y": 1180,
+     "at": 10.16,
+     "w": 140,
+     "color": "red",
+     "fx": "drop"
+    },
+    {
+     "k": "gift",
+     "x": 380,
+     "y": 1200,
+     "at": 10.24,
+     "w": 120,
+     "color": "green",
+     "fx": "drop"
+    },
+    {
+     "k": "gift",
+     "x": 520,
+     "y": 1190,
+     "at": 10.32,
+     "w": 130,
+     "color": "navy2",
+     "fx": "drop"
+    },
+    {
+     "k": "cross",
+     "x": 380,
+     "y": 1060,
+     "at": 10.7,
+     "size": 110
+    },
+    {
+     "k": "label",
+     "x": 700,
+     "y": 1300,
+     "at": 10.84,
+     "text": "TU LAISSES TOMBER",
+     "bg": "navy",
+     "size": 42,
+     "fx": "stamp",
+     "rot": 3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 11.25,
+   "end": 13.42,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 330,
+     "at": 11.28,
+     "text": "ATTENDS !",
+     "bg": "red",
+     "size": 120,
+     "fx": "stamp",
+     "rot": -5
+    },
+    {
+     "k": "person",
+     "x": 820,
+     "y": 1030,
+     "at": 11.4,
+     "who": "nino",
+     "pose": "wave",
+     "h": 500,
+     "fx": "slideR"
+    },
+    {
+     "k": "envelope",
+     "x": 360,
+     "y": 860,
+     "at": 12.0,
+     "w": 360,
+     "mystery": true,
+     "bills": false,
+     "fx": "drop"
+    },
+    {
+     "k": "label",
+     "x": 400,
+     "y": 1210,
+     "at": 12.46,
+     "text": "2E PRIME DE NOËL ?",
+     "bg": "navy",
+     "size": 50,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "bg": "burst",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 760,
+    "shake": [
+     11.3
+    ]
+   },
+   "tr": "slideUp"
+  },
+  {
+   "start": 13.42,
+   "end": 17.0,
+   "els": [
+    {
+     "k": "building",
+     "x": 260,
+     "y": 700,
+     "at": 13.46,
+     "w": 280,
+     "label": "CAF",
+     "color": "#7C8798"
+    },
+    {
+     "k": "cross",
+     "x": 260,
+     "y": 520,
+     "at": 14.28,
+     "size": 120
+    },
+    {
+     "k": "mairie",
+     "x": 730,
+     "y": 760,
+     "at": 14.7,
+     "w": 480,
+     "glowAt": 15.22
+    },
+    {
+     "k": "label",
+     "x": 730,
+     "y": 1090,
+     "at": 15.22,
+     "text": "TA MAIRIE",
+     "bg": "green",
+     "size": 56,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1270,
+     "at": 15.74,
+     "text": "PRESQUE PERSONNE NE LE SAIT",
+     "bg": "red",
+     "size": 40,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 17.0,
+   "end": 20.35,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 17.58,
+     "text": "L'AIDE DE FIN D'ANNÉE",
+     "bg": "green",
+     "size": 62,
+     "fx": "stamp"
+    },
+    {
+     "k": "envelope",
+     "x": 300,
+     "y": 720,
+     "at": 17.4,
+     "w": 330,
+     "fx": "drop"
+    },
+    {
+     "k": "label",
+     "x": 760,
+     "y": 600,
+     "at": 19.04,
+     "text": "CCAS",
+     "size": 110,
+     "sub": "Centre communal d'action sociale",
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 760,
+     "y": 1050,
+     "at": 19.5,
+     "who": "ines",
+     "pose": "hold",
+     "h": 420
+    },
+    {
+     "k": "mairie",
+     "x": 300,
+     "y": 1130,
+     "at": 19.72,
+     "w": 300
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 20.35,
+   "end": 22.65,
+   "els": [
+    {
+     "k": "france",
+     "x": 540,
+     "y": 650,
+     "at": 20.3,
+     "w": 640,
+     "travelAt": 999
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 1030,
+     "at": 21.6,
+     "to": 50,
+     "dur": 0.35,
+     "size": 180
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1200,
+     "at": 22.2,
+     "text": "PAR ENFANT",
+     "bg": "navy",
+     "size": 50
+    },
+    {
+     "k": "person",
+     "x": 160,
+     "y": 1130,
+     "at": 22.3,
+     "who": "sami",
+     "h": 240
+    },
+    {
+     "k": "person",
+     "x": 920,
+     "y": 1130,
+     "at": 22.4,
+     "who": "pote2",
+     "h": 230
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760
+   }
+  },
+  {
+   "start": 22.65,
+   "end": 25.1,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 22.88,
+     "text": "MONDEVILLE (CALVADOS)",
+     "size": 48
+    },
+    {
+     "k": "mairie",
+     "x": 270,
+     "y": 760,
+     "at": 22.7,
+     "w": 400
+    },
+    {
+     "k": "label",
+     "x": 760,
+     "y": 560,
+     "at": 23.44,
+     "text": "JUSQU'À",
+     "size": 40
+    },
+    {
+     "k": "bignum",
+     "x": 760,
+     "y": 700,
+     "at": 23.56,
+     "to": 270,
+     "dur": 0.4,
+     "size": 140,
+     "circleAt": 24.2
+    },
+    {
+     "k": "coin",
+     "x": 700,
+     "y": 1000,
+     "at": 23.9,
+     "size": 110,
+     "fx": "drop"
+    },
+    {
+     "k": "coin",
+     "x": 790,
+     "y": 960,
+     "at": 24.0,
+     "size": 110,
+     "fx": "drop"
+    },
+    {
+     "k": "coin",
+     "x": 880,
+     "y": 1000,
+     "at": 24.099999999999998,
+     "size": 110,
+     "fx": "drop"
+    },
+    {
+     "k": "coin",
+     "x": 970,
+     "y": 960,
+     "at": 24.2,
+     "size": 110,
+     "fx": "drop"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1250,
+     "at": 24.3,
+     "text": "SELON LA COMMUNE",
+     "bg": "navy2",
+     "size": 36
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760
+   }
+  },
+  {
+   "start": 25.1,
+   "end": 31.2,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 420,
+     "at": 25.18,
+     "text": "AU RSA ?",
+     "size": 90,
+     "out": 26.6
+    },
+    {
+     "k": "stamp",
+     "x": 560,
+     "y": 600,
+     "at": 25.9,
+     "text": "PAS FORCÉMENT",
+     "color": "green",
+     "size": 64,
+     "rot": -6,
+     "fx": "stamp",
+     "out": 26.6
+    },
+    {
+     "k": "person",
+     "x": 160,
+     "y": 820,
+     "at": 26.979999999999997,
+     "who": "pote1",
+     "pose": "stand",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 160,
+     "y": 1060,
+     "at": 27.08,
+     "text": "PETIT SALAIRE",
+     "size": 28,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 413,
+     "y": 820,
+     "at": 27.599999999999998,
+     "who": "jo",
+     "pose": "stand",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 413,
+     "y": 1060,
+     "at": 27.7,
+     "text": "RETRAITÉ",
+     "size": 28,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 666,
+     "y": 820,
+     "at": 28.2,
+     "who": "ines",
+     "pose": "stand",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 666,
+     "y": 1060,
+     "at": 28.3,
+     "text": "PARENT ISOLÉ",
+     "size": 28,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 919,
+     "y": 820,
+     "at": 29.0,
+     "who": "pote2",
+     "pose": "stand",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 919,
+     "y": 1060,
+     "at": 29.1,
+     "text": "SANS EMPLOI",
+     "size": 28,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1240,
+     "at": 29.9,
+     "text": "ÇA PEUT TE CONCERNER",
+     "bg": "green",
+     "size": 54,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 31.2,
+   "end": 36.45,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 240,
+     "at": 31.38,
+     "text": "LE PIÈGE",
+     "bg": "red",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "panel",
+     "x": 290,
+     "y": 780,
+     "at": 32.0,
+     "w": 470,
+     "h": 760,
+     "color": "greenLight",
+     "still": true
+    },
+    {
+     "k": "label",
+     "x": 290,
+     "y": 470,
+     "at": 32.0,
+     "text": "PRIME DE L'ÉTAT",
+     "bg": "green",
+     "size": 32
+    },
+    {
+     "k": "phone",
+     "x": 290,
+     "y": 760,
+     "at": 32.38,
+     "w": 190,
+     "screen": "balance",
+     "text": "+152 €"
+    },
+    {
+     "k": "label",
+     "x": 290,
+     "y": 1060,
+     "at": 33.46,
+     "text": "AUTOMATIQUE",
+     "size": 32,
+     "fx": "stamp"
+    },
+    {
+     "k": "check",
+     "x": 420,
+     "y": 600,
+     "at": 33.6,
+     "size": 90
+    },
+    {
+     "k": "panel",
+     "x": 790,
+     "y": 780,
+     "at": 34.04,
+     "w": 470,
+     "h": 760,
+     "color": "redLight",
+     "fx": "slideR",
+     "still": true
+    },
+    {
+     "k": "label",
+     "x": 790,
+     "y": 470,
+     "at": 34.1,
+     "text": "AIDE MAIRIE",
+     "bg": "navy2",
+     "size": 32
+    },
+    {
+     "k": "mairie",
+     "x": 790,
+     "y": 700,
+     "at": 34.2,
+     "w": 320
+    },
+    {
+     "k": "cross",
+     "x": 920,
+     "y": 600,
+     "at": 34.74,
+     "size": 90
+    },
+    {
+     "k": "stamp",
+     "x": 790,
+     "y": 940,
+     "at": 35.1,
+     "text": "PAS DE DOSSIER",
+     "size": 34,
+     "rot": -8,
+     "fx": "stamp"
+    },
+    {
+     "k": "stamp",
+     "x": 790,
+     "y": 1060,
+     "at": 35.9,
+     "text": "PAS D'ARGENT",
+     "size": 40,
+     "rot": 6,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760,
+    "shake": [
+     35.92
+    ]
+   }
+  },
+  {
+   "start": 36.45,
+   "end": 38.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 36.56,
+     "text": "ATTENTION",
+     "bg": "red",
+     "size": 90,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "calendar",
+     "x": 540,
+     "y": 760,
+     "at": 36.6,
+     "w": 480,
+     "month": "DÉCEMBRE",
+     "head": "red",
+     "circle": null,
+     "pages": [
+      {
+       "at": 37.22,
+       "month": "DÉCEMBRE",
+       "head": "red",
+       "circle": 12,
+       "circleAt": 37.3
+      },
+      {
+       "at": 37.64,
+       "month": "DÉCEMBRE",
+       "head": "red",
+       "circle": 20,
+       "circleAt": 37.7
+      },
+      {
+       "at": 38.06,
+       "month": "DÉCEMBRE",
+       "head": "red",
+       "circle": 31,
+       "circleAt": 38.1
+      }
+     ]
+    },
+    {
+     "k": "hourglass",
+     "x": 880,
+     "y": 640,
+     "at": 37.0,
+     "w": 130
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1220,
+     "at": 37.4,
+     "text": "DATE LIMITE VARIABLE",
+     "bg": "red",
+     "size": 48,
+     "fx": "stamp",
+     "rot": 2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     36.6
+    ]
+   }
+  },
+  {
+   "start": 38.85,
+   "end": 43.45,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 260,
+     "at": 39.32,
+     "text": "3 ÉTAPES",
+     "size": 90,
+     "fx": "stamp"
+    },
+    {
+     "k": "pastille",
+     "x": 170,
+     "y": 450,
+     "at": 40.06,
+     "n": 1,
+     "size": 130,
+     "bg": "yellow"
+    },
+    {
+     "k": "label",
+     "x": 600,
+     "y": 450,
+     "at": 40.1,
+     "text": "APPELLE TA MAIRIE",
+     "size": 48
+    },
+    {
+     "k": "person",
+     "x": 260,
+     "y": 990,
+     "at": 40.58,
+     "who": "sami",
+     "pose": "hold",
+     "h": 480
+    },
+    {
+     "k": "phone",
+     "x": 330,
+     "y": 930,
+     "at": 41.22,
+     "w": 120,
+     "screen": "balance",
+     "text": "☎",
+     "z": 60
+    },
+    {
+     "k": "mairie",
+     "x": 760,
+     "y": 880,
+     "at": 41.5,
+     "w": 420
+    },
+    {
+     "k": "label",
+     "x": 700,
+     "y": 1230,
+     "at": 42.56,
+     "text": "DEMANDE LE CCAS",
+     "bg": "green",
+     "size": 48,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slide"
+  },
+  {
+   "start": 43.45,
+   "end": 47.8,
+   "els": [
+    {
+     "k": "pastille",
+     "x": 170,
+     "y": 260,
+     "at": 43.52,
+     "n": 2,
+     "size": 130,
+     "bg": "yellow"
+    },
+    {
+     "k": "label",
+     "x": 600,
+     "y": 260,
+     "at": 43.56,
+     "text": "DEMANDE L'AIDE",
+     "size": 56
+    },
+    {
+     "k": "person",
+     "x": 240,
+     "y": 1030,
+     "at": 43.5,
+     "who": "sami",
+     "pose": "stand",
+     "h": 460
+    },
+    {
+     "k": "person",
+     "x": 820,
+     "y": 1030,
+     "at": 43.6,
+     "who": "ines",
+     "pose": "stand",
+     "h": 460
+    },
+    {
+     "k": "panel",
+     "x": 820,
+     "y": 1180,
+     "at": 43.6,
+     "w": 360,
+     "h": 160,
+     "color": "#C9965E",
+     "still": true
+    },
+    {
+     "k": "label",
+     "x": 520,
+     "y": 470,
+     "at": 44.96,
+     "text": "« PROPOSEZ-VOUS UNE AIDE",
+     "size": 38,
+     "bg": "cream",
+     "color": "navy"
+    },
+    {
+     "k": "label",
+     "x": 560,
+     "y": 545,
+     "at": 45.64,
+     "text": "DE FIN D'ANNÉE ? »",
+     "size": 38,
+     "bg": "cream",
+     "color": "navy"
+    },
+    {
+     "k": "label",
+     "x": 520,
+     "y": 690,
+     "at": 46.54,
+     "text": "« J'AIMERAIS DÉPOSER",
+     "size": 38,
+     "bg": "green"
+    },
+    {
+     "k": "label",
+     "x": 560,
+     "y": 765,
+     "at": 46.9,
+     "text": "UN DOSSIER. »",
+     "size": 38,
+     "bg": "green"
+    },
+    {
+     "k": "doc",
+     "x": 560,
+     "y": 1060,
+     "at": 47.1,
+     "w": 170,
+     "title": "DOSSIER"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 47.8,
+   "end": 52.45,
+   "els": [
+    {
+     "k": "pastille",
+     "x": 170,
+     "y": 260,
+     "at": 47.88,
+     "n": 3,
+     "size": 130,
+     "bg": "yellow"
+    },
+    {
+     "k": "label",
+     "x": 600,
+     "y": 260,
+     "at": 47.92,
+     "text": "PRÉPARE TON DOSSIER",
+     "size": 50
+    },
+    {
+     "k": "box",
+     "x": 540,
+     "y": 1020,
+     "at": 48.3,
+     "w": 420
+    },
+    {
+     "k": "label",
+     "x": 250,
+     "y": 600,
+     "at": 49.04,
+     "text": "CARTE D'IDENTITÉ",
+     "size": 34,
+     "fx": "slideL",
+     "move": [
+      {
+       "at": 51.9,
+       "x": 540,
+       "y": 960,
+       "s": 0.3,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "k": "doc",
+     "x": 540,
+     "y": 620,
+     "at": 50.14,
+     "w": 180,
+     "title": "ATTESTATION CAF",
+     "move": [
+      {
+       "at": 51.95,
+       "x": 540,
+       "y": 960,
+       "s": 0.3,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "k": "doc",
+     "x": 850,
+     "y": 620,
+     "at": 51.3,
+     "w": 180,
+     "title": "JUSTIFICATIFS",
+     "fx": "slideR",
+     "move": [
+      {
+       "at": 52.0,
+       "x": 540,
+       "y": 960,
+       "s": 0.3,
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 52.45,
+   "end": 57.0,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 52.62,
+     "text": "AU RSA ?",
+     "size": 90
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 400,
+     "at": 53.74,
+     "text": "RENSEIGNE-TOI AUSSI",
+     "bg": "navy2",
+     "size": 40
+    },
+    {
+     "k": "person",
+     "x": 540,
+     "y": 900,
+     "at": 52.5,
+     "who": "pote2",
+     "pose": "hold",
+     "h": 420,
+     "out": 54.55
+    },
+    {
+     "k": "phone",
+     "x": 620,
+     "y": 880,
+     "at": 53.0,
+     "w": 130,
+     "screen": "balance",
+     "text": "+152 €",
+     "z": 60,
+     "out": 54.55
+    },
+    {
+     "k": "envelope",
+     "x": 280,
+     "y": 700,
+     "at": 54.7,
+     "w": 260,
+     "move": [
+      {
+       "at": 55.72,
+       "x": 470,
+       "y": 990,
+       "s": 0.6,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 280,
+     "y": 900,
+     "at": 54.8,
+     "text": "PRIME ÉTAT",
+     "size": 30,
+     "out": 55.6
+    },
+    {
+     "k": "envelope",
+     "x": 800,
+     "y": 700,
+     "at": 55.06,
+     "w": 260,
+     "move": [
+      {
+       "at": 55.94,
+       "x": 610,
+       "y": 990,
+       "s": 0.6,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 800,
+     "y": 900,
+     "at": 55.1,
+     "text": "AIDE CCAS",
+     "bg": "green",
+     "size": 30,
+     "out": 55.6
+    },
+    {
+     "k": "wallet",
+     "x": 540,
+     "y": 1080,
+     "at": 55.5,
+     "w": 360,
+     "fx": "slideU"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1270,
+     "at": 56.32,
+     "text": "CUMULABLES",
+     "bg": "green",
+     "size": 64,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 57.0,
+   "end": 61.5,
+   "els": [
+    {
+     "k": "panel",
+     "x": 290,
+     "y": 760,
+     "at": 56.9,
+     "w": 470,
+     "h": 760,
+     "color": "greenLight",
+     "still": true
+    },
+    {
+     "k": "label",
+     "x": 290,
+     "y": 450,
+     "at": 57.02,
+     "text": "L'ÉTAT",
+     "bg": "green",
+     "size": 44
+    },
+    {
+     "k": "phone",
+     "x": 290,
+     "y": 760,
+     "at": 57.4,
+     "w": 190,
+     "screen": "balance",
+     "text": "+152 €"
+    },
+    {
+     "k": "label",
+     "x": 290,
+     "y": 1060,
+     "at": 58.6,
+     "text": "SANS DEMANDER",
+     "size": 30,
+     "fx": "stamp"
+    },
+    {
+     "k": "panel",
+     "x": 790,
+     "y": 760,
+     "at": 59.28,
+     "w": 470,
+     "h": 760,
+     "color": "#F7E7B5",
+     "fx": "slideR",
+     "still": true
+    },
+    {
+     "k": "label",
+     "x": 790,
+     "y": 450,
+     "at": 59.4,
+     "text": "TA MAIRIE",
+     "bg": "navy2",
+     "size": 44
+    },
+    {
+     "k": "mairie",
+     "x": 790,
+     "y": 700,
+     "at": 59.6,
+     "w": 330,
+     "glowAt": 60.2
+    },
+    {
+     "k": "person",
+     "x": 790,
+     "y": 960,
+     "at": 60.24,
+     "who": "sami",
+     "pose": "hold",
+     "h": 300
+    },
+    {
+     "k": "label",
+     "x": 790,
+     "y": 1180,
+     "at": 60.46,
+     "text": "À TOI DE JOUER",
+     "bg": "red",
+     "size": 36,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760
+   }
+  },
+  {
+   "start": 61.5,
+   "end": 64.55,
+   "els": [
+    {
+     "k": "garland",
+     "x": 540,
+     "y": 130,
+     "at": 61.0,
+     "fx": "none",
+     "still": true,
+     "z": 200
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 61.58,
+     "text": "ENVOIE CETTE VIDÉO",
+     "bg": "green",
+     "size": 58
+    },
+    {
+     "k": "chat",
+     "x": 360,
+     "y": 820,
+     "at": 61.5,
+     "w": 280,
+     "title": "Noël",
+     "msgs": [
+      "Regarde ça 🎄",
+      "Je vais appeler !"
+     ],
+     "every": 0.6,
+     "fx": "slideU"
+    },
+    {
+     "k": "share",
+     "x": 640,
+     "y": 560,
+     "at": 62.0,
+     "size": 140
+    },
+    {
+     "k": "tree",
+     "x": 840,
+     "y": 860,
+     "at": 62.4,
+     "w": 220
+    },
+    {
+     "k": "person",
+     "x": 760,
+     "y": 1100,
+     "at": 62.76,
+     "who": "pote1",
+     "pose": "sad",
+     "h": 300
+    },
+    {
+     "k": "label",
+     "x": 760,
+     "y": 1300,
+     "at": 63.6,
+     "text": "NOËL COMPLIQUÉ ?",
+     "bg": "red",
+     "size": 40,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 64.55,
+   "end": 67.2,
+   "els": [
+    {
+     "k": "garland",
+     "x": 540,
+     "y": 130,
+     "at": 64.05,
+     "fx": "none",
+     "still": true,
+     "z": 200
+    },
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1010,
+     "at": 64.5,
+     "who": "nino",
+     "pose": "holdUp",
+     "h": 540,
+     "fx": "slideU"
+    },
+    {
+     "k": "sign",
+     "x": 540,
+     "y": 640,
+     "at": 64.64,
+     "text": "ABONNE-TOI",
+     "w": 540,
+     "fx": "drop"
+    },
+    {
+     "k": "gift",
+     "x": 180,
+     "y": 1220,
+     "at": 65.3,
+     "w": 140,
+     "color": "red"
+    },
+    {
+     "k": "gift",
+     "x": 900,
+     "y": 1230,
+     "at": 65.4,
+     "w": 130,
+     "color": "green"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 290,
+     "at": 66.0,
+     "text": "D'AUTRES ASTUCES",
+     "bg": "green",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slideUp"
+  }
+ ],
+ "captions": []
+}

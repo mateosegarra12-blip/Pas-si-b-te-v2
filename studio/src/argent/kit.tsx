@@ -530,3 +530,52 @@ export const Chat: React.FC<{w?: number; lt: number; title?: string; msgs?: stri
     ) : null))}
   </div>
 );
+
+// ----------------------------------------------------------- Noël : guirlande de fanions, sapin, cadeau
+export const Garland: React.FC<{w?: number; lt: number}> = ({w = 1080, lt}) => {
+  const n = 14, cols = [A.red, A.green, A.yellow];
+  return (
+    <svg width={w} height={110} viewBox={`0 0 ${w} 110`} style={{overflow: 'visible'}}>
+      <path d={`M0 20 Q${w / 2} 70 ${w} 20`} fill="none" stroke={A.navy} strokeWidth={3} />
+      {Array.from({length: n}, (_, i) => {
+        const x = (i + 0.5) * (w / n), y = 20 + 50 * (1 - Math.pow((x - w / 2) / (w / 2), 2)) * 0.98;
+        const sw = Math.sin(lt * 3 + i) * 5;
+        return <path key={i} d={`M${x - 26} ${y} L${x + 26} ${y} L${x} ${y + 52} Z`} fill={cols[i % 3]} transform={`rotate(${sw} ${x} ${y})`} />;
+      })}
+    </svg>
+  );
+};
+export const Tree: React.FC<{w?: number; lt: number}> = ({w = 260, lt}) => (
+  <svg width={w} height={w * 1.35} viewBox="0 0 200 270" style={cut}>
+    <rect x="88" y="220" width="24" height="40" fill="#7A4E2D" />
+    <path d="M100 20 L170 120 L135 120 L185 200 L15 200 L65 120 L30 120 Z" fill={A.green} />
+    <path d="M100 20 L170 120 L135 120 L185 200 L100 200 Z" fill="#24794A" opacity={0.5} />
+    {[[80, 100], [120, 140], [70, 170], [140, 180], [105, 80]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} fill={i % 2 ? A.red : A.yellow} opacity={0.6 + 0.4 * Math.abs(Math.sin(lt * 3 + i))} />)}
+    <path d="M100 0 L106 14 L121 14 L109 23 L113 37 L100 28 L87 37 L91 23 L79 14 L94 14 Z" fill={A.yellow} />
+  </svg>
+);
+export const Gift: React.FC<{w?: number; color?: string}> = ({w = 140, color = A.red}) => (
+  <svg width={w} height={w} viewBox="0 0 100 100" style={cut}>
+    <rect x="10" y="38" width="80" height="58" rx="4" fill={color} />
+    <rect x="4" y="26" width="92" height="18" rx="3" fill={color} />
+    <rect x="44" y="26" width="12" height="70" fill={A.yellow} />
+    <path d="M50 26 C30 4, 18 22, 48 26 C82 4, 70 22, 52 26" fill="none" stroke={A.yellow} strokeWidth={7} strokeLinecap="round" />
+  </svg>
+);
+// ----------------------------------------------------------- mairie (bâtiment avec drapeau)
+export const Mairie: React.FC<{w?: number; lt: number; glow?: boolean}> = ({w = 420, lt, glow}) => (
+  <div style={{position: 'relative', width: w, height: w * 0.82}}>
+    {glow ? <div style={{position: 'absolute', inset: -w * 0.12, borderRadius: '50%', background: `radial-gradient(circle, rgba(242,194,48,${0.45 + 0.15 * Math.sin(lt * 4)}) 0%, rgba(242,194,48,0) 70%)`}} /> : null}
+    <svg width={w} height={w * 0.82} viewBox="0 0 250 205" style={{...cut, position: 'relative'}}>
+      <rect x="123" y="4" width="4" height="46" fill={A.navy} />
+      <g transform={`skewY(${Math.sin(lt * 4) * 4})`}><rect x="127" y="6" width="12" height="20" fill="#2B4FB0" /><rect x="139" y="6" width="12" height="20" fill="#fff" /><rect x="151" y="6" width="12" height="20" fill={A.red} /></g>
+      <path d="M20 80 L125 46 L230 80 Z" fill={A.navy} />
+      <rect x="28" y="80" width="194" height="120" fill={A.cream} />
+      <rect x="85" y="88" width="80" height="20" rx="3" fill={A.navy} />
+      <text x="125" y="103" textAnchor="middle" fontFamily={FONT_A} fontWeight={900} fontSize={13} fill="#fff">MAIRIE</text>
+      {[44, 76, 156, 188].map((x) => <rect key={x} x={x} y={118} width={22} height={34} rx={11} fill="#BFD3E6" stroke={A.navy} strokeWidth={3} />)}
+      <rect x="106" y="140" width="38" height="60" rx="19" fill={A.navy} />
+      <rect x="20" y="196" width="210" height="9" fill={A.navy} />
+    </svg>
+  </div>
+);
