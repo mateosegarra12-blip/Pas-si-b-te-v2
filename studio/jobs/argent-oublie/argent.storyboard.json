@@ -1,0 +1,1604 @@
+{
+ "style": "argent",
+ "audio": "jobs/argent-oublie/voix.mp3",
+ "duration": 67.85,
+ "hl": {
+  "largent": "green",
+  "nom": "yellow",
+  "dort": "navy",
+  "personne": "red",
+  "tape": "yellow",
+  "toi": "green",
+  "letat": "red",
+  "garde": "red",
+  "deuxieme": "yellow",
+  "milliards": "green",
+  "livret": "yellow",
+  "compte": "yellow",
+  "lepargne": "yellow",
+  "10": "navy",
+  "caisse": "navy",
+  "reclame": "yellow",
+  "cicladecaissedesdepotsfr": "navy",
+  "gratuit": "green",
+  "gratuite": "green",
+  "officiel": "navy",
+  "attention": "red",
+  "20": "red",
+  "definitivement": "red",
+  "assurance": "yellow",
+  "lagira": "green",
+  "contacter": "green",
+  "1998": "yellow",
+  "test": "green",
+  "grandsparents": "yellow",
+  "famille": "green",
+  "abonnetoi": "yellow",
+  "minutes": "yellow",
+  "curiosite": "yellow"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": -0.3,
+     "text": "DE L'ARGENT À TON NOM ?",
+     "size": 58
+    },
+    {
+     "k": "piggy",
+     "x": 540,
+     "y": 760,
+     "at": -0.4,
+     "w": 640,
+     "tag": "TON NOM",
+     "fx": "none"
+    },
+    {
+     "k": "arrow",
+     "x": 870,
+     "y": 1020,
+     "at": 0.95,
+     "w": 230
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1200,
+     "at": 1.56,
+     "text": "QUI DORT…",
+     "bg": "navy2",
+     "size": 54,
+     "fx": "stamp",
+     "rot": -3
+    },
+    {
+     "k": "phone",
+     "x": 900,
+     "y": 560,
+     "at": 2.58,
+     "w": 200,
+     "screen": "balance",
+     "text": "0 alerte",
+     "fx": "slideR"
+    },
+    {
+     "k": "stamp",
+     "x": 900,
+     "y": 600,
+     "at": 3.3,
+     "text": "PERSONNE",
+     "size": 34,
+     "rot": -12,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 740,
+    "shake": [
+     3.32
+    ]
+   }
+  },
+  {
+   "start": 3.85,
+   "end": 6.75,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 230,
+     "at": 3.9,
+     "text": "TAPE TON NOM",
+     "bg": "green",
+     "size": 70,
+     "z": 99
+    },
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 740,
+     "at": 3.8,
+     "w": 860,
+     "url": "site officiel",
+     "title": "Recherche",
+     "field": "TON NOM",
+     "fieldAt": 4.12,
+     "fieldDur": 0.45,
+     "button": "Rechercher",
+     "clickAt": 5.08,
+     "brand": ""
+    },
+    {
+     "k": "arrow",
+     "x": 900,
+     "y": 900,
+     "at": 4.3,
+     "w": 200
+    },
+    {
+     "k": "bill",
+     "x": 540,
+     "y": 760,
+     "at": 5.28,
+     "w": 170,
+     "rot": -18,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 5.28,
+       "x": 124.0,
+       "y": 580,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 540,
+     "y": 760,
+     "at": 5.3500000000000005,
+     "w": 170,
+     "rot": -9,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 5.3500000000000005,
+       "x": 332.0,
+       "y": 490,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 540,
+     "y": 760,
+     "at": 5.42,
+     "w": 170,
+     "rot": 0,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 5.42,
+       "x": 540.0,
+       "y": 580,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 540,
+     "y": 760,
+     "at": 5.49,
+     "w": 170,
+     "rot": 9,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 5.49,
+       "x": 748.0,
+       "y": 490,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 540,
+     "y": 760,
+     "at": 5.5600000000000005,
+     "w": 170,
+     "rot": 18,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 5.5600000000000005,
+       "x": 956.0,
+       "y": 580,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1250,
+     "at": 6.12,
+     "text": "IL EST À TOI",
+     "bg": "green",
+     "size": 72,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 740
+   }
+  },
+  {
+   "start": 6.75,
+   "end": 9.8,
+   "els": [
+    {
+     "k": "building",
+     "x": 800,
+     "y": 760,
+     "at": 6.7,
+     "w": 360,
+     "label": "ÉTAT",
+     "color": "#2B3F66"
+    },
+    {
+     "k": "person",
+     "x": 250,
+     "y": 980,
+     "at": 6.7,
+     "who": "sami",
+     "pose": "stand",
+     "face": "o",
+     "h": 420,
+     "poses": [
+      {
+       "at": 7.9,
+       "pose": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 300,
+     "y": 640,
+     "at": 6.78,
+     "w": 190,
+     "move": [
+      {
+       "at": 7.2,
+       "x": 760,
+       "y": 820,
+       "s": 0.4,
+       "dur": 0.7
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 360,
+     "y": 720,
+     "at": 6.9,
+     "w": 190,
+     "move": [
+      {
+       "at": 7.35,
+       "x": 780,
+       "y": 840,
+       "s": 0.4,
+       "dur": 0.7
+      }
+     ],
+     "rot": 10
+    },
+    {
+     "k": "bill",
+     "x": 240,
+     "y": 760,
+     "at": 7.0,
+     "w": 190,
+     "move": [
+      {
+       "at": 7.5,
+       "x": 800,
+       "y": 860,
+       "s": 0.4,
+       "dur": 0.7
+      }
+     ],
+     "rot": -8
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1270,
+     "at": 7.9,
+     "text": "L'ÉTAT LE GARDE",
+     "bg": "red",
+     "size": 70,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     7.92
+    ]
+   }
+  },
+  {
+   "start": 9.8,
+   "end": 12.1,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 230,
+     "at": 9.75,
+     "text": "RESTE JUSQU'AU BOUT",
+     "size": 56
+    },
+    {
+     "k": "pastille",
+     "x": 290,
+     "y": 520,
+     "at": 9.86,
+     "n": 1,
+     "size": 110
+    },
+    {
+     "k": "monitor",
+     "x": 290,
+     "y": 760,
+     "at": 9.86,
+     "w": 420,
+     "url": "site n°1",
+     "title": "Recherche",
+     "lines": 2
+    },
+    {
+     "k": "pastille",
+     "x": 790,
+     "y": 520,
+     "at": 9.94,
+     "n": 2,
+     "size": 110
+    },
+    {
+     "k": "envelope",
+     "x": 790,
+     "y": 790,
+     "at": 10.0,
+     "w": 340,
+     "mystery": true,
+     "fx": "drop",
+     "bills": false
+    },
+    {
+     "k": "rect",
+     "x": 790,
+     "y": 790,
+     "at": 10.74,
+     "w": 400,
+     "h": 360
+    },
+    {
+     "k": "label",
+     "x": 620,
+     "y": 1220,
+     "at": 10.92,
+     "text": "PRESQUE PERSONNE NE LE CONNAÎT",
+     "bg": "red",
+     "size": 32,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0,
+    "y": 760,
+    "keys": [
+     {
+      "at": 10.6,
+      "x": 620,
+      "y": 800,
+      "z": 1.1,
+      "dur": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "start": 12.1,
+   "end": 15.8,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 230,
+     "at": 12.16,
+     "text": "AUJOURD'HUI",
+     "size": 50
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 440,
+     "at": 12.84,
+     "text": "DES MILLIARDS D'€",
+     "bg": "green",
+     "size": 74,
+     "fx": "stamp",
+     "rot": -3
+    },
+    {
+     "k": "bill",
+     "x": 300,
+     "y": 700,
+     "at": 12.84,
+     "w": 180,
+     "fx": "drop",
+     "rot": -12
+    },
+    {
+     "k": "bill",
+     "x": 460,
+     "y": 700,
+     "at": 12.89,
+     "w": 180,
+     "fx": "drop",
+     "rot": -5
+    },
+    {
+     "k": "bill",
+     "x": 620,
+     "y": 700,
+     "at": 12.94,
+     "w": 180,
+     "fx": "drop",
+     "rot": 2
+    },
+    {
+     "k": "bill",
+     "x": 780,
+     "y": 700,
+     "at": 12.99,
+     "w": 180,
+     "fx": "drop",
+     "rot": 9
+    },
+    {
+     "k": "bill",
+     "x": 300,
+     "y": 770,
+     "at": 13.04,
+     "w": 180,
+     "fx": "drop",
+     "rot": -8
+    },
+    {
+     "k": "bill",
+     "x": 460,
+     "y": 770,
+     "at": 13.09,
+     "w": 180,
+     "fx": "drop",
+     "rot": -1
+    },
+    {
+     "k": "bill",
+     "x": 620,
+     "y": 770,
+     "at": 13.14,
+     "w": 180,
+     "fx": "drop",
+     "rot": 6
+    },
+    {
+     "k": "bill",
+     "x": 780,
+     "y": 770,
+     "at": 13.19,
+     "w": 180,
+     "fx": "drop",
+     "rot": -11
+    },
+    {
+     "k": "zzz",
+     "x": 860,
+     "y": 620,
+     "at": 13.66,
+     "size": 150
+    },
+    {
+     "k": "person",
+     "x": 220,
+     "y": 1130,
+     "at": 14.3,
+     "who": "pote1",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 330
+    },
+    {
+     "k": "person",
+     "x": 420,
+     "y": 1130,
+     "at": 14.4,
+     "who": "ines",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 330
+    },
+    {
+     "k": "person",
+     "x": 640,
+     "y": 1130,
+     "at": 14.5,
+     "who": "jo",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 330
+    },
+    {
+     "k": "person",
+     "x": 860,
+     "y": 1130,
+     "at": 14.6,
+     "who": "pote2",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 330
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1330,
+     "at": 15.0,
+     "text": "ILS NE LE SAVENT PAS",
+     "bg": "red",
+     "size": 40,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 15.8,
+   "end": 21.5,
+   "els": [
+    {
+     "k": "livret",
+     "x": 230,
+     "y": 420,
+     "at": 15.96,
+     "w": 170,
+     "title": "LIVRET",
+     "fx": "drop"
+    },
+    {
+     "k": "person",
+     "x": 400,
+     "y": 470,
+     "at": 16.3,
+     "who": "jo",
+     "pose": "hold",
+     "h": 280
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 420,
+     "at": 16.4,
+     "text": "OUVERT À TA NAISSANCE",
+     "size": 34
+    },
+    {
+     "k": "box",
+     "x": 230,
+     "y": 790,
+     "at": 17.98,
+     "w": 220,
+     "fx": "drop"
+    },
+    {
+     "k": "label",
+     "x": 680,
+     "y": 790,
+     "at": 18.38,
+     "text": "VIEUX COMPTE OUBLIÉ",
+     "size": 38,
+     "fx": "slideR"
+    },
+    {
+     "k": "doc",
+     "x": 230,
+     "y": 1140,
+     "at": 20.08,
+     "w": 170,
+     "title": "ÉPARGNE",
+     "fx": "drop"
+    },
+    {
+     "k": "label",
+     "x": 680,
+     "y": 1140,
+     "at": 20.2,
+     "text": "ÉPARGNE D'UN ANCIEN JOB",
+     "size": 36,
+     "fx": "slideR"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0,
+    "y": 760,
+    "keys": [
+     {
+      "at": 15.9,
+      "y": 520,
+      "z": 1.15,
+      "dur": 0.4
+     },
+     {
+      "at": 17.95,
+      "y": 790,
+      "z": 1.15,
+      "dur": 0.45
+     },
+     {
+      "at": 20.05,
+      "y": 1060,
+      "z": 1.15,
+      "dur": 0.45
+     },
+     {
+      "at": 20.9,
+      "y": 780,
+      "z": 1.0,
+      "dur": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "start": 21.5,
+   "end": 27.84,
+   "els": [
+    {
+     "k": "building",
+     "x": 240,
+     "y": 760,
+     "at": 21.5,
+     "w": 300,
+     "label": "BANQUE"
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 300,
+     "at": 22.5,
+     "to": 10,
+     "dur": 0.5,
+     "suffix": " ANS",
+     "size": 130,
+     "color": "navy",
+     "plain": true
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 430,
+     "at": 22.3,
+     "text": "SANS BOUGER",
+     "bg": "navy2",
+     "size": 40
+    },
+    {
+     "k": "building",
+     "x": 840,
+     "y": 760,
+     "at": 24.9,
+     "w": 300,
+     "label": "CAISSE DES DÉPÔTS",
+     "color": "#3F6E5A",
+     "fx": "slideR"
+    },
+    {
+     "k": "envelope",
+     "x": 300,
+     "y": 880,
+     "at": 24.46,
+     "w": 180,
+     "move": [
+      {
+       "at": 24.56,
+       "x": 760,
+       "y": 880,
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "k": "hourglass",
+     "x": 840,
+     "y": 1220,
+     "at": 26.06,
+     "w": 120
+    },
+    {
+     "k": "zzz",
+     "x": 960,
+     "y": 560,
+     "at": 26.4,
+     "size": 120
+    },
+    {
+     "k": "label",
+     "x": 450,
+     "y": 1230,
+     "at": 26.5,
+     "text": "IL ATTEND…",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 27.84,
+   "end": 30.4,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 230,
+     "at": 27.9,
+     "text": "LE SITE",
+     "bg": "green",
+     "size": 70
+    },
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 760,
+     "at": 27.78,
+     "w": 900,
+     "url": "ciclade.caissedesdepots.fr",
+     "typeAt": 28.58,
+     "typeDur": 1.4,
+     "title": "Ciclade",
+     "brand": "Caisse des Dépôts",
+     "lines": 3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0,
+    "y": 760,
+    "keys": [
+     {
+      "at": 28.4,
+      "x": 540,
+      "y": 520,
+      "z": 1.3,
+      "dur": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "start": 30.4,
+   "end": 35.3,
+   "els": [
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 680,
+     "at": 30.35,
+     "w": 860,
+     "url": "ciclade.caissedesdepots.fr",
+     "title": "Rechercher mes avoirs",
+     "brand": "Caisse des Dépôts",
+     "field": "TON NOM · 12/03/1975",
+     "fieldAt": 30.86,
+     "fieldDur": 1.2,
+     "button": "Rechercher",
+     "clickAt": 32.9,
+     "checkAt": 33.1
+    },
+    {
+     "k": "label",
+     "x": 200,
+     "y": 1170,
+     "at": 32.66,
+     "text": "2 MIN",
+     "bg": "yellow",
+     "color": "navy",
+     "size": 54,
+     "fx": "stamp",
+     "rot": -5
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1210,
+     "at": 33.82,
+     "text": "GRATUIT",
+     "bg": "green",
+     "size": 60,
+     "fx": "stamp",
+     "rot": 3
+    },
+    {
+     "k": "label",
+     "x": 880,
+     "y": 1170,
+     "at": 34.6,
+     "text": "OFFICIEL",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760
+   }
+  },
+  {
+   "start": 35.3,
+   "end": 38.5,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 330,
+     "at": 35.4,
+     "text": "ATTENTION",
+     "bg": "red",
+     "size": 96,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "envelope",
+     "x": 300,
+     "y": 820,
+     "at": 36.22,
+     "w": 280
+    },
+    {
+     "k": "hourglass",
+     "x": 760,
+     "y": 820,
+     "at": 36.4,
+     "w": 180
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 1180,
+     "at": 37.66,
+     "to": 20,
+     "dur": 0.35,
+     "prefix": "+",
+     "suffix": " ANS",
+     "size": 130,
+     "color": "red"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760,
+    "shake": [
+     35.46
+    ]
+   },
+   "tr": "slide"
+  },
+  {
+   "start": 38.5,
+   "end": 41.85,
+   "els": [
+    {
+     "k": "building",
+     "x": 800,
+     "y": 740,
+     "at": 38.45,
+     "w": 360,
+     "label": "ÉTAT",
+     "color": "#2B3F66"
+    },
+    {
+     "k": "bill",
+     "x": 220,
+     "y": 640,
+     "at": 38.5,
+     "w": 180,
+     "rot": -10,
+     "move": [
+      {
+       "at": 38.84,
+       "x": 780,
+       "y": 820,
+       "s": 0.35,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 260,
+     "y": 700,
+     "at": 38.55,
+     "w": 180,
+     "rot": -2,
+     "move": [
+      {
+       "at": 38.940000000000005,
+       "x": 780,
+       "y": 820,
+       "s": 0.35,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 300,
+     "y": 760,
+     "at": 38.6,
+     "w": 180,
+     "rot": 6,
+     "move": [
+      {
+       "at": 39.040000000000006,
+       "x": 780,
+       "y": 820,
+       "s": 0.35,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 340,
+     "y": 820,
+     "at": 38.65,
+     "w": 180,
+     "rot": 14,
+     "move": [
+      {
+       "at": 39.14,
+       "x": 780,
+       "y": 820,
+       "s": 0.35,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 640,
+     "at": 39.94,
+     "text": "PERDU",
+     "size": 110,
+     "rot": -12,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 240,
+     "y": 1080,
+     "at": 40.3,
+     "who": "sami",
+     "pose": "sad",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 640,
+     "y": 1260,
+     "at": 40.44,
+     "text": "PERSONNE NE VIENDRA",
+     "bg": "red",
+     "size": 44,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     39.96
+    ]
+   }
+  },
+  {
+   "start": 41.85,
+   "end": 46.35,
+   "els": [
+    {
+     "k": "pastille",
+     "x": 200,
+     "y": 260,
+     "at": 41.9,
+     "n": 2,
+     "size": 130
+    },
+    {
+     "k": "label",
+     "x": 600,
+     "y": 260,
+     "at": 42.46,
+     "text": "LE 2E SITE",
+     "bg": "green",
+     "size": 70
+    },
+    {
+     "k": "envelope",
+     "x": 760,
+     "y": 650,
+     "at": 42.52,
+     "w": 300,
+     "mystery": true,
+     "bills": false,
+     "fx": "drop"
+    },
+    {
+     "k": "person",
+     "x": 280,
+     "y": 900,
+     "at": 43.48,
+     "who": "ines",
+     "pose": "sad",
+     "h": 440
+    },
+    {
+     "k": "doc",
+     "x": 760,
+     "y": 1060,
+     "at": 45.3,
+     "w": 220,
+     "title": "ASSURANCE VIE",
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 760,
+     "y": 1270,
+     "at": 45.86,
+     "text": "À TON NOM ?",
+     "bg": "red",
+     "size": 50,
+     "fx": "stamp",
+     "rot": 3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 46.35,
+   "end": 49.9,
+   "els": [
+    {
+     "k": "envelope",
+     "x": 540,
+     "y": 520,
+     "at": 46.3,
+     "w": 380,
+     "mystery": true,
+     "bills": false,
+     "revealAt": 47.6,
+     "reveal": "AGIRA"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 46.96,
+     "text": "DEMANDE GRATUITE",
+     "bg": "green",
+     "size": 58,
+     "fx": "stamp"
+    },
+    {
+     "k": "building",
+     "x": 220,
+     "y": 1050,
+     "at": 48.36,
+     "w": 200,
+     "label": "ASSUREUR",
+     "color": "#3F6E5A"
+    },
+    {
+     "k": "building",
+     "x": 540,
+     "y": 1050,
+     "at": 48.46,
+     "w": 200,
+     "label": "ASSUREUR",
+     "color": "#4F7CC0"
+    },
+    {
+     "k": "building",
+     "x": 860,
+     "y": 1050,
+     "at": 48.56,
+     "w": 200,
+     "label": "ASSUREUR",
+     "color": "#7C5A8A"
+    },
+    {
+     "k": "magnifier",
+     "x": 160,
+     "y": 1000,
+     "at": 48.9,
+     "w": 170,
+     "move": [
+      {
+       "at": 48.95,
+       "x": 900,
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760
+   }
+  },
+  {
+   "start": 49.9,
+   "end": 52.5,
+   "els": [
+    {
+     "k": "doc",
+     "x": 380,
+     "y": 700,
+     "at": 49.9,
+     "w": 300,
+     "title": "CONTRAT",
+     "stamp": "TROUVÉ",
+     "stampAt": 50.3,
+     "stampColor": "green"
+    },
+    {
+     "k": "phone",
+     "x": 790,
+     "y": 760,
+     "at": 51.1,
+     "w": 240,
+     "screen": "balance",
+     "text": "Assureur",
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1240,
+     "at": 51.52,
+     "text": "IL DOIT TE CONTACTER",
+     "bg": "green",
+     "size": 50,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760
+   }
+  },
+  {
+   "start": 52.5,
+   "end": 57.85,
+   "els": [
+    {
+     "k": "person",
+     "x": 260,
+     "y": 980,
+     "at": 52.5,
+     "who": "jo",
+     "pose": "stand",
+     "h": 480,
+     "poses": [
+      {
+       "at": 55.6,
+       "pose": "happy"
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 260,
+     "y": 620,
+     "at": 52.62,
+     "text": "MAMIE JO",
+     "bg": "navy2",
+     "size": 44
+    },
+    {
+     "k": "monitor",
+     "x": 740,
+     "y": 700,
+     "at": 52.9,
+     "w": 560,
+     "url": "ciclade.caissedesdepots.fr",
+     "title": "Recherche",
+     "field": "JO",
+     "fieldAt": 53.04,
+     "fieldDur": 0.3,
+     "button": "Rechercher",
+     "clickAt": 54.6
+    },
+    {
+     "k": "label",
+     "x": 740,
+     "y": 300,
+     "at": 54.84,
+     "text": "RÉSULTAT",
+     "size": 60,
+     "fx": "stamp"
+    },
+    {
+     "k": "livret",
+     "x": 740,
+     "y": 760,
+     "at": 55.38,
+     "w": 260,
+     "title": "LIVRET",
+     "year": "1998",
+     "fx": "pop",
+     "z": 50
+    },
+    {
+     "k": "bill",
+     "x": 740,
+     "y": 760,
+     "at": 55.72,
+     "w": 170,
+     "rot": -18,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 55.72,
+       "x": 452.0,
+       "y": 380,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 740,
+     "y": 760,
+     "at": 55.79,
+     "w": 170,
+     "rot": -9,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 55.79,
+       "x": 596.0,
+       "y": 290,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 740,
+     "y": 760,
+     "at": 55.86,
+     "w": 170,
+     "rot": 0,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 55.86,
+       "x": 740.0,
+       "y": 380,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 740,
+     "y": 760,
+     "at": 55.93,
+     "w": 170,
+     "rot": 9,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 55.93,
+       "x": 884.0,
+       "y": 290,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "bill",
+     "x": 740,
+     "y": 760,
+     "at": 56.0,
+     "w": 170,
+     "rot": 18,
+     "fx": "pop",
+     "move": [
+      {
+       "at": 56.0,
+       "x": 1028.0,
+       "y": 380,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "k": "stamp",
+     "x": 740,
+     "y": 1180,
+     "at": 56.52,
+     "text": "OUBLIÉ DEPUIS 1998",
+     "size": 44,
+     "rot": -6,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slide"
+  },
+  {
+   "start": 57.85,
+   "end": 62.95,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 57.94,
+     "text": "FAIS LE TEST",
+     "bg": "green",
+     "size": 78
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 900,
+     "at": 59.34,
+     "who": "sami",
+     "pose": "wave",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 200,
+     "y": 1140,
+     "at": 59.44,
+     "text": "TOI",
+     "size": 40
+    },
+    {
+     "k": "person",
+     "x": 450,
+     "y": 900,
+     "at": 60.6,
+     "who": "pote1",
+     "pose": "stand",
+     "h": 400
+    },
+    {
+     "k": "person",
+     "x": 650,
+     "y": 900,
+     "at": 60.7,
+     "who": "ines",
+     "pose": "stand",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 550,
+     "y": 1140,
+     "at": 60.6,
+     "text": "TES PARENTS",
+     "size": 40
+    },
+    {
+     "k": "person",
+     "x": 880,
+     "y": 920,
+     "at": 61.16,
+     "who": "jo",
+     "pose": "stand",
+     "h": 360
+    },
+    {
+     "k": "label",
+     "x": 880,
+     "y": 1140,
+     "at": 61.2,
+     "text": "GRANDS-PARENTS",
+     "size": 34
+    },
+    {
+     "k": "piggy",
+     "x": 880,
+     "y": 560,
+     "at": 62.14,
+     "w": 260,
+     "fx": "pop"
+    },
+    {
+     "k": "arrow",
+     "x": 700,
+     "y": 520,
+     "at": 62.3,
+     "w": 160,
+     "flip": true
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760
+   }
+  },
+  {
+   "start": 62.95,
+   "end": 64.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 230,
+     "at": 63.08,
+     "text": "ENVOIE CETTE VIDÉO",
+     "bg": "green",
+     "size": 58
+    },
+    {
+     "k": "chat",
+     "x": 420,
+     "y": 800,
+     "at": 62.9,
+     "w": 300,
+     "title": "Famille",
+     "msgs": [
+      "Regarde ça 👀",
+      "Je vérifie !",
+      "Merci !!"
+     ],
+     "every": 0.45,
+     "fx": "slideU"
+    },
+    {
+     "k": "share",
+     "x": 800,
+     "y": 620,
+     "at": 63.52,
+     "size": 150
+    },
+    {
+     "k": "label",
+     "x": 800,
+     "y": 1060,
+     "at": 64.04,
+     "text": "GROUPE FAMILLE",
+     "bg": "yellow",
+     "color": "navy",
+     "size": 40,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760
+   }
+  },
+  {
+   "start": 64.85,
+   "end": 67.85,
+   "els": [
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1000,
+     "at": 64.8,
+     "who": "nino",
+     "pose": "holdUp",
+     "h": 540,
+     "fx": "slideU"
+    },
+    {
+     "k": "sign",
+     "x": 540,
+     "y": 630,
+     "at": 64.98,
+     "text": "ABONNE-TOI",
+     "w": 540,
+     "fx": "drop"
+    },
+    {
+     "k": "envelope",
+     "x": 180,
+     "y": 1180,
+     "at": 65.7,
+     "w": 200,
+     "mystery": true,
+     "bills": false
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 260,
+     "at": 66.6,
+     "text": "PERSONNE NE TE LA DIRA",
+     "bg": "red",
+     "size": 46,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slideUp"
+  }
+ ],
+ "captions": []
+}

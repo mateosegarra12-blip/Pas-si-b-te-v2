@@ -240,8 +240,9 @@ export const MonthCard: React.FC<{w?: number; month: string; head?: string; lt: 
 // ----------------------------------------------------------- écran d'ordinateur avec page web
 export const Monitor: React.FC<{
   w?: number; url: string; lt: number; typeDur?: number; title?: string; theme?: string; lines?: number;
-  button?: string; clickAt?: number; checkAt?: number; field?: string; brand?: string; typeAt?: number;
-}> = ({w = 760, url, lt, typeDur = 0, title, theme = A.navy, lines = 3, button, clickAt, checkAt, field, brand, typeAt = 0}) => {
+  button?: string; clickAt?: number; checkAt?: number; field?: string; brand?: string; typeAt?: number; fieldAt?: number; fieldDur?: number;
+}> = ({w = 760, url, lt, typeDur = 0, title, theme = A.navy, lines = 3, button, clickAt, checkAt, field, brand, typeAt = 0, fieldAt, fieldDur = 0.6}) => {
+  const fieldTxt = field && fieldAt !== undefined ? field.slice(0, Math.floor(field.length * clamp((lt - fieldAt) / fieldDur))) : field;
   const n = typeDur > 0 ? Math.floor(url.length * clamp((lt - typeAt) / typeDur)) : url.length;
   const caret = typeDur > 0 && lt < typeAt + typeDur + 0.3 && Math.floor(lt * 3) % 2 === 0;
   const clicked = clickAt !== undefined && lt > clickAt;
@@ -264,7 +265,7 @@ export const Monitor: React.FC<{
         {field ? (
           <g>
             <rect x="70" y="120" width="260" height="30" rx="6" fill="#fff" stroke={checked ? A.green : A.grey} strokeWidth={2.5} />
-            <text x="82" y="140" fontFamily={FONT_A} fontWeight={700} fontSize={12} fill={A.navy}>{field}</text>
+            <text x="82" y="140" fontFamily={FONT_A} fontWeight={700} fontSize={13} fill={A.navy}>{fieldTxt}</text>
           </g>
         ) : (
           Array.from({length: lines}, (_, i) => <rect key={i} x={70} y={122 + i * 20} width={i % 2 ? 200 : 260} height={10} rx={5} fill={A.line} />)
@@ -450,5 +451,82 @@ export const ShareIcon: React.FC<{size?: number}> = ({size = 160}) => (
 export const Sign: React.FC<{text: string; w?: number; bg?: string}> = ({text, w = 420, bg = A.yellow}) => (
   <div style={{...cut, background: bg, color: A.navy, fontFamily: FONT_A, fontWeight: 900, fontSize: w * 0.13, padding: '18px 26px', borderRadius: 10, border: `6px solid ${A.navy}`, whiteSpace: 'nowrap'}}>
     {text}
+  </div>
+);
+
+// ----------------------------------------------------------- tirelire (qui dort) avec étiquette
+export const Piggy: React.FC<{w?: number; lt: number; tag?: string; sleep?: boolean}> = ({w = 420, lt, tag, sleep = true}) => (
+  <div style={{position: 'relative', width: w, height: w * 0.8}}>
+    <svg width={w} height={w * 0.8} viewBox="0 0 250 200" style={cut}>
+      <ellipse cx="125" cy="112" rx="98" ry="72" fill="#F0A6B4" />
+      <ellipse cx="216" cy="108" rx="22" ry="20" fill="#E58C9D" />
+      <circle cx="210" cy="104" r="4" fill="#B5586A" /><circle cx="222" cy="104" r="4" fill="#B5586A" />
+      <path d="M78 52 L96 22 L110 54 Z" fill="#E58C9D" />
+      <rect x="62" y="170" width="24" height="26" rx="6" fill="#E58C9D" /><rect x="160" y="170" width="24" height="26" rx="6" fill="#E58C9D" />
+      <rect x="100" y="42" width="60" height="9" rx="4.5" fill="#B5586A" />
+      {sleep ? <path d="M168 86 Q176 92 184 86" fill="none" stroke={A.navy} strokeWidth={4} strokeLinecap="round" /> : <circle cx="176" cy="86" r="6" fill={A.navy} />}
+      <path d="M28 104 Q8 98 14 120" fill="none" stroke="#E58C9D" strokeWidth={6} strokeLinecap="round" />
+      <rect x="112" y="22" width="34" height="24" rx="3" fill={A.green} transform={`translate(0 ${Math.sin(lt * 3) * 3})`} />
+    </svg>
+    {tag ? <div style={{position: 'absolute', left: w * 0.18, top: w * 0.42, transform: 'rotate(-6deg)'}}><Label text={tag} size={w * 0.085} lt={lt} bg={A.navy} outline /></div> : null}
+    {sleep ? <Zzz lt={lt} style={{position: 'absolute', right: -w * 0.05, top: -w * 0.18}} size={w * 0.32} /> : null}
+  </div>
+);
+
+// ----------------------------------------------------------- Zzz qui montent
+export const Zzz: React.FC<{lt: number; size?: number; style?: React.CSSProperties}> = ({lt, size = 130, style}) => (
+  <div style={{width: size, height: size * 1.2, ...style}}>
+    {[0, 1, 2].map((i) => {
+      const k = ((lt * 0.8 + i / 3) % 1);
+      return <div key={i} style={{position: 'absolute', left: size * (0.2 + k * 0.5), top: size * (1 - k), fontFamily: FONT_A, fontWeight: 900, fontSize: size * (0.25 + 0.2 * (1 - k)), color: A.navy, opacity: Math.sin(Math.PI * k)}}>Z</div>;
+    })}
+  </div>
+);
+
+// ----------------------------------------------------------- livret d'épargne
+export const Livret: React.FC<{w?: number; title?: string; year?: string}> = ({w = 220, title = 'LIVRET', year}) => (
+  <svg width={w} height={w * 1.3} viewBox="0 0 150 196" style={cut}>
+    <rect x="6" y="4" width="138" height="188" rx="10" fill={A.navy} />
+    <rect x="6" y="4" width="18" height="188" rx="6" fill={A.navy2} />
+    <rect x="36" y="30" width="96" height="30" rx="4" fill={A.yellow} />
+    <text x="84" y="52" textAnchor="middle" fontFamily={FONT_A} fontWeight={900} fontSize={18} fill={A.navy}>{title}</text>
+    <circle cx="84" cy="112" r="30" fill="none" stroke={A.yellow} strokeWidth={5} />
+    <text x="84" y="124" textAnchor="middle" fontFamily={FONT_A} fontWeight={900} fontSize={32} fill={A.yellow}>€</text>
+    {year ? <text x="84" y="174" textAnchor="middle" fontFamily={FONT_A} fontWeight={900} fontSize={22} fill="#fff">{year}</text> : null}
+  </svg>
+);
+
+// ----------------------------------------------------------- carton de déménagement
+export const Box: React.FC<{w?: number}> = ({w = 240}) => (
+  <svg width={w} height={w * 0.85} viewBox="0 0 200 170" style={cut}>
+    <path d="M20 50 L100 20 L180 50 L180 160 L20 160 Z" fill="#C9965E" />
+    <path d="M20 50 L100 80 L180 50" fill="none" stroke="#A8783F" strokeWidth={5} />
+    <path d="M100 80 L100 160" stroke="#A8783F" strokeWidth={5} />
+    <rect x="34" y="96" width="50" height="30" rx="3" fill={A.cream} />
+    <path d="M40 106 L78 106 M40 116 L66 116" stroke={A.grey} strokeWidth={4} strokeLinecap="round" />
+  </svg>
+);
+
+// ----------------------------------------------------------- loupe
+export const Magnifier: React.FC<{w?: number}> = ({w = 180}) => (
+  <svg width={w} height={w} viewBox="0 0 100 100" style={cut}>
+    <circle cx="40" cy="40" r="28" fill="rgba(191,211,230,0.6)" stroke={A.navy} strokeWidth={9} />
+    <rect x="60" y="58" width="14" height="38" rx="6" fill={A.navy} transform="rotate(-45 67 77)" />
+  </svg>
+);
+
+// ----------------------------------------------------------- discussion de groupe (téléphone)
+export const Chat: React.FC<{w?: number; lt: number; title?: string; msgs?: string[]; every?: number}> = ({w = 320, lt, title = 'Famille', msgs = [], every = 0.35}) => (
+  <div style={{position: 'relative', width: w, height: w * 1.9, ...cut}}>
+    <svg width={w} height={w * 1.9} viewBox="0 0 160 304" style={{position: 'absolute', inset: 0}}>
+      <rect x="2" y="2" width="156" height="300" rx="24" fill={A.navy} />
+      <rect x="12" y="16" width="136" height="272" rx="14" fill={A.cream} />
+      <rect x="12" y="16" width="136" height="36" rx="14" fill={A.green} />
+      <rect x="12" y="38" width="136" height="14" fill={A.green} />
+      <text x="80" y="40" textAnchor="middle" fontFamily={FONT_A} fontWeight={900} fontSize={14} fill="#fff">{title}</text>
+    </svg>
+    {msgs.map((m, i) => (lt > i * every ? (
+      <div key={i} style={{position: 'absolute', left: i % 2 ? w * 0.12 : w * 0.3, top: w * (0.4 + i * 0.28), maxWidth: w * 0.58, background: i % 2 ? '#fff' : A.greenLight, color: A.navy, fontFamily: FONT_A, fontWeight: 800, fontSize: w * 0.065, padding: '6px 10px', borderRadius: 12, transform: `scale(${Math.min(1, (lt - i * every) / 0.15)})`}}>{m}</div>
+    ) : null))}
   </div>
 );

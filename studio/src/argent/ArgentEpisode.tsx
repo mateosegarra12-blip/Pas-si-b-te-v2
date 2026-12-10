@@ -9,6 +9,7 @@ import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'r
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/montserrat/900.css';
+import {Box, Chat, Livret, Magnifier, Piggy, Zzz} from './kit';
 import {A, FONT_A, Arrow, BigNum, Bill, Building, Calendar, Check, Coin, Cross, Crous, Doc, Envelope, FranceMap, Hourglass, Label, Monitor, MonthCard, Pastille, Phone, RectHL, ShareIcon, Sign, Stamp, Studio, Tray, Wallet} from './kit';
 import {Person} from './person';
 
@@ -51,7 +52,7 @@ const render = (e: El, lt: number, t: number): React.ReactNode => {
       return <Calendar w={p.w} month={month} circle={circle} head={head} lt={lt} circleAt={circleAt} mark={mark} />;
     }
     case 'month': return <MonthCard w={p.w} month={p.month} head={p.head ? (A as any)[p.head] ?? p.head : undefined} lt={lt} />;
-    case 'monitor': return <Monitor w={p.w} url={p.url} lt={lt} typeDur={p.typeDur} title={p.title} theme={p.theme ? (A as any)[p.theme] ?? p.theme : undefined} lines={p.lines} button={p.button} clickAt={p.clickAt !== undefined ? p.clickAt - e.at : undefined} checkAt={p.checkAt !== undefined ? p.checkAt - e.at : undefined} field={p.field} brand={p.brand} typeAt={p.typeAt !== undefined ? p.typeAt - e.at : 0} />;
+    case 'monitor': return <Monitor w={p.w} url={p.url} lt={lt} typeDur={p.typeDur} title={p.title} theme={p.theme ? (A as any)[p.theme] ?? p.theme : undefined} lines={p.lines} button={p.button} clickAt={p.clickAt !== undefined ? p.clickAt - e.at : undefined} checkAt={p.checkAt !== undefined ? p.checkAt - e.at : undefined} field={p.field} brand={p.brand} typeAt={p.typeAt !== undefined ? p.typeAt - e.at : 0} fieldAt={p.fieldAt !== undefined ? p.fieldAt - e.at : undefined} fieldDur={p.fieldDur} />;
     case 'phone': return <Phone w={p.w} lt={lt} screen={p.screen} text={p.text} />;
     case 'doc': return <Doc w={p.w} title={p.title} lt={lt} signAt={p.signAt !== undefined ? p.signAt - e.at : undefined} stamp={p.stamp} stampAt={p.stampAt !== undefined ? p.stampAt - e.at : 0} stampColor={p.stampColor ? (A as any)[p.stampColor] ?? p.stampColor : undefined} />;
     case 'building': return <Building w={p.w} label={p.label} sign={p.sign} color={p.color} />;
@@ -68,6 +69,12 @@ const render = (e: El, lt: number, t: number): React.ReactNode => {
       for (const ps of p.poses ?? []) if (t >= ps.at) { pose = ps.pose ?? pose; face = ps.face ?? face; }
       return <Person who={p.who} pose={pose} lt={lt} h={p.h} face={face} flip={p.flip} />;
     }
+    case 'piggy': return <Piggy w={p.w} lt={lt} tag={p.tag} sleep={p.wakeAt === undefined || t < p.wakeAt} />;
+    case 'zzz': return <Zzz lt={lt} size={p.size} />;
+    case 'livret': return <Livret w={p.w} title={p.title} year={p.year} />;
+    case 'box': return <Box w={p.w} />;
+    case 'magnifier': return <Magnifier w={p.w} />;
+    case 'chat': return <Chat w={p.w} lt={lt} title={p.title} msgs={p.msgs} every={p.every} />;
     case 'panel': return <div style={{width: p.w, height: p.h, background: p.color ? (A as any)[p.color] ?? p.color : A.cream, borderRadius: 18, filter: `drop-shadow(0px 8px 0px ${A.shadow})`}} />;
     case 'text': return <div style={{fontFamily: FONT_A, fontWeight: 900, fontSize: p.size ?? 60, color: p.color ? (A as any)[p.color] ?? p.color : A.navy, whiteSpace: 'nowrap', textAlign: 'center'}}>{p.text}</div>;
     default: return null;
