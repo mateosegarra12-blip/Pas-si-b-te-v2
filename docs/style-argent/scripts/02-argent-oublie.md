@@ -1,23 +1,24 @@
-# Script 02 — De l'argent à ton nom qui dort quelque part (concerne tout le monde)
+# Script 02 — De l'argent à ton nom qui dort quelque part (concerne tout le monde) — v2, hook renforcé
 
 ## Texte à coller dans ElevenLabs
 
-Il y a peut-être de l'argent à ton nom qui dort quelque part. Et personne ne va te prévenir.
+Tape ton nom sur ce site. S'il en sort de l'argent, il est à toi. Et si tu ne le fais pas, c'est l'État qui le garde. Reste jusqu'au bout : le deuxième site, presque personne ne le connaît.
 
-Le livret que ta grand-mère t'a ouvert à la naissance. Un vieux compte oublié après un déménagement. Une assurance vie dont personne ne t'a parlé. Un compte qui ne bouge plus pendant 10 ans, la banque l'envoie à la Caisse des dépôts. Et là, il attend. Aujourd'hui, ce sont des milliards d'euros qui dorment.
+Aujourd'hui, des milliards d'euros dorment au nom de Français qui ne le savent même pas. Le livret que ta grand-mère t'a ouvert à la naissance. Un vieux compte oublié après un déménagement. L'épargne d'un ancien boulot. Quand un compte ne bouge plus pendant 10 ans, la banque ne le garde pas : elle l'envoie à la Caisse des dépôts. Et là, il attend que quelqu'un le réclame.
 
-Pour vérifier, ça prend deux minutes. Tu vas sur ciclade.caissedesdepots.fr, tu mets ton nom et ta date de naissance. C'est gratuit.
+Le site, c'est ciclade.caissedesdepots.fr. Tu mets ton nom, ta date de naissance, et en deux minutes tu sais. C'est gratuit, et c'est officiel.
 
-Mais attention. Si personne ne le réclame, au bout de 20 ans de plus, l'argent part définitivement à l'État.
+Mais attention. Si personne ne le réclame, au bout de 20 ans de plus, l'argent part définitivement à l'État. Et personne ne viendra te chercher.
 
-Et ça marche aussi pour un proche décédé. Tu penses être bénéficiaire d'une assurance vie ? Tu fais une demande gratuite à l'Agira, et ils interrogent les assureurs pour toi.
+Maintenant, le deuxième site. Tu as perdu un proche et tu te demandes s'il avait une assurance vie à ton nom ? Tu fais une demande gratuite à l'Agira. Ils interrogent les assureurs pour toi, et si un contrat existe, l'assureur doit te contacter.
 
 Mamie Jo a tapé son nom par curiosité. Résultat : un vieux livret oublié depuis 1998.
 
-Fais le test pour toi, et surtout pour tes parents et tes grands-parents. Envoie cette vidéo à quelqu'un de ta famille. Et abonne-toi : la prochaine astuce, personne ne te la dira.
+Alors fais le test. Pour toi, mais surtout pour tes parents et tes grands-parents : c'est souvent chez eux que ça dort. Envoie cette vidéo dans le groupe de la famille. Et abonne-toi : la prochaine astuce, personne ne te la dira.
 
 ## Pourquoi ça clique et ça se partage
-- Hook universel : « de l'argent à ton nom » parle à tout le monde, de 15 à 90 ans.
+- Hook = un ordre simple + gain + perte : « Tape ton nom sur ce site » (on veut savoir), « il est à toi » (gain), « sinon l'État le garde » (perte).
+- Boucle ouverte dès la 3e phrase : « le deuxième site, presque personne ne le connaît » → on reste jusqu'à l'Agira.
 - Liste d'exemples concrets (livret de naissance, vieux compte, assurance vie) : chacun se reconnaît dans au moins un.
 - Urgence réelle : après 30 ans au total, l'argent part à l'État.
 - Partage naturel : on l'envoie à ses parents et grands-parents (« vérifie pour mamie »).
@@ -26,8 +27,10 @@ Fais le test pour toi, et surtout pour tes parents et tes grands-parents. Envoie
 ## Plan des images
 | Voix | À l'écran |
 |---|---|
-| Hook « de l'argent à ton nom » | Coffre-fort / tirelire avec étiquette « TON NOM » qui ronfle (« Zzz »), billets qui dépassent, compteur qui monte, flèche rouge à 1 s |
-| « personne ne va te prévenir » | Téléphone sans notification, tampon rouge « 0 MESSAGE » |
+| « Tape ton nom sur ce site » (0 s) | Écran clair dès la 1re image, le nom se tape dans un champ, flèche rouge sur le champ à 1 s |
+| « il est à toi » | Clic → billets qui jaillissent de l'écran, compteur vert qui monte |
+| « l'État qui le garde » | Les billets repartent vers un bâtiment « ÉTAT », tampon rouge |
+| « le deuxième site… » | Deux écrans : le 2e retourné avec un « ? » dans un rectangle rouge (reste dans un coin jusqu'à l'Agira) |
 | 3 exemples | 3 cartes qui tombent : livret avec bébé, carton de déménagement + carte bancaire, contrat « ASSURANCE VIE » |
 | 10 ans → Caisse des dépôts | Calendrier qui défile « 10 ANS », enveloppe qui glisse de la banque vers un bâtiment « CAISSE DES DÉPÔTS » |
 | « des milliards » | Montagne de billets + bandeau vert « DES MILLIARDS D'€ » |
