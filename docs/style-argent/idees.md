@@ -33,7 +33,7 @@
 > Règle : chaque idée utilisée est **barrée/retirée** de cette liste. Les montants et dates sont à vérifier au moment d'écrire le script.
 
 1. **Le chèque que la CAF te doit peut-être encore** — le rappel de droits non versés quand ta situation a changé (déménagement, séparation, naissance) et comment le réclamer.
-2. **Tu as un vieux compte bancaire oublié ? L'État le garde pour toi** — Ciclade : retrouver l'argent de comptes inactifs et d'assurances vie en 2 minutes.
+2. ~~**Tu as un vieux compte bancaire oublié ? L'État le garde pour toi** — Ciclade : retrouver l'argent de comptes inactifs et d'assurances vie en 2 minutes.~~ (utilisée)
 3. **3 cases des impôts que presque personne ne coche** — frais réels, dons, emploi à domicile : combien chaque case fait économiser.
 4. **Ta box internet te doit de l'argent** — résilier, faire jouer la concurrence, récupérer le dépôt de garantie de la box.
 5. **L'aide que ton employeur doit te payer et qu'il ne t'a jamais dite** — remboursement de la moitié du pass Navigo / abonnement transport.
@@ -55,3 +55,4 @@
 
 ## 3. Idées déjà utilisées
 - 6 — Étudiant : 4 aides avant la rentrée → scripts/06-etudiant-4-aides.md
+- 2 — Argent oublié à ton nom (Ciclade, Agira) → scripts/02-argent-oublie.md
