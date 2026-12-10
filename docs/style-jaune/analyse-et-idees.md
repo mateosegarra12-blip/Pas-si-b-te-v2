@@ -29,7 +29,7 @@
   5. **Le tuto en 3 gestes** sur le téléphone (1, 2, 3).
   6. **La pique finale** : « deux poids, deux mesures » (« si toi tu oublies, les impôts te retrouvent »).
   7. **Fin** : fond **bleu nuit**, avatar du compte, « Envoie ça à quelqu'un → » / bouton « Abonne-toi ».
-- **Voix** : tutoiement, phrases très courtes, environ **60 à 68 s**. Il faut viser **900 à 1 050 caractères** de script.
+- **Voix** : tutoiement, phrases très courtes. Les références durent 60 à 68 s, mais **notre base est d'environ 1 400 caractères par script** (demande du 10/12, avec un exemple de perso qui donne vie au sujet).
 
 ### Ce qu'on change
 
