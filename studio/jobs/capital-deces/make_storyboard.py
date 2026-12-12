@@ -17,6 +17,8 @@ shot(0, 3.4, [
 # 2 — plus de 35 000 € grâce à l'assurance de son employeur
 shot(3.4, 7.5, [
   E('payslip', 220, 520, 3.3, w=240),
+  E('envelope', 640, 560, 3.4, w=300, mystery=True, bills=False, out=4.9),
+  E('label', 640, 820, 3.76, text='RÉCUPÉRER', bg='green', size=56, fx='stamp', rot=-3, out=4.9),
   E('label', 640, 330, 4.64, text='PLUS DE', size=50),
   E('bignum', 620, 520, 4.94, to=35000, dur=0.8, size=150, circleAt=5.7),
   *[E('bill', 380 + i * 120, 820 + (i % 2) * 30, 5.1 + i * 0.12, w=200, fx='drop') for i in range(4)],
@@ -72,12 +74,14 @@ shot(21.35, 25.9, [
 ], cam=dict(z0=1.0, z1=1.06, y=760), tr='slide')
 
 # 7 — écris à l'assureur avec les 4 papiers
-DOCS = [("ACTE DE DÉCÈS", 27.48, 280, 560), ("LIVRET DE FAMILLE", 28.56, 800, 560), ("PIÈCE D'IDENTITÉ", 29.44, 280, 760), ("RIB", 30.58, 800, 760)]
-els = [E('label', 540, 250, 26.48, text="ÉCRIS À L'ASSUREUR", bg='navy', size=58, fx='stamp'),
-       E('envelope', 540, 1080, 26.5, w=320, bills=False, fx='slideU'),
-       E('building', 880, 1100, 26.9, w=180, label='ASSUREUR', color='#4F7CC0')]
-for txt, t, x, y in DOCS:
-    els.append(E('label', x, y, t, text=txt, size=40 if len(txt) < 12 else 34, bg='green' if txt == 'RIB' else None, fx='stamp', move=[dict(at=30.95, x=540, y=1060, s=0.2, dur=0.35)]))
+M = [dict(at=30.95, x=540, y=1060, s=0.2, dur=0.35)]
+els = [E('doc', 260, 620, 27.48, w=220, title='ACTE DÉCÈS', move=M), E('label', 260, 820, 27.6, text='ACTE DE DÉCÈS', size=36, move=M),
+       E('livret', 800, 600, 28.56, w=180, title='FAMILLE', move=M), E('label', 800, 820, 28.66, text='LIVRET DE FAMILLE', size=34, move=M),
+       E('label', 300, 960, 29.44, text="PIÈCE D'IDENTITÉ", bg='navy2', size=40, fx='stamp', rot=-2, move=M),
+       E('label', 800, 960, 30.58, text='RIB', bg='green', size=70, fx='stamp', rot=3, move=M),
+       E('label', 540, 250, 26.48, text="ÉCRIS À L'ASSUREUR", bg='navy', size=58, fx='stamp'),
+E('envelope', 540, 1150, 26.5, w=300, bills=False, fx='slideU'),
+       E('building', 880, 1150, 26.9, w=160, label='ASSUREUR', color='#4F7CC0')]
 shot(25.9, 30.85, els, cam=dict(z0=1.0, z1=1.06, y=760))
 
 # 8 — l'argent va aux bénéficiaires : conjoint, puis enfants
@@ -153,7 +157,7 @@ shot(51.9, 57.05, [
 # 15 — 2 ans, pas un jour de plus
 shot(57.05, 59.25, [
   E('hourglass', 270, 720, 57.0, w=260),
-  E('bignum', 700, 620, 57.34, to=2, dur=0.25, size=220, suffix=' ANS', color='red'),
+  E('bignum', 720, 640, 57.34, to=2, dur=0.25, size=210, suffix=' ANS', color='navy', plain=True),
   E('stamp', 560, 1120, 58.54, text='PAS UN JOUR DE PLUS', size=60, rot=-5, fx='stamp'),
 ], bg='burstRed', cam=dict(z0=1.0, z1=1.08, y=760, shake=[58.56]))
 
@@ -162,6 +166,7 @@ shot(59.25, 63.9, [
   E('label', 540, 250, 59.52, text='AU TOTAL', bg='navy', size=70, fx='stamp'),
   E('person', 230, 980, 59.9, who='ines', pose='happy', h=480),
   E('person', 870, 1000, 60.0, who='jo', pose='happy', h=440),
+  *[E('bill', 300 + i * 160, 1150, 59.7 + i * 0.12, w=180, fx='drop', out=62.4) for i in range(4)],
   E('label', 540, 430, 61.06, text='PLUS DE', size=44),
   E('bignum', 560, 600, 61.38, to=39000, dur=0.7, size=160, circleAt=62.1),
   E('phone', 560, 1000, 62.54, w=150, screen='balance', text='☎ ?'),
