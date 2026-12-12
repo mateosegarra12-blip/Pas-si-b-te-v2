@@ -45,4 +45,25 @@ for (a, b) in gaps(words):
             if st >= a - 0.05 and st < b: add.append({"w": w.word.strip(), "s": st, "e": en})
     print(f"trou {a:.2f}-{b:.2f} s : {len(add)} mots récupérés", flush=True)
     words = sorted(words + add, key=lambda x: x["s"])
+# Mots « étirés » (> 1 s) : Whisper a collé ou décalé un passage autour. On retranscrit une fenêtre
+# qui commence 5 mots avant et finit juste après, puis on remplace les mots de cette fenêtre.
+done = set()
+def window_fix(ws):
+    for i, w in enumerate(ws[:-1]):
+        # un nombre dit en toutes lettres (« trois mille neuf cent… ») est long normalement
+        if w["e"] - w["s"] > 1.0 and not any(c.isdigit() for c in w["w"]) and (w["s"], w["w"]) not in done:
+            done.add((w["s"], w["w"]))
+            a = ws[max(0, i - 5)]["s"]; b = min(dur, w["e"] + 0.4)
+            seg = samples[int(a * 16000):int(b * 16000)]
+            sub, _ = m.transcribe(seg, language=lang, word_timestamps=True, condition_on_previous_text=False)
+            add = [{"w": x.word.strip(), "s": round(x.start + a, 3), "e": round(x.end + a, 3)} for s2 in sub for x in s2.words]
+            add = [x for x in add if x["s"] < w["e"]]
+            if not add: continue
+            print(f"mot étiré « {w['w']} » {w['s']:.2f}-{w['e']:.2f} s : fenêtre {a:.2f}-{b:.2f} retranscrite", flush=True)
+            keep = [x for x in ws if x["s"] < a - 0.01 or x["s"] >= w["e"]]
+            return sorted(keep + add, key=lambda x: x["s"]), True
+    return ws, False
+for _ in range(6):
+    words, changed = window_fix(words)
+    if not changed: break
 json.dump(words, open(out, "w"), ensure_ascii=False)

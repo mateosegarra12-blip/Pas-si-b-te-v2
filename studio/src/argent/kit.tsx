@@ -627,3 +627,21 @@ export const Trash: React.FC<{w?: number; lt: number; openAt?: number}> = ({w = 
     </svg>
   );
 };
+
+// ----------------------------------------------------------- lit avec quelqu'un qui dort (couette qui respire)
+export const Bed: React.FC<{w?: number; lt: number; skin?: string; hair?: string; cover?: string}> = ({w = 520, lt, skin = '#D9A177', hair = '#2B1D14', cover = A.green}) => {
+  const br = Math.sin(lt * 3) * 3;
+  return (
+    <svg width={w} height={w * 0.62} viewBox="0 0 400 248" style={cut}>
+      <rect x="10" y="40" width="26" height="200" rx="8" fill="#A8783F" />
+      <rect x="364" y="110" width="26" height="130" rx="8" fill="#A8783F" />
+      <rect x="20" y="150" width="360" height="60" rx="10" fill="#C9965E" />
+      <rect x="40" y="110" width="110" height="46" rx="20" fill="#fff" />
+      <circle cx="98" cy="112" r="34" fill={skin} />
+      <path d="M64 108 C64 70, 132 70, 132 106 C120 92, 80 92, 64 108 Z" fill={hair} />
+      <path d="M84 116 Q90 120 96 116 M104 116 Q110 120 116 116" stroke={A.navy} strokeWidth={3} fill="none" strokeLinecap="round" />
+      <path d={`M120 ${150 - br} C150 ${112 - br}, 330 ${112 - br}, 372 ${140 - br} L372 170 L120 170 Z`} fill={cover} />
+      <path d={`M150 ${136 - br} L340 ${136 - br}`} stroke="rgba(255,255,255,0.35)" strokeWidth={6} strokeLinecap="round" />
+    </svg>
+  );
+};

@@ -1,0 +1,1273 @@
+{
+ "style": "argent",
+ "audio": "jobs/enfant-6el/voix.mp3",
+ "duration": 74.05,
+ "hl": {
+  "23": "red",
+  "chambre": "yellow",
+  "impots": "navy",
+  "3968€": "green",
+  "31": "red",
+  "decembre": "red",
+  "reclamer": "red",
+  "travail": "yellow",
+  "loges": "green",
+  "nourris": "green",
+  "rien": "red",
+  "erreur": "red",
+  "majeur": "yellow",
+  "pension": "green",
+  "alimentaire": "green",
+  "deduit": "green",
+  "facture": "red",
+  "justificatif": "red",
+  "forfaitaire": "yellow",
+  "meilleur": "red",
+  "arriere": "yellow",
+  "4039€": "green",
+  "4075€": "green",
+  "total": "navy",
+  "12000€": "green",
+  "30": "yellow",
+  "3600€": "green",
+  "compte": "green",
+  "conditions": "red",
+  "rattache": "yellow",
+  "seul": "yellow",
+  "attention": "red",
+  "2023": "yellow",
+  "2026": "red",
+  "perdue": "red",
+  "impotsgouvfr": "yellow",
+  "messagerie": "navy",
+  "reclamation": "yellow",
+  "6el": "red",
+  "2024": "yellow",
+  "2025": "yellow",
+  "recue": "green",
+  "silence": "red",
+  "envoie": "green",
+  "abonnetoi": "yellow"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.3,
+   "els": [
+    {
+     "k": "bed",
+     "x": 540,
+     "y": 760,
+     "at": -0.4,
+     "w": 760,
+     "fx": "none"
+    },
+    {
+     "k": "zzz",
+     "x": 760,
+     "y": 520,
+     "at": -0.2,
+     "size": 90,
+     "fx": "none"
+    },
+    {
+     "k": "arrow",
+     "x": 240,
+     "y": 470,
+     "at": 0.35,
+     "w": 220
+    },
+    {
+     "k": "label",
+     "x": 300,
+     "y": 380,
+     "at": 0.98,
+     "text": "23 ANS",
+     "bg": "red",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -5
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1150,
+     "at": 2.54,
+     "text": "SA CHAMBRE D'ADO",
+     "bg": "navy",
+     "size": 60,
+     "fx": "stamp",
+     "rot": 2
+    }
+   ],
+   "bg": "burst",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 760
+   }
+  },
+  {
+   "start": 3.3,
+   "end": 6.3,
+   "els": [
+    {
+     "k": "building",
+     "x": 220,
+     "y": 560,
+     "at": 3.36,
+     "w": 230,
+     "label": "IMPÔTS"
+    },
+    {
+     "k": "bed",
+     "x": 760,
+     "y": 520,
+     "at": 3.9,
+     "w": 380
+    },
+    {
+     "k": "label",
+     "x": 760,
+     "y": 300,
+     "at": 4.0,
+     "text": "CETTE CHAMBRE",
+     "size": 44
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 900,
+     "at": 4.5,
+     "to": 3968,
+     "dur": 0.9,
+     "size": 190,
+     "circleAt": 5.5
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1140,
+     "at": 5.88,
+     "text": "PAR AN",
+     "bg": "green",
+     "size": 60,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 6.3,
+   "end": 8.4,
+   "els": [
+    {
+     "k": "calendar",
+     "x": 540,
+     "y": 700,
+     "at": 6.3,
+     "w": 560,
+     "month": "DÉCEMBRE",
+     "head": "red",
+     "circle": 31,
+     "circleAt": 6.95
+    },
+    {
+     "k": "hourglass",
+     "x": 880,
+     "y": 520,
+     "at": 6.6,
+     "w": 130
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 1190,
+     "at": 7.96,
+     "text": "RÉCLAME-LES",
+     "size": 70,
+     "rot": -5,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760,
+    "shake": [
+     7.98
+    ]
+   }
+  },
+  {
+   "start": 8.4,
+   "end": 12.7,
+   "els": [
+    {
+     "k": "person",
+     "x": 220,
+     "y": 1000,
+     "at": 8.42,
+     "who": "sami",
+     "pose": "hold",
+     "face": "neutral",
+     "h": 470
+    },
+    {
+     "k": "phone",
+     "x": 290,
+     "y": 950,
+     "at": 8.5,
+     "w": 110,
+     "screen": "balance",
+     "text": "JOBS",
+     "z": 60
+    },
+    {
+     "k": "label",
+     "x": 300,
+     "y": 470,
+     "at": 8.56,
+     "text": "CHERCHE DU TRAVAIL",
+     "size": 36,
+     "fx": "slideL"
+    },
+    {
+     "k": "studio",
+     "x": 720,
+     "y": 560,
+     "at": 9.74,
+     "w": 280
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 330,
+     "at": 9.74,
+     "text": "TU LE LOGES",
+     "bg": "green",
+     "size": 42,
+     "fx": "stamp"
+    },
+    {
+     "k": "tray",
+     "x": 720,
+     "y": 900,
+     "at": 10.48,
+     "w": 280
+    },
+    {
+     "k": "label",
+     "x": 720,
+     "y": 1060,
+     "at": 10.48,
+     "text": "TU LE NOURRIS",
+     "bg": "green",
+     "size": 42,
+     "fx": "stamp"
+    },
+    {
+     "k": "doc",
+     "x": 520,
+     "y": 760,
+     "at": 11.3,
+     "w": 240,
+     "title": "DÉCLARATION",
+     "z": 80
+    },
+    {
+     "k": "stamp",
+     "x": 520,
+     "y": 800,
+     "at": 12.2,
+     "text": "RIEN",
+     "size": 80,
+     "rot": -10,
+     "fx": "stamp",
+     "z": 90
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 12.7,
+   "end": 17.1,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 300,
+     "at": 12.74,
+     "text": "ERREUR",
+     "bg": "red",
+     "size": 130,
+     "fx": "stamp",
+     "rot": -5
+    },
+    {
+     "k": "studio",
+     "x": 220,
+     "y": 700,
+     "at": 13.9,
+     "w": 220
+    },
+    {
+     "k": "tray",
+     "x": 220,
+     "y": 960,
+     "at": 14.3,
+     "w": 220
+    },
+    {
+     "k": "person",
+     "x": 520,
+     "y": 860,
+     "at": 14.78,
+     "who": "sami",
+     "pose": "stand",
+     "h": 420
+    },
+    {
+     "k": "label",
+     "x": 520,
+     "y": 1140,
+     "at": 14.94,
+     "text": "ENFANT MAJEUR",
+     "size": 36
+    },
+    {
+     "k": "label",
+     "x": 820,
+     "y": 700,
+     "at": 15.6,
+     "text": "=",
+     "size": 110,
+     "bg": "navy"
+    },
+    {
+     "k": "envelope",
+     "x": 850,
+     "y": 920,
+     "at": 16.0,
+     "w": 260
+    },
+    {
+     "k": "label",
+     "x": 820,
+     "y": 1240,
+     "at": 16.2,
+     "text": "PENSION ALIMENTAIRE",
+     "bg": "green",
+     "size": 40,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     12.76
+    ]
+   }
+  },
+  {
+   "start": 17.1,
+   "end": 23.2,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 260,
+     "at": 17.34,
+     "text": "ÇA SE DÉDUIT",
+     "bg": "green",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -3
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 400,
+     "at": 18.58,
+     "text": "DE TES REVENUS",
+     "size": 44
+    },
+    {
+     "k": "doc",
+     "x": 250,
+     "y": 720,
+     "at": 19.26,
+     "w": 220,
+     "title": "FACTURE"
+    },
+    {
+     "k": "cross",
+     "x": 250,
+     "y": 720,
+     "at": 19.5,
+     "size": 130
+    },
+    {
+     "k": "doc",
+     "x": 540,
+     "y": 720,
+     "at": 20.06,
+     "w": 220,
+     "title": "JUSTIF."
+    },
+    {
+     "k": "cross",
+     "x": 540,
+     "y": 720,
+     "at": 20.3,
+     "size": 130
+    },
+    {
+     "k": "stamp",
+     "x": 850,
+     "y": 720,
+     "at": 21.42,
+     "text": "FORFAIT",
+     "color": "green",
+     "size": 60,
+     "rot": -8,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1160,
+     "at": 21.66,
+     "text": "MONTANT FORFAITAIRE",
+     "bg": "navy",
+     "size": 46,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1280,
+     "at": 22.64,
+     "text": "FIXÉ CHAQUE ANNÉE",
+     "bg": "green",
+     "size": 40,
+     "fx": "slideU"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 23.2,
+   "end": 25.35,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 300,
+     "at": 23.3,
+     "text": "LE MEILLEUR ?",
+     "bg": "red",
+     "size": 90,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 680,
+     "at": 24.3,
+     "to": 3,
+     "dur": 0.2,
+     "size": 280,
+     "suffix": " ANS",
+     "color": "navy",
+     "plain": true
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 980,
+     "at": 24.9,
+     "text": "EN ARRIÈRE",
+     "bg": "green",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "arrow",
+     "x": 860,
+     "y": 800,
+     "at": 24.6,
+     "w": 200,
+     "flip": true
+    }
+   ],
+   "bg": "burst",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 760
+   },
+   "tr": "slideUp"
+  },
+  {
+   "start": 25.35,
+   "end": 31.7,
+   "els": [
+    {
+     "k": "month",
+     "x": 220,
+     "y": 400,
+     "at": 26.72,
+     "w": 240,
+     "month": "2023",
+     "head": "navy"
+    },
+    {
+     "k": "bignum",
+     "x": 680,
+     "y": 400,
+     "at": 25.42,
+     "to": 3968,
+     "dur": 0.5,
+     "size": 140
+    },
+    {
+     "k": "month",
+     "x": 220,
+     "y": 730,
+     "at": 28.799999999999997,
+     "w": 240,
+     "month": "2024",
+     "head": "navy"
+    },
+    {
+     "k": "bignum",
+     "x": 680,
+     "y": 730,
+     "at": 28.02,
+     "to": 4039,
+     "dur": 0.5,
+     "size": 140
+    },
+    {
+     "k": "month",
+     "x": 220,
+     "y": 1060,
+     "at": 30.88,
+     "w": 240,
+     "month": "2025",
+     "head": "navy"
+    },
+    {
+     "k": "bignum",
+     "x": 680,
+     "y": 1060,
+     "at": 29.66,
+     "to": 4075,
+     "dur": 0.5,
+     "size": 140
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760
+   }
+  },
+  {
+   "start": 31.7,
+   "end": 34.15,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 290,
+     "at": 31.78,
+     "text": "AU TOTAL",
+     "bg": "navy",
+     "size": 80,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 450,
+     "at": 32.34,
+     "text": "PLUS DE",
+     "size": 44
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 640,
+     "at": 32.6,
+     "to": 12000,
+     "dur": 0.6,
+     "size": 190,
+     "circleAt": 33.3
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 900,
+     "at": 33.44,
+     "text": "DE REVENUS EN MOINS",
+     "bg": "green",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -2
+    },
+    {
+     "k": "building",
+     "x": 540,
+     "y": 1180,
+     "at": 33.0,
+     "w": 160,
+     "label": "IMPÔTS"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 34.15,
+   "end": 38.0,
+   "els": [
+    {
+     "k": "label",
+     "x": 300,
+     "y": 300,
+     "at": 34.38,
+     "text": "TRANCHE À",
+     "size": 44
+    },
+    {
+     "k": "bignum",
+     "x": 700,
+     "y": 300,
+     "at": 34.7,
+     "to": 30,
+     "dur": 0.3,
+     "size": 150,
+     "suffix": " %",
+     "color": "navy"
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 620,
+     "at": 35.92,
+     "to": 3600,
+     "dur": 0.7,
+     "size": 190,
+     "circleAt": 36.7
+    },
+    {
+     "k": "phone",
+     "x": 330,
+     "y": 1020,
+     "at": 37.0,
+     "w": 180,
+     "screen": "balance",
+     "text": "+3 600 €",
+     "fx": "slideU"
+    },
+    {
+     "k": "person",
+     "x": 720,
+     "y": 1020,
+     "at": 37.1,
+     "who": "jo",
+     "pose": "happy",
+     "h": 420
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1290,
+     "at": 37.04,
+     "text": "SUR TON COMPTE",
+     "bg": "green",
+     "size": 48,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     36.0
+    ]
+   }
+  },
+  {
+   "start": 38.0,
+   "end": 42.4,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 38.06,
+     "text": "2 CONDITIONS",
+     "bg": "red",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -3
+    },
+    {
+     "k": "pastille",
+     "x": 140,
+     "y": 520,
+     "at": 38.72,
+     "n": 1,
+     "size": 110,
+     "bg": "yellow"
+    },
+    {
+     "k": "label",
+     "x": 580,
+     "y": 480,
+     "at": 39.32,
+     "text": "PAS RATTACHÉ",
+     "size": 50,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 580,
+     "y": 580,
+     "at": 39.92,
+     "text": "À TON FOYER FISCAL",
+     "bg": "navy2",
+     "size": 38,
+     "fx": "slideR"
+    },
+    {
+     "k": "pastille",
+     "x": 140,
+     "y": 860,
+     "at": 40.38,
+     "n": 2,
+     "size": 110,
+     "bg": "yellow"
+    },
+    {
+     "k": "label",
+     "x": 580,
+     "y": 820,
+     "at": 40.96,
+     "text": "NE GAGNE PAS ASSEZ",
+     "size": 46,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 580,
+     "y": 920,
+     "at": 41.58,
+     "text": "POUR VIVRE SEUL",
+     "bg": "navy2",
+     "size": 38,
+     "fx": "slideR"
+    },
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1230,
+     "at": 39.0,
+     "who": "sami",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 300,
+     "out": 999
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760
+   },
+   "tr": "slide"
+  },
+  {
+   "start": 42.4,
+   "end": 48.95,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 42.48,
+     "text": "ATTENTION",
+     "bg": "red",
+     "size": 90,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "month",
+     "x": 230,
+     "y": 560,
+     "at": 43.0,
+     "w": 260,
+     "month": "2023",
+     "head": "red"
+    },
+    {
+     "k": "label",
+     "x": 230,
+     "y": 760,
+     "at": 43.86,
+     "text": "RÉCLAMATION",
+     "size": 34
+    },
+    {
+     "k": "calendar",
+     "x": 720,
+     "y": 640,
+     "at": 44.7,
+     "w": 440,
+     "month": "DÉC. 2026",
+     "head": "red",
+     "circle": 31,
+     "circleAt": 45.5
+    },
+    {
+     "k": "hourglass",
+     "x": 220,
+     "y": 1020,
+     "at": 44.5,
+     "w": 150
+    },
+    {
+     "k": "stamp",
+     "x": 620,
+     "y": 1160,
+     "at": 48.1,
+     "text": "PERDUE POUR DE BON",
+     "size": 54,
+     "rot": -5,
+     "fx": "stamp"
+    },
+    {
+     "k": "cross",
+     "x": 230,
+     "y": 560,
+     "at": 48.12,
+     "size": 150
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     48.14
+    ]
+   }
+  },
+  {
+   "start": 48.95,
+   "end": 52.5,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 48.98,
+     "text": "COMMENT FAIRE ?",
+     "bg": "green",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 780,
+     "at": 49.3,
+     "w": 840,
+     "url": "impots.gouv.fr",
+     "typeAt": 49.6,
+     "typeDur": 0.8,
+     "brand": "impots.gouv",
+     "theme": "navy2",
+     "title": "MESSAGERIE SÉCURISÉE",
+     "button": "ÉCRIRE",
+     "clickAt": 52.0,
+     "lines": 2
+    },
+    {
+     "k": "arrow",
+     "x": 860,
+     "y": 480,
+     "at": 49.7,
+     "w": 180,
+     "flip": true,
+     "out": 51.0
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 52.5,
+   "end": 59.1,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 52.6,
+     "text": "RÉCLAMATION",
+     "bg": "navy",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "month",
+     "x": 880,
+     "y": 420,
+     "at": 53.8,
+     "w": 180,
+     "month": "2023",
+     "head": "navy"
+    },
+    {
+     "k": "monitor",
+     "x": 500,
+     "y": 760,
+     "at": 52.7,
+     "w": 760,
+     "url": "impots.gouv.fr",
+     "brand": "impots.gouv",
+     "theme": "navy2",
+     "title": "REVENUS 2023",
+     "field": "Pension alimentaire : 3 968 €",
+     "fieldAt": 55.5,
+     "fieldDur": 1.2,
+     "checkAt": 57.4
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1150,
+     "at": 58.0,
+     "text": "CASE",
+     "size": 50
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1270,
+     "at": 58.48,
+     "text": "6EL",
+     "bg": "red",
+     "size": 110,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "rect",
+     "x": 540,
+     "y": 1260,
+     "at": 58.6,
+     "w": 340,
+     "h": 200
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     58.5
+    ]
+   }
+  },
+  {
+   "start": 59.1,
+   "end": 62.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 270,
+     "at": 59.16,
+     "text": "PUIS REFAIS",
+     "bg": "green",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 400,
+     "at": 60.6,
+     "text": "LA MÊME CHOSE",
+     "size": 48
+    },
+    {
+     "k": "doc",
+     "x": 300,
+     "y": 820,
+     "at": 61.2,
+     "w": 260,
+     "title": "2024",
+     "stamp": "6EL",
+     "stampAt": 61.5,
+     "stampColor": "green"
+    },
+    {
+     "k": "doc",
+     "x": 780,
+     "y": 820,
+     "at": 62.1,
+     "w": 260,
+     "title": "2025",
+     "stamp": "6EL",
+     "stampAt": 62.4,
+     "stampColor": "green"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 62.85,
+   "end": 66.4,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 260,
+     "at": 62.9,
+     "text": "UN DÉTAIL",
+     "bg": "navy",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 260,
+     "y": 980,
+     "at": 64.1,
+     "who": "sami",
+     "pose": "hold",
+     "h": 500
+    },
+    {
+     "k": "doc",
+     "x": 700,
+     "y": 760,
+     "at": 64.7,
+     "w": 280,
+     "title": "SA DÉCLARATION",
+     "signAt": 65.2
+    },
+    {
+     "k": "label",
+     "x": 700,
+     "y": 1180,
+     "at": 65.68,
+     "text": "PENSION REÇUE",
+     "bg": "green",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 66.4,
+   "end": 69.8,
+   "els": [
+    {
+     "k": "building",
+     "x": 280,
+     "y": 760,
+     "at": 66.4,
+     "w": 280,
+     "label": "IMPÔTS"
+    },
+    {
+     "k": "envelope",
+     "x": 700,
+     "y": 560,
+     "at": 66.9,
+     "w": 260,
+     "bills": false
+    },
+    {
+     "k": "label",
+     "x": 700,
+     "y": 760,
+     "at": 66.9,
+     "text": "RELANCE !",
+     "bg": "red",
+     "size": 50,
+     "fx": "stamp",
+     "rot": 4
+    },
+    {
+     "k": "label",
+     "x": 700,
+     "y": 880,
+     "at": 67.6,
+     "text": "TU LEUR DOIS",
+     "size": 36
+    },
+    {
+     "k": "zzz",
+     "x": 380,
+     "y": 520,
+     "at": 68.7,
+     "size": 110
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 1200,
+     "at": 69.4,
+     "text": "SILENCE…",
+     "color": "navy",
+     "size": 80,
+     "rot": -4,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     66.95
+    ]
+   }
+  },
+  {
+   "start": 69.8,
+   "end": 72.55,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 260,
+     "at": 69.86,
+     "text": "ENVOIE CETTE VIDÉO",
+     "bg": "green",
+     "size": 58,
+     "fx": "stamp"
+    },
+    {
+     "k": "chat",
+     "x": 340,
+     "y": 820,
+     "at": 69.8,
+     "w": 280,
+     "title": "Parents",
+     "msgs": [
+      "Regarde ça 😮",
+      "Je fais la demande !"
+     ],
+     "every": 0.7,
+     "fx": "slideU"
+    },
+    {
+     "k": "share",
+     "x": 640,
+     "y": 560,
+     "at": 70.4,
+     "size": 140
+    },
+    {
+     "k": "bed",
+     "x": 790,
+     "y": 1080,
+     "at": 71.4,
+     "w": 320
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 72.55,
+   "end": 74.05,
+   "els": [
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1010,
+     "at": 72.5,
+     "who": "nino",
+     "pose": "holdUp",
+     "h": 540,
+     "fx": "slideU"
+    },
+    {
+     "k": "sign",
+     "x": 540,
+     "y": 640,
+     "at": 72.56,
+     "text": "ABONNE-TOI",
+     "w": 540,
+     "fx": "drop"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 290,
+     "at": 73.1,
+     "text": "D'AUTRES ASTUCES",
+     "bg": "green",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slideUp"
+  }
+ ],
+ "captions": []
+}

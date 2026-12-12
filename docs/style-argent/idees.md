@@ -58,3 +58,4 @@
 - 2 — Argent oublié à ton nom (Ciclade, Agira) → scripts/02-argent-oublie.md
 - (hors liste) Prime de Noël de la mairie (CCAS) → montage jobs/prime-noel
 - (hors liste) Capital décès : le dernier bulletin de salaire → scripts/07-capital-deces.md
+- (hors liste) Enfant majeur logé : case 6EL sur 3 ans → scripts/08-enfant-majeur-6el.md
