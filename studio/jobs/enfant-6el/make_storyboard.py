@@ -45,13 +45,15 @@ shot(8.4, 12.7, [
 # 5 — ERREUR : loger et nourrir un enfant majeur = pension alimentaire
 shot(12.7, 17.1, [
   E('label', 540, 300, 12.74, text='ERREUR', bg='red', size=130, fx='stamp', rot=-5),
+  E('building', 540, 760, 13.2, w=260, label='IMPÔTS', out=14.7),
+  E('label', 540, 1080, 13.34, text='POUR LES IMPÔTS', bg='navy2', size=48, fx='stamp', out=14.7),
   E('studio', 220, 700, 13.9, w=220),
   E('tray', 220, 960, 14.3, w=220),
   E('person', 520, 860, 14.78, who='sami', pose='stand', h=420),
   E('label', 520, 1140, 14.94, text='ENFANT MAJEUR', size=36),
   E('label', 820, 700, 15.6, text='=', size=110, bg='navy'),
   E('envelope', 850, 920, 16.0, w=260),
-  E('label', 820, 1240, 16.2, text='PENSION ALIMENTAIRE', bg='green', size=40, fx='stamp', rot=-2),
+  E('label', 600, 1260, 16.2, text='PENSION ALIMENTAIRE', bg='green', size=52, fx='stamp', rot=-2),
 ], cam=dict(z0=1.0, z1=1.06, y=760, shake=[12.76]))
 
 # 6 — ça se déduit ; sans facture ni justificatif ; montant forfaitaire chaque année
@@ -97,7 +99,7 @@ shot(31.7, 34.15, [
 shot(34.15, 38.0, [
   E('label', 300, 300, 34.38, text='TRANCHE À', size=44),
   E('bignum', 700, 300, 34.7, to=30, dur=0.3, size=150, suffix=' %', color='navy'),
-  E('bignum', 540, 620, 35.92, to=3600, dur=0.7, size=190, circleAt=36.7),
+  E('bignum', 540, 620, 35.92, to=3600, dur=0.7, size=170, circleAt=36.7),
   E('phone', 330, 1020, 37.0, w=180, screen='balance', text='+3 600 €', fx='slideU'),
   E('person', 720, 1020, 37.1, who='jo', pose='happy', h=420),
   E('label', 540, 1290, 37.04, text='SUR TON COMPTE', bg='green', size=48, fx='stamp'),

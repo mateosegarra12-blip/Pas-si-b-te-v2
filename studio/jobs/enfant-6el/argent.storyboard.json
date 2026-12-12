@@ -314,6 +314,26 @@
      "rot": -5
     },
     {
+     "k": "building",
+     "x": 540,
+     "y": 760,
+     "at": 13.2,
+     "w": 260,
+     "label": "IMPÔTS",
+     "out": 14.7
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1080,
+     "at": 13.34,
+     "text": "POUR LES IMPÔTS",
+     "bg": "navy2",
+     "size": 48,
+     "fx": "stamp",
+     "out": 14.7
+    },
+    {
      "k": "studio",
      "x": 220,
      "y": 700,
@@ -362,12 +382,12 @@
     },
     {
      "k": "label",
-     "x": 820,
-     "y": 1240,
+     "x": 600,
+     "y": 1260,
      "at": 16.2,
      "text": "PENSION ALIMENTAIRE",
      "bg": "green",
-     "size": 40,
+     "size": 52,
      "fx": "stamp",
      "rot": -2
     }
@@ -679,7 +699,7 @@
      "at": 35.92,
      "to": 3600,
      "dur": 0.7,
-     "size": 190,
+     "size": 170,
      "circleAt": 36.7
     },
     {
