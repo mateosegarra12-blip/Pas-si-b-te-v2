@@ -56,3 +56,5 @@
 ## 3. Idées déjà utilisées
 - 6 — Étudiant : 4 aides avant la rentrée → scripts/06-etudiant-4-aides.md
 - 2 — Argent oublié à ton nom (Ciclade, Agira) → scripts/02-argent-oublie.md
+- (hors liste) Prime de Noël de la mairie (CCAS) → montage jobs/prime-noel
+- (hors liste) Capital décès : le dernier bulletin de salaire → scripts/07-capital-deces.md

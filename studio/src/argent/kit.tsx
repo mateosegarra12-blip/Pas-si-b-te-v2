@@ -579,3 +579,51 @@ export const Mairie: React.FC<{w?: number; lt: number; glow?: boolean}> = ({w = 
     </svg>
   </div>
 );
+
+// ----------------------------------------------------------- bulletin de salaire (ligne prévoyance surlignée à hlAt)
+export const Payslip: React.FC<{w?: number; lt: number; hlAt?: number; name?: string; brut?: string}> = ({w = 420, lt, hlAt, name = 'PAPA', brut = '1 950,00'}) => {
+  const hp = hlAt !== undefined ? easeOut((lt - hlAt) / 0.45) : 0;
+  const rows: [string, string][] = [['SALAIRE DE BASE', brut], ['SANTÉ — MUTUELLE', '-38,20'], ['', ''], ['RETRAITE', '-142,35'], ['CSG / CRDS', '-189,15']];
+  return (
+    <svg width={w} height={w * 1.32} viewBox="0 0 250 330" style={cut}>
+      <rect x="4" y="4" width="242" height="322" rx="6" fill="#fff" />
+      <rect x="4" y="4" width="242" height="44" rx="6" fill={A.navy} /><rect x="4" y="34" width="242" height="14" fill={A.navy} />
+      <text x="125" y="32" textAnchor="middle" fontFamily={FONT_A} fontWeight={900} fontSize={17} fill="#fff">BULLETIN DE SALAIRE</text>
+      <text x="18" y="68" fontFamily={FONT_A} fontWeight={800} fontSize={10} fill={A.grey}>SALARIÉ : {name}</text>
+      <text x="232" y="68" textAnchor="end" fontFamily={FONT_A} fontWeight={800} fontSize={10} fill={A.grey}>NOVEMBRE</text>
+      <rect x="14" y="76" width="222" height="2" fill={A.line} />
+      {rows.map(([l, v], i) => i === 2 ? (
+        <g key={i}>
+          <rect x="12" y={86 + i * 34} width={226 * hp} height="40" rx="4" fill={A.yellow} />
+          <text x="18" y={102 + i * 34} fontFamily={FONT_A} fontWeight={900} fontSize={10.5} fill={A.navy}>PRÉVOYANCE</text>
+          <text x="18" y={118 + i * 34} fontFamily={FONT_A} fontWeight={800} fontSize={9.2} fill={A.navy}>INCAPACITÉ · INVALIDITÉ · DÉCÈS</text>
+          <text x="232" y={110 + i * 34} textAnchor="end" fontFamily={FONT_A} fontWeight={800} fontSize={10.5} fill={A.navy}>-21,45</text>
+        </g>
+      ) : (
+        <g key={i}>
+          <text x="18" y={106 + i * 34 + (i > 2 ? 6 : 0)} fontFamily={FONT_A} fontWeight={800} fontSize={10.5} fill={A.navy}>{l}</text>
+          <text x="232" y={106 + i * 34 + (i > 2 ? 6 : 0)} textAnchor="end" fontFamily={FONT_A} fontWeight={800} fontSize={10.5} fill={A.navy}>{v}</text>
+        </g>
+      ))}
+      <rect x="14" y="262" width="222" height="2" fill={A.line} />
+      <rect x="12" y="274" width="226" height="40" rx="6" fill={A.greenLight} />
+      <text x="22" y="299" fontFamily={FONT_A} fontWeight={900} fontSize={12} fill={A.navy}>NET À PAYER</text>
+      <text x="228" y="299" textAnchor="end" fontFamily={FONT_A} fontWeight={900} fontSize={13} fill={A.green}>1 520,40 €</text>
+    </svg>
+  );
+};
+
+// ----------------------------------------------------------- poubelle (couvercle qui s'ouvre à openAt)
+export const Trash: React.FC<{w?: number; lt: number; openAt?: number}> = ({w = 220, lt, openAt}) => {
+  const o = openAt !== undefined ? Math.sin(Math.PI * clamp((lt - openAt) / 0.9)) : 0;
+  return (
+    <svg width={w} height={w * 1.2} viewBox="0 0 200 240" style={cut}>
+      <path d="M30 70 L170 70 L156 232 L44 232 Z" fill={A.grey} />
+      {[70, 100, 130].map((x) => <rect key={x} x={x - 4} y={96} width={8} height={116} rx={4} fill="#7C8798" />)}
+      <g transform={`rotate(${-38 * o} 24 62)`}>
+        <rect x="18" y="48" width="164" height="22" rx="8" fill="#7C8798" />
+        <rect x="80" y="36" width="40" height="14" rx="6" fill="#7C8798" />
+      </g>
+    </svg>
+  );
+};

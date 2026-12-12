@@ -12,6 +12,7 @@ export const CAST: Record<string, Look> = {
   jo: {top: '#B05C7A', pants: '#5B6478', hair: '#E8E4DC', skin: A.skin, hairStyle: 'bun', glasses: true},
   ines: {top: A.red, pants: A.navy, hair: '#1E1410', skin: '#B97A52', hairStyle: 'long'},
   pote1: {top: '#7C8798', pants: A.navy, hair: '#5A3A22', skin: A.skin, hairStyle: 'short'},
+  papa: {top: '#E8792B', pants: '#3A4A5E', hair: '#8A8A8A', skin: '#B97A52', hairStyle: 'short'},
   pote2: {top: '#4F7CC0', pants: '#3A3A44', hair: '#1E1410', skin: '#8D5A3C', hairStyle: 'short'},
 };
 

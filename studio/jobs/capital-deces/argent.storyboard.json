@@ -1,0 +1,1464 @@
+{
+ "style": "argent",
+ "audio": "jobs/capital-deces/voix.mp3",
+ "duration": 67.95,
+ "hl": {
+  "decede": "red",
+  "jette": "red",
+  "bulletin": "yellow",
+  "35000€": "green",
+  "lassurance": "yellow",
+  "employeur": "yellow",
+  "4009€": "green",
+  "capital": "yellow",
+  "deces": "red",
+  "sante": "yellow",
+  "trois": "yellow",
+  "incapacite": "navy",
+  "invalidite": "navy",
+  "reclamer": "red",
+  "aucune": "red",
+  "ressources": "yellow",
+  "humaines": "yellow",
+  "deux": "yellow",
+  "lassureur": "yellow",
+  "contrat": "yellow",
+  "rib": "green",
+  "beneficiaires": "green",
+  "conjoint": "yellow",
+  "enfants": "yellow",
+  "exemple": "red",
+  "cariste": "yellow",
+  "1950€": "green",
+  "150": "yellow",
+  "resultat": "red",
+  "35100€": "green",
+  "amelifr": "yellow",
+  "s3180": "red",
+  "cpam": "yellow",
+  "attention": "red",
+  "salarie": "green",
+  "chomage": "yellow",
+  "maladie": "yellow",
+  "3": "red",
+  "2": "red",
+  "jour": "red",
+  "total": "green",
+  "39000€": "green",
+  "personne": "red",
+  "envoielui": "green",
+  "abonnetoi": "yellow"
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.4,
+   "els": [
+    {
+     "k": "trash",
+     "x": 830,
+     "y": 880,
+     "at": -0.4,
+     "w": 260,
+     "openAt": 0.35,
+     "fx": "none"
+    },
+    {
+     "k": "payslip",
+     "x": 420,
+     "y": 700,
+     "at": -0.4,
+     "w": 460,
+     "fx": "none",
+     "move": [
+      {
+       "at": 0.3,
+       "x": 760,
+       "y": 640,
+       "s": 0.55,
+       "dur": 0.55
+      },
+      {
+       "at": 1.3,
+       "x": 400,
+       "y": 720,
+       "s": 1.0,
+       "dur": 0.35
+      }
+     ]
+    },
+    {
+     "k": "arrow",
+     "x": 600,
+     "y": 420,
+     "at": 0.45,
+     "w": 220,
+     "flip": true,
+     "out": 1.3
+    },
+    {
+     "k": "cross",
+     "x": 830,
+     "y": 820,
+     "at": 1.3,
+     "size": 150
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 1220,
+     "at": 1.4,
+     "text": "NE LE JETTE PAS !",
+     "size": 70,
+     "rot": -5,
+     "fx": "stamp"
+    },
+    {
+     "k": "rect",
+     "x": 400,
+     "y": 720,
+     "at": 2.5,
+     "w": 500,
+     "h": 640
+    }
+   ],
+   "bg": "burst",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760,
+    "shake": [
+     1.32
+    ]
+   }
+  },
+  {
+   "start": 3.4,
+   "end": 7.5,
+   "els": [
+    {
+     "k": "payslip",
+     "x": 220,
+     "y": 520,
+     "at": 3.3,
+     "w": 240
+    },
+    {
+     "k": "label",
+     "x": 640,
+     "y": 330,
+     "at": 4.64,
+     "text": "PLUS DE",
+     "size": 50
+    },
+    {
+     "k": "bignum",
+     "x": 620,
+     "y": 520,
+     "at": 4.94,
+     "to": 35000,
+     "dur": 0.8,
+     "size": 150,
+     "circleAt": 5.7
+    },
+    {
+     "k": "bill",
+     "x": 380,
+     "y": 820,
+     "at": 5.1,
+     "w": 200,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 500,
+     "y": 850,
+     "at": 5.22,
+     "w": 200,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 620,
+     "y": 820,
+     "at": 5.34,
+     "w": 200,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 740,
+     "y": 850,
+     "at": 5.46,
+     "w": 200,
+     "fx": "drop"
+    },
+    {
+     "k": "building",
+     "x": 260,
+     "y": 1080,
+     "at": 6.3,
+     "w": 230,
+     "label": "EMPLOYEUR"
+    },
+    {
+     "k": "label",
+     "x": 690,
+     "y": 1180,
+     "at": 6.3,
+     "text": "L'ASSURANCE DE",
+     "size": 40,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 690,
+     "y": 1270,
+     "at": 6.6,
+     "text": "SON EMPLOYEUR",
+     "bg": "green",
+     "size": 48,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 7.5,
+   "end": 10.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 300,
+     "at": 7.54,
+     "text": "EN PLUS",
+     "bg": "red",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 560,
+     "at": 7.88,
+     "to": 4009,
+     "dur": 0.6,
+     "size": 170
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 760,
+     "at": 8.52,
+     "text": "CAPITAL DÉCÈS",
+     "bg": "navy",
+     "size": 60,
+     "fx": "stamp"
+    },
+    {
+     "k": "coin",
+     "x": 300,
+     "y": 960,
+     "at": 8.9,
+     "size": 120,
+     "fx": "drop"
+    },
+    {
+     "k": "coin",
+     "x": 460,
+     "y": 920,
+     "at": 9.02,
+     "size": 120,
+     "fx": "drop"
+    },
+    {
+     "k": "coin",
+     "x": 620,
+     "y": 960,
+     "at": 9.14,
+     "size": 120,
+     "fx": "drop"
+    },
+    {
+     "k": "building",
+     "x": 830,
+     "y": 1050,
+     "at": 9.9,
+     "w": 220,
+     "label": "SÉCU",
+     "color": "#4F7CC0"
+    },
+    {
+     "k": "label",
+     "x": 440,
+     "y": 1240,
+     "at": 10.02,
+     "text": "SÉCURITÉ SOCIALE",
+     "bg": "green",
+     "size": 50,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     7.56
+    ]
+   }
+  },
+  {
+   "start": 10.85,
+   "end": 16.05,
+   "els": [
+    {
+     "k": "payslip",
+     "x": 360,
+     "y": 760,
+     "at": 10.8,
+     "w": 560,
+     "hlAt": 14.1,
+     "fx": "slideL"
+    },
+    {
+     "k": "magnifier",
+     "x": 560,
+     "y": 640,
+     "at": 11.74,
+     "w": 200,
+     "move": [
+      {
+       "at": 12.3,
+       "x": 430,
+       "y": 700,
+       "dur": 0.4
+      },
+      {
+       "at": 13.4,
+       "x": 380,
+       "y": 800,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 12.28,
+     "text": "LIGNES SANTÉ",
+     "bg": "navy",
+     "size": 56,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 820,
+     "y": 1040,
+     "at": 13.38,
+     "text": "3 MOTS",
+     "bg": "red",
+     "size": 56,
+     "fx": "stamp",
+     "rot": 4
+    },
+    {
+     "k": "label",
+     "x": 830,
+     "y": 560,
+     "at": 14.1,
+     "text": "INCAPACITÉ",
+     "size": 40,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 830,
+     "y": 680,
+     "at": 14.98,
+     "text": "INVALIDITÉ",
+     "size": 40,
+     "fx": "slideR"
+    },
+    {
+     "k": "label",
+     "x": 830,
+     "y": 800,
+     "at": 15.66,
+     "text": "DÉCÈS",
+     "bg": "red",
+     "size": 48,
+     "fx": "slideR"
+    },
+    {
+     "k": "arrow",
+     "x": 700,
+     "y": 960,
+     "at": 14.2,
+     "w": 200,
+     "flip": true
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 760
+   },
+   "tr": "slide"
+  },
+  {
+   "start": 16.05,
+   "end": 21.35,
+   "els": [
+    {
+     "k": "check",
+     "x": 180,
+     "y": 320,
+     "at": 16.4,
+     "size": 110
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 300,
+     "at": 16.5,
+     "text": "S'ILS SONT LÀ…",
+     "size": 56
+    },
+    {
+     "k": "building",
+     "x": 240,
+     "y": 760,
+     "at": 16.82,
+     "w": 260,
+     "label": "ENTREPRISE"
+    },
+    {
+     "k": "arrow",
+     "x": 470,
+     "y": 660,
+     "at": 17.2,
+     "w": 180,
+     "color": "green"
+    },
+    {
+     "k": "doc",
+     "x": 740,
+     "y": 760,
+     "at": 17.4,
+     "w": 280,
+     "title": "ASSURANCE",
+     "stamp": "À SON NOM",
+     "stampAt": 18.9,
+     "stampColor": "green"
+    },
+    {
+     "k": "label",
+     "x": 740,
+     "y": 1020,
+     "at": 17.46,
+     "text": "CHAQUE MOIS",
+     "bg": "green",
+     "size": 40,
+     "fx": "slideR"
+    },
+    {
+     "k": "stamp",
+     "x": 540,
+     "y": 1230,
+     "at": 19.6,
+     "text": "PERSONNE NE LA RÉCLAME",
+     "size": 52,
+     "rot": -4,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     19.62
+    ]
+   }
+  },
+  {
+   "start": 21.35,
+   "end": 25.9,
+   "els": [
+    {
+     "k": "person",
+     "x": 250,
+     "y": 980,
+     "at": 21.3,
+     "who": "ines",
+     "pose": "hold",
+     "face": "neutral",
+     "h": 500
+    },
+    {
+     "k": "phone",
+     "x": 330,
+     "y": 920,
+     "at": 21.38,
+     "w": 120,
+     "screen": "balance",
+     "text": "☎",
+     "z": 60
+    },
+    {
+     "k": "building",
+     "x": 780,
+     "y": 760,
+     "at": 21.68,
+     "w": 280,
+     "label": "RH"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 260,
+     "at": 21.68,
+     "text": "APPELLE LES RH",
+     "bg": "navy",
+     "size": 60,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 780,
+     "y": 380,
+     "at": 23.26,
+     "text": "2 CHOSES",
+     "bg": "red",
+     "size": 50,
+     "fx": "stamp",
+     "rot": -3
+    },
+    {
+     "k": "pastille",
+     "x": 520,
+     "y": 1130,
+     "at": 24.28,
+     "n": 1,
+     "size": 90,
+     "bg": "yellow"
+    },
+    {
+     "k": "label",
+     "x": 790,
+     "y": 1130,
+     "at": 24.28,
+     "text": "NOM DE L'ASSUREUR",
+     "size": 34,
+     "fx": "slideR"
+    },
+    {
+     "k": "pastille",
+     "x": 520,
+     "y": 1260,
+     "at": 25.1,
+     "n": 2,
+     "size": 90,
+     "bg": "yellow"
+    },
+    {
+     "k": "label",
+     "x": 790,
+     "y": 1260,
+     "at": 25.1,
+     "text": "N° DU CONTRAT",
+     "bg": "green",
+     "size": 38,
+     "fx": "slideR"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slide"
+  },
+  {
+   "start": 25.9,
+   "end": 30.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 26.48,
+     "text": "ÉCRIS À L'ASSUREUR",
+     "bg": "navy",
+     "size": 58,
+     "fx": "stamp"
+    },
+    {
+     "k": "envelope",
+     "x": 540,
+     "y": 1080,
+     "at": 26.5,
+     "w": 320,
+     "bills": false,
+     "fx": "slideU"
+    },
+    {
+     "k": "building",
+     "x": 880,
+     "y": 1100,
+     "at": 26.9,
+     "w": 180,
+     "label": "ASSUREUR",
+     "color": "#4F7CC0"
+    },
+    {
+     "k": "label",
+     "x": 280,
+     "y": 560,
+     "at": 27.48,
+     "text": "ACTE DE DÉCÈS",
+     "size": 34,
+     "bg": null,
+     "fx": "stamp",
+     "move": [
+      {
+       "at": 30.95,
+       "x": 540,
+       "y": 1060,
+       "s": 0.2,
+       "dur": 0.35
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 800,
+     "y": 560,
+     "at": 28.56,
+     "text": "LIVRET DE FAMILLE",
+     "size": 34,
+     "bg": null,
+     "fx": "stamp",
+     "move": [
+      {
+       "at": 30.95,
+       "x": 540,
+       "y": 1060,
+       "s": 0.2,
+       "dur": 0.35
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 280,
+     "y": 760,
+     "at": 29.44,
+     "text": "PIÈCE D'IDENTITÉ",
+     "size": 34,
+     "bg": null,
+     "fx": "stamp",
+     "move": [
+      {
+       "at": 30.95,
+       "x": 540,
+       "y": 1060,
+       "s": 0.2,
+       "dur": 0.35
+      }
+     ]
+    },
+    {
+     "k": "label",
+     "x": 800,
+     "y": 760,
+     "at": 30.58,
+     "text": "RIB",
+     "size": 40,
+     "bg": "green",
+     "fx": "stamp",
+     "move": [
+      {
+       "at": 30.95,
+       "x": 540,
+       "y": 1060,
+       "s": 0.2,
+       "dur": 0.35
+      }
+     ]
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 30.85,
+   "end": 34.05,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 31.42,
+     "text": "BÉNÉFICIAIRES",
+     "bg": "green",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "bill",
+     "x": 380,
+     "y": 440,
+     "at": 30.9,
+     "w": 190,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 540,
+     "y": 440,
+     "at": 31.0,
+     "w": 190,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 700,
+     "y": 440,
+     "at": 31.099999999999998,
+     "w": 190,
+     "fx": "drop"
+    },
+    {
+     "k": "person",
+     "x": 250,
+     "y": 900,
+     "at": 32.7,
+     "who": "jo",
+     "pose": "stand",
+     "h": 420
+    },
+    {
+     "k": "label",
+     "x": 250,
+     "y": 1180,
+     "at": 32.86,
+     "text": "1. LE CONJOINT",
+     "size": 36,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 690,
+     "y": 900,
+     "at": 33.5,
+     "who": "ines",
+     "pose": "happy",
+     "h": 420
+    },
+    {
+     "k": "person",
+     "x": 870,
+     "y": 920,
+     "at": 33.6,
+     "who": "sami",
+     "pose": "happy",
+     "h": 380
+    },
+    {
+     "k": "label",
+     "x": 780,
+     "y": 1180,
+     "at": 33.66,
+     "text": "2. LES ENFANTS",
+     "bg": "navy",
+     "size": 36,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 34.05,
+   "end": 37.4,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 34.08,
+     "text": "EXEMPLE",
+     "bg": "red",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "person",
+     "x": 270,
+     "y": 940,
+     "at": 34.5,
+     "who": "papa",
+     "pose": "wave",
+     "h": 560
+    },
+    {
+     "k": "label",
+     "x": 270,
+     "y": 470,
+     "at": 34.72,
+     "text": "PÈRE D'INÈS",
+     "size": 40
+    },
+    {
+     "k": "label",
+     "x": 300,
+     "y": 1240,
+     "at": 35.2,
+     "text": "CARISTE",
+     "bg": "navy",
+     "size": 50,
+     "fx": "stamp",
+     "rot": -3
+    },
+    {
+     "k": "payslip",
+     "x": 770,
+     "y": 760,
+     "at": 35.6,
+     "w": 340,
+     "brut": "1 950,00",
+     "name": "M. BENALI"
+    },
+    {
+     "k": "label",
+     "x": 770,
+     "y": 1130,
+     "at": 35.76,
+     "text": "1 950 € BRUT / MOIS",
+     "bg": "green",
+     "size": 38,
+     "fx": "stamp"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slideUp"
+  },
+  {
+   "start": 37.4,
+   "end": 41.45,
+   "els": [
+    {
+     "k": "doc",
+     "x": 220,
+     "y": 560,
+     "at": 37.4,
+     "w": 230,
+     "title": "CONTRAT"
+    },
+    {
+     "k": "bignum",
+     "x": 650,
+     "y": 520,
+     "at": 38.08,
+     "to": 150,
+     "dur": 0.4,
+     "size": 180,
+     "suffix": " %",
+     "color": "navy",
+     "out": 39.6
+    },
+    {
+     "k": "label",
+     "x": 650,
+     "y": 720,
+     "at": 39.0,
+     "text": "DU SALAIRE ANNUEL",
+     "size": 42,
+     "out": 39.6
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 320,
+     "at": 39.66,
+     "text": "RÉSULTAT",
+     "bg": "red",
+     "size": 80,
+     "fx": "stamp",
+     "rot": -3
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 680,
+     "at": 40.26,
+     "to": 35100,
+     "dur": 0.6,
+     "size": 180,
+     "circleAt": 41.16
+    },
+    {
+     "k": "bill",
+     "x": 280,
+     "y": 1020,
+     "at": 40.4,
+     "w": 210,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 450,
+     "y": 1050,
+     "at": 40.5,
+     "w": 210,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 620,
+     "y": 1020,
+     "at": 40.6,
+     "w": 210,
+     "fx": "drop"
+    },
+    {
+     "k": "bill",
+     "x": 790,
+     "y": 1050,
+     "at": 40.699999999999996,
+     "w": 210,
+     "fx": "drop"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07,
+    "y": 760,
+    "shake": [
+     40.3
+    ]
+   }
+  },
+  {
+   "start": 41.45,
+   "end": 43.85,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 280,
+     "at": 41.48,
+     "text": "MAINTENANT",
+     "bg": "navy",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "bignum",
+     "x": 540,
+     "y": 600,
+     "at": 42.06,
+     "to": 4009,
+     "dur": 0.5,
+     "size": 180
+    },
+    {
+     "k": "building",
+     "x": 300,
+     "y": 1050,
+     "at": 42.9,
+     "w": 240,
+     "label": "SÉCU",
+     "color": "#4F7CC0"
+    },
+    {
+     "k": "label",
+     "x": 700,
+     "y": 1050,
+     "at": 42.98,
+     "text": "SÉCURITÉ SOCIALE",
+     "bg": "green",
+     "size": 44,
+     "fx": "slideR"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slide"
+  },
+  {
+   "start": 43.85,
+   "end": 47.3,
+   "els": [
+    {
+     "k": "monitor",
+     "x": 540,
+     "y": 700,
+     "at": 43.8,
+     "w": 820,
+     "url": "ameli.fr",
+     "typeAt": 43.88,
+     "typeDur": 0.5,
+     "brand": "ameli",
+     "theme": "#2E6DB4",
+     "title": "FORMULAIRE S3180",
+     "button": "TÉLÉCHARGER",
+     "clickAt": 45.1,
+     "lines": 2
+    },
+    {
+     "k": "arrow",
+     "x": 860,
+     "y": 380,
+     "at": 44.0,
+     "w": 200,
+     "flip": true,
+     "out": 45.0
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1230,
+     "at": 45.84,
+     "text": "S3180",
+     "bg": "red",
+     "size": 90,
+     "fx": "stamp",
+     "rot": -4
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 47.3,
+   "end": 51.9,
+   "els": [
+    {
+     "k": "doc",
+     "x": 280,
+     "y": 700,
+     "at": 47.3,
+     "w": 320,
+     "title": "S3180",
+     "signAt": 47.4
+    },
+    {
+     "k": "label",
+     "x": 280,
+     "y": 300,
+     "at": 47.34,
+     "text": "REMPLIS-LE",
+     "size": 50,
+     "fx": "stamp"
+    },
+    {
+     "k": "arrow",
+     "x": 520,
+     "y": 640,
+     "at": 48.0,
+     "w": 160,
+     "color": "green"
+    },
+    {
+     "k": "building",
+     "x": 800,
+     "y": 700,
+     "at": 48.6,
+     "w": 280,
+     "label": "CPAM",
+     "color": "#4F7CC0"
+    },
+    {
+     "k": "label",
+     "x": 800,
+     "y": 300,
+     "at": 48.6,
+     "text": "ENVOIE À SA CPAM",
+     "bg": "green",
+     "size": 40,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 220,
+     "y": 1180,
+     "at": 49.64,
+     "text": "RIB",
+     "bg": "green",
+     "size": 44,
+     "fx": "slideU"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1180,
+     "at": 50.18,
+     "text": "PIÈCE D'IDENTITÉ",
+     "size": 34,
+     "fx": "slideU"
+    },
+    {
+     "k": "livret",
+     "x": 860,
+     "y": 1120,
+     "at": 51.24,
+     "w": 150,
+     "title": "FAMILLE"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 51.9,
+   "end": 57.05,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 51.92,
+     "text": "ATTENTION",
+     "bg": "red",
+     "size": 90,
+     "fx": "stamp",
+     "rot": -4
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 820,
+     "at": 53.0,
+     "who": "papa",
+     "pose": "stand",
+     "h": 360
+    },
+    {
+     "k": "label",
+     "x": 200,
+     "y": 1060,
+     "at": 53.12,
+     "text": "SALARIÉ",
+     "bg": "green",
+     "size": 34,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 540,
+     "y": 820,
+     "at": 53.9,
+     "who": "pote1",
+     "pose": "stand",
+     "face": "neutral",
+     "h": 360
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1060,
+     "at": 53.98,
+     "text": "CHÔMAGE",
+     "size": 34,
+     "fx": "stamp",
+     "sub": "indemnisé"
+    },
+    {
+     "k": "person",
+     "x": 880,
+     "y": 820,
+     "at": 55.05,
+     "who": "pote2",
+     "pose": "sad",
+     "face": "sad",
+     "h": 360
+    },
+    {
+     "k": "label",
+     "x": 880,
+     "y": 1060,
+     "at": 55.16,
+     "text": "ARRÊT MALADIE",
+     "size": 30,
+     "fx": "stamp"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1260,
+     "at": 55.94,
+     "text": "DANS LES 3 MOIS AVANT",
+     "bg": "navy",
+     "size": 44,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05,
+    "y": 760,
+    "shake": [
+     51.95
+    ]
+   }
+  },
+  {
+   "start": 57.05,
+   "end": 59.25,
+   "els": [
+    {
+     "k": "hourglass",
+     "x": 270,
+     "y": 720,
+     "at": 57.0,
+     "w": 260
+    },
+    {
+     "k": "bignum",
+     "x": 700,
+     "y": 620,
+     "at": 57.34,
+     "to": 2,
+     "dur": 0.25,
+     "size": 220,
+     "suffix": " ANS",
+     "color": "red"
+    },
+    {
+     "k": "stamp",
+     "x": 560,
+     "y": 1120,
+     "at": 58.54,
+     "text": "PAS UN JOUR DE PLUS",
+     "size": 60,
+     "rot": -5,
+     "fx": "stamp"
+    }
+   ],
+   "bg": "burstRed",
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "y": 760,
+    "shake": [
+     58.56
+    ]
+   }
+  },
+  {
+   "start": 59.25,
+   "end": 63.9,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 250,
+     "at": 59.52,
+     "text": "AU TOTAL",
+     "bg": "navy",
+     "size": 70,
+     "fx": "stamp"
+    },
+    {
+     "k": "person",
+     "x": 230,
+     "y": 980,
+     "at": 59.9,
+     "who": "ines",
+     "pose": "happy",
+     "h": 480
+    },
+    {
+     "k": "person",
+     "x": 870,
+     "y": 1000,
+     "at": 60.0,
+     "who": "jo",
+     "pose": "happy",
+     "h": 440
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 430,
+     "at": 61.06,
+     "text": "PLUS DE",
+     "size": 44
+    },
+    {
+     "k": "bignum",
+     "x": 560,
+     "y": 600,
+     "at": 61.38,
+     "to": 39000,
+     "dur": 0.7,
+     "size": 160,
+     "circleAt": 62.1
+    },
+    {
+     "k": "phone",
+     "x": 560,
+     "y": 1000,
+     "at": 62.54,
+     "w": 150,
+     "screen": "balance",
+     "text": "☎ ?"
+    },
+    {
+     "k": "cross",
+     "x": 560,
+     "y": 960,
+     "at": 63.0,
+     "size": 120
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 1270,
+     "at": 62.6,
+     "text": "PERSONNE NE L'AURAIT APPELÉE",
+     "bg": "red",
+     "size": 36,
+     "fx": "stamp",
+     "rot": -2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760,
+    "shake": [
+     61.5
+    ]
+   }
+  },
+  {
+   "start": 63.9,
+   "end": 66.55,
+   "els": [
+    {
+     "k": "label",
+     "x": 540,
+     "y": 260,
+     "at": 64.0,
+     "text": "ENVOIE CETTE VIDÉO",
+     "bg": "green",
+     "size": 58,
+     "fx": "stamp"
+    },
+    {
+     "k": "chat",
+     "x": 340,
+     "y": 820,
+     "at": 63.9,
+     "w": 280,
+     "title": "Famille",
+     "msgs": [
+      "Regarde ça 🙏",
+      "Merci, je savais pas"
+     ],
+     "every": 0.7,
+     "fx": "slideU"
+    },
+    {
+     "k": "share",
+     "x": 640,
+     "y": 560,
+     "at": 65.7,
+     "size": 140
+    },
+    {
+     "k": "person",
+     "x": 780,
+     "y": 1050,
+     "at": 64.6,
+     "who": "pote1",
+     "pose": "sad",
+     "face": "sad",
+     "h": 380
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   }
+  },
+  {
+   "start": 66.55,
+   "end": 67.95,
+   "els": [
+    {
+     "k": "person",
+     "x": 540,
+     "y": 1010,
+     "at": 66.5,
+     "who": "nino",
+     "pose": "holdUp",
+     "h": 540,
+     "fx": "slideU"
+    },
+    {
+     "k": "sign",
+     "x": 540,
+     "y": 640,
+     "at": 66.56,
+     "text": "ABONNE-TOI",
+     "w": 540,
+     "fx": "drop"
+    },
+    {
+     "k": "label",
+     "x": 540,
+     "y": 290,
+     "at": 67.0,
+     "text": "D'AUTRES ASTUCES",
+     "bg": "green",
+     "size": 52,
+     "fx": "stamp",
+     "rot": -3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "y": 760
+   },
+   "tr": "slideUp"
+  }
+ ],
+ "captions": []
+}
