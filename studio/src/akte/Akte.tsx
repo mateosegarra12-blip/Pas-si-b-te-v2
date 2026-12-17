@@ -71,8 +71,9 @@ export const Akte: React.FC<{story: Story}> = ({story: raw}) => {
       <Grain frame={frame} />
       <Title shot={shot.scene === 'lottery' ? {...shot, title: 'DER FALL, DER DEINEN', sub: 'LANDKREIS NICHT LOSLÄSST'} : shot} prev={prev} t={t} subT={subT} />
       <Captions words={story.words} t={t} groups={groups} />
-      {story.tm.hasIntro && <Sequence from={0} durationInFrames={Math.round((story.tm.introEnd + 0.12) * FPS)}><Audio src={staticFile(story.audio)} /></Sequence>}
-      <Sequence from={Math.round(story.tm.intro * FPS)}><Audio src={staticFile(story.audio)} startFrom={Math.round(story.tm.restStart * FPS)} /></Sequence>
+      {story.tm.hasIntro
+        ? <Audio src={staticFile(story.audio)} />
+        : <Sequence from={Math.round(story.tm.intro * FPS)}><Audio src={staticFile(story.audio)} /></Sequence>}
       <Audio src={staticFile('sfx/akte_drone.wav')} volume={0.32} loop />
       {sfx.map((s, j) => <Sequence key={j} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={45}><Audio src={staticFile(`sfx/${s.f}.wav`)} volume={s.v} /></Sequence>)}
     </AbsoluteFill>

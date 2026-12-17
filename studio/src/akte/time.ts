@@ -14,9 +14,11 @@ export const timing = (words: Word[]): Timing => {
   const hasIntro = /landkreis|losl/.test(first);
   const introEnd = hasIntro ? words[k].e : 0;
   const restStart = hasIntro ? (words[k + 1]?.s ?? introEnd) : (words[0]?.s ?? 0);
-  // le tirage s'arrête juste après la phrase, puis cercle + flèche ~1,1 s (références : 2,3 s / 3,4 s)
-  const settle = Math.max(2.25, introEnd + 0.25);
-  return {introEnd, restStart, settle, intro: settle + 1.15, hasIntro};
+  // Choix de l'utilisateur : AUCUNE coupure. Le tirage s'arrête sur le Landkreis pendant la fin de la
+  // phrase (cercle + flèche), et l'histoire enchaîne directement, voix continue.
+  if (!hasIntro) return {introEnd: 0, restStart, settle: 2.25, intro: 3.0, hasIntro};
+  const settle = Math.max(1.4, introEnd - 0.5);
+  return {introEnd, restStart, settle, intro: restStart, hasIntro};
 };
 
 export const toVideo = (words: Word[], tm: Timing): (Word & {intro?: boolean})[] =>

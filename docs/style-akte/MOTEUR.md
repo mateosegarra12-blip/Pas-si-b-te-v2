@@ -18,7 +18,7 @@ sur la voix, vérification des ancrages du storyboard, rendu, mesure du rythme.
 4. Titre du plan de zoom : `<Kennzeichen> · <mois année>` ou `<Kennzeichen> · <ville>` (réf. « 44 · AVRIL 2011 », « 57 · MOSELLE »).
 
 ## Structure automatique
-- **Tirage au sort** : la voix dit la phrase de série pendant que les Landkreise clignotent (pas de sous-titres, la phrase est écrite en titre). Le tirage s'arrête 0,25 s après la phrase, puis cercle + flèche ~1,1 s en silence, puis l'histoire démarre (même rythme que les références : 1,7 s de voix → 3,4 s). Le moteur détecte la phrase tout seul dans la voix et coupe le son au bon endroit.
+- **Tirage au sort** : la voix dit la phrase de série pendant que les Landkreise clignotent (pas de sous-titres, la phrase est écrite en titre). Le tirage s'arrête sur le Landkreis pendant la fin de la phrase (cercle + flèche), puis l'histoire enchaîne **directement, sans silence** (choix du 17/12, la voix n'est jamais coupée). Le moteur détecte la phrase tout seul dans la voix et coupe le son au bon endroit.
 - Sous-titres 1–3 mots, mot prononcé en rouge. Titre gris + 2e ligne rouge en haut.
 - Fond noir chaud + halos rouges qui dérivent + grain + vignette ; caméra : zoom lent, dérive, léger tremblé, « punch » sur chaque tampon.
 - Bruitages automatiques (tic du tirage, whoosh des papiers, impact des tampons, coup sourd des dates) + nappe grave.

@@ -28,7 +28,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
   lottery: ({c}) => {
     const i = kIndex(c.story);
     const st = lotteryState(c.lt, i, 7, (c.story as any).tm.settle);
-    const ring = prog(c.lt, st.tSettle + 0.05, 0.35);
+    const ring = prog(c.lt, st.tSettle + 0.02, 0.3);
     const k = KREISE[i];
     const v = fullView(900);
     const X = 540 + (k.x - v.cx) * v.scale, Y = 930 + (k.y - v.cy) * v.scale;
