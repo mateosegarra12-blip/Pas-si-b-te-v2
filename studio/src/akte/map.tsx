@@ -86,12 +86,12 @@ export const GermanyMap: React.FC<{
 };
 
 // Tirage au sort : des Landkreise s'allument au hasard, ralentissent puis s'arrêtent sur le bon.
-export const lotteryState = (t: number, target: number, seed: number) => {
+export const lotteryState = (t: number, target: number, seed: number, tEnd = 2.25) => {
   const lit: Record<number, number> = {};
-  const T_END = 2.25;
+  const T_END = tEnd;
   // instants des « tirages » : de plus en plus espacés
   const times: number[] = [];
-  let x = 0, step = 0.07;
+  let x = 0, step = 0.07 * tEnd / 2.25;
   while (x < T_END) { times.push(x); x += step; step *= 1.12; }
   const tk = KREISE[target];
   times.forEach((t0, j) => {

@@ -2,7 +2,7 @@
   "kreis": {"name": "Heilbronn", "type": "Kreis", "plate": "HN", "label": "HN · HEILBRONN", "city": "Heilbronn"},
   "shots": [
     {"scene": "lottery"},
-    {"at": "25. April", "scene": "mapzoom", "title": "HN · HEILBRONN", "zoom": 1.04},
+    {"at": "25. April", "scene": "mapzoom", "title": "HN · April 2007", "zoom": 1.04},
     {"at": "Pause auf", "scene": "place", "set": "fair", "title": "25. April 2007", "sub": "Theresienwiese", "subAt": "Theresienwiese", "prop": "police", "propX": 330, "propY": 1430, "propSize": 480, "pan": 1},
     {"at": "Dann: zwei", "scene": "word", "text": "2 SCHÜSSE", "zoomFrom": 1.15, "zoom": 1.0, "sfx": [{"at": "Schüsse", "f": "impact_2", "v": 0.55}]},
     {"at": "Michèle Kiesewetter", "scene": "people", "title": "Michèle Kiesewetter", "sub": "Polizistin · 22 Jahre", "subAt": "22", "figures": [{"kind": "cop", "label": "Michèle K."}], "stamp": {"text": "Tot", "at": "stirbt", "y": 760, "rot": -10}},

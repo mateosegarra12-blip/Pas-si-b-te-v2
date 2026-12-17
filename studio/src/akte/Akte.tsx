@@ -1,7 +1,7 @@
 // Composition principale du style AKTE.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {C, F, FPS, INTRO} from './theme';
+import {C, F, FPS} from './theme';
 import {clamp, eOut, noise1, prog} from './lib';
 import {Base, Bokeh, Grain, Vignette} from './bg';
 import {Captions, groupWords} from './captions';
@@ -14,7 +14,7 @@ const planSfx = (story: Story) => {
   const out: {t: number; f: string; v: number}[] = [];
   const paper = ['doc', 'news', 'photos', 'wanted', 'files', 'evidence'];
   story.shots.forEach((sh, k) => {
-    if (sh.scene === 'lottery') { let x = 0, st = 0.07; let j = 0; while (x < 2.25) { if (j++ % 2 === 0) out.push({t: x, f: 'tick_1', v: 0.35}); x += st; st *= 1.12; } out.push({t: 2.3, f: 'impact_2', v: 0.35}); return; }
+    if (sh.scene === 'lottery') { const end = (story as any).tm.settle; let x = 0, st = 0.07 * end / 2.25; let j = 0; while (x < end) { if (j++ % 2 === 0) out.push({t: x, f: 'tick_1', v: 0.35}); x += st; st *= 1.12; } out.push({t: end + 0.05, f: 'impact_2', v: 0.35}); return; }
     if (sh.scene === 'mapzoom') out.push({t: sh.start!, f: 'whoosh_3', v: 0.3});
     else if (paper.includes(sh.scene)) out.push({t: sh.start!, f: k % 2 ? 'whoosh_1' : 'whoosh_2', v: 0.22});
     else if (['date', 'number', 'word'].includes(sh.scene)) out.push({t: sh.start!, f: 'thud_1', v: 0.35});
@@ -71,7 +71,8 @@ export const Akte: React.FC<{story: Story}> = ({story: raw}) => {
       <Grain frame={frame} />
       <Title shot={shot.scene === 'lottery' ? {...shot, title: 'DER FALL, DER DEINEN', sub: 'LANDKREIS NICHT LOSLÄSST'} : shot} prev={prev} t={t} subT={subT} />
       <Captions words={story.words} t={t} groups={groups} />
-      <Sequence from={Math.round(INTRO * FPS)}><Audio src={staticFile(story.audio)} /></Sequence>
+      {story.tm.hasIntro && <Sequence from={0} durationInFrames={Math.round((story.tm.introEnd + 0.12) * FPS)}><Audio src={staticFile(story.audio)} /></Sequence>}
+      <Sequence from={Math.round(story.tm.intro * FPS)}><Audio src={staticFile(story.audio)} startFrom={Math.round(story.tm.restStart * FPS)} /></Sequence>
       <Audio src={staticFile('sfx/akte_drone.wav')} volume={0.32} loop />
       {sfx.map((s, j) => <Sequence key={j} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={45}><Audio src={staticFile(`sfx/${s.f}.wav`)} volume={s.v} /></Sequence>)}
     </AbsoluteFill>

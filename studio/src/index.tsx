@@ -4,6 +4,7 @@ import {FPS, H, W} from './brand';
 import {Episode} from './engine/Episode';
 import type {Storyboard} from './engine/types';
 import {Akte} from './akte/Akte';
+import {totalDuration} from './akte/time';
 
 const empty: Storyboard = {audio: '', words: [], duration: 1, shots: []};
 
@@ -31,7 +32,7 @@ const Root2: React.FC = () => (
       fps={FPS}
       durationInFrames={30}
       defaultProps={{story: {name: '', audio: '', voiceDur: 1, words: [], kreis: {name: 'Heilbronn', plate: 'HN', label: 'HN'}, shots: []}}}
-      calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round((3.4 + props.story.voiceDur + 0.6) * FPS))})}
+      calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(totalDuration(props.story) * FPS))})}
     />
   </>
 );

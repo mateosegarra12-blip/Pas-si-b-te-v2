@@ -27,7 +27,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
   // ---------- 0. Tirage au sort (avant la voix) ----------
   lottery: ({c}) => {
     const i = kIndex(c.story);
-    const st = lotteryState(c.lt, i, 7);
+    const st = lotteryState(c.lt, i, 7, (c.story as any).tm.settle);
     const ring = prog(c.lt, st.tSettle + 0.05, 0.35);
     const k = KREISE[i];
     const v = fullView(900);

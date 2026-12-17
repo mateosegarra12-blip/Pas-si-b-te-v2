@@ -10,8 +10,16 @@ Ce que fait la commande : copie la voix, transcription mot à mot (une seule foi
 l'environnement cloud « Pas-si-b-te-v2 » pour télécharger le modèle), calage des mots du script exact
 sur la voix, vérification des ancrages du storyboard, rendu, mesure du rythme.
 
+## Règle du script (comme les 5 vidéos de référence)
+1. **Chaque script commence par la phrase de série** : `Der Fall, der deinen Landkreis nicht loslässt.`
+   (références : « L'affaire qui hante ton département. » dite de 0 à 1,7 s pendant le tirage).
+2. Puis le hook : date + lieu, ou « Stell dir vor… » (« Imagine-toi… »).
+3. Fin : une question au spectateur + `Schreib's in die Kommentare` + `Folg mir – wenn du dich traust.`
+4. Titre du plan de zoom : `<Kennzeichen> · <mois année>` ou `<Kennzeichen> · <ville>` (réf. « 44 · AVRIL 2011 », « 57 · MOSELLE »).
+
 ## Structure automatique
-- 0–3,4 s : **tirage au sort** des Landkreise (flash rouges qui ralentissent → cercle blanc + flèche rouge sur le bon), titre « DER FALL, DER DEINEN / LANDKREIS NICHT LOSLÄSST ». La voix démarre après.
+- **Tirage au sort** : la voix dit la phrase de série pendant que les Landkreise clignotent (pas de sous-titres, la phrase est écrite en titre). Le tirage s'arrête 0,25 s après la phrase, puis cercle + flèche ~1,1 s en silence, puis l'histoire démarre (même rythme que les références : 1,7 s de voix → 3,4 s). Le moteur détecte la phrase tout seul dans la voix et coupe le son au bon endroit.
+- Ancien format :  des Landkreise (flash rouges qui ralentissent → cercle blanc + flèche rouge sur le bon), titre « DER FALL, DER DEINEN / LANDKREIS NICHT LOSLÄSST ». La voix démarre après.
 - Sous-titres 1–3 mots, mot prononcé en rouge. Titre gris + 2e ligne rouge en haut.
 - Fond noir chaud + halos rouges qui dérivent + grain + vignette ; caméra : zoom lent, dérive, léger tremblé, « punch » sur chaque tampon.
 - Bruitages automatiques (tic du tirage, whoosh des papiers, impact des tampons, coup sourd des dates) + nappe grave.

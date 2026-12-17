@@ -1,12 +1,13 @@
 // Sous-titres : groupes de 1 à 3 mots, le mot prononcé passe en rouge (comme les vidéos de référence).
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, F, INTRO} from './theme';
+import {C, F} from './theme';
 import type {Word} from './types';
 
 type Group = {words: Word[]; s: number; e: number};
 
-export const groupWords = (words: Word[]): Group[] => {
+export const groupWords = (all: (Word & {intro?: boolean})[]): Group[] => {
+  const words = all.filter((w) => !w.intro); // pas de sous-titres pendant le tirage (la phrase est en titre)
   const gs: Group[] = [];
   let cur: Word[] = [];
   const flush = () => { if (cur.length) gs.push({words: cur, s: cur[0].s, e: cur[cur.length - 1].e}); cur = []; };
@@ -25,7 +26,7 @@ export const groupWords = (words: Word[]): Group[] => {
 };
 
 export const Captions: React.FC<{words: Word[]; t: number; y?: number; groups: Group[]}> = ({t, y = 1400, groups}) => {
-  const v = t - INTRO;
+  const v = t;
   const g = groups.find((x) => v >= x.s - 0.03 && v < x.e);
   if (!g) return null;
   const k = Math.min(1, (v - g.s + 0.03) / 0.09);
