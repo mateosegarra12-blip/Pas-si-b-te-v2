@@ -34,7 +34,9 @@ export const Captions: React.FC<{words: Word[]; t: number; y?: number; groups: G
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <div style={{position: 'absolute', top: y, left: 60, right: 60, textAlign: 'center', fontFamily: F.cap, fontWeight: 800, fontSize: 66, lineHeight: 1.15, color: '#fff', textShadow: '0 4px 14px rgba(0,0,0,0.9), 0 0 3px #000', transform: `scale(${0.94 + 0.06 * k})`, opacity: 0.4 + 0.6 * k}}>
         {g.words.map((w, i) => {
-          const on = v >= w.s - 0.04 && (v < w.e + 0.08 || i === g.words.length - 1 && v >= w.s);
+          // un seul mot rouge : le dernier mot commencé
+          const cur = g.words.reduce((m, x, j) => (v >= x.s - 0.04 ? j : m), 0);
+          const on = i === cur;
           const spoken = v >= w.s - 0.04;
           return <span key={i} style={{color: on ? C.red : '#fff', opacity: spoken || i === 0 ? 1 : 0.92}}>{w.w}{i < g.words.length - 1 ? ' ' : ''}</span>;
         })}

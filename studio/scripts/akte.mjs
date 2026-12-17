@@ -20,7 +20,9 @@ fs.copyFileSync(path.join(job, 'voix.mp3'), path.join(pub, 'voix.mp3'));
 const dur = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(job, 'voix.mp3')]).toString());
 
 // transcription (une seule fois par voix)
-const wh = path.join(job, 'whisper.json');
+// une transcription par voix (empreinte du fichier) : une nouvelle voix est toujours retranscrite
+const hash = (await import('node:crypto')).createHash('md5').update(fs.readFileSync(path.join(job, 'voix.mp3'))).digest('hex').slice(0, 10);
+const wh = path.join(job, `whisper_${hash}.json`);
 if (!fs.existsSync(wh)) {
   try {
     const txt = fs.readFileSync(path.join(job, 'script.txt'), 'utf8').slice(0, 220);

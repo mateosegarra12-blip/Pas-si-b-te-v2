@@ -237,7 +237,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
   wanted: ({c}) => {
     const s = c.shot;
     const p = prog(c.lt, 0, 0.45);
-    const cnt = eOut(prog(c.lt, 0.4, 1.1));
+    const cnt = 0.35 + 0.65 * eOut(prog(c.lt, 0.05, 0.8)); // le montant est lisible tout de suite
     const amount = s.amount ? Math.round(s.amount * cnt).toLocaleString('de-DE') + ' €' : '';
     return <div style={{...center, top: 900, transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * spring(p)}) rotate(-2deg)`, opacity: clamp(p * 3)}}>
       <Paper w={680} h={940}>
