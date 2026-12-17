@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#3a1414"/><stop offset=".55" stop-color="#1a0c0c"/><stop offset="1" stop-color="#070505"/></radialGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3e6c8" stop-opacity=".55"/><stop offset="1" stop-color="#f3e6c8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b2d33"/><stop offset=".7" stop-color="#3a3d45"/><stop offset="1" stop-color="#4a2a2a"/></linearGradient>
+  <filter id="grain"><feTurbulence baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<rect width="1080" height="1350" fill="url(#bg)"/>
+<text x="540" y="95" fill="#e9e1d3" font-family="Oswald,Impact,sans-serif" font-size="58" text-anchor="middle" letter-spacing="3">DER FALL, DER DEINEN</text>
+<text x="540" y="160" fill="#e0322b" font-family="Oswald,Impact,sans-serif" font-size="58" text-anchor="middle" letter-spacing="3">LANDKREIS NICHT LOSLÄSST</text>
+<!-- flashlight beam -->
+<polygon points="735,760 1080,560 1080,1010" fill="url(#beam)"/>
+<!-- legs -->
+<rect x="440" y="1040" width="80" height="230" rx="18" fill="#1b1c20"/>
+<rect x="560" y="1040" width="80" height="230" rx="18" fill="#1b1c20"/>
+<ellipse cx="470" cy="1275" rx="62" ry="24" fill="#120d0b"/><ellipse cx="610" cy="1275" rx="62" ry="24" fill="#120d0b"/>
+<!-- coat body -->
+<path d="M395 560 Q540 520 685 560 L725 1110 Q540 1140 355 1110 Z" fill="url(#coat)"/>
+<path d="M540 570 L540 1120" stroke="#1d1e22" stroke-width="6"/>
+<path d="M470 560 L540 700 L610 560" fill="#1f2025"/>
+<circle cx="560" cy="760" r="9" fill="#111"/><circle cx="560" cy="860" r="9" fill="#111"/><circle cx="560" cy="960" r="9" fill="#111"/>
+<rect x="380" y="930" width="320" height="16" fill="#25262b"/>
+<!-- scarf (series red) -->
+<path d="M455 520 Q540 585 625 520 L640 575 Q540 630 440 575 Z" fill="#c4221c"/>
+<path d="M585 575 L620 760 L575 765 L555 590 Z" fill="#a81b16"/>
+<path d="M588 735 l6 30 m10 -32 l6 30" stroke="#e0322b" stroke-width="4"/>
+<!-- left arm holding file -->
+<path d="M400 575 Q330 700 370 860 L430 850 Q410 720 450 620 Z" fill="#2e3036"/>
+<rect x="300" y="790" width="175" height="225" rx="6" fill="#b58a4f" transform="rotate(-8 387 902)"/>
+<rect x="300" y="775" width="80" height="30" rx="6" fill="#b58a4f" transform="rotate(-8 387 902)"/>
+<text x="330" y="880" fill="#3a2410" font-family="Courier New,monospace" font-size="30" font-weight="bold" transform="rotate(-8 387 902)">AKTE</text>
+<text x="330" y="920" fill="#5a3a1a" font-family="Courier New,monospace" font-size="20" transform="rotate(-8 387 902)">Nr. 001</text>
+<rect x="322" y="945" width="110" height="34" fill="none" stroke="#c4221c" stroke-width="4" transform="rotate(-14 387 902)"/>
+<text x="330" y="970" fill="#c4221c" font-family="Oswald,Impact,sans-serif" font-size="22" transform="rotate(-14 387 902)">UNGELÖST</text>
+<ellipse cx="452" cy="905" rx="28" ry="26" fill="#e0b48f"/>
+<!-- right arm with flashlight -->
+<path d="M680 575 Q760 650 730 770 L680 760 Q690 680 640 620 Z" fill="#33353c"/>
+<rect x="690" y="730" width="70" height="38" rx="8" fill="#1a1a1a" transform="rotate(-20 725 750)"/>
+<rect x="745" y="722" width="22" height="54" rx="5" fill="#2a2a2a" transform="rotate(-20 725 750)"/>
+<circle cx="768" cy="738" r="12" fill="#f3e6c8"/>
+<ellipse cx="700" cy="770" rx="28" ry="24" fill="#e0b48f"/>
+<!-- neck + head -->
+<rect x="512" y="470" width="56" height="70" fill="#c9987a"/>
+<ellipse cx="540" cy="390" rx="112" ry="128" fill="#e3b693"/>
+<ellipse cx="430" cy="400" rx="20" ry="30" fill="#d6a483"/><ellipse cx="650" cy="400" rx="20" ry="30" fill="#d6a483"/>
+<!-- rim light red on right side of face -->
+<path d="M645 330 Q660 400 630 470 Q648 400 645 330Z" fill="#e0322b" opacity=".25"/>
+<!-- stubble -->
+<path d="M440 430 Q540 560 640 430 Q630 515 540 520 Q450 515 440 430Z" fill="#7a5a48" opacity=".35"/>
+<!-- hair: dark blond undercut, messy top -->
+<path d="M425 360 Q420 245 540 240 Q665 240 657 360 Q640 300 600 290 Q590 320 540 300 Q500 320 470 290 Q440 310 425 360Z" fill="#8a6a3e"/>
+<path d="M470 255 Q530 200 600 240 Q570 230 540 250Z" fill="#a17d4a"/>
+<!-- eyebrows / eyes (big round, simple) -->
+<path d="M470 352 Q495 340 520 350" stroke="#5a3f22" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M562 350 Q588 340 612 352" stroke="#5a3f22" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="495" cy="385" rx="17" ry="19" fill="#fff"/><ellipse cx="587" cy="385" rx="17" ry="19" fill="#fff"/>
+<circle cx="499" cy="388" r="9" fill="#2a1d14"/><circle cx="591" cy="388" r="9" fill="#2a1d14"/>
+<!-- glasses thin rectangular -->
+<rect x="465" y="362" width="62" height="46" rx="10" fill="none" stroke="#1d1d1d" stroke-width="5"/>
+<rect x="556" y="362" width="62" height="46" rx="10" fill="none" stroke="#1d1d1d" stroke-width="5"/>
+<path d="M527 380 L556 380" stroke="#1d1d1d" stroke-width="5"/>
+<!-- nose / mouth / scar on eyebrow -->
+<path d="M540 395 Q532 440 548 445" stroke="#b9876a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M510 475 Q540 468 572 476" stroke="#7a3f2e" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+<!-- name tag -->
+<rect x="140" y="1160" width="340" height="110" fill="#ece3d1" transform="rotate(-3 290 1215)"/>
+<text x="160" y="1210" fill="#1a1a1a" font-family="Oswald,Impact,sans-serif" font-size="44" transform="rotate(-3 290 1215)">THEO BRANDT</text>
+<text x="162" y="1248" fill="#c4221c" font-family="Courier New,monospace" font-size="22" font-weight="bold" transform="rotate(-3 290 1215)">ER ÖFFNET DIE AKTEN</text>
+<rect width="1080" height="1350" filter="url(#grain)" fill="#fff"/>
+</svg>
