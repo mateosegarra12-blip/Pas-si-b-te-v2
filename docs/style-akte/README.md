@@ -44,7 +44,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | # | Kennzeichen · lieu | Affaire | Hook / twist |
 |---|---|---|---|
 | 1 | ND · Neuburg-Schrobenhausen (BY) | **Hinterkaifeck**, 1922 | 6 morts dans une ferme isolée ; des traces de pas *vers* la ferme dans la neige, aucune qui en repart. Jamais résolu. |
-| 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. |
 | 3 | HO · Hof (BY) | **Fall Peggy**, 2001 | Un homme condamné, puis acquitté en 2014 ; ses restes retrouvés en 2016 en Thuringe… à côté de l'ADN d'un terroriste du NSU — contamination. Toujours sans coupable. |
 | 4 | H · Hannover (NI) | **Fritz Haarmann**, 1924 | Des enfants trouvent des crânes au bord de la Leine. Le « loup-garou de Hanovre » était indic de la police. |
 | 5 | D · Düsseldorf (NW) | **Peter Kürten**, 1929 | Le « vampire de Düsseldorf » envoie lui-même aux journaux un plan pour trouver une victime. |
@@ -66,3 +65,5 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
+
+| 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. | → script : `scripts/02-phantom-heilbronn.txt` (2026-12-17)
