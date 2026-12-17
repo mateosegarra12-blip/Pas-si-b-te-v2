@@ -19,7 +19,7 @@ export const Sky: React.FC<{moon?: boolean; tone?: string}> = ({moon = true, ton
 
 export const Ground: React.FC<{y?: number}> = ({y = 1380}) => <rect x={0} y={y} width={1080} height={1920 - y} fill="#0a0707" />;
 
-export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number}> = ({set, t, windows = 0.4, police, fire}) => {
+export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number; snow?: boolean; tracks?: number; smoke?: boolean; attic?: boolean}> = ({set, t, windows = 0.4, police, fire, lt = 0, snow, tracks, smoke, attic}) => {
   const siren = police ? (Math.sin(t * 14) > 0 ? 'rgba(60,110,255,0.32)' : 'rgba(230,40,40,0.32)') : null;
   let body: React.ReactNode = null;
   if (set === 'house' || set === 'farm') {
@@ -65,10 +65,23 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
   }
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-      <defs><radialGradient id="fairglow"><stop offset="0" stopColor="#ff9a50" stopOpacity={0.16} /><stop offset="1" stopColor="#ff9a50" stopOpacity={0} /></radialGradient><linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0.6} /><stop offset=".6" stopColor="#3a1414" stopOpacity={0.3} /><stop offset="1" stopColor="#000" stopOpacity={0.8} /></linearGradient></defs>
+      <defs><linearGradient id="snowfield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8f8794" /><stop offset=".6" stopColor="#625a68" /><stop offset="1" stopColor="#2a2430" /></linearGradient><radialGradient id="fairglow"><stop offset="0" stopColor="#ff9a50" stopOpacity={0.16} /><stop offset="1" stopColor="#ff9a50" stopOpacity={0} /></radialGradient><linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0.6} /><stop offset=".6" stopColor="#3a1414" stopOpacity={0.3} /><stop offset="1" stopColor="#000" stopOpacity={0.8} /></linearGradient></defs>
       <Sky moon={set !== 'factory'} />
       {body}
-      <Ground />
+      {snow ? <g>
+        <rect x={0} y={1380} width={1080} height={540} fill="url(#snowfield)" />
+        <path d="M0 1380 Q300 1360 540 1384 T1080 1376 L1080 1400 L0 1400Z" fill="#8a8290" opacity={0.6} />
+        {Array.from({length: 60}).map((_, i) => <circle key={i} cx={(rnd(i * 1.7) * 1080 + Math.sin(t + i) * 20) % 1080} cy={((rnd(i * 2.9) * 1920) + t * (60 + rnd(i) * 50)) % 1920} r={2 + rnd(i * 5) * 3} fill="#fff" opacity={0.55} />)}
+      </g> : <Ground />}
+      {tracks !== undefined && (() => {
+        // traces de pas qui partent de la forêt (bas gauche) vers la porte, et aucune qui revient
+        const n = 14, shown = Math.floor(n * tracks);
+        return <g>{Array.from({length: shown}).map((_, i) => { const u = i / (n - 1); const x = 40 + u * 500 + (i % 2 ? 24 : -24); const y = 1890 - u * 500; return <ellipse key={i} cx={x} cy={y} rx={26 - u * 12} ry={42 - u * 20} fill="#1c1519" opacity={0.9} transform={`rotate(-45 ${x} ${y})`} />; })}</g>;
+      })()}
+      {snow && (set === 'farm' || set === 'house') && <path d={set === 'farm' ? 'M110 992 L540 728 L970 992 L940 1000 L540 752 L140 1000Z' : 'M230 1018 L540 776 L850 1018 L830 1026 L540 798 L250 1026Z'} fill="#cfc8d2" opacity={0.85} />}
+      {smoke && Array.from({length: 6}).map((_, i) => <circle key={i} cx={760 + Math.sin(t * 0.8 + i) * 25} cy={820 - ((t * 45 + i * 55) % 330)} r={24 + ((t * 45 + i * 55) % 330) / 8} fill="rgba(200,190,190,0.16)" />)}
+      {smoke && <rect x={735} y={800} width={50} height={110} fill="#1d1414" />}
+      {attic && <g><rect x={505} y={880} width={70} height={60} fill={`rgba(240,190,90,${0.35 + 0.35 * Math.abs(Math.sin(t * 2.3))})`} stroke="#2a1f1f" strokeWidth={4} /></g>}
       {fire && <g>{Array.from({length: 9}).map((_, i) => { const x = 330 + i * 50, h = 160 + Math.abs(Math.sin(t * 7 + i * 1.3)) * 140; return <path key={i} d={`M${x - 40} 1240 Q${x} ${1240 - h} ${x + 40} 1240Z`} fill={i % 2 ? '#e8701e' : '#f2b23a'} opacity={0.9} />; })}<rect width={1080} height={1920} fill="rgba(230,110,30,0.10)" /></g>}
       {siren && <rect width={1080} height={1920} fill={siren} style={{mixBlendMode: 'screen'}} />}
     </svg>

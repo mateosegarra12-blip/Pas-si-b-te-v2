@@ -9,7 +9,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 
 const [name, voice, script, ...rest] = process.argv.slice(2);
-const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
+const opts = Object.fromEntries(rest.map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const root = path.resolve(import.meta.dirname, '..');
 const job = path.join(root, 'jobs/akte', name);
 const pub = path.join(root, 'public/jobs/akte', name);
@@ -22,8 +22,8 @@ const dur = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'for
 // transcription (une seule fois par voix)
 // une transcription par voix (empreinte du fichier) : une nouvelle voix est toujours retranscrite
 const hash = (await import('node:crypto')).createHash('md5').update(fs.readFileSync(path.join(job, 'voix.mp3'))).digest('hex').slice(0, 10);
-const wh = path.join(job, `whisper_${hash}.json`);
-if (!fs.existsSync(wh)) {
+const wh = opts.approx ? '/nonexistent' : path.join(job, `whisper_${hash}.json`);
+if (!opts.approx && !fs.existsSync(wh)) {
   try {
     const txt = fs.readFileSync(path.join(job, 'script.txt'), 'utf8').slice(0, 220);
     execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), path.join(job, 'voix.mp3'), wh, opts.lang ?? 'de', txt], {stdio: 'inherit'});

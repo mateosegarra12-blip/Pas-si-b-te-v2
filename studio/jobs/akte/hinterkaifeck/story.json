@@ -1,0 +1,32 @@
+{
+ "kreis": {"name": "Neuburg-Schrobenhausen", "type": "Kreis", "plate": "ND", "label": "ND · MÄRZ 1922", "city": "Neuburg-Schrobenhausen"},
+ "shots": [
+  {"scene": "lottery"},
+  {"at": "März 1922", "scene": "mapzoom", "title": "ND · März 1922"},
+  {"at": "Ein einsamer", "scene": "place", "set": "farm", "snow": true, "windows": 0.4, "title": "Hinterkaifeck", "sub": "Oberbayern", "subAt": "Oberbayern"},
+  {"at": "Der Bauer Andreas", "scene": "photos", "items": [{"kind": "sil", "caption": "Andreas Gruber"}], "title": "Andreas Gruber", "sub": "der Bauer"},
+  {"at": "Spuren im", "scene": "place", "set": "farm", "snow": true, "tracks": true, "windows": 0.2, "title": "Spuren im Schnee", "sub": "vom Wald zum Hof", "subAt": "Wald"},
+  {"at": "Aber keine", "scene": "place", "set": "farm", "snow": true, "tracks": true, "tracksDone": true, "windows": 0.2, "title": "Spuren im Schnee", "sub": "keine führt zurück", "stamp": {"text": "Keine zurück", "at": "zurück", "y": 1250}, "zoom": 1.16},
+  {"at": "Nachts hört", "scene": "place", "set": "farm", "attic": true, "windows": 0, "title": "Nachts", "sub": "Schritte auf dem Dachboden", "subAt": "Dachboden", "arrow": {"x": 540, "y": 860, "dir": "down", "at": "Dachboden"}, "sfx": [{"at": "Schritte", "f": "thud_1", "v": 0.45}, {"at": "Dachboden", "f": "thud_1", "v": 0.45}]},
+  {"at": "Der Hausschlüssel", "scene": "evidence", "prop": "key", "bag": false, "title": "Der Hausschlüssel", "stamp": {"text": "Verschwunden", "at": "verschwindet", "y": 1240}},
+  {"at": "Im Hof", "scene": "news", "paper": "Münchner Zeitung", "date": "März 1922", "headline": "Neueste Nachrichten", "silKind": "man", "title": "Eine Zeitung", "sub": "die niemand gekauft hat", "subAt": "niemand"},
+  {"at": "Die alte Magd", "scene": "people", "title": "Die alte Magd", "figures": [{"kind": "woman", "label": "Die alte Magd"}], "quote": "In diesem Haus spukt es", "quoteAt": "spukt"},
+  {"at": "Am 31.", "scene": "date", "month": "März", "day": "31", "year": "1922"},
+  {"at": "Es ist ihr", "scene": "people", "title": "Die neue Magd", "figures": [{"kind": "woman", "label": "Maria B."}], "stamp": [{"text": "Erster Tag", "at": "erster", "color": "white", "y": 700}, {"text": "Letzter Tag", "at": "letzter", "y": 820}]},
+  {"at": "In dieser Nacht", "scene": "number", "to": 6, "color": "red", "size": 420, "title": "In dieser Nacht", "sub": "sterben sechs Menschen", "subAt": "sechs"},
+  {"at": "Der Bauer, seine", "scene": "people", "title": "Sechs Opfer", "figures": [{"kind": "old", "label": "Bauer", "at": "Bauer"}, {"kind": "woman", "label": "Frau", "at": "Frau"}, {"kind": "woman", "label": "Tochter", "at": "Tochter"}, {"kind": "child", "label": "Enkel", "at": "Enkelkinder"}, {"kind": "child", "label": "Enkel", "at": "Enkelkinder"}, {"kind": "woman", "label": "Magd", "at": "Magd"}]},
+  {"at": "Doch das Grauen", "scene": "place", "set": "farm", "snow": true, "smoke": true, "windows": 0.3, "title": "Doch das Grauen…", "sub": "Tagelang raucht der Kamin", "subAt": "Kamin"},
+  {"at": "Das Vieh", "scene": "people", "title": "Jemand ist im Haus", "figures": [{"kind": "hood"}], "zoom": 1.15},
+  {"at": "Der Mörder", "scene": "place", "set": "farm", "smoke": true, "attic": true, "windows": 1, "title": "Der Mörder", "sub": "wohnt im Haus seiner Opfer", "subAt": "wohnt", "box": {"x": 300, "y": 1060, "w": 480, "h": 190, "at": "Haus"}},
+  {"at": "Erst am 4.", "scene": "date", "month": "April", "day": "4", "year": "1922", "stamp": {"text": "Entdeckt", "at": "Scheune", "y": 1250}},
+  {"at": "Die Polizei verhört", "scene": "files", "title": "Über 100 Verhöre", "items": [{"head": "VERHÖR Nr. 12", "lines": ["Nachbar", "kein Ergebnis"]}, {"head": "VERHÖR Nr. 101", "lines": ["Knecht", "kein Ergebnis"], "at": "hundert"}]},
+  {"at": "Sogar Hellseher", "scene": "people", "title": "Sogar Hellseher", "figures": [{"kind": "old", "label": "Hellseher"}]},
+  {"at": "Nichts.", "scene": "word", "text": "NICHTS"},
+  {"at": "1923 wird", "scene": "place", "set": "farm", "windows": 0, "title": "1923", "sub": "Der Hof wird abgerissen", "subAt": "abgerissen", "stamp": {"text": "Abgerissen", "at": "abgerissen", "y": 1150}},
+  {"at": "2007 rollen", "scene": "files", "title": "2007", "sub": "Polizeischüler", "subAt": "Polizeischüler", "items": [{"head": "AKTE 1922", "lines": ["Hinterkaifeck", "neu aufgerollt"]}]},
+  {"at": "Sie haben einen", "scene": "photos", "items": [{"kind": "q", "caption": "Verdacht"}], "title": "Ein Verdacht", "stamp": {"text": "Kein Name", "at": "keinen", "y": 1160}},
+  {"at": "Bis heute", "scene": "word", "text": "UNGELÖST", "size": 160, "title": "Bis heute"},
+  {"at": "Und du?", "scene": "place", "set": "farm", "snow": true, "attic": true, "windows": 0.1, "title": "Und du?", "sub": "Hättest du hier geschlafen?", "subAt": "Hättest", "zoom": 1.18},
+  {"at": "Schreib dein", "scene": "outro", "title": "Und dein Kennzeichen?", "sub": "Schreib's in die Kommentare 👇", "offAt": "traust"}
+ ]
+}
