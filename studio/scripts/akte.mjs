@@ -1,0 +1,79 @@
+// Montage style AKTE en une commande.
+// node scripts/akte.mjs <nom> <voix.mp3> <script.txt> [--story=story.json] [--still=0,3.5,10] [--out=fichier.mp4]
+// 1. copie la voix, 2. transcription + calage sur le texte exact, 3. rendu + contrôles.
+// Le storyboard (jobs/akte/<nom>/story.json) liste les plans : {"at": "phrase de la voix", "scene": "...", ...}
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+
+const [name, voice, script, ...rest] = process.argv.slice(2);
+const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
+const root = path.resolve(import.meta.dirname, '..');
+const job = path.join(root, 'jobs/akte', name);
+const pub = path.join(root, 'public/jobs/akte', name);
+fs.mkdirSync(job, {recursive: true}); fs.mkdirSync(pub, {recursive: true});
+if (voice && path.resolve(voice) !== path.join(job, 'voix.mp3')) fs.copyFileSync(voice, path.join(job, 'voix.mp3'));
+if (script && path.resolve(script) !== path.join(job, 'script.txt')) fs.copyFileSync(script, path.join(job, 'script.txt'));
+fs.copyFileSync(path.join(job, 'voix.mp3'), path.join(pub, 'voix.mp3'));
+const dur = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(job, 'voix.mp3')]).toString());
+
+// transcription (une seule fois par voix)
+const wh = path.join(job, 'whisper.json');
+if (!fs.existsSync(wh)) {
+  try {
+    const txt = fs.readFileSync(path.join(job, 'script.txt'), 'utf8').slice(0, 220);
+    execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), path.join(job, 'voix.mp3'), wh, opts.lang ?? 'de', txt], {stdio: 'inherit'});
+  } catch { console.log('ATTENTION : transcription impossible, calage approximatif'); }
+}
+execFileSync('python3', ['-I', path.join(root, 'tools/akte_align.py'), wh, path.join(job, 'script.txt'), path.join(job, 'words.json'), String(dur)], {stdio: 'inherit'});
+
+const storyPath = opts.story ?? path.join(job, 'story.json');
+if (!fs.existsSync(storyPath)) { console.log(`Storyboard manquant : ${storyPath}`); process.exit(1); }
+const story = JSON.parse(fs.readFileSync(storyPath, 'utf8'));
+story.name = name; story.audio = `jobs/akte/${name}/voix.mp3`; story.voiceDur = dur;
+story.words = JSON.parse(fs.readFileSync(path.join(job, 'words.json'), 'utf8'));
+
+// contrôle : chaque phrase d'ancrage doit exister dans la voix, dans l'ordre
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '');
+const ws = story.words.map((w) => norm(w.w));
+let cur = 0, prevT = -1, bad = 0;
+for (const s of story.shots) {
+  if (!s.at) continue;
+  const toks = s.at.split(/\s+/).map(norm).filter(Boolean);
+  let f = -1;
+  for (let i = cur; i < ws.length && f < 0; i++) if (toks.every((t, k) => ws[i + k] === t || (k === toks.length - 1 && ws[i + k]?.startsWith(t)))) f = i;
+  if (f < 0) { console.log(`ERREUR ancrage introuvable : « ${s.at} »`); bad++; continue; }
+  const t = story.words[f].s;
+  if (prevT >= 0 && t - prevT > 4.2) console.log(`ATTENTION plan long (${(t - prevT).toFixed(1)} s) avant « ${s.at} »`);
+  prevT = t; cur = f + 1;
+}
+if (bad) process.exit(1);
+
+const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public')});
+const inputProps = {story};
+const composition = await selectComposition({serveUrl, id: 'Akte', inputProps, browserExecutable});
+const out = opts.out ?? path.join(root, 'out', `akte_${name}.mp4`);
+fs.mkdirSync(path.dirname(out), {recursive: true});
+if (opts.still) {
+  for (const s of opts.still.split(',').map(Number)) {
+    const o = out.replace(/\.mp4$/, `_${s.toFixed(2)}.png`);
+    await renderStill({serveUrl, composition, output: o, frame: Math.min(composition.durationInFrames - 1, Math.round(s * 30)), inputProps, browserExecutable, scale: Number(opts.scale ?? 0.5)});
+    console.log('image', o);
+  }
+} else {
+  const t0 = Date.now();
+  await renderMedia({serveUrl, composition, outputLocation: out, codec: 'h264', audioCodec: 'aac', inputProps, browserExecutable, crf: 18, pixelFormat: 'yuv420p', concurrency: Number(opts.conc ?? 4),
+    onProgress: ({progress}) => { const p = Math.round(progress * 100); if (p % 10 === 0) process.stdout.write(`\r${p}%`); }});
+  // volume final au standard TikTok (-14 LUFS), sans toucher à l'image
+  const tmp = out.replace(/\.mp4$/, '_tmp.mp4');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', tmp]);
+  fs.renameSync(tmp, out);
+  console.log(`\nvidéo ${out} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  try {
+    const r = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/qa_rhythm.py'), out]).toString());
+    console.log(`RYTHME : mouvement ${r.pct_temps_en_mouvement} % du temps, plus longue immobilité ${r.plus_longue_immobilite_s} s`);
+  } catch {}
+}

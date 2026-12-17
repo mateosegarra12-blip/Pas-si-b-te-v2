@@ -3,6 +3,7 @@ import {Composition, registerRoot} from 'remotion';
 import {FPS, H, W} from './brand';
 import {Episode} from './engine/Episode';
 import type {Storyboard} from './engine/types';
+import {Akte} from './akte/Akte';
 
 const empty: Storyboard = {audio: '', words: [], duration: 1, shots: []};
 
@@ -19,4 +20,20 @@ const Root: React.FC = () => (
   />
 );
 
-registerRoot(Root);
+const Root2: React.FC = () => (
+  <>
+    <Root />
+    <Composition
+      id="Akte"
+      component={Akte as any}
+      width={W}
+      height={H}
+      fps={FPS}
+      durationInFrames={30}
+      defaultProps={{story: {name: '', audio: '', voiceDur: 1, words: [], kreis: {name: 'Heilbronn', plate: 'HN', label: 'HN'}, shots: []}}}
+      calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round((3.4 + props.story.voiceDur + 0.6) * FPS))})}
+    />
+  </>
+);
+
+registerRoot(Root2);

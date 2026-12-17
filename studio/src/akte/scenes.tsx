@@ -1,0 +1,353 @@
+// Bibliothèque de scènes du style AKTE. Chaque plan du storyboard choisit une scène + ses paramètres.
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {C, F} from './theme';
+import {clamp, eInOut, eOut, lerp, noise1, prog, rnd, spring} from './lib';
+import {Cone} from './bg';
+import {GermanyMap, KREISE, findKreis, fullView, geo, kreisView, lotteryState, mixView} from './map';
+import {Lines, Paper, Polaroid, Prop, Silhouette, StampMark, Typed} from './props';
+import {SetSvg} from './sets';
+import {Theo} from './theo';
+import type {Shot, Story} from './types';
+
+export type Ctx = {t: number; lt: number; d: number; shot: Shot; story: Story; at: (p?: string, d?: number) => number};
+
+const center: React.CSSProperties = {position: 'absolute', left: '50%', top: '50%'};
+const kIndex = (story: Story) => findKreis(story.kreis.name, story.kreis.type);
+
+// plaque d'immatriculation allemande
+export const Plate: React.FC<{code: string; s?: number}> = ({code, s = 1}) => (
+  <div style={{display: 'flex', alignItems: 'stretch', height: 110 * s, background: '#f4f1ea', border: `${6 * s}px solid #111`, borderRadius: 12 * s, boxShadow: '0 20px 40px rgba(0,0,0,.6)', overflow: 'hidden'}}>
+    <div style={{width: 50 * s, background: '#1d3fa8', color: '#fff', fontFamily: F.title, fontSize: 30 * s, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 * s}}>D</div>
+    <div style={{padding: `0 ${30 * s}px`, fontFamily: F.title, fontWeight: 600, fontSize: 86 * s, color: '#111', display: 'flex', alignItems: 'center', letterSpacing: 6 * s}}>{code}</div>
+  </div>
+);
+
+const scenes: Record<string, React.FC<{c: Ctx}>> = {
+  // ---------- 0. Tirage au sort (avant la voix) ----------
+  lottery: ({c}) => {
+    const i = kIndex(c.story);
+    const st = lotteryState(c.lt, i, 7);
+    const ring = prog(c.lt, st.tSettle + 0.05, 0.35);
+    const k = KREISE[i];
+    const v = fullView(900);
+    const X = 540 + (k.x - v.cx) * v.scale, Y = 930 + (k.y - v.cy) * v.scale;
+    return <>
+      <GermanyMap view={v} centerY={930} lit={st.lit} target={i} targetA={st.settled ? 0.7 + 0.3 * Math.sin(c.lt * 12) : 0} />
+      {ring > 0 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <circle cx={X} cy={Y} r={lerp(140, 52, eOut(ring))} fill="none" stroke="#fff" strokeWidth={5} opacity={0.4 + 0.6 * ring} />
+        {/* flèche rouge qui pointe le Landkreis */}
+        <g transform={`translate(${X + 70 + 160 * (1 - eOut(ring)) + Math.sin(c.lt * 9) * 8},${Y + 70}) rotate(45)`} opacity={ring}>
+          <path d="M0 0 L36 -26 L36 -12 L120 -12 L120 12 L36 12 L36 26Z" fill={C.red} stroke="#fff" strokeWidth={4} />
+        </g>
+      </svg>}
+    </>;
+  },
+
+  // ---------- 1. Zoom sur le Landkreis + plaque ----------
+  mapzoom: ({c}) => {
+    const i = kIndex(c.story);
+    const p = eInOut(prog(c.lt, 0, 1.3));
+    const v = mixView(fullView(900), kreisView(i, 520, 7), p);
+    const pa = prog(c.lt, 0.7, 0.4);
+    return <>
+      <GermanyMap view={v} centerY={930} target={i} targetA={1} />
+      <div style={{...center, top: 1000, transform: `translate(-50%,-50%) scale(${0.5 + 0.5 * spring(pa)})`, opacity: clamp(pa * 4)}}>
+        <Plate code={c.story.kreis.plate} />
+        {c.story.kreis.city && <div style={{textAlign: 'center', marginTop: 14, fontFamily: F.title, fontSize: 36, color: '#fff', letterSpacing: 4}}>{c.story.kreis.city.toUpperCase()}</div>}
+      </div>
+    </>;
+  },
+
+  // ---------- 2. Carte avec épingles / trajet ----------
+  map: ({c}) => {
+    const s = c.shot;
+    const n = s.pins ?? 0; // nombre de points rouges aléatoires (ex. 40 scènes de crime)
+    const named = (s.places ?? []) as {lon: number; lat: number; label?: string}[];
+    const pins = [
+      ...Array.from({length: n}).map((_, j) => { const k = KREISE[Math.floor(rnd(j * 3.7 + 11) * KREISE.length)]; return {x: k.x, y: k.y, a: prog(c.lt, 0.2 + j * ((c.d - 0.8) / Math.max(n, 1)) * 0.8, 0.25)}; }),
+      ...named.map((p, j) => ({...geo(p.lon, p.lat), label: p.label, a: prog(c.lt, 0.3 + j * 0.5, 0.3)})),
+    ];
+    const route = s.route ? {pts: named.map((p) => geo(p.lon, p.lat)), p: prog(c.lt, 0.3, c.d * 0.8)} : undefined;
+    const v = fullView(lerp(880, 940, c.lt / c.d));
+    return <>
+      <GermanyMap view={v} centerY={930} pins={pins} route={route} target={s.showKreis ? kIndex(c.story) : -1} targetA={0.8} />
+      {(s.edges ?? []).map((e: any, j: number) => {
+        const a = prog(c.lt, c.at(e.at, 0.4 + j * 0.6) - c.shot.start!, 0.3);
+        return <div key={j} style={{position: 'absolute', left: e.x, top: e.y, transform: `translate(-50%,-50%) scale(${0.6 + 0.4 * spring(a)})`, opacity: clamp(a * 4), fontFamily: F.title, fontSize: 44, fontWeight: 600, color: '#fff', letterSpacing: 3, background: C.redDeep, padding: '6px 18px'}}>{e.text}</div>;
+      })}
+    </>;
+  },
+
+  // ---------- 3. Feuille de calendrier (MOIS / ANNÉE) ----------
+  date: ({c}) => {
+    const p = prog(c.lt, 0, 0.45);
+    return <>
+      <Cone x={540} y={-40} w={760} h={1450} a={0.16} t={c.t} sway={30} />
+      <div style={{...center, top: 900, transform: `translate(-50%,-50%) rotate(${-3 + 3 * eOut(p)}deg) scale(${0.7 + 0.3 * spring(p, 11)})`, opacity: clamp(p * 4)}}>
+        <div style={{width: 520, background: '#f3efe7', borderRadius: 10, boxShadow: '0 30px 60px rgba(0,0,0,.7)', overflow: 'hidden', textAlign: 'center'}}>
+          <div style={{background: C.red, color: '#fff', fontFamily: F.title, fontSize: 56, fontWeight: 600, letterSpacing: 4, padding: '14px 0'}}>{(c.shot.month ?? '').toUpperCase()}</div>
+          <div style={{fontFamily: F.title, fontWeight: 600, fontSize: c.shot.day ? 220 : 190, color: '#151212', lineHeight: 1.1, padding: '10px 0 24px'}}>{c.shot.day ?? c.shot.year}</div>
+          {c.shot.day && <div style={{fontFamily: F.title, fontSize: 60, color: '#555', paddingBottom: 24}}>{c.shot.year}</div>}
+        </div>
+      </div>
+    </>;
+  },
+
+  // ---------- 4. Grand chiffre qui compte ----------
+  number: ({c}) => {
+    const s = c.shot;
+    const p = eOut(prog(c.lt, 0, s.count ?? 1.0));
+    const val = s.from !== undefined ? Math.round(lerp(s.from, s.to, p)) : s.to;
+    const txt = typeof val === 'number' && Math.abs(s.to) >= 10000 ? val.toLocaleString('de-DE') : val;
+    const col = s.color === 'yellow' ? C.yellow : s.color === 'red' ? C.red : '#f1ece6';
+    return <div style={{...center, top: s.y ?? 900, transform: `translate(-50%,-50%) scale(${1 + 0.04 * Math.sin(c.lt * 2)})`, fontFamily: F.title, fontWeight: 600, fontSize: s.size ?? 230, color: col, textShadow: `0 0 40px ${col}55`, whiteSpace: 'nowrap'}}>{s.prefix ?? ''}{txt}{s.suffix ?? ''}</div>;
+  },
+
+  // ---------- 5. Mot géant (RIEN, UNMÖGLICH…) dans un faisceau ----------
+  word: ({c}) => {
+    const p = prog(c.lt, 0, 0.3);
+    return <>
+      <svg width={1080} height={1920} style={{position: 'absolute'}}>{[0, 1].map((j) => <polygon key={j} points={`${j ? 1100 : -20},${300 + j * 120} ${540},${900} ${j ? 1100 : -20},${560 + j * 100}`} fill="rgba(243,230,200,0.10)" transform={`rotate(${Math.sin(c.t * 0.7 + j) * 6} 540 900)`} />)}</svg>
+      <div style={{...center, top: 920, transform: `translate(-50%,-50%) scale(${1.3 - 0.3 * eOut(p)})`, opacity: p, fontFamily: F.title, fontWeight: 600, fontSize: c.shot.size ?? 190, letterSpacing: 8, color: c.shot.color === 'white' ? '#f1ece6' : C.red, whiteSpace: 'nowrap'}}>{c.shot.text}</div>
+    </>;
+  },
+
+  // ---------- 6. Silhouettes sous la lampe ----------
+  people: ({c}) => {
+    const figs = (c.shot.figures ?? [{kind: 'man'}]) as any[];
+    const n = figs.length;
+    return <>
+      {c.shot.lamp !== false && <Cone x={540} y={-60} w={300 + n * 220} h={1480} a={0.2} t={c.t} sway={20} />}
+      {c.shot.lamp !== false && <div style={{position: 'absolute', left: 540 - 50, top: 520, width: 100, height: 100, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,240,210,.95), rgba(255,220,170,0) 70%)', opacity: 0.8 + 0.2 * Math.sin(c.t * 13) * (rnd(Math.floor(c.t * 4)) > 0.8 ? 1 : 0)}} />}
+      <svg width={1080} height={1920} style={{position: 'absolute'}}>
+        {figs.map((f, j) => {
+          const x = f.x ?? 540 + (j - (n - 1) / 2) * Math.min(300, 820 / n);
+          const a = prog(c.lt, c.at(f.at, j * 0.25) - c.shot.start!, 0.4);
+          return <g key={j} opacity={clamp(a * 2)} transform={`translate(0,${(1 - eOut(a)) * 30})`}><Silhouette x={x} y={f.y ?? 1250} s={f.s ?? (n > 3 ? 0.9 : 1.15)} kind={f.kind} label={f.label} flip={f.flip} rim={0.7} /></g>;
+        })}
+      </svg>
+      {c.shot.quote && (() => { const a = prog(c.lt, c.at(c.shot.quoteAt, 0.5) - c.shot.start!, 0.3); return <div style={{...center, top: 560, transform: `translate(-50%,-50%) scale(${0.8 + 0.2 * spring(a)})`, opacity: a, fontFamily: F.title, fontSize: 64, color: C.red, letterSpacing: 3, whiteSpace: 'nowrap'}}>« {c.shot.quote} »</div>; })()}
+    </>;
+  },
+
+  // ---------- 7. Décor de nuit (lieu) + silhouettes ----------
+  place: ({c}) => {
+    const figs = (c.shot.figures ?? []) as any[];
+    return <>
+      <SetSvg set={c.shot.set ?? 'house'} t={c.t} windows={c.shot.windows ?? 0.4} police={c.shot.police} fire={c.shot.fire} />
+      <svg width={1080} height={1920} style={{position: 'absolute'}}>
+        {figs.map((f, j) => {
+          const walk = f.walk ? c.lt * 1.4 : undefined;
+          const x = (f.x ?? 300 + j * 200) + (f.walk ? f.walk * c.lt : 0);
+          return <Silhouette key={j} x={x} y={f.y ?? 1370} s={f.s ?? 0.85} kind={f.kind} walk={walk} label={f.label} rim={0.4} flip={f.flip} />;
+        })}
+      </svg>
+      {c.shot.prop && <div style={{position: 'absolute', left: c.shot.propX ?? 540, top: c.shot.propY ?? 1380, transform: 'translate(-50%,-80%)'}}><Prop name={c.shot.prop} size={c.shot.propSize ?? 480} t={c.t} /></div>}
+    </>;
+  },
+
+  // ---------- 8. Caméra de surveillance ----------
+  cctv: ({c}) => {
+    const sec = Math.floor(c.lt);
+    const ts = `${c.shot.date ?? '25/04/2007'}  ${c.shot.time ?? '14:0'}${(sec % 10)}`;
+    return <>
+      <div style={{position: 'absolute', inset: 0, filter: 'grayscale(.85) contrast(1.15) brightness(.9)'}}>{scenes.place({c})}</div>
+      <AbsoluteFill style={{background: 'repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, rgba(0,0,0,0) 2px 5px)'}} />
+      <div style={{position: 'absolute', left: 60, top: 300, fontFamily: F.type, fontSize: 40, color: '#eee'}}>
+        CAM 02 <span style={{color: C.red, opacity: Math.floor(c.t * 2) % 2 ? 1 : 0.2}}>● REC</span><br />{ts}<br /><span style={{fontSize: 30, opacity: 0.8}}>{(c.shot.where ?? '').toUpperCase()}</span>
+      </div>
+      <div style={{position: 'absolute', left: 50, top: 280, right: 50, bottom: 520, border: '3px solid rgba(255,255,255,.35)'}} />
+    </>;
+  },
+
+  // ---------- 9. Document (PV, lettre, relevé, fiche) ----------
+  doc: ({c}) => {
+    const s = c.shot;
+    const p = prog(c.lt, 0, 0.45);
+    const tp = prog(c.lt, 0.35, s.typeDur ?? Math.max(1, c.d - 0.8));
+    return <>
+      <Cone x={540} y={-40} w={900} h={1500} a={0.13} t={c.t} sway={15} />
+      <div style={{...center, top: s.y ?? 900, transform: `translate(-50%,-50%) translateY(${(1 - eOut(p)) * 260}px) rotate(${(s.rot ?? -2) * eOut(p)}deg)`, opacity: clamp(p * 3)}}>
+        <Paper w={s.w ?? 720} h={s.h ?? 900}>
+          <div style={{position: 'absolute', left: 60, right: 60, top: 50}}>
+            {s.head && <div style={{fontFamily: F.title, fontWeight: 600, fontSize: 40, color: '#2a2520', letterSpacing: 2, textAlign: 'center'}}>{s.head.toUpperCase()}</div>}
+            <div style={{fontFamily: F.type, fontSize: 20, color: '#7a7066', textAlign: 'center', marginBottom: 30}}>(nachgestellt für das Video)</div>
+            {s.text ? <Typed text={s.text} p={tp} size={s.size ?? 32} hl={s.hl ?? []} /> : null}
+            {s.rows && (s.rows as string[][]).map((r, j) => <div key={j} style={{display: 'flex', justifyContent: 'space-between', fontFamily: F.type, fontSize: 38, color: r[2] === 'red' ? C.redDeep : '#2a2520', opacity: clamp(tp * s.rows.length - j), padding: '6px 0', borderBottom: '1px dashed rgba(0,0,0,.2)'}}><span>{r[0]}</span><span>{r[1]}</span></div>)}
+          </div>
+          {!s.text && !s.rows && <div style={{position: 'absolute', left: 60, right: 60, top: 170}}><Lines n={s.lines ?? 16} p={tp} w={600} gap={34} /></div>}
+        </Paper>
+      </div>
+    </>;
+  },
+
+  // ---------- 10. Dossiers / fiches empilés ----------
+  files: ({c}) => {
+    const items = (c.shot.items ?? []) as {head: string; lines?: string[]; at?: string}[];
+    return <>
+      {items.map((it, j) => {
+        const a = prog(c.lt, c.at(it.at, j * 0.5) - c.shot.start!, 0.35);
+        const x = 540 + (j - (items.length - 1) / 2) * 260, y = 880 + (j % 2) * 120;
+        return <div key={j} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(${(j % 2 ? 5 : -4)}deg) scale(${0.6 + 0.4 * spring(a)})`, opacity: clamp(a * 4)}}>
+          <div style={{width: 420, height: 360, background: '#d9b978', borderRadius: '0 10px 10px 10px', boxShadow: '0 24px 44px rgba(0,0,0,.7)', padding: 34, position: 'relative'}}>
+            <div style={{position: 'absolute', top: -34, left: 0, width: 170, height: 40, background: '#d9b978', borderRadius: '10px 10px 0 0'}} />
+            <div style={{fontFamily: F.type, fontWeight: 700, fontSize: 34, color: '#3a2a14'}}>{it.head}</div>
+            {(it.lines ?? []).map((l, k) => <div key={k} style={{fontFamily: F.type, fontSize: 24, color: '#5a4426', marginTop: 10}}>{l}</div>)}
+          </div>
+        </div>;
+      })}
+    </>;
+  },
+
+  // ---------- 11. Une de journal ----------
+  news: ({c}) => {
+    const p = prog(c.lt, 0, 0.6);
+    const s = c.shot;
+    return <div style={{...center, top: 930, transform: `translate(-50%,-50%) rotate(${lerp(-200, -4, eOut(p))}deg) scale(${lerp(0.2, 1, eOut(p))})`}}>
+      <Paper w={720} h={920} tone="#e9e4d8">
+        <div style={{padding: '40px 50px', textAlign: 'center'}}>
+          <div style={{fontFamily: 'Georgia, serif', fontWeight: 700, fontSize: 56, color: '#1a1a1a', borderBottom: '4px double #1a1a1a', paddingBottom: 12}}>{s.paper ?? 'Abendblatt'}</div>
+          <div style={{fontFamily: F.type, fontSize: 20, color: '#555', margin: '8px 0 24px'}}>{s.date ?? ''} · nachgestellt für das Video</div>
+          <div style={{fontFamily: F.title, fontWeight: 600, fontSize: s.hsize ?? 92, lineHeight: 1.02, color: '#111', textTransform: 'uppercase'}}>{s.headline}</div>
+          {s.kicker && <div style={{fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 30, color: C.redDeep, marginTop: 18}}>{s.kicker}</div>}
+          <div style={{display: 'flex', gap: 24, marginTop: 30}}>
+            <div style={{width: 260, height: 240, background: '#3a3330', position: 'relative', overflow: 'hidden'}}><svg width={260} height={240}><Silhouette x={130} y={300} s={0.55} kind={s.silKind ?? 'woman'} fill="#141010" rim={0} /></svg></div>
+            <div style={{flex: 1, position: 'relative'}}><Lines n={7} p={1} w={300} gap={32} /></div>
+          </div>
+        </div>
+      </Paper>
+    </div>;
+  },
+
+  // ---------- 12. Polaroids punaisés + fil rouge ----------
+  photos: ({c}) => {
+    const items = (c.shot.items ?? []) as {kind: any; caption?: string; at?: string}[];
+    const n = items.length;
+    const pos = items.map((_, j) => ({x: n === 1 ? 540 : 540 + (j - (n - 1) / 2) * (n > 2 ? 300 : 380), y: 900 + (n > 2 ? (j % 2) * 140 - 70 : 0)}));
+    const as = items.map((it, j) => prog(c.lt, c.at(it.at, j * 0.45) - c.shot.start!, 0.4));
+    return <>
+      <Cone x={540} y={-40} w={900} h={1500} a={0.12} t={c.t} />
+      {c.shot.string && n > 1 && <svg width={1080} height={1920} style={{position: 'absolute'}}>{pos.slice(1).map((p, j) => <line key={j} x1={pos[j].x} y1={pos[j].y - 200} x2={pos[j].x + (p.x - pos[j].x) * clamp(as[j + 1] * 2)} y2={pos[j].y - 200 + (p.y - pos[j].y) * clamp(as[j + 1] * 2)} stroke={C.red} strokeWidth={5} />)}</svg>}
+      {items.map((it, j) => <div key={j} style={{position: 'absolute', left: pos[j].x, top: pos[j].y, transform: 'translate(-50%,-50%)'}}><Polaroid kind={it.kind} caption={it.caption} w={n > 2 ? 300 : n === 2 ? 380 : 460} rot={j % 2 ? 4 : -3} p={as[j]} /></div>)}
+    </>;
+  },
+
+  // ---------- 13. Avis de recherche / récompense ----------
+  wanted: ({c}) => {
+    const s = c.shot;
+    const p = prog(c.lt, 0, 0.45);
+    const cnt = eOut(prog(c.lt, 0.4, 1.1));
+    const amount = s.amount ? Math.round(s.amount * cnt).toLocaleString('de-DE') + ' €' : '';
+    return <div style={{...center, top: 900, transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * spring(p)}) rotate(-2deg)`, opacity: clamp(p * 3)}}>
+      <Paper w={680} h={940}>
+        <div style={{background: '#1a1717', color: '#f1ece6', fontFamily: F.title, fontWeight: 600, fontSize: 84, textAlign: 'center', letterSpacing: 8, padding: '16px 0'}}>{s.head ?? 'GESUCHT'}</div>
+        <div style={{display: 'flex', justifyContent: 'center', marginTop: 34}}><div style={{border: '4px solid #1a1717'}}><svg width={380} height={420} viewBox="0 0 300 330"><rect width={300} height={330} fill={s.kind === 'q' ? '#e9e3d8' : '#3a3330'} />{s.kind === 'q' ? <><ellipse cx={150} cy={160} rx={80} ry={100} fill="none" stroke="#3a3632" strokeWidth={3} strokeDasharray="10 8" /><text x={150} y={200} textAnchor="middle" fontFamily={F.title} fontSize={120} fill="#6a5e58">?</text></> : <g fill="#161212"><ellipse cx={150} cy={140} rx={62} ry={74} /><path d="M40 330 Q50 240 150 230 Q250 240 260 330Z" /></g>}</svg></div></div>
+        <div style={{textAlign: 'center', fontFamily: F.type, fontSize: 30, color: '#3a342e', marginTop: 20}}>{s.who ?? ''}</div>
+        {s.amount && <div style={{textAlign: 'center', fontFamily: F.title, fontWeight: 600, fontSize: 96, color: C.redDeep, marginTop: 6}}>{amount}</div>}
+        <div style={{textAlign: 'center', fontFamily: F.title, fontSize: 34, color: '#3a342e', letterSpacing: 4}}>{s.amount ? 'BELOHNUNG' : ''}</div>
+      </Paper>
+    </div>;
+  },
+
+  // ---------- 14. Base de données ADN (écran vert) ----------
+  dna: ({c}) => {
+    const s = c.shot;
+    const res = prog(c.lt, c.at(s.resultAt, 1.0) - c.shot.start!, 0.2);
+    const ok = s.result && !/kein/i.test(s.result);
+    return <div style={{...center, top: 900, transform: 'translate(-50%,-50%)', width: 820, height: 900, background: '#060c08', border: `3px solid ${ok && res > 0 ? C.red : '#1f6b45'}`, boxShadow: `0 0 60px ${ok && res > 0 ? 'rgba(224,50,43,.35)' : 'rgba(57,217,138,.2)'}`, padding: 40, overflow: 'hidden'}}>
+      <div style={{fontFamily: F.type, fontSize: 26, color: C.green}}>DNA-DATENBANK · SUCHE {'>'} {s.query ?? 'SPUR W-01'}</div>
+      <div style={{fontFamily: F.title, fontWeight: 600, fontSize: 150, color: '#e8f7ee', textAlign: 'center', margin: '30px 0'}}>{s.year ?? ''}</div>
+      {Array.from({length: 9}).map((_, j) => <div key={j} style={{fontFamily: F.type, fontSize: 26, color: '#2fa36a', opacity: clamp(c.lt * 6 - j * 0.6), display: 'flex', justifyContent: 'space-between'}}><span>{Array.from({length: 18}).map((__, k) => 'ACGT'[Math.floor(rnd(j * 31 + k + Math.floor(c.lt * 8)) * 4)]).join('')}</span><span>{res > 0 && j === 4 && ok ? <b style={{color: C.red}}>TREFFER</b> : '…'}</span></div>)}
+      {res > 0 && <div style={{marginTop: 30, textAlign: 'center', fontFamily: F.title, fontSize: 72, letterSpacing: 4, color: ok ? C.red : '#e8f7ee', opacity: Math.floor(c.lt * 3) % 2 ? 1 : 0.6}}>{s.result}</div>}
+    </div>;
+  },
+
+  // ---------- 15. Pièce à conviction sous la lampe ----------
+  evidence: ({c}) => {
+    const p = prog(c.lt, 0, 0.5);
+    return <>
+      <Cone x={540} y={-60} w={700} h={1450} a={0.22} t={c.t} sway={20} />
+      <div style={{...center, top: c.shot.y ?? 960, transform: `translate(-50%,-50%) scale(${0.75 + 0.25 * spring(p)}) rotate(${Math.sin(c.t) * 2}deg)`, opacity: clamp(p * 3)}}>
+        <div style={{padding: 30, background: c.shot.bag === false ? 'none' : 'rgba(255,255,255,.07)', border: c.shot.bag === false ? 'none' : '2px solid rgba(255,255,255,.25)', borderRadius: 12, position: 'relative'}}>
+          <Prop name={c.shot.prop} size={c.shot.size ?? 500} t={c.t} />
+          {c.shot.tag && <div style={{position: 'absolute', right: -40, bottom: 10, background: C.paper, fontFamily: F.type, fontWeight: 700, fontSize: 28, padding: '10px 18px', transform: 'rotate(6deg)', boxShadow: '0 10px 20px rgba(0,0,0,.5)'}}>{c.shot.tag}</div>}
+        </div>
+      </div>
+    </>;
+  },
+
+  // ---------- 16. Theo (le narrateur) ----------
+  theo: ({c}) => {
+    const s = c.shot;
+    const open = s.action === 'open' ? eInOut(prog(c.lt, 0.2, 0.8)) : 0;
+    const beam = s.action === 'light' ? Math.sin(c.lt * 1.3) * 18 : 0;
+    return <>
+      {s.prop && <div style={{position: 'absolute', left: 820, top: 980, transform: 'translate(-50%,-50%)', opacity: 0.35 + 0.65 * clamp(0.6 + Math.cos(c.lt * 1.3) * 0.6)}}><Prop name={s.prop} size={380} t={c.t} /></div>}
+      <Theo x={s.x ?? 470} y={s.yy ?? 1560} s={s.s ?? 0.95} t={c.t} beam={beam} fileOpen={open} light={s.light ?? 1} />
+    </>;
+  },
+
+  // ---------- 17. Barres de comptage (années perdues) ----------
+  tally: ({c}) => {
+    const n = c.shot.n ?? 15;
+    const shown = Math.floor(n * prog(c.lt, 0.2, Math.min(2.2, c.d - 0.4)));
+    return <svg width={1080} height={1920} style={{position: 'absolute'}}>{Array.from({length: shown}).map((_, j) => {
+      const g = Math.floor(j / 5), k = j % 5, gx = 200 + (g % 3) * 240, gy = 820 + Math.floor(g / 3) * 260;
+      return k < 4 ? <line key={j} x1={gx + k * 40} y1={gy} x2={gx + k * 40 + 6} y2={gy + 190} stroke="#cfc5bb" strokeWidth={12} strokeLinecap="round" /> : <line key={j} x1={gx - 20} y1={gy + 150} x2={gx + 160} y2={gy + 40} stroke={C.red} strokeWidth={12} strokeLinecap="round" />;
+    })}</svg>;
+  },
+
+  // ---------- 18. Deux hypothèses (ligne rouge verticale) ----------
+  split: ({c}) => {
+    const a = prog(c.lt, 0, 0.5), b = prog(c.lt, c.at(c.shot.rightAt, 1) - c.shot.start!, 0.3);
+    return <>
+      <div style={{position: 'absolute', left: 538, top: 0, width: 4, height: 1920 * eOut(a), background: C.red, boxShadow: `0 0 20px ${C.red}`}} />
+      <div style={{position: 'absolute', left: 60, width: 440, top: 760, textAlign: 'center', fontFamily: F.title, fontSize: 64, color: '#e8e1d8', opacity: a}}>{c.shot.left}</div>
+      <div style={{position: 'absolute', left: 580, width: 440, top: 760, textAlign: 'center', fontFamily: F.title, fontSize: 64, color: '#e8e1d8', opacity: b}}>{c.shot.right}</div>
+    </>;
+  },
+
+  // ---------- 19. Fin : carte + Kennzeichen + Theo éteint la lampe ----------
+  outro: ({c}) => {
+    const i = kIndex(c.story);
+    const off = prog(c.lt, c.at(c.shot.offAt, c.d - 1.2) - c.shot.start!, 0.15);
+    const plates = ['HN', 'M', 'B', 'HH', 'K', 'S', 'DO', 'F', 'L', 'DD', 'H', 'N', 'PB', 'BI', 'RE'];
+    return <>
+      <GermanyMap view={fullView(760)} centerY={820} target={i} targetA={0.9 + 0.1 * Math.sin(c.t * 4)} dim={off * 0.6} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1170, height: 140, overflow: 'hidden', opacity: 1 - off}}>
+        <div style={{display: 'flex', gap: 30, transform: `translateX(${-((c.lt * 160) % 1200)}px)`}}>{[...plates, ...plates].map((p, j) => <div key={j} style={{flex: '0 0 auto'}}><Plate code={p} s={0.8} /></div>)}</div>
+      </div>
+      <Theo x={880} y={1830} s={0.42} t={c.t} light={1 - off} beam={-30} />
+      {off > 0 && <div style={{...center, top: 900, transform: `translate(-50%,-50%) rotate(-8deg) scale(${1.8 - 0.8 * spring(off)})`, fontFamily: F.title, fontWeight: 600, fontSize: 96, color: C.red, border: `8px solid ${C.red}`, padding: '4px 30px', letterSpacing: 6}}>AKTE OFFEN</div>}
+    </>;
+  },
+};
+
+export const Scene: React.FC<{c: Ctx}> = ({c}) => {
+  const S = scenes[c.shot.scene] ?? scenes.word;
+  return <S c={c} />;
+};
+
+// éléments communs à tous les plans : tampons, flèche, rectangle
+export const Overlays: React.FC<{c: Ctx}> = ({c}) => {
+  const stamps = c.shot.stamp ? (Array.isArray(c.shot.stamp) ? c.shot.stamp : [c.shot.stamp]) : [];
+  const ar = c.shot.arrow, bx = c.shot.box;
+  return <>
+    {stamps.map((s, j) => {
+      const t0 = s.t !== undefined ? c.shot.start! + s.t : c.at(s.at, 0.6 + j * 0.5);
+      const col = s.color === 'green' ? C.green : s.color === 'white' ? '#eee' : C.red;
+      return <StampMark key={j} text={s.text} p={prog(c.t, t0, 0.35)} x={s.x ?? 540} y={s.y ?? 1080} rot={s.rot ?? -8} size={s.size ?? 70} color={col} />;
+    })}
+    {ar && (() => {
+      const a = prog(c.t, c.at(ar.at, 0.3), 0.3);
+      const rot = {left: 180, right: 0, down: 90, up: -90}[ar.dir ?? 'down'];
+      const wob = Math.sin(c.t * 9) * 10;
+      return a > 0 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}><g transform={`translate(${ar.x},${ar.y}) rotate(${rot}) translate(${-60 - 120 * (1 - eOut(a)) + wob},0)`} opacity={a}><path d="M0 -14 L-90 -14 L-90 14 L0 14 L0 34 L44 0 L0 -34Z" fill={C.red} stroke="#fff" strokeWidth={5} /></g></svg>;
+    })()}
+    {bx && (() => {
+      const a = prog(c.t, c.at(bx.at, 0.3), 0.35);
+      return a > 0 && <div style={{position: 'absolute', left: bx.x, top: bx.y, width: bx.w * eOut(a), height: bx.h, border: `6px solid ${C.red}`, boxShadow: `0 0 18px ${C.red}`}} />;
+    })()}
+  </>;
+};
