@@ -41,23 +41,24 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 
 ## 5. Les 20 idées
 
+**Règle (17/12/2026) : uniquement des affaires de 1970 ou plus récentes.** (Hinterkaifeck, 1922, a été préparée avant cette règle.)
+
 | # | Kennzeichen · lieu | Affaire | Hook / twist |
 |---|---|---|---|
 | 3 | HO · Hof (BY) | **Fall Peggy**, 2001 | Un homme condamné, puis acquitté en 2014 ; ses restes retrouvés en 2016 en Thuringe… à côté de l'ADN d'un terroriste du NSU — contamination. Toujours sans coupable. |
-| 4 | H · Hannover (NI) | **Fritz Haarmann**, 1924 | Des enfants trouvent des crânes au bord de la Leine. Le « loup-garou de Hanovre » était indic de la police. |
-| 5 | D · Düsseldorf (NW) | **Peter Kürten**, 1929 | Le « vampire de Düsseldorf » envoie lui-même aux journaux un plan pour trouver une victime. |
+| 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. |
+| 5 | B · Berlin | **Rebecca Reusch**, 2019 | Une ado de 15 ans disparaît un matin, dans la maison de sa sœur. Jamais retrouvée. *(personne n'est condamné : ne nommer aucun suspect)* |
 | 6 | HEF · Hersfeld-Rotenburg (HE) | **Le cannibale de Rotenburg**, 2001 | Une petite annonce sur Internet… et quelqu'un y répond. |
 | 7 | RE · Recklinghausen (NW) | **Geiseldrama von Gladbeck**, 1988 | 54 heures de prise d'otages en direct ; des journalistes interviewent les preneurs d'otages, un monte même dans leur voiture. |
 | 8 | BI · Bielefeld (NW) | **Enlèvement Oetker**, 1976 | Héritier enfermé dans une caisse ; 21 millions de DM de rançon… et les billets réapparaissent à Londres 20 ans plus tard. |
 | 9 | DEL · Delmenhorst / OL · Oldenburg (NI) | **Niels Högel**, 2000–2005 | L'infirmier qui provoquait des arrêts cardiaques pour jouer au héros. Le pire tueur en série de l'Allemagne d'après-guerre. |
-| 10 | PB · Paderborn (NW) | **Frauke Liebs**, 2006 | Disparue, elle **appelle sa famille pendant une semaine** sans pouvoir dire où elle est. Jamais résolu. |
 | 11 | EU · Euskirchen (NW) | **Lolita Brieger**, 1982 | Résolue 29 ans après grâce à *Aktenzeichen XY*… mais le suspect repart libre à cause de la prescription. *(verdict à revérifier)* |
 | 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une caisse enterrée dans la forêt. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. |
 | 13 | HH · Hamburg | **Fritz Honka**, 1975 | Un incendie dans un immeuble de St. Pauli ; les pompiers ouvrent le grenier… |
 | 14 | ND · Neuburg-Schrobenhausen (BY) | **Bauer Rupp**, 2001 | Sa famille avoue l'avoir tué. En 2009, on sort sa Mercedes du Danube — lui dedans, intact. Les aveux étaient faux. *(ND déjà vu au #1 : « ce Landkreis a deux affaires »)* |
-| 15 | HM · Hameln (NI) | **Le joueur de flûte**, 1284 | La légende est fausse… mais une chronique de l'époque note vraiment 130 enfants disparus. |
-| 16 | BA · Bamberg (BY) | **Le Drudenhaus**, 1626–1631 | Une prison construite exprès pour les « sorcières » ; le maire lui-même y passe et écrit une lettre secrète à sa fille. |
-| 17 | AN · Ansbach (BY) | **Kaspar Hauser**, 1828–1833 | Un ado surgit de nulle part, ne sait presque pas parler ; 5 ans plus tard il est poignardé. Prince caché ? |
+| 15 | M · München (BY) | **Oktoberfest-Attentat**, 1980 | Une bombe à l'entrée de la fête de la bière : 13 morts. Un seul auteur ? L'enquête est rouverte en 2014. |
+| 16 | RA · Rastatt (BW) | **Harry Wörz**, 1997 | Condamné pour une agression qu'il n'a pas commise, il se bat 13 ans pour être acquitté. Le vrai coupable ? Jamais trouvé. |
+| 17 | K · Köln (NW) | **Schleyer-Entführung**, 1977 | Un patron enlevé en pleine rue à Cologne, 44 jours d'otage, le « Deutscher Herbst ». |
 | 18 | HX · Höxter (NW) | **La maison de l'horreur de Höxter**, 2016 | Des petites annonces de rencontre, une ferme isolée, un couple. (traitement très sobre) |
 | 19 | M · München (BY) | **Walter Sedlmayr**, 1990 | Star de la télé tuée ; les condamnés, libérés, attaquent Wikipédia pour faire effacer leur nom. *(on ne les nomme pas)* |
 | 20 | B · Berlin | **Dagobert**, 1988–1994 | Le maître-chanteur des grands magasins qui échappait à la police avec des wagonnets de train miniature. *(épisode « respiration », moins sombre)* |
@@ -66,4 +67,5 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 *(déplacer ici chaque idée une fois le script écrit)*
 
 | 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. | → script : `scripts/02-phantom-heilbronn.txt` (2026-12-17)
+| 10 | PB · Paderborn (NW) | **Frauke Liebs**, 2006 | Disparue, elle **appelle sa famille pendant une semaine** sans pouvoir dire où elle est. Jamais résolu. | → script : `scripts/03-frauke-liebs.txt` (2026-12-17)
 | 1 | ND · Neuburg-Schrobenhausen (BY) | **Hinterkaifeck**, 1922 | 6 morts dans une ferme isolée ; des traces de pas *vers* la ferme dans la neige, aucune qui en repart. Jamais résolu. | → script : `scripts/01-hinterkaifeck.txt` (2026-12-17)

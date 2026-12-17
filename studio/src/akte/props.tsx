@@ -4,7 +4,7 @@ import {C, F} from './theme';
 import {clamp, eOut, rnd, spring} from './lib';
 
 // ---------- Silhouette humaine (origine = pieds, hauteur ~ 520 * s) ----------
-export type SilKind = 'man' | 'woman' | 'child' | 'cop' | 'hood' | 'old';
+export type SilKind = 'man' | 'woman' | 'child' | 'cop' | 'hood' | 'old' | 'piper';
 export const Silhouette: React.FC<{x: number; y: number; s?: number; kind?: SilKind; rim?: number; walk?: number; label?: string; labelA?: number; flip?: boolean; fill?: string}> = ({x, y, s = 1, kind = 'man', rim = 0.6, walk, label, labelA = 1, flip, fill = C.sil}) => {
   const k = kind === 'child' ? 0.62 : 1;
   const sw = walk !== undefined ? Math.sin(walk * Math.PI * 2) : 0;
@@ -30,6 +30,7 @@ export const Silhouette: React.FC<{x: number; y: number; s?: number; kind?: SilK
         {kind === 'woman' && <path d="M-44 -490 Q-56 -420 -40 -392 L40 -392 Q56 -420 44 -490 Q0 -540 -44 -490Z" fill={fill} />}
         {kind === 'cop' && <path d="M-50 -508 L50 -508 L44 -540 Q0 -556 -44 -540Z M-58 -506 L58 -506 L58 -496 L-58 -496Z" fill={fill} stroke={rimC} strokeWidth={2} />}
         {kind === 'hood' && <path d="M-56 -470 Q-60 -540 0 -544 Q60 -540 56 -470 L64 -400 L-64 -400Z" fill={fill} stroke={rimC} strokeWidth={3} />}
+        {kind === 'piper' && <g><path d="M-62 -500 Q0 -560 62 -500 L80 -494 L-80 -494Z" fill={fill} stroke={rimC} strokeWidth={2} /><path d="M30 -540 Q90 -620 120 -560" stroke={C.red} strokeWidth={8} fill="none" /><line x1={20} y1={-462} x2={150} y2={-400} stroke="#c9a65a" strokeWidth={9} strokeLinecap="round" /></g>}
         {kind === 'old' && <path d="M-50 -500 Q0 -540 50 -500 L60 -496 L-60 -496Z" fill={fill} />}
       </g>
       {label && <text y={46} textAnchor="middle" transform={flip ? 'scale(-1,1)' : ''} fontFamily={F.title} fontWeight={500} fontSize={30} letterSpacing={2} fill={C.amber} opacity={labelA}>{label.toUpperCase()}</text>}
@@ -120,7 +121,8 @@ export const Polaroid: React.FC<{kind: Face; caption?: string; w?: number; rot?:
 // ---------- Objets (icônes plates) ----------
 export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: number}> = ({name, size = 420, glow = 0, t = 0}) => {
   const v = (body: React.ReactNode) => <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>{body}</svg>;
-  switch (name) {
+  const [base, arg] = name.split(':');
+  switch (base) {
     case 'swab': return v(<g>
       <rect x={80} y={120} width={240} height={180} rx={14} fill="#e9e2d2" stroke="#9e9586" strokeWidth={4} />
       <rect x={80} y={120} width={240} height={48} rx={10} fill={C.redDeep} />
@@ -130,6 +132,16 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
     case 'gun': return v(<g fill="#1d1b1b" stroke="#5a4b46" strokeWidth={3}><path d="M70 170 L320 170 L330 200 L180 200 L170 220 L150 300 L100 300 L120 210 L70 205Z" /><rect x={300} y={160} width={30} height={14} /></g>);
     case 'phone': return v(<g><ellipse cx={200} cy={300} rx={160} ry={30} fill="rgba(0,0,0,.4)" /><path d="M70 290 Q80 170 200 165 Q320 170 330 290Z" fill={C.amber} /><circle cx={200} cy={240} r={48} fill="#f3e6c8" /><circle cx={200} cy={240} r={16} fill={C.amber} /><path d="M60 150 Q200 70 340 150 L320 175 Q200 125 80 175Z" fill="#d17f24" transform={`translate(0,${-Math.abs(Math.sin(t * 40)) * 10})`} /></g>);
     case 'letter': return v(<g><rect x={60} y={110} width={280} height={190} fill={C.paper} stroke="#a89f8c" strokeWidth={3} /><path d="M60 110 L200 210 L340 110" fill="none" stroke="#a89f8c" strokeWidth={3} /><rect x={280} y={125} width={40} height={46} fill={C.red} /></g>);
+    case 'rat': return v(<g fill="#1d1b1b" stroke="#5a4b46" strokeWidth={3}><ellipse cx={200} cy={250} rx={110} ry={60} /><ellipse cx={305} cy={225} rx={50} ry={38} /><circle cx={300} cy={190} r={18} /><circle cx={322} cy={218} r={6} fill={C.red} stroke="none" /><path d="M90 260 Q20 300 40 340" fill="none" strokeWidth={8} stroke="#1d1b1b" /></g>);
+    case 'window': return v(<g><path d="M110 380 L110 120 Q200 10 290 120 L290 380Z" fill="#1a1414" stroke="#6a5a4a" strokeWidth={10} />{[['#9e1712', 'M120 375 L120 200 L200 200 L200 375Z'], ['#2b4a8a', 'M200 375 L200 200 L280 200 L280 375Z'], ['#c9a65a', 'M122 195 Q200 30 278 195Z']].map(([c, d], i) => <path key={i} d={d} fill={c} opacity={0.75 + 0.2 * Math.sin(t * 2 + i)} stroke="#111" strokeWidth={5} />)}<circle cx={200} cy={290} r={26} fill="#111" /></g>);
+    case 'mobile': return v(<g transform={`rotate(${Math.sin(t * 40) * (Math.floor(t * 1.5) % 2 ? 3 : 0)} 200 200)`}>
+      <rect x={110} y={20} width={180} height={360} rx={26} fill="#151313" stroke="#4a3a36" strokeWidth={6} />
+      <rect x={124} y={50} width={152} height={290} rx={8} fill="#1d2a24" />
+      <text x={200} y={120} textAnchor="middle" fontFamily={F.cap} fontSize={22} fill="#cfe9dc">Anruf</text>
+      <text x={200} y={160} textAnchor="middle" fontFamily={F.cap} fontWeight={800} fontSize={30} fill="#fff">{(arg ?? 'UNBEKANNT').toUpperCase()}</text>
+      <circle cx={200} cy={210} r={6 + (t * 2 % 1) * 30} fill="none" stroke="#39d98a" strokeWidth={3} opacity={1 - (t * 2 % 1)} />
+      <circle cx={160} cy={300} r={22} fill="#e0322b" /><circle cx={240} cy={300} r={22} fill="#39d98a" />
+    </g>);
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);

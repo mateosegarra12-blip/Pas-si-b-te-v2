@@ -66,10 +66,11 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     const named = (s.places ?? []) as {lon: number; lat: number; label?: string}[];
     const pins = [
       ...Array.from({length: n}).map((_, j) => { const k = KREISE[Math.floor(rnd(j * 3.7 + 11) * KREISE.length)]; return {x: k.x, y: k.y, a: prog(c.lt, 0.2 + j * ((c.d - 0.8) / Math.max(n, 1)) * 0.8, 0.25)}; }),
-      ...named.map((p, j) => ({...geo(p.lon, p.lat), label: p.label, a: prog(c.lt, 0.3 + j * 0.5, 0.3)})),
+      ...named.map((p: any, j) => ({...geo(p.lon, p.lat), label: p.label, a: prog(c.lt, p.at ? c.at(p.at, 0.3 + j * 0.5) - c.shot.start! : 0.3 + j * 0.5, 0.3)})),
     ];
     const route = s.route ? {pts: named.map((p) => geo(p.lon, p.lat)), p: prog(c.lt, 0.3, c.d * 0.8)} : undefined;
-    const v = fullView(lerp(880, 940, c.lt / c.d));
+    const kv = kreisView(kIndex(c.story), s.focusPx ?? 640, 9);
+    const v = s.focus ? {...kv, scale: kv.scale * lerp(1, 1.08, c.lt / c.d)} : fullView(lerp(880, 940, c.lt / c.d));
     return <>
       <GermanyMap view={v} centerY={930} pins={pins} route={route} target={s.showKreis ? kIndex(c.story) : -1} targetA={0.8} />
       {(s.edges ?? []).map((e: any, j: number) => {

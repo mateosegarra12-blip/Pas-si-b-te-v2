@@ -60,6 +60,19 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       <path d="M760 760 Q760 730 700 730" stroke="#2a2020" strokeWidth={12} fill="none" />
       <path d="M690 735 L560 1380 L840 1380Z" fill="rgba(243,230,200,0.12)" />
     </g>;
+  } else if (set === 'town') {
+    // ruelle médiévale : maisons à colombages + porte de ville au fond
+    body = <g>
+      <path d="M400 1380 L400 900 L540 820 L680 900 L680 1380Z" fill="#2a1f22" stroke="#4a3434" strokeWidth={4} />
+      <path d="M470 1380 L470 1150 Q540 1060 610 1150 L610 1380Z" fill="#0d0909" />
+      {[[0, 640, 330], [760, 600, 320]].map(([x, top, w], j) => <g key={j}>
+        <path d={`M${x} 1380 L${x} ${top + 160} L${x + w / 2} ${top} L${x + w} ${top + 160} L${x + w} 1380Z`} fill="#3a2a26" stroke="#1c1414" strokeWidth={6} />
+        {[0, 1, 2].map((r) => <path key={r} d={`M${x} ${top + 260 + r * 200} H${x + w} M${x + w / 3} ${top + 160 + r * 200} V${top + 360 + r * 200} M${x + 2 * w / 3} ${top + 160 + r * 200} V${top + 360 + r * 200} M${x} ${top + 160 + r * 200} L${x + w / 3} ${top + 360 + r * 200}`} stroke="#1c1414" strokeWidth={10} />)}
+        {[0, 1].map((r) => <Win key={r} x={x + w / 2 - 40} y={top + 200 + r * 220} w={80} h={90} on={rnd(j * 5 + r) < windows} t={t} i={r + j} />)}
+      </g>)}
+    </g>;
+  } else if (set === 'hill') {
+    body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {
     body = <g>{Array.from({length: 14}).map((_, i) => { const x = rnd(i * 2.2) * 1080, h = 500 + rnd(i) * 500; return <path key={i} d={`M${x} ${1380 - h} L${x + 90} 1380 L${x - 90} 1380Z`} fill={i % 2 ? '#120e0f' : '#1a1415'} />; })}</g>;
   }
