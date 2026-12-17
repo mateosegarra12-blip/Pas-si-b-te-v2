@@ -19,7 +19,6 @@ sur la voix, vérification des ancrages du storyboard, rendu, mesure du rythme.
 
 ## Structure automatique
 - **Tirage au sort** : la voix dit la phrase de série pendant que les Landkreise clignotent (pas de sous-titres, la phrase est écrite en titre). Le tirage s'arrête 0,25 s après la phrase, puis cercle + flèche ~1,1 s en silence, puis l'histoire démarre (même rythme que les références : 1,7 s de voix → 3,4 s). Le moteur détecte la phrase tout seul dans la voix et coupe le son au bon endroit.
-- Ancien format :  des Landkreise (flash rouges qui ralentissent → cercle blanc + flèche rouge sur le bon), titre « DER FALL, DER DEINEN / LANDKREIS NICHT LOSLÄSST ». La voix démarre après.
 - Sous-titres 1–3 mots, mot prononcé en rouge. Titre gris + 2e ligne rouge en haut.
 - Fond noir chaud + halos rouges qui dérivent + grain + vignette ; caméra : zoom lent, dérive, léger tremblé, « punch » sur chaque tampon.
 - Bruitages automatiques (tic du tirage, whoosh des papiers, impact des tampons, coup sourd des dates) + nappe grave.
