@@ -53,7 +53,7 @@ const FING = [
   {x: 42, w: 76, h: 330, a: 0},      // majeur
   {x: 124, w: 72, h: 290, a: 0},     // index
 ];
-export const Hand: React.FC<{x: number; y: number; s?: number; t: number; wr?: number | number[]; faces?: boolean; moods?: Mood[]; tires?: number; skin?: string; flip?: boolean; spread?: number; bandage?: number; wink?: number; ink?: string; bend?: number; bendIdx?: number}> = ({x, y, s = 1, t, wr = 0, faces = true, moods, tires = 0, skin = C.skin, flip, spread = 0, bandage = -1, wink = -1, ink = K, bend = 0, bendIdx = 3}) => {
+export const Hand: React.FC<{x: number; y: number; s?: number; t: number; wr?: number | number[]; faces?: boolean; moods?: Mood[]; tires?: number; skin?: string; flip?: boolean; spread?: number; bandage?: number; wink?: number; ink?: string; bend?: number; bendIdx?: number; sleeve?: string; sleeveLen?: number}> = ({x, y, s = 1, t, wr = 0, faces = true, moods, tires = 0, skin = C.skin, flip, spread = 0, bandage = -1, wink = -1, ink = K, bend = 0, bendIdx = 3, sleeve, sleeveLen = 900}) => {
   const w = (i: number) => (Array.isArray(wr) ? wr[i] ?? 0 : wr);
   const fingers = FING.map((f, i) => ({...f, a: (i - 1.5) * (4 + spread) + (i === bendIdx ? bend : 0)}));
   const thumb = {x: 190, y: -20, w: 80, h: 200, a: 38};
@@ -93,6 +93,7 @@ export const Hand: React.FC<{x: number; y: number; s?: number; t: number; wr?: n
         <rect x={-165} y={-190} width={350} height={330} rx={110} />
         <rect x={-120} y={100} width={250} height={260} rx={30} />
       </g>
+      {sleeve && <g><rect x={-150} y={250} width={310} height={sleeveLen} rx={30} fill={sleeve} stroke={ink} strokeWidth={18} /><rect x={-150} y={250} width={310} height={70} rx={24} fill={sleeve} stroke={ink} strokeWidth={14} />{sleeveLen > 300 && <path d="M -110 400 Q -90 600 -100 800 M 110 420 Q 90 620 100 820" fill="none" stroke={ink} strokeWidth={8} opacity={0.25} />}</g>}
       <path d="M -110 40 Q 0 90 120 10" fill="none" stroke={C.skinD} strokeWidth={7} strokeLinecap="round" opacity={0.7} />
       <path d="M -120 -60 Q -20 -40 90 -110" fill="none" stroke={C.skinD} strokeWidth={7} strokeLinecap="round" opacity={0.7} />
       {fingers.map((f, i) => tip(f, i))}
@@ -119,7 +120,7 @@ export const Finger: React.FC<{x: number; y: number; s?: number; t: number; wr?:
 };
 
 // ---------- Sacha (le « toi » muet) ----------
-export const Sacha: React.FC<{x: number; y: number; s?: number; t: number; mood?: Mood; look?: number; lookY?: number; brows?: 'up' | 'angry' | 'sad' | 'none'; xxl?: number; arm?: 'none' | 'point' | 'hand' | 'wave'; wink?: boolean; noBody?: boolean; lids?: number; closed?: boolean}> = ({x, y, s = 1, t, mood = 'smile', look = 0, lookY = 0, brows = 'none', xxl = 0, arm = 'none', wink, noBody, lids = 0, closed}) => {
+export const Sacha: React.FC<{x: number; y: number; s?: number; t: number; mood?: Mood; look?: number; lookY?: number; brows?: 'up' | 'angry' | 'sad' | 'none'; xxl?: number; arm?: 'none' | 'point' | 'hand' | 'wave'; wink?: boolean; noBody?: boolean; lids?: number; closed?: boolean; hold?: {bend?: number; wr?: number; moods?: Mood[]}}> = ({x, y, s = 1, t, mood = 'smile', look = 0, lookY = 0, brows = 'none', xxl = 0, arm = 'none', wink, noBody, lids = 0, closed, hold}) => {
   const sw = 1 + xxl * 0.8; // sweat qui grossit
   const breathe = Math.sin(t * 2.2) * 4;
   return (
@@ -149,6 +150,7 @@ export const Sacha: React.FC<{x: number; y: number; s?: number; t: number; mood?
           <circle cx={285} cy={30} r={50} fill={C.skin} stroke={K} strokeWidth={10} />
         </g>}
       </g>}
+      {hold && !noBody && <g><path d="M 150 300 Q 300 300 340 120" fill="none" stroke={K} strokeWidth={104} strokeLinecap="round" /><path d="M 150 300 Q 300 300 340 120" fill="none" stroke={C.teal} strokeWidth={80} strokeLinecap="round" /></g>}
       {/* cou + tête */}
       <rect x={-42} y={130} width={84} height={90} fill={C.skin} stroke={K} strokeWidth={10} />
       <ellipse cx={-150} cy={20} rx={34} ry={44} fill={C.skin} stroke={K} strokeWidth={10} />
@@ -158,12 +160,13 @@ export const Sacha: React.FC<{x: number; y: number; s?: number; t: number; mood?
       <path d="M -160 -10 Q -175 -150 -60 -190 Q 0 -230 70 -195 Q 170 -170 162 -20 Q 140 -95 90 -110 Q 60 -70 10 -105 Q -30 -70 -70 -100 Q -110 -70 -160 -10 Z" fill={C.hair} stroke={K} strokeWidth={12} strokeLinejoin="round" />
       <path d="M -40 -200 Q -20 -250 10 -215 M 40 -205 Q 80 -245 90 -190" fill="none" stroke={K} strokeWidth={10} strokeLinecap="round" />
       <g style={{color: C.skin}}><Face x={0} y={10} s={1.15} t={t} mood={mood} look={look} lookY={lookY} brows={brows} wink={wink} lids={lids} closed={closed} /></g>
+      {hold && !noBody && <Hand x={345} y={120 - 300 * 0.55} s={0.55} t={t} bend={hold.bend ?? 0} wr={hold.wr ?? 0} moods={hold.moods} sleeve={C.teal} sleeveLen={110} />}
     </g>
   );
 };
 
 // ---------- Médecin (le nôtre : chauve, lunettes rondes, moustache grise, pas de masque) ----------
-export const Doctor: React.FC<{x: number; y: number; s?: number; t: number; mood?: Mood; look?: number; arm?: 'board' | 'none' | 'up'; check?: number}> = ({x, y, s = 1, t, mood = 'smile', look = 0, arm = 'none', check = 0}) => (
+export const Doctor: React.FC<{x: number; y: number; s?: number; t: number; mood?: Mood; look?: number; arm?: 'board' | 'none' | 'up'; check?: number; hands?: {bendL?: number; moodsL?: Mood[]; moodsR?: Mood[]}}> = ({x, y, s = 1, t, mood = 'smile', look = 0, arm = 'none', check = 0, hands}) => (
   <g transform={`translate(${x},${y + Math.sin(t * 2) * 3}) scale(${s})`}>
     <path d="M -230 560 Q -230 240 -120 210 L 120 210 Q 230 240 230 560 Z" fill="#fff" stroke={K} strokeWidth={12} strokeLinejoin="round" />
     <path d="M -60 212 L 0 330 L 60 212 Z" fill="#CFE6F2" stroke={K} strokeWidth={9} strokeLinejoin="round" />
@@ -178,6 +181,11 @@ export const Doctor: React.FC<{x: number; y: number; s?: number; t: number; mood
     <g style={{color: C.skin}}><Face x={0} y={0} s={1.05} t={t} mood={mood} look={look} blush={false} /></g>
     <g fill="none" stroke={K} strokeWidth={8}><circle cx={-40} cy={0} r={46} /><circle cx={40} cy={0} r={46} /><path d="M -6 -4 L 6 -4" /></g>
     <path d="M -70 52 Q -35 30 0 46 Q 35 30 70 52 Q 40 72 0 60 Q -40 72 -70 52 Z" fill="#9A9A9A" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+    {hands && [-1, 1].map((sd) => <g key={sd}>
+      <path d={`M ${sd * 190} 300 Q ${sd * 330} 300 ${sd * 350} 140`} fill="none" stroke={K} strokeWidth={104} strokeLinecap="round" />
+      <path d={`M ${sd * 190} 300 Q ${sd * 330} 300 ${sd * 350} 140`} fill="none" stroke="#fff" strokeWidth={80} strokeLinecap="round" />
+      <Hand x={sd * 355} y={140 - 300 * 0.55} s={0.55} t={t} flip={sd < 0} sleeve="#fff" sleeveLen={110} bend={sd > 0 ? hands.bendL ?? 0 : 0} moods={sd > 0 ? hands.moodsL : hands.moodsR} />
+    </g>)}
     {arm === 'board' && <g transform={`rotate(${-6 + Math.sin(t * 3) * 2}) translate(120,260)`}>
       <rect x={-20} y={0} width={210} height={270} rx={14} fill="#C68B59" stroke={K} strokeWidth={10} />
       <rect x={0} y={24} width={170} height={226} fill="#fff" stroke={K} strokeWidth={6} />

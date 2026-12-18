@@ -24,3 +24,11 @@ export const C = {
   navy: '#0F1B33', neon: '#59C8FF',
   white: '#FFFFFF', grey: '#C9CDD3', greyD: '#8B929C',
 };
+
+// Fonds : une règle fixe pour que la vidéo reste cohérente
+// monde réel (Sacha, la vie de tous les jours) = rayons jaunes ; dans le corps = pêche ;
+// science / labo / idée reçue = bleu clair ; bascule « EN VRAI… » = rose ; fin = saumon.
+export const BG = {
+  world: ['#FFE7A8', '#FFF2CC'], inside: '#FFEDE6', science: '#E6F4FA',
+  card: ['#C2457E', '#D9619A'], end: ['#F5B9AA', '#FAD3C8'],
+};

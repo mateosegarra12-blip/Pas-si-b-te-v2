@@ -3,7 +3,7 @@
     {"at": "Tes doigts", "scene": "bath_hand", "label": "Le bain", "label2": {"text": "L'eau rentre ?", "at": "pas"}, "sfx": [{"at": "fripent", "off": 0.75, "f": "pop_2", "v": 0.35}, {"at": "rentre", "f": "boing_1", "v": 0.25}]},
     {"at": "c'est ton cerveau", "scene": "control", "label": "Le cerveau", "label2": {"text": "Exprès", "at": "exprès"}, "pressAt": "fripe", "sfx": [{"at": "fripe", "f": "impact_1", "v": 0.3}]},
     {"at": "Tout le monde croit", "scene": "sponge", "label": "La peau = éponge ?", "crossAt": "faux", "sfx": [{"at": "faux", "f": "impact_2", "v": 0.4}]},
-    {"at": "En vrai", "scene": "card", "sfx": [{"at": "En", "f": "sparkle_1", "v": 0.3}, {"at": "quelques", "f": "tick_1", "v": 0.3}, {"at": "minutes", "f": "tick_1", "v": 0.3}, {"at": "tiède", "f": "tick_1", "v": 0.3}]},
+    {"at": "En vrai", "scene": "card", "clock": true, "sfx": [{"at": "En", "f": "sparkle_1", "v": 0.3}, {"at": "quelques", "f": "tick_1", "v": 0.3}, {"at": "minutes", "f": "tick_1", "v": 0.3}, {"at": "tiède", "f": "tick_1", "v": 0.3}]},
     {"at": "ton cerveau envoie", "scene": "xray", "label": "Les nerfs", "goAt": "envoie", "sfx": [{"at": "envoie", "f": "sparkle_1", "v": 0.3}]},
     {"at": "et les petits vaisseaux", "scene": "vessels", "label": "Les vaisseaux", "label2": {"text": "Ils se serrent", "at": "serrent"}, "squeezeAt": "serrent", "sfx": [{"at": "serrent", "f": "boing_1", "v": 0.3}]},
     {"at": "Le doigt perd", "scene": "shrink", "label": "Le doigt rétrécit", "label2": {"text": "La peau : même taille", "at": "même"}, "foldAt": "taille"},

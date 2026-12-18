@@ -1,6 +1,6 @@
 // Scènes ajoutées pour la vidéo « craquer ses doigts » (réutilisables : articulation, IRM, trophée…).
 import React from 'react';
-import {C, F} from './theme';
+import {BG, C, F} from './theme';
 import {clamp, eInOut, eOut, prog, rnd, spring} from './lib';
 import {Doctor, Face, Hand, Sacha} from './chars';
 import {Arrow, Box, Cross, Onomato, Stamp} from './ui';
@@ -58,18 +58,17 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
       const lo = eOut(prog(t, tc + 0.5, 0.35));
       return <>
         <Svg>
-          <RaysBg t={t} a="#FFE7A8" b="#FFF2CC" />
-          <Hand x={480 + shake} y={1250} s={1.45} t={t} bend={bend} moods={['smile', 'smile', 'o', t > tc ? 'grit' : 'smile']} />
-          {lo > 0 && <g transform={`translate(820,600) scale(${lo * 0.85})`}>
+          <RaysBg t={t} a={BG.world[0]} b={BG.world[1]} />
+          <Hand x={480 + shake} y={1250} s={1.45} t={t} sleeve={C.teal} bend={bend} moods={['smile', 'smile', 'o', t > tc ? 'grit' : 'smile']} />
+          {lo > 0 && <g transform={`translate(230,640) scale(${lo * 0.85})`}>
             <circle r={180} fill="#fff" stroke={K} strokeWidth={14} />
             <g transform="scale(0.32) translate(-540,-980)"><Joint t={t} gap={60} bub={110} /></g>
             <circle r={180} fill="none" stroke={K} strokeWidth={14} />
-            <path d="M 120 130 L 220 240" stroke={K} strokeWidth={34} strokeLinecap="round" />
+            <path d="M -120 130 L -220 240" stroke={K} strokeWidth={34} strokeLinecap="round" />
           </g>}
         </Svg>
         <Arrow x={600} y={560} t0={0.3} t={t} ang={210} />
-        <Box x={560} y={450} w={190} h={260} t0={0.6} t={t} round />
-        <Onomato text="CRAC !" x={300} y={480} t0={tc} t={t} rot={-10} size={130} />
+        <Onomato text="CRAC !" x={800} y={470} t0={tc} t={t} rot={-10} size={130} />
       </>;
     }
     // Articulation : phases gel / pull / pop / dissolve
@@ -85,7 +84,7 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
       const pa = ph === 'pull' ? eOut(prog(t, at(shot.pullAt ?? 'écartent', 1), 0.3)) : 0;
       return <>
         <Svg>
-          <rect width={1080} height={1920} fill="#FFEDE6" />
+          <rect width={1080} height={1920} fill={BG.inside} />
           <Joint t={t} gap={gap} bub={bub} mood={mood} boneMood={bm} />
           {pa > 0 && <g opacity={pa} fill="none" stroke={C.red} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round">
             <path d={`M 900 ${700 - 60 * Math.sin(t * 6)} V ${520 - 60 * Math.sin(t * 6)} M 860 ${570 - 60 * Math.sin(t * 6)} L 900 ${520 - 60 * Math.sin(t * 6)} L 940 ${570 - 60 * Math.sin(t * 6)}`} />
@@ -105,7 +104,7 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
       const rub = t < fx ? Math.sin(t * 14) * 40 : 0;
       return <>
         <Svg>
-          <rect width={1080} height={1920} fill="#E6F4FA" />
+          <rect width={1080} height={1920} fill={BG.inside} />
           <g transform={`translate(${rub},0)`}><Bone x={540} y={900} dir={1} t={t} mood={t < fx ? 'grit' : 'sad'} /></g>
           <g transform={`translate(${-rub},0)`}><Bone x={540} y={1060} dir={-1} t={t} mood={t < fx ? 'grit' : 'sad'} /></g>
           {t < fx && Array.from({length: 8}).map((_, i) => { const u = (lt * 3 + i / 8) % 1; const a = (i / 8) * Math.PI * 2; return <path key={i} d={`M ${540 + Math.cos(a) * (100 + u * 220)} ${980 + Math.sin(a) * (40 + u * 120)} l 14 -26 l 6 18 l 18 -10`} fill="none" stroke="#FFB020" strokeWidth={10} strokeLinecap="round" opacity={1 - u} />; })}
@@ -167,7 +166,7 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
           <text x={170} y={530} fontFamily={F.small} fontWeight={800} fontSize={36} fill="#7CF">IRM · DOIGT</text>
           <circle cx={900} cy={520} r={14} fill={C.red} opacity={Math.sin(t * 6) > 0 ? 1 : 0.2} />
         </Svg>
-        <Box x={400} y={780} w={280} h={280} t0={tb} t={t} round />
+        <Arrow x={680} y={920} t0={tb} t={t} ang={180} len={200} />
         <Onomato text="CLAC !" x={800} y={360} t0={at(shot.clacAt ?? 'bruit', 1.8)} t={t} rot={-8} size={120} dur={2} />
       </>;
     }
@@ -175,37 +174,35 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
     case 'retry': {
       const tr = at(shot.tryAt ?? 'craquer', 0.8);
       const bend = -22 * Math.abs(Math.sin(clamp((t - tr) * 3) * Math.PI * 2));
+      const fail = t > tr + 0.6;
       return <>
         <Svg>
-          <RaysBg t={t} a="#DCEFE9" b="#EAF7F3" />
-          <Sacha x={380} y={820} s={1.1} t={t} mood={t > tr + 0.6 ? 'flat' : 'smile'} brows={t > tr + 0.6 ? 'sad' : 'none'} look={0.8} lookY={0.4} />
-          <Hand x={800} y={1430} s={0.8} t={t} bend={t > tr ? bend : 0} moods={['smile', 'smile', 'smile', 'flat']} />
+          <RaysBg t={t} a={BG.world[0]} b={BG.world[1]} />
+          <Sacha x={420} y={860} s={1.2} t={t} mood={fail ? 'flat' : 'smile'} brows={fail ? 'sad' : 'none'} look={0.8} lookY={-0.2} hold={{bend: t > tr ? bend : 0, moods: ['smile', 'smile', 'smile', fail ? 'flat' : 'smile']}} />
         </Svg>
-        <Onomato text="…" x={820} y={720} t0={tr + 0.7} t={t} rot={0} size={170} color="#fff" dur={4} />
-        <Cross x={820} y={820} t0={tr + 1.1} t={t} s={0.45} />
+        <Onomato text="…RIEN" x={300} y={1250} t0={tr + 0.7} t={t} rot={-6} size={120} color="#fff" dur={4} />
       </>;
     }
     // Le médecin américain et ses deux mains (gauche qui craque, droite jamais)
     case 'unger': {
       const ph = shot.phase ?? 'intro';
-      const crack = ph === 'crack' || ph === 'right';
-      const beat = crack ? (t * 1.7) % 1 : 1;
-      const bendL = crack && ph === 'crack' ? -24 * Math.max(0, Math.sin(beat * Math.PI)) : 0;
+      const crack = ph === 'crack';
+      const beat = (t * 1.7) % 1;
+      const bendL = crack ? -24 * Math.max(0, Math.sin(beat * Math.PI)) : 0;
       const yrs = ph === 'crack' ? Math.round(50 * eOut(prog(t, c.shot.start! + 0.5, Math.max(0.6, at(shot.yearsAt ?? 'cinquante', 3) - c.shot.start! - 0.5)))) : ph === 'right' ? 50 : 0;
+      const tj = at(shot.boxAt ?? 'jamais', 0.4);
       return <>
         <Svg>
           <rect width={1080} height={1920} fill={C.wall} />
           <rect x={0} y={1250} width={1080} height={670} fill={C.wallD} />
-          <Doctor x={540} y={560} s={0.72} t={t} mood={ph === 'intro' ? 'smile' : 'smug'} />
-          <Hand x={250} y={1350} s={0.72} t={t} bend={bendL} moods={['smile', 'smile', 'smile', bendL < -10 ? 'grit' : 'smile']} />
-          <Hand x={830} y={1350} s={0.72} t={t} flip moods={['flat', 'flat', 'flat', 'flat']} />
-          <text x={250} y={1640} textAnchor="middle" fontFamily={F.cap} fontSize={60} fill="#fff" stroke={K} strokeWidth={12} paintOrder="stroke">GAUCHE</text>
-          <text x={830} y={1640} textAnchor="middle" fontFamily={F.cap} fontSize={60} fill="#fff" stroke={K} strokeWidth={12} paintOrder="stroke">DROITE</text>
-          {crack && <g transform="translate(860,470)"><rect x={-150} y={-90} width={300} height={190} rx={18} fill="#fff" stroke={K} strokeWidth={12} /><rect x={-150} y={-90} width={300} height={55} rx={18} fill={C.red} stroke={K} strokeWidth={12} /><text y={75} textAnchor="middle" fontFamily={F.cap} fontSize={78} fill={K}>{yrs} ANS</text></g>}
+          <Doctor x={540} y={760} s={0.95} t={t} mood={ph === 'intro' ? 'smile' : 'smug'} look={ph === 'right' ? -0.8 : ph === 'crack' ? 0.8 : 0} hands={{bendL, moodsL: ['smile', 'smile', 'smile', bendL < -10 ? 'grit' : 'smile'], moodsR: ph === 'right' ? ['happy', 'happy', 'happy', 'happy'] : undefined}} />
+          <text x={540 + 340} y={1060} textAnchor="middle" fontFamily={F.cap} fontSize={58} fill="#fff" stroke={K} strokeWidth={12} paintOrder="stroke">GAUCHE</text>
+          <text x={540 - 340} y={1060} textAnchor="middle" fontFamily={F.cap} fontSize={58} fill="#fff" stroke={K} strokeWidth={12} paintOrder="stroke">DROITE</text>
+          {ph !== 'intro' && <g transform="translate(540,1270)"><rect x={-150} y={-90} width={300} height={170} rx={18} fill="#fff" stroke={K} strokeWidth={12} /><rect x={-150} y={-90} width={300} height={50} rx={18} fill={C.red} stroke={K} strokeWidth={12} /><text y={55} textAnchor="middle" fontFamily={F.cap} fontSize={76} fill={K}>{yrs} ANS</text></g>}
         </Svg>
-        {ph === 'crack' && [0, 1, 2, 3, 4, 5].map((i) => <Onomato key={i} text="CRAC !" x={250 + (i % 2 ? 80 : -60)} y={800 + (i % 3) * 30} t0={c.shot.start! + 0.3 + i / 1.7} t={t} rot={i % 2 ? 10 : -10} size={90} dur={0.5} />)}
-        {ph === 'right' && <Box x={680} y={930} w={300} h={560} t0={at(shot.boxAt ?? 'jamais', 0.4)} t={t} />}
-        {ph === 'right' && <Stamp text="JAMAIS" x={830} y={850} t0={at(shot.boxAt ?? 'jamais', 0.4) + 0.2} t={t} size={110} rot={6} />}
+        {crack && [0, 1, 2, 3, 4, 5, 6].map((i) => <Onomato key={i} text="CRAC !" x={880 + (i % 2 ? 50 : -40)} y={380 + (i % 3) * 25} t0={c.shot.start! + 0.3 + i / 1.7} t={t} rot={i % 2 ? 10 : -10} size={84} dur={0.5} />)}
+        {ph === 'right' && <Box x={60} y={340} w={330} h={520} t0={tj} t={t} />}
+        {ph === 'right' && <Stamp text="JAMAIS" x={225} y={950} t0={tj + 0.2} t={t} size={100} rot={-6} />}
       </>;
     }
     // Résultat : deux mains aux rayons X, aucune arthrose
@@ -215,7 +212,7 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
         <Svg>
           <rect width={1080} height={1920} fill={C.navy} />
           {[0, 1].map((i) => <g key={i} style={{filter: 'drop-shadow(0 0 12px #59C8FF)'}}><Hand x={i ? 810 : 270} y={1100} s={0.66} t={t} flip={!!i} skin="rgba(89,200,255,.12)" ink={C.neon} faces={false} /></g>)}
-          {[0, 1].map((i) => <g key={'c' + i} transform={`translate(${i ? 790 : 290},1480) scale(${ck(i)})`}><circle r={80} fill="#2FAE5B" stroke={K} strokeWidth={10} /><path d="M -38 2 L -10 30 L 40 -30" fill="none" stroke="#fff" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" /></g>)}
+          {[0, 1].map((i) => <g key={'c' + i} transform={`translate(${i ? 810 : 270},1250) scale(${ck(i)})`}><circle r={80} fill="#2FAE5B" stroke={K} strokeWidth={10} /><path d="M -38 2 L -10 30 L 40 -30" fill="none" stroke="#fff" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" /></g>)}
         </Svg>
         <Stamp text="0 ARTHROSE" x={540} y={560} t0={at(shot.stampAt ?? 'aucune', 0.6)} t={t} size={130} rot={-5} />
       </>;
@@ -225,7 +222,7 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
       const k = spring(lt - 0.15, 8);
       return <>
         <Svg>
-          <RaysBg t={t} a="#C2457E" b="#D9619A" speed={10} />
+          <RaysBg t={t} a={BG.card[0]} b={BG.card[1]} speed={10} />
           {Array.from({length: 40}).map((_, i) => { const u = (lt * 0.35 + rnd(i)) % 1; return <rect key={i} x={rnd(i + 2) * 1080} y={-40 + u * 2000} width={22} height={34} rx={4} fill={['#FFD23F', '#7EC8F0', '#7FD18B', '#fff'][i % 4]} transform={`rotate(${lt * 200 + i * 40} ${rnd(i + 2) * 1080} ${-40 + u * 2000})`} />; })}
           <g transform={`translate(540,${980 + (1 - Math.min(k, 1)) * 600}) scale(${Math.min(1.05, k)})`}>
             <path d="M -260 -380 Q -380 -380 -360 -250 Q -340 -150 -200 -140" fill="none" stroke={K} strokeWidth={50} /><path d="M -260 -380 Q -380 -380 -360 -250 Q -340 -150 -200 -140" fill="none" stroke="#F2B624" strokeWidth={30} />
@@ -248,10 +245,9 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
       const bb = 120 * spring(t - tb, 10);
       return <>
         <Svg>
-          <RaysBg t={t} a="#FFE7A8" b="#FFF2CC" />
-          <Sacha x={560} y={820} s={1.1} t={t} mood={t > ta + 0.5 ? 'smug' : 'smile'} look={t < ta + 0.5 ? -0.8 : 0.5} />
-          <Hand x={820} y={1430} s={0.78} t={t} bend={bend} />
-          {bb > 2 && <g transform="translate(860,640)"><circle r={bb} fill="rgba(255,255,255,.9)" stroke={K} strokeWidth={10} />{bb > 40 && <Face x={0} y={-15} s={bb / 140} t={t} mood="happy" blush={false} />}</g>}
+          <RaysBg t={t} a={BG.world[0]} b={BG.world[1]} />
+          <Sacha x={460} y={900} s={1.2} t={t} mood={t > ta + 0.5 ? 'smug' : 'smile'} look={t < ta + 0.5 ? -0.8 : 0.5} hold={{bend}} />
+          {bb > 2 && <g transform="translate(890,1150)"><circle r={bb} fill="rgba(255,255,255,.9)" stroke={K} strokeWidth={10} />{bb > 40 && <Face x={0} y={-15} s={bb / 140} t={t} mood="happy" blush={false} />}</g>}
         </Svg>
         {t > ta && <div style={{position: 'absolute', left: 40, top: 470, transform: `scale(${spring(t - ta, 12)}) rotate(-6deg)`, transformOrigin: '20% 100%', background: '#fff', border: `8px solid ${K}`, borderRadius: 40, padding: '18px 36px', fontFamily: F.cap, fontSize: 84, color: C.red}}>ARRÊTE !</div>}
       </>;

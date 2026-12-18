@@ -27,3 +27,15 @@ Habillage (studio/src/corps/ui.tsx) : sous-titre UN mot à la fois (Lilita One b
 étiquette blanche en haut, bruitages écrits jaunes, gros chiffres qui claquent.
 Personnages (studio/src/corps/chars.tsx) : Sacha, le médecin, le cerveau mascotte, main et doigts à visage.
 Pour un nouveau sujet : ajouter les scènes qui manquent dans scenes.tsx, le reste est réutilisé.
+
+## Règles de cohérence (appliquées à toutes les vidéos)
+- **Pas de cercle rouge.** Pour montrer un détail : la flèche rouge, ou le cadre rectangulaire.
+- **Les mains appartiennent toujours à quelqu'un** : la main de « toi » porte la manche verte de Sacha,
+  Sacha tient sa main levée avec son bras (`hold`), le médecin tient ses deux mains (`hands`).
+  Plus de main qui flotte seule à côté d'un personnage.
+- **Gauche / droite vues du personnage** : quand le médecin est face à nous, sa main GAUCHE est à droite de l'écran.
+- **Fonds fixes** (theme.ts, BG) : monde réel = rayons jaunes ; dans le corps (et les idées reçues sur le corps) = pêche ;
+  science / labo = bleu clair ; « EN VRAI… » = rose ; fin = saumon.
+- **Carton « EN VRAI… »** : loupe par défaut ; chrono seulement si la voix parle de temps (`"clock": true`).
+- **Une même scène garde le même décor d'un plan à l'autre** (l'articulation, la course aux billes…) pour que l'histoire se suive.
+- Le programme prévient si un plan est trop court (< 1,5 s) ou trop long (> 4,8 s).

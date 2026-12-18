@@ -48,6 +48,7 @@ for (const s of story.shots) {
   for (let i = cur; i < ws.length && f < 0; i++) if (toks.every((t, k) => ws[i + k] === t || (k === toks.length - 1 && ws[i + k]?.startsWith(t)))) f = i;
   if (f < 0) { console.log(`ERREUR ancrage introuvable : « ${s.at} »`); bad++; continue; }
   const t = story.words[f].s;
+  if (prevT >= 0 && t - prevT < 1.5) console.log(`ATTENTION plan court (${(t - prevT).toFixed(1)} s) avant « ${s.at} »`);
   if (prevT >= 0 && t - prevT > 4.8) console.log(`ATTENTION plan long (${(t - prevT).toFixed(1)} s) avant « ${s.at} »`);
   prevT = t; cur = f + 1;
 }

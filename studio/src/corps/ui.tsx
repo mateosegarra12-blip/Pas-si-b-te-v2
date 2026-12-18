@@ -82,7 +82,7 @@ export const Arrow: React.FC<{x: number; y: number; t0: number; t: number; ang?:
   );
 };
 
-// Cadre rouge qui se dessine autour d'un détail
+// Cadre rouge (rectangle) qui se dessine autour d'un détail — pas de cercle rouge (choix de l'utilisateur)
 export const Box: React.FC<{x: number; y: number; w: number; h: number; t0: number; t: number; round?: boolean}> = ({x, y, w, h, t0, t, round}) => {
   const u = t - t0;
   if (u < 0) return null;

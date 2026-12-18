@@ -1,7 +1,7 @@
 // Décors et scènes du style TON CORPS MENT. Chaque scène = un type de plan utilisable dans story.json.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, F} from './theme';
+import {BG, C, F} from './theme';
 import {clamp, eInOut, eOut, noise1, prog, rnd, spring} from './lib';
 import {Brain, Doctor, Drop, Face, Finger, Hand, Sacha} from './chars';
 import {Arrow, Box, Cross, Onomato, Stamp} from './ui';
@@ -123,7 +123,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       const sx = 1 + 0.35 * grow, sy = 1 + 0.25 * grow;
       return <>
         <Svg>
-          <rect width={1080} height={1920} fill="#E6F4FA" />
+          <rect width={1080} height={1920} fill={BG.science} />
           <rect x={0} y={1250} width={1080} height={700} fill={C.water} stroke={K} strokeWidth={12} />
           {Array.from({length: 7}).map((_, i) => { const u = (lt * 1.3 + i / 7) % 1; return t < fx ? <Drop key={i} x={540 + Math.sin(i * 2) * 300 * (1 - u)} y={1250 - u * 420} s={0.55} /> : null; })}
           <g transform={`translate(540,${860 + Math.sin(t * 3) * 10}) scale(${sx},${sy})`}>
@@ -141,14 +141,18 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       const k = spring(lt, 10);
       return <>
         <Svg>
-          <Rays t={t} speed={14} />
-          <g transform={`translate(540,1120)`}>
+          <Rays t={t} a={BG.card[0]} b={BG.card[1]} speed={14} />
+          {!shot.clock && <g transform={`translate(540,1120) rotate(${Math.sin(lt * 4) * 10})`}>
+            <path d="M 95 95 L 230 230" stroke={K} strokeWidth={60} strokeLinecap="round" /><path d="M 100 100 L 225 225" stroke="#8E5532" strokeWidth={36} strokeLinecap="round" />
+            <circle r={150} fill="rgba(200,235,250,.9)" stroke={K} strokeWidth={22} /><ellipse cx={-50} cy={-55} rx={40} ry={24} fill="#fff" transform="rotate(-35 -50 -55)" />
+          </g>}
+          {shot.clock && <g transform={`translate(540,1120)`}>
             <circle r={150} fill="#fff" stroke={K} strokeWidth={16} />
             <rect x={-24} y={-200} width={48} height={50} rx={10} fill={K} />
             {Array.from({length: 12}).map((_, i) => <path key={i} d="M 0 -120 V -100" stroke={K} strokeWidth={10} transform={`rotate(${i * 30})`} />)}
             <path d="M 0 0 V -110" stroke={C.red} strokeWidth={14} strokeLinecap="round" transform={`rotate(${lt * 240})`} />
             <circle r={14} fill={K} />
-          </g>
+          </g>}
         </Svg>
         <div style={{position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', transform: `scale(${k})`}}>
           <div style={{fontFamily: F.cap, fontSize: 170, color: C.yellow, WebkitTextStroke: `24px ${K}`, paintOrder: 'stroke fill', textShadow: '0 12px 0 rgba(0,0,0,.25)'}}>EN VRAI…</div>
@@ -186,7 +190,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       const thick = 120 - 70 * sq;
       return <>
         <Svg>
-          <rect width={1080} height={1920} fill="#FFEDE6" />
+          <rect width={1080} height={1920} fill={BG.inside} />
           <path d="M 100 1700 V 700 Q 100 260 540 260 Q 980 260 980 700 V 1700 Z" fill={C.skinL} stroke={K} strokeWidth={16} />
           <path d="M 150 1700 V 720 Q 150 320 540 320 Q 930 320 930 720 V 1700 Z" fill={C.flesh} />
           {[0, 1, 2].map((i) => {
@@ -215,7 +219,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       const inner = 1 - 0.16 * p;
       return <>
         <Svg>
-          <rect width={1080} height={1920} fill="#E6F4FA" />
+          <rect width={1080} height={1920} fill={BG.science} />
           <g transform={`translate(540,1060) scale(${inner})`}><rect x={-300} y={-720} width={600} height={1400} rx={300} fill={C.fleshD} opacity={0.55} /></g>
           <rect x={240} y={330} width={600} height={1600} rx={300} fill={C.skin} stroke={K} strokeWidth={16} />
           <g fill="none" stroke={C.skinD} strokeWidth={12} strokeLinecap="round">
@@ -236,7 +240,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       const g = eOut(prog(lt, 0.15, 0.6));
       return <>
         <Svg>
-          <Rays t={t} a="#BFE7E4" b="#D6F1EE" cy={900} speed={6} />
+          <Rays t={t} a={BG.world[0]} b={BG.world[1]} cy={900} speed={6} />
           <Sacha x={540} y={700 + Math.sin(t * 4) * 6} s={1.05} t={t} xxl={g} mood="o" brows="up" look={-0.5} />
         </Svg>
         <Onomato text="XXL" x={840} y={1080} t0={c.shot.start! + 0.5} t={t} rot={12} size={130} />
@@ -252,7 +256,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
           <rect x={60} y={1280} width={960} height={500} rx={60} fill={C.water} stroke={K} strokeWidth={14} opacity={0.92} />
           <path d="M 60 1300 Q 300 1270 540 1300 T 1020 1300" fill="none" stroke="#fff" strokeWidth={10} opacity={0.7} />
         </Svg>
-        <Box x={640} y={330} w={200} h={420} t0={at('coupé', 1.8) - 0.1} t={t} round />
+        <Arrow x={760} y={420} t0={at('coupé', 1.8) - 0.1} t={t} ang={200} />
         {t > fz && <Onomato text="LISSE !" x={870} y={300} t0={fz} t={t} rot={10} dur={3} />}
       </>;
     }
@@ -279,9 +283,8 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
     case 'why': {
       return <>
         <Svg>
-          <Rays t={t} a="#FFE7A8" b="#FFF1C7" speed={5} />
-          <Sacha x={460} y={900} s={1.25} t={t} mood={shot.mood ?? "o"} brows={shot.brows ?? "up"} look={0.7} lookY={0.3} />
-          <Hand x={820} y={1400 + Math.sin(t * 2) * 10} s={0.75} t={t} wr={shot.wr ?? 1} faces moods={['flat', 'o', 'flat', 'o']} />
+          <Rays t={t} a={BG.world[0]} b={BG.world[1]} speed={5} />
+          <Sacha x={420} y={860} s={1.2} t={t} mood={shot.mood ?? "o"} brows={shot.brows ?? "up"} look={0.8} lookY={-0.2} hold={{wr: shot.wr ?? 1, moods: ['flat', 'o', 'flat', 'o']}} />
         </Svg>
         {[0, 1, 2].map((i) => <Onomato key={i} text="?" x={[700, 820, 600][i]} y={[420, 560, 300][i]} t0={c.shot.start! + 0.2 + i * 0.3} t={t} rot={[-10, 12, 4][i]} size={[160, 120, 100][i]} color="#fff" dur={5} />)}
       </>;
@@ -317,7 +320,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       const g = eOut(prog(t, at(shot.gripAt ?? 'attraper', 1.2), 0.4));
       return <>
         <Svg>
-          <rect width={1080} height={1920} fill="#E6F4FA" />
+          <rect width={1080} height={1920} fill={BG.science} />
           <g transform={`translate(540,${1240 - g * 120})`}>
             <circle r={190} fill="#5DB7E8" stroke={K} strokeWidth={14} />
             <ellipse cx={-60} cy={-70} rx={50} ry={34} fill="#fff" opacity={0.8} />
@@ -374,7 +377,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
         <text y={400} textAnchor="middle" fontFamily={F.cap} fontSize={56} fill="#fff" stroke={K} strokeWidth={10} paintOrder="stroke">{side < 0 ? 'UTILE' : 'INUTILE'}</text>
       </g>; };
       return <Svg>
-        <Rays t={t} a="#CFE3F5" b="#E1EEFA" speed={5} />
+        <Rays t={t} a="#CFE3F5" b={BG.science} speed={5} />
         <path d="M 540 820 V 1500" stroke={K} strokeWidth={40} /><path d="M 540 820 V 1500" stroke="#C9A24A" strokeWidth={24} />
         <rect x={400} y={1480} width={280} height={60} rx={20} fill="#C9A24A" stroke={K} strokeWidth={10} />
         <g transform={`rotate(${a} 540 820)`}><rect x={190} y={800} width={700} height={40} rx={20} fill="#C9A24A" stroke={K} strokeWidth={10} /></g>
@@ -419,7 +422,7 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       const bub = spring(t - at(shot.bubbleAt ?? 'dis-le', 2.5), 12);
       return <>
         <Svg>
-          <Rays t={t} a="#F5B9AA" b="#FAD3C8" speed={9} />
+          <Rays t={t} a={BG.end[0]} b={BG.end[1]} speed={9} />
           <g transform={`translate(0,${(1 - Math.min(k, 1)) * 400})`}><Brain x={540} y={880 + Math.sin(t * 3) * 12} s={1.05} t={t} mood="smug" nose={0.6 + 0.4 * Math.abs(Math.sin(t * 1.5))} look={0.3} /></g>
           {bub > 0 && <g transform={`translate(540,1180) scale(${bub})`}>
             <path d="M -330 -110 H 330 Q 370 -110 370 -70 V 70 Q 370 110 330 110 H 40 L -20 180 L -40 110 H -330 Q -370 110 -370 70 V -70 Q -370 -110 -330 -110 Z" fill="#fff" stroke={K} strokeWidth={14} strokeLinejoin="round" />
