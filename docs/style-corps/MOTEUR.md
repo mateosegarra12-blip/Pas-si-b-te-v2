@@ -1,0 +1,29 @@
+# Moteur de montage « Ton corps ment »
+
+Une commande (dans `studio/`) :
+
+    node scripts/corps.mjs <nom> voix.mp3 script.txt
+
+1. copie la voix et le texte dans `studio/jobs/corps/<nom>/`
+2. transcrit la voix (une seule fois par voix) et cale chaque mot du texte exact
+3. lit le découpage `studio/jobs/corps/<nom>/story.json` et monte la vidéo → `studio/out/corps_<nom>.mp4`
+4. son au standard TikTok (-14 LUFS) + contrôle du rythme (temps en mouvement, plus longue immobilité)
+
+Aperçu rapide d'images fixes : ajouter `--still=0.5,10,20 --scale=0.4`.
+
+## story.json
+Chaque plan démarre sur une phrase de la voix (`"at"`), coupe nette, sans fondu :
+
+    {"at": "Le doigt perd", "scene": "shrink", "label": "Le doigt rétrécit",
+     "label2": {"text": "La peau : même taille", "at": "même"}}
+
+Scènes disponibles (studio/src/corps/scenes.tsx) : bath_hand (accroche, flèche + cadre dès 0,35 s),
+control (cerveau aux commandes), sponge (+ croix rouge), card (« EN VRAI… »), xray, vessels, shrink,
+pull, nerve_hand, doctor (phase test/board), why, tire, grip, race (tie, cont, stamp), scale,
+bath_relax, tires_hand, cta (mascotte au long nez + bulle commentaire).
+Bruitages par plan : `"sfx": [{"at": "mot", "f": "pop_2", "v": 0.3}]`.
+
+Habillage (studio/src/corps/ui.tsx) : sous-titre UN mot à la fois (Lilita One blanc, contour noir),
+étiquette blanche en haut, bruitages écrits jaunes, gros chiffres qui claquent.
+Personnages (studio/src/corps/chars.tsx) : Sacha, le médecin, le cerveau mascotte, main et doigts à visage.
+Pour un nouveau sujet : ajouter les scènes qui manquent dans scenes.tsx, le reste est réutilisé.

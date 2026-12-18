@@ -1,0 +1,25 @@
+{
+  "shots": [
+    {"at": "Tes doigts", "scene": "bath_hand", "label": "Le bain", "label2": {"text": "L'eau rentre ?", "at": "pas"}, "sfx": [{"at": "fripent", "off": 0.75, "f": "pop_2", "v": 0.35}, {"at": "rentre", "f": "boing_1", "v": 0.25}]},
+    {"at": "c'est ton cerveau", "scene": "control", "label": "Le cerveau", "label2": {"text": "Exprès", "at": "exprès"}, "pressAt": "fripe", "sfx": [{"at": "fripe", "f": "impact_1", "v": 0.3}]},
+    {"at": "Tout le monde croit", "scene": "sponge", "label": "La peau = éponge ?", "crossAt": "faux", "sfx": [{"at": "faux", "f": "impact_2", "v": 0.4}]},
+    {"at": "En vrai", "scene": "card", "sfx": [{"at": "En", "f": "sparkle_1", "v": 0.3}, {"at": "quelques", "f": "tick_1", "v": 0.3}, {"at": "minutes", "f": "tick_1", "v": 0.3}, {"at": "tiède", "f": "tick_1", "v": 0.3}]},
+    {"at": "ton cerveau envoie", "scene": "xray", "label": "Les nerfs", "goAt": "envoie", "sfx": [{"at": "envoie", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "et les petits vaisseaux", "scene": "vessels", "label": "Les vaisseaux", "label2": {"text": "Ils se serrent", "at": "serrent"}, "squeezeAt": "serrent", "sfx": [{"at": "serrent", "f": "boing_1", "v": 0.3}]},
+    {"at": "Le doigt perd", "scene": "shrink", "label": "Le doigt rétrécit", "label2": {"text": "La peau : même taille", "at": "même"}, "foldAt": "taille"},
+    {"at": "alors elle se plisse", "scene": "pull", "label": "Un pull trop grand", "sfx": [{"at": "pull", "f": "pop_3", "v": 0.3}]},
+    {"at": "Et la preuve", "scene": "nerve_hand", "label": "Nerf coupé", "label2": {"text": "Jamais fripé", "at": "jamais"}, "focusAt": "doigt-là", "sfx": [{"at": "doigt-là", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "Les médecins", "scene": "doctor", "phase": "test", "label": "Les médecins", "stampAt": "1930", "sfx": [{"at": "1930", "f": "impact_1", "v": 0.35}]},
+    {"at": "ils s'en servent", "scene": "doctor", "phase": "board", "label": "Test du nerf", "checkAt": "marche", "sfx": [{"at": "marche", "f": "pop_1", "v": 0.3}]},
+    {"at": "Mais pourquoi", "scene": "why", "label": "Pourquoi ?"},
+    {"at": "L'idée la plus folle", "scene": "tire", "label": "Des pneus pluie", "tireAt": "pneus", "sfx": [{"at": "pneus", "f": "whoosh_3", "v": 0.3}]},
+    {"at": "les rainures", "scene": "grip", "label": "Ça accroche", "gripAt": "attraper", "sfx": [{"at": "attraper", "f": "pop_2", "v": 0.3}]},
+    {"at": "En 2013", "scene": "race", "label": "2013 — Angleterre"},
+    {"at": "et avec les doigts", "scene": "race", "cont": true, "label": "2013", "stamp": "+12 %", "stampSub": "PLUS VITE", "stampAt": "douze", "sfx": [{"at": "douze", "f": "impact_2", "v": 0.4}]},
+    {"at": "Sauf qu'un an", "scene": "race", "tie": true, "label": "2014", "stamp": "ÉGALITÉ", "stampAt": "aucune", "sfx": [{"at": "aucune", "f": "impact_1", "v": 0.4}]},
+    {"at": "donc le débat", "scene": "scale", "label": "Débat ouvert"},
+    {"at": "La prochaine fois", "scene": "bath_relax", "label": "1 heure dans le bain", "stampAt": "heure", "sfx": [{"at": "heure", "f": "pop_1", "v": 0.3}]},
+    {"at": "ton corps vient", "scene": "tires_hand", "label": "Pneus pluie", "tireAt": "pneus", "sfx": [{"at": "pneus", "f": "pop_3", "v": 0.35}]},
+    {"at": "Et toi", "scene": "cta", "label": "Et toi ?", "label2": {"text": "En commentaire", "at": "dis-le"}, "bubbleAt": "dis-le", "sfx": [{"at": "dis-le", "f": "pop_2", "v": 0.3}]}
+  ]
+}

@@ -3,7 +3,7 @@
 Règle : quand une idée est utilisée, la déplacer dans « Déjà utilisées ».
 Chaque idée = « ce que tu crois » → « en vrai ».
 
-1. **Doigts fripés dans le bain** — tu crois que la peau boit l'eau → en vrai ton cerveau les fripe exprès (nerfs). *(script 01 écrit)*
+
 2. **Les craquements de doigts** — tu crois que ce sont les os → en vrai une bulle de gaz qui se forme dans l'articulation.
 3. **Les bleus qui changent de couleur** — tu crois que le bleu guérit → en vrai ton corps « recycle » le sang : bleu, vert, jaune.
 4. **Le hoquet** — tu crois que c'est l'estomac → en vrai ton diaphragme qui fait un spasme et tes cordes vocales qui claquent.
@@ -26,4 +26,4 @@ Chaque idée = « ce que tu crois » → « en vrai ».
 
 ## Déjà utilisées
 
-_(aucune pour l'instant)_
+1. **Doigts fripés dans le bain** — tu crois que la peau boit l'eau → en vrai ton cerveau les fripe exprès (nerfs). Montée le 18/12/2026 (videos/01-doigts-fripes.mp4).
