@@ -6,6 +6,7 @@ import {clamp, eInOut, eOut, noise1, prog, rnd, spring} from './lib';
 import {Brain, Doctor, Drop, Face, Finger, Hand, Sacha} from './chars';
 import {Arrow, Box, Cross, Onomato, Stamp} from './ui';
 import type {Shot, Story} from './types';
+import {Scene2} from './scenes2';
 
 export type Ctx = {t: number; lt: number; d: number; shot: Shot; story: Story; at: (p?: string, d?: number) => number};
 const K = C.ink;
@@ -279,8 +280,8 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
       return <>
         <Svg>
           <Rays t={t} a="#FFE7A8" b="#FFF1C7" speed={5} />
-          <Sacha x={460} y={900} s={1.25} t={t} mood="o" brows="up" look={0.7} lookY={0.3} />
-          <Hand x={820} y={1400 + Math.sin(t * 2) * 10} s={0.75} t={t} wr={1} faces moods={['flat', 'o', 'flat', 'o']} />
+          <Sacha x={460} y={900} s={1.25} t={t} mood={shot.mood ?? "o"} brows={shot.brows ?? "up"} look={0.7} lookY={0.3} />
+          <Hand x={820} y={1400 + Math.sin(t * 2) * 10} s={0.75} t={t} wr={shot.wr ?? 1} faces moods={['flat', 'o', 'flat', 'o']} />
         </Svg>
         {[0, 1, 2].map((i) => <Onomato key={i} text="?" x={[700, 820, 600][i]} y={[420, 560, 300][i]} t0={c.shot.start! + 0.2 + i * 0.3} t={t} rot={[-10, 12, 4][i]} size={[160, 120, 100][i]} color="#fff" dur={5} />)}
       </>;
@@ -426,9 +427,10 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
             <text x={220} y={40} textAnchor="middle" fontFamily={F.cap} fontSize={120} fill={C.red}>?</text>
           </g>}
         </Svg>
+        {(shot.pills ?? []).map((p: string, i: number) => { const k2 = spring(t - at(p, 1 + i * 0.6), 12); return k2 <= 0 ? null : <div key={p} style={{position: 'absolute', left: [70, 400, 720][i % 3], top: 420 + (i % 2) * 40, transform: `scale(${k2}) rotate(${[-6, 4, -3][i % 3]}deg)`, background: '#fff', border: `7px solid ${K}`, borderRadius: 24, padding: '10px 26px', fontFamily: F.cap, fontSize: 64, color: K}}>{p.toUpperCase()}</div>; })}
       </>;
     }
     default:
-      return <AbsoluteFill style={{background: '#f0f'}} />;
+      return <Scene2 c={c} />;
   }
 };

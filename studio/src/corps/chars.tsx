@@ -53,9 +53,9 @@ const FING = [
   {x: 42, w: 76, h: 330, a: 0},      // majeur
   {x: 124, w: 72, h: 290, a: 0},     // index
 ];
-export const Hand: React.FC<{x: number; y: number; s?: number; t: number; wr?: number | number[]; faces?: boolean; moods?: Mood[]; tires?: number; skin?: string; flip?: boolean; spread?: number; bandage?: number; wink?: number}> = ({x, y, s = 1, t, wr = 0, faces = true, moods, tires = 0, skin = C.skin, flip, spread = 0, bandage = -1, wink = -1}) => {
+export const Hand: React.FC<{x: number; y: number; s?: number; t: number; wr?: number | number[]; faces?: boolean; moods?: Mood[]; tires?: number; skin?: string; flip?: boolean; spread?: number; bandage?: number; wink?: number; ink?: string; bend?: number; bendIdx?: number}> = ({x, y, s = 1, t, wr = 0, faces = true, moods, tires = 0, skin = C.skin, flip, spread = 0, bandage = -1, wink = -1, ink = K, bend = 0, bendIdx = 3}) => {
   const w = (i: number) => (Array.isArray(wr) ? wr[i] ?? 0 : wr);
-  const fingers = FING.map((f, i) => ({...f, a: (i - 1.5) * (4 + spread)}));
+  const fingers = FING.map((f, i) => ({...f, a: (i - 1.5) * (4 + spread) + (i === bendIdx ? bend : 0)}));
   const thumb = {x: 190, y: -20, w: 80, h: 200, a: 38};
   const shape = (f: {x: number; w: number; h: number; a: number}, yb = -150) => (
     <g transform={`translate(${f.x},${yb}) rotate(${f.a})`}>
@@ -81,7 +81,7 @@ export const Hand: React.FC<{x: number; y: number; s?: number; t: number; wr?: n
   };
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`} style={{color: skin}}>
-      <g fill={skin} stroke={K} strokeWidth={18} strokeLinejoin="round">
+      <g fill={skin} stroke={ink} strokeWidth={18} strokeLinejoin="round">
         {fingers.map((f) => shape(f))}
         {shape(thumb, thumb.y)}
         <rect x={-165} y={-190} width={350} height={330} rx={110} />

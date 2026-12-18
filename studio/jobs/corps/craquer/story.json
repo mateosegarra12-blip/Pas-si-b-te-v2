@@ -1,0 +1,24 @@
+{
+  "shots": [
+    {"at": "Quand tu fais craquer", "scene": "crack_hook", "label": "Tes doigts", "label2": {"text": "Tes os ?", "at": "os"}, "crackAt": "craquer", "sfx": [{"at": "craquer", "f": "impact_1", "v": 0.4}, {"at": "craquent", "f": "pop_1", "v": 0.25}]},
+    {"at": "c'est une bulle", "scene": "joint", "phase": "intro", "label": "Une bulle", "sfx": [{"at": "bulle", "f": "pop_2", "v": 0.35}]},
+    {"at": "Tout le monde croit", "scene": "bones_rub", "label": "Les os frottent ?", "crossAt": "faux", "sfx": [{"at": "faux", "f": "impact_2", "v": 0.4}]},
+    {"at": "En vrai", "scene": "card", "sfx": [{"at": "En", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "il y a un petit coussin", "scene": "joint", "phase": "gel", "label": "Un coussin de liquide", "label2": {"text": "Une poche de gel", "at": "poche"}},
+    {"at": "Quand tu tires", "scene": "joint", "phase": "pull", "label": "Tu tires", "label2": {"text": "Les os s'écartent", "at": "écartent"}, "pullAt": "écartent", "sfx": [{"at": "écartent", "f": "whoosh_2", "v": 0.3}]},
+    {"at": "et une bulle de gaz", "scene": "joint", "phase": "pop", "label": "Bulle de gaz", "label2": {"text": "En 0,5 seconde", "at": "moins"}, "bubAt": "bulle", "clacAt": "clac", "sfx": [{"at": "bulle", "f": "pop_3", "v": 0.4}, {"at": "clac", "f": "impact_1", "v": 0.45}]},
+    {"at": "En 2015", "scene": "mri", "phase": "machine", "label": "Chercheurs canadiens", "stampAt": "2015", "sfx": [{"at": "2015", "f": "impact_1", "v": 0.35}]},
+    {"at": "en tirant sur", "scene": "mri", "phase": "cable", "label": "Un câble tire le doigt", "sfx": [{"at": "câble", "f": "whoosh_1", "v": 0.3}]},
+    {"at": "on voit la bulle", "scene": "mri", "phase": "screen", "label": "Image IRM", "bubAt": "bulle", "clacAt": "bruit", "sfx": [{"at": "apparaître", "f": "pop_2", "v": 0.35}, {"at": "bruit", "f": "impact_1", "v": 0.35}]},
+    {"at": "C'est aussi pour ça", "scene": "retry", "label": "Deux fois de suite ?", "tryAt": "craquer", "sfx": [{"at": "même", "f": "boing_1", "v": 0.3}]},
+    {"at": "il faut attendre", "scene": "joint", "phase": "dissolve", "label": "La bulle se dissout", "stampAt": "vingtaine", "sfx": [{"at": "vingtaine", "f": "tick_1", "v": 0.35}, {"at": "minutes", "f": "tick_1", "v": 0.35}]},
+    {"at": "Mais alors", "scene": "why", "label": "L'arthrose ?", "wr": 0, "mood": "sad", "brows": "sad"},
+    {"at": "Un médecin américain", "scene": "unger", "phase": "intro", "label": "Un médecin américain"},
+    {"at": "il a fait craquer", "scene": "unger", "phase": "crack", "label": "Main gauche : 2 fois par jour", "yearsAt": "cinquante", "sfx": [{"at": "craquer", "f": "pop_1", "v": 0.3}, {"at": "cinquante", "f": "impact_1", "v": 0.35}]},
+    {"at": "et jamais ceux", "scene": "unger", "phase": "right", "label": "Main droite", "boxAt": "jamais", "sfx": [{"at": "jamais", "f": "impact_2", "v": 0.35}]},
+    {"at": "Résultat", "scene": "xray_hands", "label": "Résultat", "stampAt": "aucune", "sfx": [{"at": "aucune", "f": "impact_1", "v": 0.4}]},
+    {"at": "et il a même reçu", "scene": "trophy", "label": "Prix Ig Nobel", "insoAt": "insolites", "sfx": [{"at": "prix", "f": "sparkle_1", "v": 0.35}]},
+    {"at": "Donc la prochaine fois", "scene": "sacha_crack", "label": "La prochaine fois", "label2": {"text": "Juste une bulle", "at": "juste"}, "stopAt": "d'arrêter", "bubAt": "bulle", "sfx": [{"at": "d'arrêter", "f": "pop_1", "v": 0.35}, {"at": "bulle", "f": "pop_2", "v": 0.35}]},
+    {"at": "Et toi", "scene": "cta", "label": "Et toi ?", "label2": {"text": "En commentaire", "at": "dis-le"}, "bubbleAt": "dis-le", "pills": ["doigts", "dos", "orteils"], "sfx": [{"at": "doigts", "f": "pop_1", "v": 0.3}, {"at": "dos", "f": "pop_2", "v": 0.3}, {"at": "orteils", "f": "pop_3", "v": 0.3}]}
+  ]
+}
