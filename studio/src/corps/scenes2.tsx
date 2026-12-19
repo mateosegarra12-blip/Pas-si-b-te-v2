@@ -4,7 +4,7 @@ import {Scene3} from './scenes3';
 import {BG, C, F} from './theme';
 import {clamp, eInOut, eOut, prog, rnd, spring} from './lib';
 import {Doctor, Face, Hand, Sacha} from './chars';
-import {Arrow, Box, Cross, Onomato, Stamp} from './ui';
+import {Arrow, Cross, Onomato, Stamp} from './ui';
 import type {Ctx} from './scenes';
 
 const K = C.ink;
@@ -202,7 +202,6 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
           {ph !== 'intro' && <g transform="translate(540,1270)"><rect x={-150} y={-90} width={300} height={170} rx={18} fill="#fff" stroke={K} strokeWidth={12} /><rect x={-150} y={-90} width={300} height={50} rx={18} fill={C.red} stroke={K} strokeWidth={12} /><text y={55} textAnchor="middle" fontFamily={F.cap} fontSize={76} fill={K}>{yrs} ANS</text></g>}
         </Svg>
         {crack && [0, 1, 2, 3, 4, 5, 6].map((i) => <Onomato key={i} text="CRAC !" x={880 + (i % 2 ? 50 : -40)} y={380 + (i % 3) * 25} t0={c.shot.start! + 0.3 + i / 1.7} t={t} rot={i % 2 ? 10 : -10} size={84} dur={0.5} />)}
-        {ph === 'right' && <Box x={60} y={340} w={330} h={520} t0={tj} t={t} />}
         {ph === 'right' && <Stamp text="JAMAIS" x={225} y={950} t0={tj + 0.2} t={t} size={100} rot={-6} />}
       </>;
     }

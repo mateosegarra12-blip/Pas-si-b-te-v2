@@ -17,7 +17,7 @@ Chaque plan démarre sur une phrase de la voix (`"at"`), coupe nette, sans fondu
     {"at": "Le doigt perd", "scene": "shrink", "label": "Le doigt rétrécit",
      "label2": {"text": "La peau : même taille", "at": "même"}}
 
-Scènes disponibles (studio/src/corps/scenes.tsx) : bath_hand (accroche, flèche + cadre dès 0,35 s),
+Scènes disponibles (studio/src/corps/scenes.tsx) : bath_hand (accroche, flèche dès 0,35 s),
 control (cerveau aux commandes), sponge (+ croix rouge), card (« EN VRAI… »), xray, vessels, shrink,
 pull, nerve_hand, doctor (phase test/board), why, tire, grip, race (tie, cont, stamp), scale,
 bath_relax, tires_hand, cta (mascotte au long nez + bulle commentaire).
@@ -37,7 +37,7 @@ Personnages (studio/src/corps/chars.tsx) : Sacha, le médecin, le cerveau mascot
 Pour un nouveau sujet : ajouter les scènes qui manquent dans scenes.tsx, le reste est réutilisé.
 
 ## Règles de cohérence (appliquées à toutes les vidéos)
-- **Pas de cercle rouge.** Pour montrer un détail : la flèche rouge, ou le cadre rectangulaire.
+- **Ni cercle rouge, ni carré rouge.** Pour montrer un détail : uniquement la flèche rouge, avec sa pointe posée au bord du détail et dirigée vers lui.
 - **Les mains appartiennent toujours à quelqu'un** : la main de « toi » porte la manche verte de Sacha,
   Sacha tient sa main levée avec son bras (`hold`), le médecin tient ses deux mains (`hands`).
   Plus de main qui flotte seule à côté d'un personnage.

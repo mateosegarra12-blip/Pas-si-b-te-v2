@@ -3,7 +3,7 @@ import React from 'react';
 import {BG, C, F} from './theme';
 import {clamp, eInOut, eOut, prog, rnd, spring} from './lib';
 import {Brain, Face, Sacha} from './chars';
-import {Arrow, Box, Cross, Onomato, Stamp} from './ui';
+import {Arrow, Cross, Onomato, Stamp} from './ui';
 import type {Ctx} from './scenes';
 
 const K = C.ink;
@@ -91,8 +91,7 @@ export const Scene3: React.FC<{c: Ctx}> = ({c}) => {
           {bk > 0 && <g transform={`translate(230,${1300 - 40 * Math.sin(t * 3)}) scale(${0.5 * Math.min(1, bk)})`}><Brain x={0} y={0} t={t} mood="smug" nose={nose} look={0.6} /></g>}
           {reprise && <g transform="translate(560,1270)"><rect x={-200} y={-34} width={420} height={68} rx={34} fill="#fff" stroke={K} strokeWidth={10} /><rect x={-190} y={-24} width={400 * ((lt * 0.4) % 1)} height={48} rx={24} fill="#2FAE5B" /></g>}
         </Svg>
-        {hook && <Arrow x={470} y={520} t0={0.25} t={t} ang={200} />}
-        {hook && <Box x={470} y={540} w={360} h={360} t0={0.55} t={t} />}
+        {hook && <Arrow x={545} y={845} t0={0.25} t={t} ang={-45} len={260} />}
         {hook && <Onomato text="ZWOUP !" x={820} y={430} t0={0.15} t={t} rot={10} dur={1.4} />}
         {reprise && <Onomato text="EN COURS…" x={720} y={1180} t0={c.shot.start! + 0.6} t={t} rot={-4} size={70} color="#fff" dur={9} />}
       </>;

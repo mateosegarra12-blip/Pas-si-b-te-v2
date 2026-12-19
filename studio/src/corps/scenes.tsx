@@ -4,7 +4,7 @@ import {AbsoluteFill} from 'remotion';
 import {BG, C, F} from './theme';
 import {clamp, eInOut, eOut, noise1, prog, rnd, spring} from './lib';
 import {Brain, Doctor, Drop, Face, Finger, Hand, Sacha} from './chars';
-import {Arrow, Box, Cross, Onomato, Stamp} from './ui';
+import {Arrow, Cross, Onomato, Stamp} from './ui';
 import type {Shot, Story} from './types';
 import {Scene2} from './scenes2';
 
@@ -89,7 +89,6 @@ export const Scene: React.FC<{c: Ctx}> = ({c}) => {
           <Tub t={t} y={1300} />
         </Svg>
         <Arrow x={690} y={520} t0={0.35} t={t} ang={200} />
-        <Box x={250} y={300} w={590} h={340} t0={0.7} t={t} />
         <Onomato text="POUF !" x={830} y={330} t0={at('fripent', 0.5) + 0.25} t={t} rot={10} />
         <Onomato text="TOC !" x={250} y={520} t0={tBounce + 0.36} t={t} rot={-12} size={90} color="#fff" />
       </>;
