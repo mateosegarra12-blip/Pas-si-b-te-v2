@@ -1,5 +1,6 @@
 // Scènes ajoutées pour la vidéo « craquer ses doigts » (réutilisables : articulation, IRM, trophée…).
 import React from 'react';
+import {Scene3} from './scenes3';
 import {BG, C, F} from './theme';
 import {clamp, eInOut, eOut, prog, rnd, spring} from './lib';
 import {Doctor, Face, Hand, Sacha} from './chars';
@@ -252,7 +253,7 @@ export const Scene2: React.FC<{c: Ctx}> = ({c}) => {
         {t > ta && <div style={{position: 'absolute', left: 40, top: 470, transform: `scale(${spring(t - ta, 12)}) rotate(-6deg)`, transformOrigin: '20% 100%', background: '#fff', border: `8px solid ${K}`, borderRadius: 40, padding: '18px 36px', fontFamily: F.cap, fontSize: 84, color: C.red}}>ARRÊTE !</div>}
       </>;
     }
-    default: return null;
+    default: return <Scene3 c={c} />;
   }
 };
 

@@ -1,0 +1,21 @@
+{
+  "shots": [
+    {"at": "Là, maintenant", "scene": "vision_hook", "label": "Ta vision", "label2": {"text": "Un trou noir", "at": "trou"}, "sfx": [{"at": "Là", "f": "impact_1", "v": 0.4}, {"at": "trou", "f": "whoosh_2", "v": 0.3}]},
+    {"at": "et ton cerveau", "scene": "vision_hook", "phase": "lie", "label": "Ton cerveau ment", "label2": {"text": "Il le cache", "at": "cacher"}, "sfx": [{"at": "ment", "f": "boing_1", "v": 0.3}, {"at": "cacher", "f": "pop_1", "v": 0.3}]},
+    {"at": "et dans trente", "scene": "phone_timer", "label": "Preuve dans 30 s", "label2": {"text": "Sur ton écran", "at": "écran"}, "sfx": [{"at": "trente", "f": "tick_1", "v": 0.35}]},
+    {"at": "Tout le monde croit", "scene": "eye_camera", "label": "L'œil filme tout ?", "crossAt": "faux", "sfx": [{"at": "faux", "f": "impact_2", "v": 0.4}]},
+    {"at": "Au fond de ton œil", "scene": "eye_section", "phase": "cable", "label": "Au fond de l'œil", "label2": {"text": "Le nerf optique", "at": "nerf"}, "sfx": [{"at": "câble", "f": "whoosh_1", "v": 0.3}]},
+    {"at": "et pile à", "scene": "eye_section", "phase": "spot", "label": "Là où il sort", "label2": {"text": "Aucun capteur", "at": "aucun"}, "zoom": 1.02, "sfx": [{"at": "aucun", "f": "pop_2", "v": 0.3}, {"at": "zéro", "f": "impact_1", "v": 0.45}]},
+    {"at": "Donc chaque œil", "scene": "vision_hole", "label": "Un trou dans l'image", "label2": {"text": "Ton pote sans tête", "at": "effacer"}, "sfx": [{"at": "effacer", "f": "pop_3", "v": 0.4}, {"at": "mètres", "f": "impact_1", "v": 0.3}]},
+    {"at": "Et tu ne l'as jamais", "scene": "vision_hole", "eraseAt": "Et", "label": "Tu ne l'as jamais vu", "stamp": "JAMAIS VU", "stampAt": "jamais", "sfx": [{"at": "jamais", "f": "impact_2", "v": 0.35}]},
+    {"at": "parce que ton cerveau", "scene": "photoshop", "label": "Ton cerveau", "label2": {"text": "Copie le décor", "at": "copier-coller"}, "copyAt": "copier-coller", "sfx": [{"at": "copier-coller", "f": "pop_1", "v": 0.35}, {"at": "direct", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "comme un Photoshop", "scene": "photoshop", "phase": "nonstop", "label": "Sans arrêt", "label2": {"text": "+ ton autre œil", "at": "autre"}, "stampAt": "vingt-quatre", "eyeAt": "autre", "sfx": [{"at": "vingt-quatre", "f": "impact_1", "v": 0.35}, {"at": "autre", "f": "pop_2", "v": 0.3}]},
+    {"at": "Tu me crois pas", "scene": "blind_test", "still": true, "label": "Fais le test !", "labels": [{"text": "Ferme l'œil gauche", "at": "ferme"}, {"text": "Fixe la croix", "at": "fixe"}, {"text": "Approche ton téléphone", "at": "approche"}, {"text": "Il a disparu ?", "at": "disparaît"}], "closeAt": "ferme", "approachAt": "approche", "goneAt": "disparaît", "sfx": [{"at": "Fais-le", "f": "impact_1", "v": 0.35}, {"at": "disparaît", "f": "sparkle_1", "v": 0.35}]},
+    {"at": "Le premier", "scene": "savant", "label": "Le découvreur", "label2": {"text": "Edme Mariotte", "at": "Edme"}, "stampAt": "1668", "sfx": [{"at": "1668", "f": "impact_1", "v": 0.4}]},
+    {"at": "et on raconte", "scene": "king", "phase": "intro", "label": "On raconte que…", "label2": {"text": "Charles II", "at": "Charles"}, "sfx": [{"at": "roi", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "pour décapiter", "scene": "king", "label": "Il « décapitait »", "label2": {"text": "En fermant un œil", "at": "fermant"}, "cutAt": "décapiter", "sfx": [{"at": "courtisans", "f": "pop_1", "v": 0.3}, {"at": "fermant", "f": "pop_3", "v": 0.3}]},
+    {"at": "Et le plus fou", "scene": "vision_hook", "phase": "reprise", "label": "Le trou est toujours là", "sfx": [{"at": "toujours", "f": "whoosh_2", "v": 0.3}]},
+    {"at": "ces sous-titres", "scene": "photoshop", "phase": "nonstop", "eye": false, "stampAt": false, "label": "Il remplit encore", "sfx": [{"at": "remplir", "f": "pop_2", "v": 0.3}]},
+    {"at": "Alors", "scene": "cta", "label": "Ton point ?", "label2": {"text": "En commentaire", "at": "dis-le"}, "bubbleAt": "dis-le", "pills": ["20 cm", "30 cm", "40 cm"], "sfx": [{"at": "distance", "f": "pop_1", "v": 0.3}, {"at": "dis-le", "f": "pop_2", "v": 0.3}]}
+  ]
+}

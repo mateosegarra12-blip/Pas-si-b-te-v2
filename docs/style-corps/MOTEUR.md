@@ -21,6 +21,14 @@ Scènes disponibles (studio/src/corps/scenes.tsx) : bath_hand (accroche, flèche
 control (cerveau aux commandes), sponge (+ croix rouge), card (« EN VRAI… »), xray, vessels, shrink,
 pull, nerve_hand, doctor (phase test/board), why, tire, grip, race (tie, cont, stamp), scale,
 bath_relax, tires_hand, cta (mascotte au long nez + bulle commentaire).
+Scènes « vision » (studio/src/corps/scenes3.tsx) : vision_hook (ta vision + trou noir ; phase lie = le cerveau
+rebouche, reprise = barre « en cours »), phone_timer (compte à rebours 30 s), eye_camera (l'œil-caméra + croix),
+eye_section (œil en coupe : phase cable / spot avec flèche + « ZÉRO »), vision_hole (le trou efface la tête du pote ;
+`stamp` pour un tampon libre), photoshop (le cerveau copie-colle ; phase nonstop = horloge + 24 H/24 + autre œil,
+`"eye": false` / `"stampAt": false` pour les cacher), blind_test (test à faire sur l'écran), savant (perruque, 1668),
+king (Charles II ; phase intro = pas encore de têtes coupées).
+Options de plan : `"still": true` = caméra immobile (obligatoire quand le spectateur fait un test sur son écran) ;
+`"labels": [{"text": "…", "at": "mot"}, …]` = l'étiquette change plusieurs fois dans le même plan.
 Bruitages par plan : `"sfx": [{"at": "mot", "f": "pop_2", "v": 0.3}]`.
 
 Habillage (studio/src/corps/ui.tsx) : sous-titre UN mot à la fois (Lilita One blanc, contour noir),
@@ -39,3 +47,4 @@ Pour un nouveau sujet : ajouter les scènes qui manquent dans scenes.tsx, le res
 - **Carton « EN VRAI… »** : loupe par défaut ; chrono seulement si la voix parle de temps (`"clock": true`).
 - **Une même scène garde le même décor d'un plan à l'autre** (l'articulation, la course aux billes…) pour que l'histoire se suive.
 - Le programme prévient si un plan est trop court (< 1,5 s) ou trop long (> 4,8 s).
+- **Test à faire sur l'écran** : écran blanc, caméra immobile (`still`), rien ne bouge sur la ligne du test, on ne truque jamais le résultat.
