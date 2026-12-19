@@ -1,5 +1,6 @@
 // Composition principale du style AKTE.
 import React, {useMemo} from 'react';
+import {T, setCountry} from './locale';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {C, F, FPS} from './theme';
 import {clamp, eOut, noise1, prog} from './lib';
@@ -39,6 +40,7 @@ const Title: React.FC<{shot: Shot; prev?: Shot; t: number; subT: number}> = ({sh
 };
 
 export const Akte: React.FC<{story: Story}> = ({story: raw}) => {
+  setCountry((raw as any).country);
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const story = useMemo(() => resolve(raw), [raw]);
@@ -69,7 +71,7 @@ export const Akte: React.FC<{story: Story}> = ({story: raw}) => {
       </AbsoluteFill>
       <Vignette />
       <Grain frame={frame} />
-      <Title shot={shot.scene === 'lottery' ? {...shot, title: 'DER FALL, DER DEINEN', sub: 'LANDKREIS NICHT LOSLÄSST'} : shot} prev={prev} t={t} subT={subT} />
+      <Title shot={shot.scene === 'lottery' ? {...shot, title: T.series1, sub: T.series2} : shot} prev={prev} t={t} subT={subT} />
       <Captions words={story.words} t={t} groups={groups} />
       {story.tm.hasIntro
         ? <Audio src={staticFile(story.audio)} />

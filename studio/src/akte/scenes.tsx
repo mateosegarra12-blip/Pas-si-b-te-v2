@@ -8,6 +8,7 @@ import {GermanyMap, KREISE, findKreis, fullView, geo, kreisView, lotteryState, m
 import {Lines, Paper, Polaroid, Prop, Silhouette, StampMark, Typed} from './props';
 import {SetSvg} from './sets';
 import {Theo} from './theo';
+import {T, money} from './locale';
 import type {Shot, Story} from './types';
 
 export type Ctx = {t: number; lt: number; d: number; shot: Shot; story: Story; at: (p?: string, d?: number) => number};
@@ -17,8 +18,8 @@ const kIndex = (story: Story) => findKreis(story.kreis.name, story.kreis.type);
 
 // plaque d'immatriculation allemande
 export const Plate: React.FC<{code: string; s?: number}> = ({code, s = 1}) => (
-  <div style={{display: 'flex', alignItems: 'stretch', height: 110 * s, background: '#f4f1ea', border: `${6 * s}px solid #111`, borderRadius: 12 * s, boxShadow: '0 20px 40px rgba(0,0,0,.6)', overflow: 'hidden'}}>
-    <div style={{width: 50 * s, background: '#1d3fa8', color: '#fff', fontFamily: F.title, fontSize: 30 * s, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 * s}}>D</div>
+  <div style={{display: 'flex', alignItems: 'stretch', height: 110 * s, background: T.plateBg, border: `${6 * s}px solid #111`, borderRadius: 12 * s, boxShadow: '0 20px 40px rgba(0,0,0,.6)', overflow: 'hidden'}}>
+    <div style={{width: 50 * s, background: '#1d3fa8', color: '#fff', fontFamily: F.title, fontSize: 30 * s, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 * s}}>{T.plateBand}</div>
     <div style={{padding: `0 ${30 * s}px`, fontFamily: F.title, fontWeight: 600, fontSize: 86 * s, color: '#111', display: 'flex', alignItems: 'center', letterSpacing: 6 * s}}>{code}</div>
   </div>
 );
@@ -105,7 +106,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     const s = c.shot;
     const p = eOut(prog(c.lt, 0, s.count ?? 1.0));
     const val = s.from !== undefined ? Math.round(lerp(s.from, s.to, p)) : s.to;
-    const txt = typeof val === 'number' && Math.abs(s.to) >= 10000 ? val.toLocaleString('de-DE') : val;
+    const txt = typeof val === 'number' && Math.abs(s.to) >= 10000 ? val.toLocaleString(T.numLocale) : val;
     const col = s.color === 'yellow' ? C.yellow : s.color === 'red' ? C.red : '#f1ece6';
     return <div style={{...center, top: s.y ?? 900, transform: `translate(-50%,-50%) scale(${1 + 0.04 * Math.sin(c.lt * 2)})`, fontFamily: F.title, fontWeight: 600, fontSize: s.size ?? 230, color: col, textShadow: `0 0 40px ${col}55`, whiteSpace: 'nowrap'}}>{s.prefix ?? ''}{txt}{s.suffix ?? ''}</div>;
   },
@@ -141,7 +142,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
   place: ({c}) => {
     const figs = (c.shot.figures ?? []) as any[];
     return <>
-      <SetSvg set={c.shot.set ?? 'house'} t={c.t} lt={c.lt} windows={c.shot.windows ?? 0.4} police={c.shot.police} fire={c.shot.fire} snow={c.shot.snow} smoke={c.shot.smoke} attic={c.shot.attic} tracks={c.shot.tracks ? (c.shot.tracksDone ? 1 : clamp(c.lt / Math.max(0.8, c.d * 0.8))) : undefined} />
+      <SetSvg set={c.shot.set ?? 'house'} t={c.t} lt={c.lt} windows={c.shot.windows ?? 0.4} police={c.shot.police} fire={c.shot.fire} snow={c.shot.snow} smoke={c.shot.smoke} attic={c.shot.attic} item={c.shot.item} tracks={c.shot.tracks ? (c.shot.tracksDone ? 1 : clamp(c.lt / Math.max(0.8, c.d * 0.8))) : undefined} />
       <svg width={1080} height={1920} style={{position: 'absolute'}}>
         {figs.map((f, j) => {
           const walk = f.walk ? c.lt * 1.4 : undefined;
@@ -213,7 +214,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     return <div style={{...center, top: 930, transform: `translate(-50%,-50%) rotate(${lerp(-200, -4, eOut(p))}deg) scale(${lerp(0.2, 1, eOut(p))})`}}>
       <Paper w={720} h={920} tone="#e9e4d8">
         <div style={{padding: '40px 50px', textAlign: 'center'}}>
-          <div style={{fontFamily: 'Georgia, serif', fontWeight: 700, fontSize: 56, color: '#1a1a1a', borderBottom: '4px double #1a1a1a', paddingBottom: 12}}>{s.paper ?? 'Abendblatt'}</div>
+          <div style={{fontFamily: 'Georgia, serif', fontWeight: 700, fontSize: 56, color: '#1a1a1a', borderBottom: '4px double #1a1a1a', paddingBottom: 12}}>{s.paper ?? T.paper}</div>
           <div style={{fontFamily: F.type, fontSize: 20, color: '#555', margin: '8px 0 24px'}}>{s.date ?? ''} · nachgestellt für das Video</div>
           <div style={{fontFamily: F.title, fontWeight: 600, fontSize: s.hsize ?? 92, lineHeight: 1.02, color: '#111', textTransform: 'uppercase'}}>{s.headline}</div>
           {s.kicker && <div style={{fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 30, color: C.redDeep, marginTop: 18}}>{s.kicker}</div>}
@@ -244,14 +245,14 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     const s = c.shot;
     const p = prog(c.lt, 0, 0.45);
     const cnt = 0.35 + 0.65 * eOut(prog(c.lt, 0.05, 0.8)); // le montant est lisible tout de suite
-    const amount = s.amount ? Math.round(s.amount * cnt).toLocaleString('de-DE') + ' €' : '';
+    const amount = s.amount ? money(Math.round(s.amount * cnt)) : '';
     return <div style={{...center, top: 900, transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * spring(p)}) rotate(-2deg)`, opacity: clamp(p * 3)}}>
       <Paper w={680} h={940}>
-        <div style={{background: '#1a1717', color: '#f1ece6', fontFamily: F.title, fontWeight: 600, fontSize: 84, textAlign: 'center', letterSpacing: 8, padding: '16px 0'}}>{s.head ?? 'GESUCHT'}</div>
+        <div style={{background: '#1a1717', color: '#f1ece6', fontFamily: F.title, fontWeight: 600, fontSize: 84, textAlign: 'center', letterSpacing: 8, padding: '16px 0'}}>{s.head ?? T.wanted}</div>
         <div style={{display: 'flex', justifyContent: 'center', marginTop: 34}}><div style={{border: '4px solid #1a1717'}}><svg width={380} height={420} viewBox="0 0 300 330"><rect width={300} height={330} fill={s.kind === 'q' ? '#e9e3d8' : '#3a3330'} />{s.kind === 'q' ? <><ellipse cx={150} cy={160} rx={80} ry={100} fill="none" stroke="#3a3632" strokeWidth={3} strokeDasharray="10 8" /><text x={150} y={200} textAnchor="middle" fontFamily={F.title} fontSize={120} fill="#6a5e58">?</text></> : <g fill="#161212"><ellipse cx={150} cy={140} rx={62} ry={74} /><path d="M40 330 Q50 240 150 230 Q250 240 260 330Z" /></g>}</svg></div></div>
         <div style={{textAlign: 'center', fontFamily: F.type, fontSize: 30, color: '#3a342e', marginTop: 20}}>{s.who ?? ''}</div>
         {s.amount && <div style={{textAlign: 'center', fontFamily: F.title, fontWeight: 600, fontSize: 96, color: C.redDeep, marginTop: 6}}>{amount}</div>}
-        <div style={{textAlign: 'center', fontFamily: F.title, fontSize: 34, color: '#3a342e', letterSpacing: 4}}>{s.amount ? 'BELOHNUNG' : ''}</div>
+        <div style={{textAlign: 'center', fontFamily: F.title, fontSize: 34, color: '#3a342e', letterSpacing: 4}}>{s.amount ? T.reward : ''}</div>
       </Paper>
     </div>;
   },
@@ -262,9 +263,9 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     const res = prog(c.lt, c.at(s.resultAt, 1.0) - c.shot.start!, 0.2);
     const ok = s.result && !/kein/i.test(s.result);
     return <div style={{...center, top: 900, transform: 'translate(-50%,-50%)', width: 820, height: 900, background: '#060c08', border: `3px solid ${ok && res > 0 ? C.red : '#1f6b45'}`, boxShadow: `0 0 60px ${ok && res > 0 ? 'rgba(224,50,43,.35)' : 'rgba(57,217,138,.2)'}`, padding: 40, overflow: 'hidden'}}>
-      <div style={{fontFamily: F.type, fontSize: 26, color: C.green}}>DNA-DATENBANK · SUCHE {'>'} {s.query ?? 'SPUR W-01'}</div>
+      <div style={{fontFamily: F.type, fontSize: 26, color: C.green}}>{T.dnaDb} {'>'} {s.query ?? 'SPUR W-01'}</div>
       <div style={{fontFamily: F.title, fontWeight: 600, fontSize: 150, color: '#e8f7ee', textAlign: 'center', margin: '30px 0'}}>{s.year ?? ''}</div>
-      {Array.from({length: 9}).map((_, j) => <div key={j} style={{fontFamily: F.type, fontSize: 26, color: '#2fa36a', opacity: clamp(c.lt * 6 - j * 0.6), display: 'flex', justifyContent: 'space-between'}}><span>{Array.from({length: 18}).map((__, k) => 'ACGT'[Math.floor(rnd(j * 31 + k + Math.floor(c.lt * 8)) * 4)]).join('')}</span><span>{res > 0 && j === 4 && ok ? <b style={{color: C.red}}>TREFFER</b> : '…'}</span></div>)}
+      {Array.from({length: 9}).map((_, j) => <div key={j} style={{fontFamily: F.type, fontSize: 26, color: '#2fa36a', opacity: clamp(c.lt * 6 - j * 0.6), display: 'flex', justifyContent: 'space-between'}}><span>{Array.from({length: 18}).map((__, k) => 'ACGT'[Math.floor(rnd(j * 31 + k + Math.floor(c.lt * 8)) * 4)]).join('')}</span><span>{res > 0 && j === 4 && ok ? <b style={{color: C.red}}>{T.match}</b> : '…'}</span></div>)}
       {res > 0 && <div style={{marginTop: 30, textAlign: 'center', fontFamily: F.title, fontSize: 72, letterSpacing: 4, color: ok ? C.red : '#e8f7ee', opacity: Math.floor(c.lt * 3) % 2 ? 1 : 0.6}}>{s.result}</div>}
     </div>;
   },
@@ -318,14 +319,14 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
   outro: ({c}) => {
     const i = kIndex(c.story);
     const off = prog(c.lt, c.at(c.shot.offAt, c.d - 1.2) - c.shot.start!, 0.15);
-    const plates = ['HN', 'M', 'B', 'HH', 'K', 'S', 'DO', 'F', 'L', 'DD', 'H', 'N', 'PB', 'BI', 'RE'];
+    const plates = T.plates;
     return <>
       <GermanyMap view={fullView(760)} centerY={820} target={i} targetA={0.9 + 0.1 * Math.sin(c.t * 4)} dim={off * 0.6} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 1170, height: 140, overflow: 'hidden', opacity: 1 - off}}>
         <div style={{display: 'flex', gap: 30, transform: `translateX(${-((c.lt * 160) % 1200)}px)`}}>{[...plates, ...plates].map((p, j) => <div key={j} style={{flex: '0 0 auto'}}><Plate code={p} s={0.8} /></div>)}</div>
       </div>
       <Theo x={880} y={1830} s={0.42} t={c.t} light={1 - off} beam={-30} />
-      {off > 0 && <div style={{...center, top: 900, transform: `translate(-50%,-50%) rotate(-8deg) scale(${1.8 - 0.8 * spring(off)})`, fontFamily: F.title, fontWeight: 600, fontSize: 96, color: C.red, border: `8px solid ${C.red}`, padding: '4px 30px', letterSpacing: 6}}>AKTE OFFEN</div>}
+      {off > 0 && <div style={{...center, top: 900, transform: `translate(-50%,-50%) rotate(-8deg) scale(${1.8 - 0.8 * spring(off)})`, fontFamily: F.title, fontWeight: 600, fontSize: 96, color: C.red, border: `8px solid ${C.red}`, padding: '4px 30px', letterSpacing: 6}}>{T.caseOpen}</div>}
     </>;
   },
 };

@@ -1,14 +1,25 @@
 // Carte d'Allemagne découpée en Landkreise : tirage au sort, zoom sur le Landkreis, épingles et trajets.
 import React from 'react';
-import data from './data/kreise.json';
+import dataDE from './data/kreise.json';
+import dataUK from './data/uk_counties.json';
 import {C, F, W} from './theme';
 import {clamp, eInOut, eOut, prog, rnd, spring} from './lib';
 
 type K = {n: string; t: string; l: string; d: string; x: number; y: number; a: number};
-export const KREISE = (data as any).kreise as K[];
-export const MAP_W = (data as any).w as number;
-export const MAP_H = (data as any).h as number;
-const OUTLINE = (data as any).outline as string;
+// carte du pays en cours (Allemagne = Landkreise, Royaume-Uni = comtés) : setMap() la change
+export let KREISE: K[] = [];
+export let MAP_W = 0;
+export let MAP_H = 0;
+let OUTLINE = '';
+let PROJ = {lat0: 51.2, minlon: 5.85, maxlon: 15.05, maxlat: 55.1};
+let cur = '';
+export const setMap = (country: string) => {
+  if (country === cur) return;
+  const d: any = country === 'uk' ? dataUK : dataDE;
+  KREISE = d.kreise; MAP_W = d.w; MAP_H = d.h; OUTLINE = d.outline; cur = country;
+  PROJ = d.proj ?? {lat0: 51.2, minlon: 5.85, maxlon: 15.05, maxlat: 55.1};
+};
+setMap('de');
 
 const clean = (s: string) => s.toLowerCase().replace(/ city.*$/, '').replace(/[^a-zäöüß]/g, '');
 export const findKreis = (name: string, type?: string) => {
@@ -18,10 +29,10 @@ export const findKreis = (name: string, type?: string) => {
   return (typed[0] ?? all[0] ?? {i: -1}).i;
 };
 // coordonnées carte d'un point géographique (lon, lat) — même projection que tools/akte_map.py
-const K0 = Math.cos((51.2 * Math.PI) / 180);
 export const geo = (lon: number, lat: number) => {
-  const minx = 5.85 * K0, maxx = 15.05 * K0, S = 1000 / (maxx - minx);
-  return {x: (lon * K0 - minx) * S, y: (55.1 - lat) * S};
+  const K0 = Math.cos((PROJ.lat0 * Math.PI) / 180);
+  const minx = PROJ.minlon * K0, maxx = PROJ.maxlon * K0, S = 1000 / (maxx - minx);
+  return {x: (lon * K0 - minx) * S, y: (PROJ.maxlat - lat) * S};
 };
 
 export type MapView = {cx: number; cy: number; scale: number};

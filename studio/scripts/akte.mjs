@@ -11,8 +11,11 @@ import {execFileSync} from 'node:child_process';
 const [name, voice, script, ...rest] = process.argv.slice(2);
 const opts = Object.fromEntries(rest.map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const root = path.resolve(import.meta.dirname, '..');
-const job = path.join(root, 'jobs/akte', name);
-const pub = path.join(root, 'public/jobs/akte', name);
+// pays : 'de' (Allemagne, par défaut) ou 'uk' (Angleterre, via scripts/case.mjs)
+const country = opts.country ?? 'de';
+const series = country === 'uk' ? 'case' : 'akte';
+const job = path.join(root, 'jobs', series, name);
+const pub = path.join(root, 'public/jobs', series, name);
 fs.mkdirSync(job, {recursive: true}); fs.mkdirSync(pub, {recursive: true});
 if (voice && path.resolve(voice) !== path.join(job, 'voix.mp3')) fs.copyFileSync(voice, path.join(job, 'voix.mp3'));
 if (script && path.resolve(script) !== path.join(job, 'script.txt')) fs.copyFileSync(script, path.join(job, 'script.txt'));
@@ -26,7 +29,7 @@ const wh = opts.approx ? '/nonexistent' : path.join(job, `whisper_${hash}.json`)
 if (!opts.approx && !fs.existsSync(wh)) {
   try {
     const txt = fs.readFileSync(path.join(job, 'script.txt'), 'utf8').slice(0, 220);
-    execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), path.join(job, 'voix.mp3'), wh, opts.lang ?? 'de', txt], {stdio: 'inherit'});
+    execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), path.join(job, 'voix.mp3'), wh, opts.lang ?? (country === 'uk' ? 'en' : 'de'), txt], {stdio: 'inherit'});
   } catch { console.log('ATTENTION : transcription impossible, calage approximatif'); }
 }
 execFileSync('python3', ['-I', path.join(root, 'tools/akte_align.py'), wh, path.join(job, 'script.txt'), path.join(job, 'words.json'), String(dur)], {stdio: 'inherit'});
@@ -34,7 +37,7 @@ execFileSync('python3', ['-I', path.join(root, 'tools/akte_align.py'), wh, path.
 const storyPath = opts.story ?? path.join(job, 'story.json');
 if (!fs.existsSync(storyPath)) { console.log(`Storyboard manquant : ${storyPath}`); process.exit(1); }
 const story = JSON.parse(fs.readFileSync(storyPath, 'utf8'));
-story.name = name; story.audio = `jobs/akte/${name}/voix.mp3`; story.voiceDur = dur;
+story.name = name; story.country = country; story.audio = `jobs/${series}/${name}/voix.mp3`; story.voiceDur = dur;
 story.words = JSON.parse(fs.readFileSync(path.join(job, 'words.json'), 'utf8'));
 
 // contrôle : chaque phrase d'ancrage doit exister dans la voix, dans l'ordre
@@ -79,7 +82,7 @@ const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public')});
 const inputProps = {story};
 const composition = await selectComposition({serveUrl, id: 'Akte', inputProps, browserExecutable});
-const out = opts.out ?? path.join(root, 'out', `akte_${name}.mp4`);
+const out = opts.out ?? path.join(root, 'out', `${series}_${name}.mp4`);
 fs.mkdirSync(path.dirname(out), {recursive: true});
 if (opts.still) {
   for (const s of opts.still.split(',').map(Number)) {

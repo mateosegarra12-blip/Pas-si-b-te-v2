@@ -1,4 +1,5 @@
 // Theo Brandt — personnage récurrent de la série (seul personnage avec un visage).
+import {T} from './locale';
 import React from 'react';
 import {C} from './theme';
 import {clamp} from './lib';
@@ -34,9 +35,9 @@ export const Theo: React.FC<{x: number; y: number; s?: number; t: number; light?
           <g transform={`translate(${-160 * fileOpen},0)`}>
             <rect x={300} y={790} width={175} height={225} rx={6} fill={C.kraft} />
             <rect x={300} y={775} width={80} height={30} rx={6} fill={C.kraft} />
-            <text x={330} y={880} fill="#3a2410" fontFamily="Courier Prime, monospace" fontSize={30} fontWeight="bold">AKTE</text>
+            <text x={330} y={880} fill="#3a2410" fontFamily="Courier Prime, monospace" fontSize={30} fontWeight="bold">{T.file}</text>
             <rect x={322} y={945} width={120} height={34} fill="none" stroke="#c4221c" strokeWidth={4} transform="rotate(-6 380 960)" />
-            <text x={330} y={970} fill="#c4221c" fontFamily="Oswald, sans-serif" fontSize={22} transform="rotate(-6 380 960)">UNGELÖST</text>
+            <text x={330} y={970} fill="#c4221c" fontFamily="Oswald, sans-serif" fontSize={22} transform="rotate(-6 380 960)">{T.unsolved}</text>
           </g>
         </g>
         <ellipse cx={452} cy={905} rx={28} ry={26} fill="#e0b48f" />

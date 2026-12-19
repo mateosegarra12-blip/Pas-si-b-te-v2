@@ -19,7 +19,7 @@ export const Sky: React.FC<{moon?: boolean; tone?: string}> = ({moon = true, ton
 
 export const Ground: React.FC<{y?: number}> = ({y = 1380}) => <rect x={0} y={y} width={1080} height={1920 - y} fill="#0a0707" />;
 
-export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number; snow?: boolean; tracks?: number; smoke?: boolean; attic?: boolean}> = ({set, t, windows = 0.4, police, fire, lt = 0, snow, tracks, smoke, attic}) => {
+export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number; snow?: boolean; tracks?: number; smoke?: boolean; attic?: boolean; item?: boolean}> = ({set, t, windows = 0.4, police, fire, lt = 0, snow, tracks, smoke, attic, item}) => {
   const siren = police ? (Math.sin(t * 14) > 0 ? 'rgba(60,110,255,0.32)' : 'rgba(230,40,40,0.32)') : null;
   let body: React.ReactNode = null;
   if (set === 'house' || set === 'farm') {
@@ -112,6 +112,20 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       {[200, 760].map((x, j) => <g key={j}><rect x={x} y={560} width={120} height={820} fill="#261d1f" stroke="#4a3434" strokeWidth={5} /><path d={`M${x - 10} 560 Q${x + 60} 430 ${x + 130} 560Z`} fill="#3a4a40" /><line x1={x + 60} y1={470} x2={x + 60} y2={400} stroke="#8a7a6a" strokeWidth={6} /><Win x={x + 30} y={700} w={60} h={110} on={rnd(j + 9) < windows} t={t} i={j} /></g>)}
       <path d="M470 1380 L470 1180 Q540 1100 610 1180 L610 1380Z" fill="#0d0909" />
       <circle cx={540} cy={940} r={60} fill="none" stroke="#4a3434" strokeWidth={8} />
+    </g>;
+  } else if (set === 'bathroom') {
+    // salle de bain : carrelage, baignoire, ampoule qui grésille
+    const flick = Math.sin(t * 23) > 0.9 ? 0.35 : 1;
+    body = <g>
+      <rect x={0} y={0} width={1080} height={1380} fill="#1c2224" />
+      {Array.from({length: 12}).map((_, r) => Array.from({length: 9}).map((__, c) => <rect key={r * 9 + c} x={c * 120 + 4} y={500 + r * 74} width={112} height={66} fill="#2a3234" stroke="#151a1b" strokeWidth={3} />))}
+      <line x1={540} y1={0} x2={540} y2={420} stroke="#111" strokeWidth={6} />
+      <circle cx={540} cy={440} r={34} fill={`rgba(255,236,190,${0.9 * flick})`} />
+      <path d={`M540 450 L180 1380 L900 1380Z`} fill={`rgba(255,236,190,${0.07 * flick})`} />
+      <path d="M120 1060 L960 1060 L920 1340 Q900 1380 860 1380 L220 1380 Q180 1380 160 1340Z" fill="#e8e4da" stroke="#8a857a" strokeWidth={6} />
+      <rect x={100} y={1040} width={880} height={36} rx={14} fill="#f4f1ea" stroke="#8a857a" strokeWidth={5} />
+      <path d="M880 1040 L880 960 Q880 930 910 930 L940 930" fill="none" stroke="#9a9a9a" strokeWidth={14} />
+      {item && <g><path d="M300 1050 Q300 990 350 985 L730 985 Q780 990 780 1050Z" fill="#b5221b" stroke="#5a1210" strokeWidth={6} /><rect x={520} y={990} width={40} height={34} rx={5} fill="#c9a65a" /></g>}
     </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;

@@ -1,0 +1,269 @@
+{
+ "kreis": {
+  "name": "Greater London",
+  "type": "Kreis",
+  "plate": "LONDON",
+  "label": "LONDON · AUGUST 2010",
+  "city": "Pimlico"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "August 2010",
+   "scene": "mapzoom",
+   "title": "London · August 2010"
+  },
+  {
+   "at": "A young man",
+   "scene": "place",
+   "set": "flats",
+   "windows": 0.4,
+   "title": "Pimlico",
+   "sub": "He stops showing up for work",
+   "subAt": "work",
+   "figures": [
+    {
+     "kind": "man"
+    }
+   ]
+  },
+  {
+   "at": "His name is",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Gareth Williams, 31"
+    }
+   ],
+   "title": "Gareth Williams",
+   "sub": "31 years old",
+   "subAt": "31"
+  },
+  {
+   "at": "And he is",
+   "scene": "files",
+   "title": "A codebreaker",
+   "sub": "on loan to MI6",
+   "subAt": "MI6",
+   "items": [
+    {
+     "head": "MI6 · CLASSIFIED",
+     "lines": [
+      "G. WILLIAMS",
+      "codebreaker"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "For a whole week",
+   "scene": "number",
+   "to": 7,
+   "color": "red",
+   "size": 400,
+   "title": "For a whole week",
+   "sub": "nobody reports him missing",
+   "subAt": "missing"
+  },
+  {
+   "at": "On the 23rd",
+   "scene": "date",
+   "month": "August",
+   "day": "23",
+   "year": "2010"
+  },
+  {
+   "at": "police finally",
+   "scene": "place",
+   "set": "flats",
+   "police": true,
+   "windows": 0.6,
+   "title": "Police enter the flat",
+   "sub": "Everything is quiet",
+   "subAt": "quiet"
+  },
+  {
+   "at": "Nothing is broken",
+   "scene": "word",
+   "text": "NOTHING BROKEN",
+   "size": 120
+  },
+  {
+   "at": "Then they open",
+   "scene": "place",
+   "set": "bathroom",
+   "title": "The bathroom",
+   "zoom": 1.15
+  },
+  {
+   "at": "In the bath",
+   "scene": "place",
+   "set": "bathroom",
+   "item": true,
+   "title": "In the bath",
+   "sub": "a red sports bag",
+   "subAt": "red",
+   "arrow": {
+    "x": 540,
+    "y": 900,
+    "dir": "down",
+    "at": "bag"
+   }
+  },
+  {
+   "at": "Zipped shut",
+   "scene": "evidence",
+   "prop": "holdall",
+   "bag": false,
+   "title": "Zipped shut",
+   "stamp": {
+    "text": "Padlocked",
+    "at": "Padlocked",
+    "y": 1240
+   }
+  },
+  {
+   "at": "Gareth is inside",
+   "scene": "word",
+   "text": "HE IS INSIDE",
+   "size": 130
+  },
+  {
+   "at": "On the padlock",
+   "scene": "evidence",
+   "prop": "holdall",
+   "bag": true,
+   "title": "On the padlock",
+   "stamp": {
+    "text": "No prints",
+    "at": "fingerprints",
+    "y": 1240
+   }
+  },
+  {
+   "at": "On the rim",
+   "scene": "place",
+   "set": "bathroom",
+   "item": true,
+   "title": "On the rim of the bath",
+   "stamp": {
+    "text": "None either",
+    "at": "either",
+    "y": 1250
+   }
+  },
+  {
+   "at": "At the inquest",
+   "scene": "people",
+   "title": "An expert",
+   "sub": "tries the same bag",
+   "subAt": "same",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Expert"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "inside the same bag",
+   "scene": "evidence",
+   "prop": "holdall",
+   "bag": false,
+   "title": "The same bag",
+   "sub": "lock yourself in?",
+   "subAt": "bag"
+  },
+  {
+   "at": "Around three hundred",
+   "scene": "number",
+   "to": 300,
+   "color": "red",
+   "size": 400,
+   "title": "Attempts",
+   "sub": "He never manages it",
+   "subAt": "never"
+  },
+  {
+   "at": "In 2012",
+   "scene": "doc",
+   "head": "CORONER · 2012",
+   "text": "Someone else moved the bag into the bath.",
+   "hl": [
+    "Someone else"
+   ],
+   "title": "The inquest"
+  },
+  {
+   "at": "someone else put",
+   "scene": "place",
+   "set": "bathroom",
+   "item": true,
+   "title": "Someone else",
+   "sub": "put the bag in the bath",
+   "subAt": "bath",
+   "stamp": {
+    "text": "Third party",
+    "at": "bath",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Gareth was probably",
+   "scene": "word",
+   "text": "UNLAWFULLY KILLED?",
+   "size": 110,
+   "title": "Probably"
+  },
+  {
+   "at": "But who",
+   "scene": "people",
+   "title": "But who?",
+   "sub": "And why?",
+   "subAt": "why",
+   "figures": [
+    {
+     "kind": "hood"
+    }
+   ],
+   "zoom": 1.16
+  },
+  {
+   "at": "A spy",
+   "scene": "evidence",
+   "prop": "holdall",
+   "bag": false,
+   "title": "A spy. A locked bag.",
+   "sub": "No fingerprints",
+   "subAt": "fingerprints"
+  },
+  {
+   "at": "To this day",
+   "scene": "word",
+   "text": "UNSOLVED",
+   "size": 170,
+   "title": "Never charged"
+  },
+  {
+   "at": "So what do",
+   "scene": "place",
+   "set": "bathroom",
+   "item": true,
+   "title": "What really happened",
+   "sub": "in that bathroom?",
+   "subAt": "bathroom",
+   "zoom": 1.18
+  },
+  {
+   "at": "Drop your county",
+   "scene": "outro",
+   "title": "And your county?",
+   "sub": "Drop it in the comments 👇",
+   "offAt": "dare"
+  }
+ ]
+}

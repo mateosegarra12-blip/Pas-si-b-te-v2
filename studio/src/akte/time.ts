@@ -11,7 +11,7 @@ export const timing = (words: Word[]): Timing => {
   let k = -1;
   for (let i = 0; i < Math.min(words.length, 12); i++) if (/[.!?]$/.test(words[i].w)) { k = i; break; }
   const first = k >= 0 ? words.slice(0, k + 1).map((w) => norm(w.w)).join('') : '';
-  const hasIntro = /landkreis|losl/.test(first);
+  const hasIntro = /landkreis|losl|haunts|county/.test(first);
   const introEnd = hasIntro ? words[k].e : 0;
   const restStart = hasIntro ? (words[k + 1]?.s ?? introEnd) : (words[0]?.s ?? 0);
   // Choix de l'utilisateur : AUCUNE coupure. Le tirage s'arrête sur le Landkreis pendant la fin de la

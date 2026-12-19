@@ -1,4 +1,5 @@
 // Éléments graphiques du style : silhouettes, papiers, tampons, polaroids, journaux, objets.
+import {T} from './locale';
 import React from 'react';
 import {C, F} from './theme';
 import {clamp, eOut, rnd, spring} from './lib';
@@ -126,7 +127,7 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
     case 'swab': return v(<g>
       <rect x={80} y={120} width={240} height={180} rx={14} fill="#e9e2d2" stroke="#9e9586" strokeWidth={4} />
       <rect x={80} y={120} width={240} height={48} rx={10} fill={C.redDeep} />
-      <text x={200} y={153} textAnchor="middle" fontFamily={F.title} fontSize={28} fill="#fff" letterSpacing={2}>WATTESTÄBCHEN</text>
+      <text x={200} y={153} textAnchor="middle" fontFamily={F.title} fontSize={28} fill="#fff" letterSpacing={2}>{T.swabs}</text>
       {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${120 + i * 40},${195 + (i % 2) * 8}) rotate(${-8 + i * 4})`}><rect x={-4} y={0} width={8} height={90} fill="#f4efe6" /><ellipse cx={0} cy={0} rx={12} ry={16} fill="#fff" /></g>)}
     </g>);
     case 'gun': return v(<g fill="#1d1b1b" stroke="#5a4b46" strokeWidth={3}><path d="M70 170 L320 170 L330 200 L180 200 L170 220 L150 300 L100 300 L120 210 L70 205Z" /><rect x={300} y={160} width={30} height={14} /></g>);
@@ -138,7 +139,7 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <rect x={110} y={20} width={180} height={360} rx={26} fill="#151313" stroke="#4a3a36" strokeWidth={6} />
       <rect x={124} y={50} width={152} height={290} rx={8} fill="#1d2a24" />
       <text x={200} y={120} textAnchor="middle" fontFamily={F.cap} fontSize={22} fill="#cfe9dc">Anruf</text>
-      <text x={200} y={160} textAnchor="middle" fontFamily={F.cap} fontWeight={800} fontSize={30} fill="#fff">{(arg ?? 'UNBEKANNT').toUpperCase()}</text>
+      <text x={200} y={160} textAnchor="middle" fontFamily={F.cap} fontWeight={800} fontSize={30} fill="#fff">{(arg ?? T.unknown).toUpperCase()}</text>
       <circle cx={200} cy={210} r={6 + (t * 2 % 1) * 30} fill="none" stroke="#39d98a" strokeWidth={3} opacity={1 - (t * 2 % 1)} />
       <circle cx={160} cy={300} r={22} fill="#e0322b" /><circle cx={240} cy={300} r={22} fill="#39d98a" />
     </g>);
@@ -182,10 +183,18 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <text x={200} y={225} textAnchor="middle" fontFamily={F.title} fontWeight={700} fontSize={92} fill="#e9e2d2">XY</text>
       <rect x={160} y={320} width={80} height={30} fill="#2a2523" /><rect x={110} y={348} width={180} height={12} rx={6} fill="#2a2523" />
     </g>);
+    case 'holdall': return v(<g>
+      {/* sac de sport rouge, fermé et cadenassé */}
+      <path d="M50 170 Q50 130 90 130 L310 130 Q350 130 350 170 L350 300 Q350 320 330 320 L70 320 Q50 320 50 300Z" fill="#b5221b" stroke="#5a1210" strokeWidth={6} />
+      <path d="M140 130 Q200 60 260 130" fill="none" stroke="#2a1a18" strokeWidth={16} />
+      <line x1={70} y1={150} x2={330} y2={150} stroke="#2a1a18" strokeWidth={5} strokeDasharray="10 6" />
+      <g transform={`translate(200,${168 + Math.sin(t * 3) * 3})`}><path d="M-16 0 V-18 Q0 -36 16 -18 V0" fill="none" stroke="#c9c2b0" strokeWidth={7} /><rect x={-24} y={-2} width={48} height={40} rx={6} fill="#c9a65a" stroke="#6a5426" strokeWidth={4} /><circle cx={0} cy={16} r={5} fill="#3a2a10" /></g>
+      <rect x={250} y={240} width={70} height={30} fill="#2a1a18" /><text x={285} y={262} textAnchor="middle" fontFamily={F.title} fontSize={18} fill="#fff">SPORT</text>
+    </g>);
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);
-    case 'police': return v(<g><path d="M40 260 L70 200 Q100 160 160 156 L250 156 Q300 160 330 200 L360 260 Z" fill="#e9e6e0" /><rect x={30} y={250} width={340} height={40} rx={14} fill="#2f5d3a" /><rect x={160} y={140} width={80} height={18} rx={6} fill={Math.sin(t * 18) > 0 ? '#3a7bff' : '#123'} /><circle cx={110} cy={292} r={30} fill="#111" /><circle cx={290} cy={292} r={30} fill="#111" /><text x={200} y={278} textAnchor="middle" fontFamily={F.title} fontSize={26} fill="#fff">POLIZEI</text></g>);
+    case 'police': return v(<g><path d="M40 260 L70 200 Q100 160 160 156 L250 156 Q300 160 330 200 L360 260 Z" fill="#e9e6e0" /><rect x={30} y={250} width={340} height={40} rx={14} fill="#2f5d3a" /><rect x={160} y={140} width={80} height={18} rx={6} fill={Math.sin(t * 18) > 0 ? '#3a7bff' : '#123'} /><circle cx={110} cy={292} r={30} fill="#111" /><circle cx={290} cy={292} r={30} fill="#111" /><text x={200} y={278} textAnchor="middle" fontFamily={F.title} fontSize={26} fill="#fff">{T.police}</text></g>);
     case 'camper': return v(<g><rect x={40} y={130} width={320} height={150} rx={20} fill="#d9d2c4" /><rect x={290} y={170} width={60} height={60} fill="#5b6a77" /><rect x={70} y={160} width={80} height={50} fill="#5b6a77" /><circle cx={110} cy={290} r={28} fill="#111" /><circle cx={300} cy={290} r={28} fill="#111" /></g>);
     case 'dna': return v(<g>{Array.from({length: 14}).map((_, i) => { const y = 40 + i * 24; const a = Math.sin(i * 0.6 + t * 2) * 90; return <g key={i}><line x1={200 - a} y1={y} x2={200 + a} y2={y} stroke={i % 3 ? '#7fb6ff' : '#ff6a6a'} strokeWidth={4} /><circle cx={200 - a} cy={y} r={8} fill="#cfe2ff" /><circle cx={200 + a} cy={y} r={8} fill="#cfe2ff" /></g>; })}</g>);
     case 'bike': return v(<g fill="none" stroke="#1d1b1b" strokeWidth={14}><circle cx={110} cy={260} r={70} /><circle cx={290} cy={260} r={70} /><path d="M110 260 L180 160 L290 260 M180 160 H260 L290 260 M160 140 H200" /></g>);
