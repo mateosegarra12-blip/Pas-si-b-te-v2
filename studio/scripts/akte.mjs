@@ -53,6 +53,28 @@ for (const s of story.shots) {
 }
 if (bad) process.exit(1);
 
+// plan trop court (< 0,6 s, la voix va plus vite que prévu) : fusionné avec le plan suivant,
+// qui démarre alors à sa place — jamais d'image « flash » illisible
+{
+  const at = [];
+  let c = 0;
+  for (const s of story.shots) {
+    if (!s.at) { at.push(null); continue; }
+    const toks = s.at.split(/\s+/).map(norm).filter(Boolean);
+    let f = -1;
+    for (let i = c; i < ws.length && f < 0; i++) if (toks.every((t, k) => ws[i + k] === t || (k === toks.length - 1 && ws[i + k]?.startsWith(t)))) f = i;
+    at.push(story.words[f].s); c = f + 1;
+  }
+  for (let i = story.shots.length - 2; i >= 0; i--) {
+    if (at[i] == null || at[i + 1] == null || story.shots[i + 1].scene === 'outro') continue;
+    if (at[i + 1] - at[i] < 0.6) {
+      console.log(`plan trop court (${(at[i + 1] - at[i]).toFixed(1)} s) « ${story.shots[i].at} » : fusionné avec le suivant`);
+      story.shots[i + 1].at = story.shots[i].at;
+      story.shots.splice(i, 1); at.splice(i, 1);
+    }
+  }
+}
+
 const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public')});
 const inputProps = {story};

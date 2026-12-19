@@ -108,16 +108,9 @@
   },
   {
    "at": "Nur ein paar",
-   "scene": "word",
-   "text": "WENIGE MINUTEN",
-   "size": 120,
-   "title": "Nur ein paar Minuten"
-  },
-  {
-   "at": "Dann ist sie",
    "scene": "place",
    "set": "forest",
-   "title": "Dann ist sie",
+   "title": "Nur ein paar Minuten",
    "stamp": {
     "text": "Weg",
     "at": "weg",
@@ -175,9 +168,9 @@
    "at": "Kein Schuh",
    "scene": "place",
    "set": "forest",
-   "title": "Kein Schuh",
-   "sub": "Keine einzige Spur",
-   "subAt": "Spur",
+   "title": "Nichts",
+   "sub": "Kein Schuh. Keine Spur.",
+   "subAt": "Schuh",
    "stamp": [
     {
      "text": "Kein Kleidungsstück",
