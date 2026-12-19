@@ -142,6 +142,20 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <circle cx={200} cy={210} r={6 + (t * 2 % 1) * 30} fill="none" stroke="#39d98a" strokeWidth={3} opacity={1 - (t * 2 % 1)} />
       <circle cx={160} cy={300} r={22} fill="#e0322b" /><circle cx={240} cy={300} r={22} fill="#39d98a" />
     </g>);
+    case 'bus': return v(<g transform={`translate(${Math.sin(t * 20) * 2},0)`}>
+      <rect x={20} y={120} width={360} height={170} rx={18} fill="#e8d9a8" stroke="#3a2a26" strokeWidth={5} />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={40 + i * 82} y={145} width={66} height={60} rx={6} fill="#2b3640" />)}
+      <rect x={20} y={230} width={360} height={14} fill={C.red} />
+      <text x={330} y={140} textAnchor="middle" fontFamily={F.title} fontSize={22} fill="#3a2a26">53</text>
+      <circle cx={95} cy={292} r={30} fill="#111" /><circle cx={305} cy={292} r={30} fill="#111" />
+    </g>);
+    case 'camera': return v(<g>
+      <rect x={70} y={150} width={220} height={140} rx={14} fill="#1d1b1b" stroke="#5a4b46" strokeWidth={4} />
+      <path d="M290 190 L360 160 L360 280 L290 250Z" fill="#1d1b1b" stroke="#5a4b46" strokeWidth={4} />
+      <circle cx={140} cy={120} r={40} fill="#1d1b1b" stroke="#5a4b46" strokeWidth={4} /><circle cx={230} cy={120} r={40} fill="#1d1b1b" stroke="#5a4b46" strokeWidth={4} />
+      <circle cx={100} cy={180} r={12} fill={Math.sin(t * 6) > 0 ? C.red : '#400'} />
+      <text x={180} y={240} textAnchor="middle" fontFamily={F.title} fontSize={34} fill="#fff">LIVE</text>
+    </g>);
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);

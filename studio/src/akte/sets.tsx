@@ -71,6 +71,40 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
         {[0, 1].map((r) => <Win key={r} x={x + w / 2 - 40} y={top + 200 + r * 220} w={80} h={90} on={rnd(j * 5 + r) < windows} t={t} i={r + j} />)}
       </g>)}
     </g>;
+  } else if (set === 'bank') {
+    // façade de banque moderne (années 80) + enseigne
+    body = <g>
+      <rect x={140} y={760} width={800} height={620} fill="#2a2224" stroke="#4a3434" strokeWidth={5} />
+      <rect x={140} y={700} width={800} height={70} fill="#1c1517" />
+      <text x={540} y={752} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={52} letterSpacing={14} fill="#e9e2d2">BANK</text>
+      {[0, 1, 2].map((i) => <Win key={i} x={190 + i * 260} y={860} w={180} h={200} on t={t} i={i} />)}
+      <rect x={450} y={1130} width={180} height={250} fill="#0d0909" stroke="#4a3434" strokeWidth={5} />
+    </g>;
+  } else if (set === 'highway') {
+    // autobahn de nuit vue en perspective (au-dessus du sol), lignes qui défilent, voiture qui fuit
+    body = <g>
+      <path d="M500 900 L580 900 L1040 1380 L40 1380Z" fill="#2a2122" />
+      <path d="M500 900 L40 1380 M580 900 L1040 1380" stroke="#6a5a4a" strokeWidth={6} />
+      {Array.from({length: 8}).map((_, i) => { const k = ((i / 8 + t * 0.8) % 1); return <rect key={i} x={540 - 3 - k * 9} y={900 + k * k * 480} width={6 + k * 18} height={10 + k * 60} fill="#e9e2d2" opacity={0.85} />; })}
+      <g transform={`translate(${540 + Math.sin(t * 3) * 12},${1180 + Math.sin(t * 9) * 3})`}>
+        <path d="M-150 60 L-130 -10 Q-110 -60 -60 -64 L60 -64 Q110 -60 130 -10 L150 60Z" fill="#0b0808" />
+        <rect x={-160} y={50} width={320} height={46} rx={12} fill="#0b0808" />
+        <rect x={-140} y={58} width={50} height={18} fill={C.red} /><rect x={90} y={58} width={50} height={18} fill={C.red} />
+      </g>
+      <rect x={760} y={760} width={220} height={140} rx={10} fill="#1f4fa8" stroke="#e9e2d2" strokeWidth={6} />
+      <text x={870} y={858} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={84} fill="#fff">A3</text>
+      <line x1={870} y1={900} x2={870} y2={1380} stroke="#2a2020" strokeWidth={14} />
+    </g>;
+  } else if (set === 'street') {
+    // zone piétonne : façades, foule, flashs d'appareils photo
+    body = <g>
+      {[[0, 700, 300], [300, 620, 260], [560, 680, 240], [800, 640, 280]].map(([x, top, w], j) => <g key={j}>
+        <rect x={x} y={top} width={w} height={1380 - top} fill={j % 2 ? '#2a2022' : '#30262a'} stroke="#1c1414" strokeWidth={5} />
+        {[0, 1, 2].map((r) => <Win key={r} x={x + 40} y={top + 60 + r * 170} w={w - 80} h={100} on={rnd(j * 7 + r) < windows} t={t} i={r + j} />)}
+      </g>)}
+      {Array.from({length: 16}).map((_, i) => { const x = 30 + i * 66 + (rnd(i) - 0.5) * 30; const h = 150 + rnd(i + 3) * 70; return <g key={i}><circle cx={x} cy={1380 - h - 26} r={26} fill="#0b0808" /><rect x={x - 30} y={1380 - h} width={60} height={h} rx={20} fill="#0b0808" /></g>; })}
+      {Array.from({length: 6}).map((_, i) => { const on = Math.sin(t * (7 + i) + i * 2) > 0.93; return on ? <circle key={i} cx={80 + i * 180} cy={1160 + (i % 2) * 40} r={70} fill="rgba(255,255,255,0.55)" /> : null; })}
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {

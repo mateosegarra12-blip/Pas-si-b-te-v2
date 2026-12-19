@@ -1,0 +1,391 @@
+{
+ "kreis": {
+  "name": "Recklinghausen",
+  "type": "Kreis",
+  "plate": "RE",
+  "label": "RE · AUGUST 1988",
+  "city": "Gladbeck"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "August 1988",
+   "scene": "mapzoom",
+   "title": "RE · August 1988"
+  },
+  {
+   "at": "Zwei Männer",
+   "scene": "place",
+   "set": "bank",
+   "title": "Gladbeck",
+   "sub": "Banküberfall",
+   "subAt": "Bank",
+   "figures": [
+    {
+     "kind": "hood"
+    },
+    {
+     "kind": "hood"
+    }
+   ]
+  },
+  {
+   "at": "Die Polizei ist",
+   "scene": "place",
+   "set": "bank",
+   "police": true,
+   "title": "Die Polizei",
+   "sub": "ist schnell da",
+   "subAt": "schnell"
+  },
+  {
+   "at": "Doch die Täter",
+   "scene": "people",
+   "title": "Geiseln",
+   "sub": "und ein Fluchtauto",
+   "subAt": "Fluchtauto",
+   "figures": [
+    {
+     "kind": "hood"
+    },
+    {
+     "kind": "woman",
+     "label": "Geisel"
+    },
+    {
+     "kind": "woman",
+     "label": "Geisel"
+    }
+   ],
+   "stamp": {
+    "text": "Geiselnahme",
+    "at": "Geiseln",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Was dann passiert",
+   "scene": "evidence",
+   "prop": "camera",
+   "bag": false,
+   "title": "Ganz Deutschland",
+   "sub": "sieht live zu",
+   "subAt": "live"
+  },
+  {
+   "at": "Die Täter fahren",
+   "scene": "map",
+   "route": true,
+   "title": "Quer durchs Land",
+   "places": [
+    {
+     "lon": 6.99,
+     "lat": 51.57,
+     "label": "Gladbeck"
+    },
+    {
+     "lon": 8.8,
+     "lat": 53.08,
+     "label": "Bremen",
+     "at": "Reporter"
+    }
+   ],
+   "focus": "places"
+  },
+  {
+   "at": "Mitten in der",
+   "scene": "news",
+   "paper": "Extrablatt",
+   "date": "August 1988",
+   "headline": "Geiselgangster im Interview",
+   "silKind": "hood",
+   "title": "Interviews",
+   "sub": "mitten in der Geiselnahme",
+   "subAt": "Interviews"
+  },
+  {
+   "at": "In Bremen kapern",
+   "scene": "evidence",
+   "prop": "bus",
+   "bag": false,
+   "title": "Bremen",
+   "sub": "ein Linienbus",
+   "subAt": "Linienbus"
+  },
+  {
+   "at": "Voller Fahrgäste",
+   "scene": "people",
+   "title": "Voller Fahrgäste",
+   "figures": [
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "child"
+    },
+    {
+     "kind": "old"
+    },
+    {
+     "kind": "woman"
+    }
+   ]
+  },
+  {
+   "at": "An einer Raststätte",
+   "scene": "place",
+   "set": "road",
+   "windows": 0.2,
+   "title": "Eine Raststätte",
+   "stamp": {
+    "text": "Ein Schuss",
+    "at": "Schuss",
+    "y": 1250
+   },
+   "zoom": 1.16
+  },
+  {
+   "at": "Ein Junge",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Emanuele"
+    }
+   ],
+   "title": "Ein Junge",
+   "stamp": {
+    "text": "Tot",
+    "at": "stirbt",
+    "y": 1160
+   }
+  },
+  {
+   "at": "Ein Krankenwagen",
+   "scene": "word",
+   "text": "KEIN KRANKENWAGEN",
+   "size": 110,
+   "title": "Ein Krankenwagen?"
+  },
+  {
+   "at": "Auch ein Polizist",
+   "scene": "evidence",
+   "prop": "police",
+   "bag": false,
+   "title": "Auch ein Polizist",
+   "sub": "Unfall auf dem Weg zum Einsatz",
+   "subAt": "Unfall"
+  },
+  {
+   "at": "Die Flucht geht",
+   "scene": "place",
+   "set": "highway",
+   "title": "Die Flucht",
+   "sub": "geht weiter",
+   "subAt": "weiter"
+  },
+  {
+   "at": "Über die Grenze",
+   "scene": "map",
+   "route": true,
+   "title": "Über die Grenze",
+   "sub": "bis in die Niederlande",
+   "subAt": "Niederlande",
+   "places": [
+    {
+     "lon": 8.8,
+     "lat": 53.08,
+     "label": "Bremen"
+    },
+    {
+     "lon": 6.6,
+     "lat": 52.3,
+     "label": "Niederlande",
+     "at": "Grenze"
+    },
+    {
+     "lon": 6.96,
+     "lat": 50.94,
+     "label": "zurück",
+     "at": "zurück"
+    }
+   ],
+   "focus": "places"
+  },
+  {
+   "at": "Dann: Köln",
+   "scene": "place",
+   "set": "street",
+   "windows": 0.7,
+   "title": "Köln",
+   "sub": "mitten in der Fußgängerzone",
+   "subAt": "Fußgängerzone"
+  },
+  {
+   "at": "Hunderte Menschen",
+   "scene": "people",
+   "title": "Hunderte Menschen",
+   "sub": "Kameras. Mikrofone.",
+   "subAt": "Kameras",
+   "figures": [
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "man"
+    }
+   ]
+  },
+  {
+   "at": "Die Geisel Silke",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "woman",
+     "caption": "Silke, 18"
+    }
+   ],
+   "title": "Die Geisel Silke",
+   "sub": "eine Pistole am Hals",
+   "subAt": "Pistole"
+  },
+  {
+   "at": "Und Reporter stellen",
+   "scene": "people",
+   "title": "Reporter",
+   "sub": "stellen ihr Fragen",
+   "subAt": "Fragen",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Reporter"
+    },
+    {
+     "kind": "woman",
+     "label": "Silke"
+    },
+    {
+     "kind": "hood"
+    }
+   ],
+   "quote": "Wie fühlen Sie sich?",
+   "quoteAt": "Fragen"
+  },
+  {
+   "at": "Ein Journalist steigt",
+   "scene": "evidence",
+   "prop": "car",
+   "bag": false,
+   "title": "Ein Journalist",
+   "sub": "steigt ins Fluchtauto",
+   "subAt": "Fluchtauto"
+  },
+  {
+   "at": "Er zeigt den",
+   "scene": "map",
+   "route": true,
+   "title": "Er zeigt den Weg",
+   "sub": "aus der Stadt",
+   "subAt": "Stadt",
+   "places": [
+    {
+     "lon": 6.96,
+     "lat": 50.94,
+     "label": "Köln"
+    },
+    {
+     "lon": 7.23,
+     "lat": 50.64,
+     "label": "Bad Honnef",
+     "at": "Stadt"
+    }
+   ],
+   "focus": "places"
+  },
+  {
+   "at": "18. August",
+   "scene": "date",
+   "month": "August",
+   "day": "18",
+   "year": "1988"
+  },
+  {
+   "at": "Autobahn A3",
+   "scene": "place",
+   "set": "highway",
+   "police": true,
+   "title": "A3 · Bad Honnef",
+   "sub": "Die Polizei rammt das Auto",
+   "subAt": "rammt",
+   "stamp": {
+    "text": "Zugriff",
+    "at": "rammt",
+    "y": 700
+   }
+  },
+  {
+   "at": "Schüsse",
+   "scene": "word",
+   "text": "SCHÜSSE",
+   "size": 170,
+   "title": "Silke stirbt"
+  },
+  {
+   "at": "Nach 54 Stunden",
+   "scene": "number",
+   "to": 54,
+   "color": "red",
+   "size": 420,
+   "title": "Nach 54 Stunden",
+   "sub": "Drei Menschen sind tot",
+   "subAt": "Drei"
+  },
+  {
+   "at": "Bis heute fragt",
+   "scene": "evidence",
+   "prop": "camera",
+   "bag": false,
+   "title": "Bis heute",
+   "sub": "fragt sich Deutschland",
+   "subAt": "Deutschland"
+  },
+  {
+   "at": "Wie weit darf",
+   "scene": "word",
+   "text": "FÜR EIN BILD?",
+   "size": 120,
+   "title": "Wie weit darf man gehen"
+  },
+  {
+   "at": "Und du?",
+   "scene": "place",
+   "set": "street",
+   "windows": 0.5,
+   "title": "Und du?",
+   "sub": "Hättest du die Kamera ausgemacht?",
+   "subAt": "Kamera",
+   "zoom": 1.16
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

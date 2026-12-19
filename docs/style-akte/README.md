@@ -49,7 +49,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. |
 | 5 | B · Berlin | **Rebecca Reusch**, 2019 | Une ado de 15 ans disparaît un matin, dans la maison de sa sœur. Jamais retrouvée. *(personne n'est condamné : ne nommer aucun suspect)* |
 | 6 | HEF · Hersfeld-Rotenburg (HE) | **Le cannibale de Rotenburg**, 2001 | Une petite annonce sur Internet… et quelqu'un y répond. |
-| 7 | RE · Recklinghausen (NW) | **Geiseldrama von Gladbeck**, 1988 | 54 heures de prise d'otages en direct ; des journalistes interviewent les preneurs d'otages, un monte même dans leur voiture. |
 | 8 | BI · Bielefeld (NW) | **Enlèvement Oetker**, 1976 | Héritier enfermé dans une caisse ; 21 millions de DM de rançon… et les billets réapparaissent à Londres 20 ans plus tard. |
 | 9 | DEL · Delmenhorst / OL · Oldenburg (NI) | **Niels Högel**, 2000–2005 | L'infirmier qui provoquait des arrêts cardiaques pour jouer au héros. Le pire tueur en série de l'Allemagne d'après-guerre. |
 | 11 | EU · Euskirchen (NW) | **Lolita Brieger**, 1982 | Résolue 29 ans après grâce à *Aktenzeichen XY*… mais le suspect repart libre à cause de la prescription. *(verdict à revérifier)* |
@@ -68,4 +67,5 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 
 | 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. | → script : `scripts/02-phantom-heilbronn.txt` (2026-12-17)
 | 10 | PB · Paderborn (NW) | **Frauke Liebs**, 2006 | Disparue, elle **appelle sa famille pendant une semaine** sans pouvoir dire où elle est. Jamais résolu. | → script : `scripts/03-frauke-liebs.txt` (2026-12-17)
+| 7 | RE · Recklinghausen (NW) | **Geiseldrama von Gladbeck**, 1988 | 54 heures de prise d'otages en direct ; des journalistes interviewent les preneurs d'otages, un monte même dans leur voiture. | → script : `scripts/04-gladbeck.txt` (2026-12-19)
 | 1 | ND · Neuburg-Schrobenhausen (BY) | **Hinterkaifeck**, 1922 | 6 morts dans une ferme isolée ; des traces de pas *vers* la ferme dans la neige, aucune qui en repart. Jamais résolu. | → script : `scripts/01-hinterkaifeck.txt` (2026-12-17)

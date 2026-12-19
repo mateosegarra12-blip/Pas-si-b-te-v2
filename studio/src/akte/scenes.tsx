@@ -70,7 +70,12 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     ];
     const route = s.route ? {pts: named.map((p) => geo(p.lon, p.lat)), p: prog(c.lt, 0.3, c.d * 0.8)} : undefined;
     const kv = kreisView(kIndex(c.story), s.focusPx ?? 640, 9);
-    const v = s.focus ? {...kv, scale: kv.scale * lerp(1, 1.08, c.lt / c.d)} : fullView(lerp(880, 940, c.lt / c.d));
+    // focus "places" : cadrage automatique sur les lieux cités (ex. Köln → Bad Honnef)
+    const gp = named.map((p) => geo(p.lon, p.lat));
+    const bx = gp.length ? [Math.min(...gp.map((p) => p.x)), Math.max(...gp.map((p) => p.x)), Math.min(...gp.map((p) => p.y)), Math.max(...gp.map((p) => p.y))] : [0, 0, 0, 0];
+    const pv = {cx: (bx[0] + bx[1]) / 2, cy: (bx[2] + bx[3]) / 2, scale: Math.min(700 / (bx[1] - bx[0] + 40), 900 / (bx[3] - bx[2] + 40), 9)};
+    const base = s.focus === 'places' ? pv : kv;
+    const v = s.focus ? {...base, scale: base.scale * lerp(1, 1.08, c.lt / c.d)} : fullView(lerp(880, 940, c.lt / c.d));
     return <>
       <GermanyMap view={v} centerY={930} pins={pins} route={route} target={s.showKreis ? kIndex(c.story) : -1} targetA={0.8} />
       {(s.edges ?? []).map((e: any, j: number) => {
