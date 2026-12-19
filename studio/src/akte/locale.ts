@@ -6,7 +6,7 @@ const DE = {
   plateBand: 'D', plateBg: '#f4f1ea', numLocale: 'de-DE', money: '€',
   swabs: 'WATTESTÄBCHEN', unknown: 'UNBEKANNT', police: 'POLIZEI', paper: 'Abendblatt',
   wanted: 'GESUCHT', reward: 'BELOHNUNG', dnaDb: 'DNA-DATENBANK · SUCHE', match: 'TREFFER',
-  caseOpen: 'AKTE OFFEN', file: 'AKTE', unsolved: 'UNGELÖST',
+  recon: 'nachgestellt für das Video', caseOpen: 'AKTE OFFEN', file: 'AKTE', unsolved: 'UNGELÖST',
   plates: ['HN', 'M', 'B', 'HH', 'K', 'S', 'DO', 'F', 'L', 'DD', 'H', 'N', 'PB', 'BI', 'RE'],
 };
 const UK: typeof DE = {
@@ -14,7 +14,7 @@ const UK: typeof DE = {
   plateBand: 'UK', plateBg: '#f6d31c', numLocale: 'en-GB', money: '£',
   swabs: 'COTTON SWABS', unknown: 'UNKNOWN', police: 'POLICE', paper: 'Evening Post',
   wanted: 'WANTED', reward: 'REWARD', dnaDb: 'DNA DATABASE · SEARCH', match: 'MATCH',
-  caseOpen: 'CASE OPEN', file: 'CASE FILE', unsolved: 'UNSOLVED',
+  recon: 'reconstructed for this video', caseOpen: 'CASE OPEN', file: 'CASE FILE', unsolved: 'UNSOLVED',
   plates: ['KENT', 'YORKS', 'ESSEX', 'DEVON', 'LONDON', 'LANCS', 'SURREY', 'NORFOLK', 'CUMBRIA', 'DORSET', 'NOTTS', 'HANTS'],
 };
 export let T = DE;

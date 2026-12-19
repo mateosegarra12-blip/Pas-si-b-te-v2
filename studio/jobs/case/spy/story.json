@@ -70,40 +70,25 @@
   },
   {
    "at": "On the 23rd",
-   "scene": "date",
-   "month": "August",
-   "day": "23",
-   "year": "2010"
-  },
-  {
-   "at": "police finally",
    "scene": "place",
    "set": "flats",
    "police": true,
    "windows": 0.6,
-   "title": "Police enter the flat",
+   "title": "23 August · Police enter",
    "sub": "Everything is quiet",
-   "subAt": "quiet"
-  },
-  {
-   "at": "Nothing is broken",
-   "scene": "word",
-   "text": "NOTHING BROKEN",
-   "size": 120
+   "subAt": "quiet",
+   "stamp": {
+    "text": "Nothing broken",
+    "at": "broken",
+    "y": 1250
+   }
   },
   {
    "at": "Then they open",
    "scene": "place",
    "set": "bathroom",
-   "title": "The bathroom",
-   "zoom": 1.15
-  },
-  {
-   "at": "In the bath",
-   "scene": "place",
-   "set": "bathroom",
    "item": true,
-   "title": "In the bath",
+   "title": "The bathroom",
    "sub": "a red sports bag",
    "subAt": "red",
    "arrow": {
@@ -119,17 +104,19 @@
    "prop": "holdall",
    "bag": false,
    "title": "Zipped shut",
-   "stamp": {
-    "text": "Padlocked",
-    "at": "Padlocked",
-    "y": 1240
-   }
-  },
-  {
-   "at": "Gareth is inside",
-   "scene": "word",
-   "text": "HE IS INSIDE",
-   "size": 130
+   "stamp": [
+    {
+     "text": "Padlocked",
+     "at": "Padlocked",
+     "y": 1180
+    },
+    {
+     "text": "Gareth inside",
+     "at": "inside",
+     "color": "white",
+     "y": 1300
+    }
+   ]
   },
   {
    "at": "How did he die",
@@ -180,8 +167,8 @@
    "at": "At the inquest",
    "scene": "people",
    "title": "An expert",
-   "sub": "tries the same bag",
-   "subAt": "same",
+   "sub": "tries to lock himself in",
+   "subAt": "lock",
    "figures": [
     {
      "kind": "man",
@@ -189,15 +176,6 @@
     }
    ],
    "lamp": true
-  },
-  {
-   "at": "inside the same bag",
-   "scene": "evidence",
-   "prop": "holdall",
-   "bag": false,
-   "title": "The same bag",
-   "sub": "lock yourself in?",
-   "subAt": "bag"
   },
   {
    "at": "Around three hundred",
@@ -238,20 +216,9 @@
    "scene": "word",
    "text": "UNLAWFULLY KILLED?",
    "size": 110,
-   "title": "Probably"
-  },
-  {
-   "at": "But who",
-   "scene": "people",
-   "title": "But who?",
-   "sub": "And why?",
-   "subAt": "why",
-   "figures": [
-    {
-     "kind": "hood"
-    }
-   ],
-   "zoom": 1.16
+   "title": "Probably",
+   "sub": "But who? And why?",
+   "subAt": "who"
   },
   {
    "at": "She also warns",

@@ -179,7 +179,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
         <Paper w={s.w ?? 720} h={s.h ?? 900}>
           <div style={{position: 'absolute', left: 60, right: 60, top: 50}}>
             {s.head && <div style={{fontFamily: F.title, fontWeight: 600, fontSize: 40, color: '#2a2520', letterSpacing: 2, textAlign: 'center'}}>{s.head.toUpperCase()}</div>}
-            <div style={{fontFamily: F.type, fontSize: 20, color: '#7a7066', textAlign: 'center', marginBottom: 30}}>(nachgestellt für das Video)</div>
+            <div style={{fontFamily: F.type, fontSize: 20, color: '#7a7066', textAlign: 'center', marginBottom: 30}}>({T.recon})</div>
             {s.text ? <Typed text={s.text} p={tp} size={s.size ?? 32} hl={s.hl ?? []} /> : null}
             {s.rows && (s.rows as string[][]).map((r, j) => <div key={j} style={{display: 'flex', justifyContent: 'space-between', fontFamily: F.type, fontSize: 38, color: r[2] === 'red' ? C.redDeep : '#2a2520', opacity: clamp(tp * s.rows.length - j), padding: '6px 0', borderBottom: '1px dashed rgba(0,0,0,.2)'}}><span>{r[0]}</span><span>{r[1]}</span></div>)}
           </div>
@@ -215,7 +215,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
       <Paper w={720} h={920} tone="#e9e4d8">
         <div style={{padding: '40px 50px', textAlign: 'center'}}>
           <div style={{fontFamily: 'Georgia, serif', fontWeight: 700, fontSize: 56, color: '#1a1a1a', borderBottom: '4px double #1a1a1a', paddingBottom: 12}}>{s.paper ?? T.paper}</div>
-          <div style={{fontFamily: F.type, fontSize: 20, color: '#555', margin: '8px 0 24px'}}>{s.date ?? ''} · nachgestellt für das Video</div>
+          <div style={{fontFamily: F.type, fontSize: 20, color: '#555', margin: '8px 0 24px'}}>{s.date ?? ''} · {T.recon}</div>
           <div style={{fontFamily: F.title, fontWeight: 600, fontSize: s.hsize ?? 92, lineHeight: 1.02, color: '#111', textTransform: 'uppercase'}}>{s.headline}</div>
           {s.kicker && <div style={{fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 30, color: C.redDeep, marginTop: 18}}>{s.kicker}</div>}
           <div style={{display: 'flex', gap: 24, marginTop: 30}}>
