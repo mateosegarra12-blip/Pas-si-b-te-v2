@@ -2,6 +2,8 @@
 
 Même style de montage que la version allemande (`docs/style-akte/`), adapté au Royaume-Uni.
 
+Compte TikTok anglais : **4:38 AM** (nom affiché « 4:38 AM 🔦 », identifiant @4.38am). Logo : `logo/logo_438_A.png` et `logo_438_B.png`.
+
 ## Ce qui change par rapport à l'Allemagne
 | | Allemagne (Akte) | Royaume-Uni (The Case) |
 |---|---|---|

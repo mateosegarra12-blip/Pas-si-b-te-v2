@@ -1,0 +1,50 @@
+<!doctype html><html><head><style>
+@font-face{font-family:Osw;src:url(file:///home/user/Pas-si-b-te-v2/studio/node_modules/@fontsource/oswald/files/oswald-latin-600-normal.woff2)}
+@font-face{font-family:Osw7;src:url(file:///home/user/Pas-si-b-te-v2/studio/node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+@font-face{font-family:Cour;src:url(file:///home/user/Pas-si-b-te-v2/studio/node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+body{margin:0;background:#000}
+.v{width:1080px;height:1080px;position:relative;overflow:hidden;display:none}
+</style></head><body>
+<!-- A : lampe torche qui éclaire 4:38 AM (chaîne anglaise) -->
+<div class="v" id="A"><svg width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs>
+<radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2a0f0e"/><stop offset=".6" stop-color="#120707"/><stop offset="1" stop-color="#050303"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#f6e7c6" stop-opacity=".85"/><stop offset=".55" stop-color="#f3e2bd" stop-opacity=".35"/><stop offset="1" stop-color="#f3e2bd" stop-opacity="0"/></linearGradient>
+<radialGradient id="red1"><stop offset="0" stop-color="#e0322b" stop-opacity=".55"/><stop offset="1" stop-color="#e0322b" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f6e7c6" stop-opacity=".95"/><stop offset=".6" stop-color="#f3e2bd" stop-opacity=".35"/><stop offset="1" stop-color="#f3e2bd" stop-opacity="0"/></linearGradient><clipPath id="cone"><polygon points="250,850 1180,180 1180,1080 520,1080"/></clipPath>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1080" height="1080" fill="url(#bg)"/>
+<circle cx="820" cy="300" r="320" fill="url(#red1)"/>
+<circle cx="200" cy="300" r="220" fill="url(#red1)" opacity=".5"/>
+<!-- faisceau (lampe en bas, éclaire tout le nom) -->
+<polygon points="540,900 40,140 1040,140" fill="url(#beam2)" opacity=".5"/>
+<g font-family="Osw7" font-size="360" text-anchor="middle" letter-spacing="-4">
+<text x="540" y="600" fill="#000" opacity=".55" transform="translate(10,14)">4<tspan dx="6">:</tspan><tspan dx="6">38</tspan></text>
+<text x="540" y="600" fill="#efe4cf">4<tspan dx="6" fill="#e0322b">:</tspan><tspan dx="6">38</tspan></text>
+</g>
+<text x="540" y="712" text-anchor="middle" font-family="Osw" font-size="74" letter-spacing="34" fill="#e0322b">AM</text>
+<g transform="translate(540,905) rotate(-90)">
+<rect x="-250" y="-44" width="200" height="88" rx="14" fill="#1b1b1e" stroke="#3a2a2a" stroke-width="4"/>
+<path d="M-54 -62 L22 -74 L22 74 L-54 62Z" fill="#26262a" stroke="#3a2a2a" stroke-width="4"/>
+<rect x="20" y="-76" width="18" height="152" rx="6" fill="#c4221c"/>
+<ellipse cx="38" cy="0" rx="10" ry="66" fill="#fff6dc" filter="url(#glow)"/>
+<rect x="-190" y="-15" width="42" height="30" rx="6" fill="#c4221c"/>
+</g>
+<rect width="1080" height="1080" filter="url(#g)"/>
+</svg></div>
+
+<!-- B : réveil numérique rouge + yeux (signature) -->
+<div class="v" id="B"><svg width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="bg2" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#1e0a0a"/><stop offset="1" stop-color="#040202"/></radialGradient>
+<filter id="glow2" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="g2"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0"/></filter></defs>
+<rect width="1080" height="1080" fill="url(#bg2)"/>
+<text x="520" y="560" text-anchor="middle" font-family="Osw7" font-size="330" fill="#ff3a2e" letter-spacing="6" filter="url(#glow2)">4:38</text>
+<text x="880" y="440" text-anchor="middle" font-family="Osw7" font-size="70" fill="#ff3a2e" letter-spacing="4" filter="url(#glow2)">AM</text>
+<g filter="url(#glow2)"><ellipse cx="490" cy="720" rx="34" ry="12" fill="#f6e7c6"/><ellipse cx="590" cy="720" rx="34" ry="12" fill="#f6e7c6"/></g>
+<rect width="1080" height="1080" filter="url(#g2)"/>
+</svg></div>
+<script>const id=location.hash.slice(1)||'A';document.getElementById(id).style.display='block';</script>
+</body></html>
