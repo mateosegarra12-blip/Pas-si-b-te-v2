@@ -132,6 +132,27 @@
    "size": 130
   },
   {
+   "at": "How did he die",
+   "scene": "files",
+   "title": "How did he die?",
+   "items": [
+    {
+     "head": "POST-MORTEM",
+     "lines": [
+      "poison?",
+      "suffocation?"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Nobody can say",
+   "scene": "word",
+   "text": "NOBODY CAN SAY",
+   "size": 120,
+   "title": "Too long in the bath"
+  },
+  {
    "at": "On the padlock",
    "scene": "evidence",
    "prop": "holdall",
@@ -231,6 +252,16 @@
     }
    ],
    "zoom": 1.16
+  },
+  {
+   "at": "She also warns",
+   "scene": "doc",
+   "head": "CORONER · 2012",
+   "text": "This death may never be explained.",
+   "hl": [
+    "never"
+   ],
+   "title": "The coroner warns"
   },
   {
    "at": "A spy",

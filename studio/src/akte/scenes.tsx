@@ -116,7 +116,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     const p = prog(c.lt, 0, 0.3);
     return <>
       <svg width={1080} height={1920} style={{position: 'absolute'}}>{[0, 1].map((j) => <polygon key={j} points={`${j ? 1100 : -20},${300 + j * 120} ${540},${900} ${j ? 1100 : -20},${560 + j * 100}`} fill="rgba(243,230,200,0.10)" transform={`rotate(${Math.sin(c.t * 0.7 + j) * 6} 540 900)`} />)}</svg>
-      <div style={{...center, top: 920, transform: `translate(-50%,-50%) scale(${1.3 - 0.3 * eOut(p)})`, opacity: p, fontFamily: F.title, fontWeight: 600, fontSize: c.shot.size ?? 190, letterSpacing: 8, color: c.shot.color === 'white' ? '#f1ece6' : C.red, whiteSpace: 'nowrap'}}>{c.shot.text}</div>
+      <div style={{...center, top: 920, transform: `translate(-50%,-50%) scale(${1.3 - 0.3 * eOut(p)})`, opacity: p, fontFamily: F.title, fontWeight: 600, fontSize: Math.min(c.shot.size ?? 190, 900 / Math.max(1, String(c.shot.text).length * 0.62)), letterSpacing: 8, color: c.shot.color === 'white' ? '#f1ece6' : C.red, whiteSpace: 'nowrap'}}>{c.shot.text}</div>
     </>;
   },
 
