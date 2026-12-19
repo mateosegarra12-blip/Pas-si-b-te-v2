@@ -23,6 +23,8 @@ Chaque idée = « ce que tu crois » → « en vrai ».
 19. **Se sentir tomber en s'endormant** — à vérifier qu'il n'est pas trop proche de la vidéo Pas si bête (sursaut hypnique) avant de l'utiliser.
 20. **Les oreilles qui sifflent après un concert** — tu crois que ça passe → en vrai des cellules de l'oreille abîmées, qui ne repoussent pas.
 
+21. **La tache aveugle** (plus niche) — tu crois que ton œil voit tout → en vrai un trou dans chaque œil que ton cerveau rebouche ; test à faire devant l'écran. *(script 03 écrit)*
+
 ## Déjà utilisées
 
 1. **Doigts fripés dans le bain** — tu crois que la peau boit l'eau → en vrai ton cerveau les fripe exprès (nerfs). Montée le 18/12/2026 (videos/01-doigts-fripes.mp4).
