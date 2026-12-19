@@ -55,3 +55,9 @@ Champs communs : `at` (phrase de la voix qui déclenche le plan), `title`, `sub`
 | outro | carte + plaques + Theo éteint sa lampe, tampon AKTE OFFEN à `offAt` |
 
 Règle : un plan toutes les ~1,5–3,5 s (la commande signale tout plan de plus de 4,2 s).
+
+### Règle storyboard : pas de plans « flash » (ajoutée le 19/12/2026)
+La voix ElevenLabs lit souvent plus vite que prévu : une date courte (« 19. Mai. ») ou un mot seul (« Leer. ») dure moins d'1 seconde.
+- Une date ou un mot isolé ne fait **pas** un plan à lui seul : on le met dans le titre du plan suivant (ex. « 19. Mai · Aktenzeichen XY »).
+- Un mot-choc en fin de phrase devient un tampon (`stamp`) dans le plan en cours.
+- Filet de sécurité : le moteur fusionne automatiquement tout plan de moins de 0,6 s avec le suivant.

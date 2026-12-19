@@ -159,33 +159,19 @@
    "windows": 0.3,
    "title": "Kloster Neresheim",
    "sub": "Marias Auto im Hof",
-   "subAt": "Auto"
-  },
-  {
-   "at": "Leer.",
-   "scene": "evidence",
-   "prop": "car",
-   "bag": false,
-   "title": "Marias Auto",
+   "subAt": "Auto",
    "stamp": {
     "text": "Leer",
     "at": "Leer",
-    "y": 1240
+    "y": 1250
    }
   },
   {
    "at": "19. Mai",
-   "scene": "date",
-   "month": "Mai",
-   "day": "19",
-   "year": "2010"
-  },
-  {
-   "at": "Bei Aktenzeichen",
    "scene": "evidence",
    "prop": "tv",
    "bag": false,
-   "title": "Aktenzeichen XY",
+   "title": "19. Mai · Aktenzeichen XY",
    "sub": "die Familie fleht",
    "subAt": "fleht"
   },
@@ -205,16 +191,9 @@
   },
   {
    "at": "3. Juni",
-   "scene": "date",
-   "month": "Juni",
-   "day": "3",
-   "year": "2010"
-  },
-  {
-   "at": "Ein Spaziergänger",
    "scene": "place",
    "set": "forest",
-   "title": "Wald bei Nietheim",
+   "title": "3. Juni · Wald bei Nietheim",
    "sub": "ein Spaziergänger findet sie",
    "subAt": "findet",
    "figures": [
