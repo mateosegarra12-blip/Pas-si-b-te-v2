@@ -1,0 +1,314 @@
+{
+ "kreis": {
+  "name": "Heidenheim",
+  "type": "Kreis",
+  "plate": "HDH",
+  "label": "HDH · MAI 2010",
+  "city": "Heidenheim"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "Mai 2010",
+   "scene": "mapzoom",
+   "title": "HDH · Mai 2010"
+  },
+  {
+   "at": "Maria, 54",
+   "scene": "place",
+   "set": "house",
+   "windows": 0.6,
+   "title": "Maria, 54",
+   "sub": "allein zu Hause",
+   "subAt": "allein",
+   "figures": [
+    {
+     "kind": "woman"
+    }
+   ]
+  },
+  {
+   "at": "Ihr Mann leitet",
+   "scene": "people",
+   "title": "Ihr Mann",
+   "sub": "Chef der Sparkasse",
+   "subAt": "Sparkasse",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Sparkassenchef"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Dann klingelt",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Dann klingelt",
+   "sub": "das Telefon",
+   "subAt": "Telefon",
+   "sfx": [
+    {
+     "at": "klingelt",
+     "f": "thud_1",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "at": "Ein Unbekannter",
+   "scene": "people",
+   "title": "Ein Unbekannter",
+   "figures": [
+    {
+     "kind": "hood"
+    }
+   ],
+   "zoom": 1.15,
+   "sub": "Er hat Maria",
+   "subAt": "Maria"
+  },
+  {
+   "at": "Er will",
+   "scene": "number",
+   "to": 300000,
+   "suffix": " €",
+   "color": "red",
+   "size": 200,
+   "title": "Lösegeld"
+  },
+  {
+   "at": "Die Stimme spricht",
+   "scene": "word",
+   "text": "SCHWÄBISCH",
+   "size": 140,
+   "title": "Die Stimme"
+  },
+  {
+   "at": "Der Täter kommt",
+   "scene": "map",
+   "focus": true,
+   "showKreis": true,
+   "title": "Der Täter",
+   "sub": "kommt wohl von hier",
+   "subAt": "hier",
+   "places": [
+    {
+     "lon": 10.15,
+     "lat": 48.68,
+     "label": "Heidenheim"
+    }
+   ]
+  },
+  {
+   "at": "Das Geld soll",
+   "scene": "place",
+   "set": "highway",
+   "title": "Autobahn A7",
+   "sub": "die Geldübergabe",
+   "subAt": "A7"
+  },
+  {
+   "at": "An eine Stelle",
+   "scene": "evidence",
+   "prop": "flag",
+   "bag": false,
+   "title": "Die Markierung",
+   "sub": "eine Deutschlandfahne",
+   "subAt": "Deutschlandfahne"
+  },
+  {
+   "at": "Doch die Übergabe",
+   "scene": "evidence",
+   "prop": "money",
+   "bag": false,
+   "title": "Die Übergabe",
+   "stamp": {
+    "text": "Gescheitert",
+    "at": "scheitert",
+    "y": 1240
+   }
+  },
+  {
+   "at": "Das Geld kommt",
+   "scene": "word",
+   "text": "ZU SPÄT",
+   "size": 170,
+   "title": "Niemand holt es ab"
+  },
+  {
+   "at": "Danach",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Kein Anruf mehr",
+   "stamp": {
+    "text": "Nie wieder",
+    "at": "wieder",
+    "y": 1240
+   }
+  },
+  {
+   "at": "Zwei Tage später",
+   "scene": "place",
+   "set": "kloster",
+   "windows": 0.3,
+   "title": "Kloster Neresheim",
+   "sub": "Marias Auto im Hof",
+   "subAt": "Auto"
+  },
+  {
+   "at": "Leer.",
+   "scene": "evidence",
+   "prop": "car",
+   "bag": false,
+   "title": "Marias Auto",
+   "stamp": {
+    "text": "Leer",
+    "at": "Leer",
+    "y": 1240
+   }
+  },
+  {
+   "at": "19. Mai",
+   "scene": "date",
+   "month": "Mai",
+   "day": "19",
+   "year": "2010"
+  },
+  {
+   "at": "Bei Aktenzeichen",
+   "scene": "evidence",
+   "prop": "tv",
+   "bag": false,
+   "title": "Aktenzeichen XY",
+   "sub": "die Familie fleht",
+   "subAt": "fleht"
+  },
+  {
+   "at": "Doch die Ermittler",
+   "scene": "files",
+   "title": "Die Ermittler glauben",
+   "items": [
+    {
+     "head": "AKTE BÖGERL",
+     "lines": [
+      "vermutlich",
+      "schon tot"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Juni",
+   "scene": "date",
+   "month": "Juni",
+   "day": "3",
+   "year": "2010"
+  },
+  {
+   "at": "Ein Spaziergänger",
+   "scene": "place",
+   "set": "forest",
+   "title": "Wald bei Nietheim",
+   "sub": "ein Spaziergänger findet sie",
+   "subAt": "findet",
+   "figures": [
+    {
+     "kind": "man"
+    }
+   ],
+   "stamp": {
+    "text": "Gefunden",
+    "at": "Leiche",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Die Polizei startet",
+   "scene": "dna",
+   "title": "DNA-Massentests",
+   "sub": "Hunderte Hinweise",
+   "subAt": "Hinweise",
+   "query": "MASSENTEST HDH",
+   "year": "2010",
+   "result": "KEIN TREFFER",
+   "resultAt": "Hinweise"
+  },
+  {
+   "at": "Keine Spur",
+   "scene": "word",
+   "text": "KEINE SPUR",
+   "size": 140
+  },
+  {
+   "at": "Wer war der Mann",
+   "scene": "people",
+   "title": "Wer war der Mann",
+   "sub": "am Telefon?",
+   "subAt": "Telefon",
+   "figures": [
+    {
+     "kind": "hood"
+    }
+   ],
+   "zoom": 1.16
+  },
+  {
+   "at": "Und warum musste",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "woman",
+     "caption": "Maria B., 54"
+    }
+   ],
+   "title": "Warum musste Maria",
+   "sub": "sterben?",
+   "subAt": "sterben"
+  },
+  {
+   "at": "Bis heute",
+   "scene": "word",
+   "text": "UNGELÖST",
+   "size": 160,
+   "title": "Bis heute"
+  },
+  {
+   "at": "Und vielleicht lebt",
+   "scene": "map",
+   "focus": true,
+   "showKreis": true,
+   "title": "Der Täter",
+   "sub": "vielleicht ganz in der Nähe",
+   "subAt": "Nähe",
+   "places": [
+    {
+     "lon": 10.15,
+     "lat": 48.68,
+     "label": "?"
+    }
+   ]
+  },
+  {
+   "at": "Und du?",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Und du?",
+   "sub": "Hättest du die Stimme erkannt?",
+   "subAt": "Stimme"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

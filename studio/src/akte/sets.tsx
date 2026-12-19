@@ -105,6 +105,14 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       {Array.from({length: 16}).map((_, i) => { const x = 30 + i * 66 + (rnd(i) - 0.5) * 30; const h = 150 + rnd(i + 3) * 70; return <g key={i}><circle cx={x} cy={1380 - h - 26} r={26} fill="#0b0808" /><rect x={x - 30} y={1380 - h} width={60} height={h} rx={20} fill="#0b0808" /></g>; })}
       {Array.from({length: 6}).map((_, i) => { const on = Math.sin(t * (7 + i) + i * 2) > 0.93; return on ? <circle key={i} cx={80 + i * 180} cy={1160 + (i % 2) * 40} r={70} fill="rgba(255,255,255,0.55)" /> : null; })}
     </g>;
+  } else if (set === 'kloster') {
+    // abbaye baroque : façade à deux tours, cour pavée
+    body = <g>
+      <path d="M260 1380 L260 820 Q540 700 820 820 L820 1380Z" fill="#2c2224" stroke="#4a3434" strokeWidth={5} />
+      {[200, 760].map((x, j) => <g key={j}><rect x={x} y={560} width={120} height={820} fill="#261d1f" stroke="#4a3434" strokeWidth={5} /><path d={`M${x - 10} 560 Q${x + 60} 430 ${x + 130} 560Z`} fill="#3a4a40" /><line x1={x + 60} y1={470} x2={x + 60} y2={400} stroke="#8a7a6a" strokeWidth={6} /><Win x={x + 30} y={700} w={60} h={110} on={rnd(j + 9) < windows} t={t} i={j} /></g>)}
+      <path d="M470 1380 L470 1180 Q540 1100 610 1180 L610 1380Z" fill="#0d0909" />
+      <circle cx={540} cy={940} r={60} fill="none" stroke="#4a3434" strokeWidth={8} />
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {

@@ -51,7 +51,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. |
 | 5 | B · Berlin | **Rebecca Reusch**, 2019 | Une ado de 15 ans disparaît un matin, dans la maison de sa sœur. Jamais retrouvée. *(personne n'est condamné : ne nommer aucun suspect)* |
 | 6 | HEF · Hersfeld-Rotenburg (HE) | **Le cannibale de Rotenburg**, 2001 | Une petite annonce sur Internet… et quelqu'un y répond. |
-| 8 | HDH · Heidenheim (BW) | **Maria Bögerl**, 2010 | Femme d'un directeur de banque enlevée chez elle ; la remise de rançon échoue ; on la retrouve morte des semaines plus tard. Jamais résolu. |
 | 9 | HH · Hamburg | **Hilal Ercan**, 1999 | Une fillette de 10 ans part acheter des bonbons… et disparaît sans laisser de trace. Toujours introuvable. |
 | 11 | M · München (BY) | **Sonja Engelbrecht**, 1995 | Une jeune femme disparaît après une soirée à Munich ; 25 ans plus tard, un os est retrouvé dans une forêt en Autriche. Le mystère reste entier. |
 | 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une caisse enterrée dans la forêt. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. |
@@ -71,4 +70,5 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 10 | PB · Paderborn (NW) | **Frauke Liebs**, 2006 | Disparue, elle **appelle sa famille pendant une semaine** sans pouvoir dire où elle est. Jamais résolu. | → script : `scripts/03-frauke-liebs.txt` (2026-12-17)
 | 7 | RE · Recklinghausen (NW) | **Geiseldrama von Gladbeck**, 1988 | 54 heures de prise d'otages en direct ; des journalistes interviewent les preneurs d'otages, un monte même dans leur voiture. | → script : `scripts/04-gladbeck.txt` (2026-12-19, en réserve : résolu)
 | 21 | SDL · Stendal (ST) | **Inga Gehricke**, 2015 | Une fillette de 5 ans part chercher du bois dans la forêt pendant un barbecue et disparaît en quelques minutes. Jamais retrouvée. | → script : `scripts/05-inga.txt` (2026-12-19)
+| 8 | HDH · Heidenheim (BW) | **Maria Bögerl**, 2010 | Femme d'un directeur de banque enlevée chez elle ; la remise de rançon échoue ; on la retrouve morte des semaines plus tard. Jamais résolu. | → script : `scripts/06-boegerl.txt` (2026-12-19)
 | 1 | ND · Neuburg-Schrobenhausen (BY) | **Hinterkaifeck**, 1922 | 6 morts dans une ferme isolée ; des traces de pas *vers* la ferme dans la neige, aucune qui en repart. Jamais résolu. | → script : `scripts/01-hinterkaifeck.txt` (2026-12-17)
