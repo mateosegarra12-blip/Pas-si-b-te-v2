@@ -1,0 +1,319 @@
+{
+ "kreis": {
+  "name": "Stendal",
+  "type": "Kreis",
+  "plate": "SDL",
+  "label": "SDL · MAI 2015",
+  "city": "Stendal"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "Mai 2015",
+   "scene": "mapzoom",
+   "title": "SDL · Mai 2015"
+  },
+  {
+   "at": "Ein abgelegenes",
+   "scene": "place",
+   "set": "forest",
+   "title": "Wilhelmshof",
+   "sub": "mitten in einem riesigen Wald",
+   "subAt": "Wald"
+  },
+  {
+   "at": "Befreundete Familien",
+   "scene": "people",
+   "title": "Ein Grillabend",
+   "sub": "befreundete Familien",
+   "subAt": "Familien",
+   "figures": [
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "child"
+    },
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "woman"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Inga ist",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Inga, 5"
+    }
+   ],
+   "title": "Inga",
+   "sub": "fünf Jahre alt",
+   "subAt": "fünf"
+  },
+  {
+   "at": "Gegen zwanzig",
+   "scene": "date",
+   "month": "Mai",
+   "day": "2",
+   "year": "18:40 Uhr",
+   "stamp": {
+    "text": "Zuletzt gesehen",
+    "at": "letzten",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Neben einem alten",
+   "scene": "evidence",
+   "prop": "horse",
+   "bag": false,
+   "title": "Ein Spielzeugpferd",
+   "sub": "aus Blech",
+   "subAt": "Blech"
+  },
+  {
+   "at": "Es soll ein",
+   "scene": "evidence",
+   "prop": "campfire",
+   "bag": false,
+   "title": "Ein Lagerfeuer",
+   "sub": "Inga sammelt Holz",
+   "subAt": "Holz"
+  },
+  {
+   "at": "Inga geht wohl",
+   "scene": "place",
+   "set": "forest",
+   "title": "In den Wald",
+   "sub": "um Holz zu sammeln",
+   "subAt": "Holz",
+   "figures": [
+    {
+     "kind": "child",
+     "walk": true
+    }
+   ],
+   "zoom": 1.15
+  },
+  {
+   "at": "Nur ein paar",
+   "scene": "word",
+   "text": "WENIGE MINUTEN",
+   "size": 120,
+   "title": "Nur ein paar Minuten"
+  },
+  {
+   "at": "Dann ist sie",
+   "scene": "place",
+   "set": "forest",
+   "title": "Dann ist sie",
+   "stamp": {
+    "text": "Weg",
+    "at": "weg",
+    "y": 1150
+   },
+   "zoom": 1.18
+  },
+  {
+   "at": "Noch am Abend",
+   "scene": "number",
+   "to": 550,
+   "color": "red",
+   "size": 360,
+   "title": "Noch am Abend",
+   "sub": "550 Helfer suchen",
+   "subAt": "Helfer"
+  },
+  {
+   "at": "Polizei, Feuerwehr",
+   "scene": "place",
+   "set": "forest",
+   "police": true,
+   "title": "Polizei · Feuerwehr",
+   "sub": "Spürhunde · Hubschrauber",
+   "subAt": "Spürhunde",
+   "figures": [
+    {
+     "kind": "cop"
+    },
+    {
+     "kind": "cop"
+    }
+   ]
+  },
+  {
+   "at": "Sie durchkämmen",
+   "scene": "map",
+   "focus": true,
+   "showKreis": true,
+   "title": "3500 Hektar Wald",
+   "places": [
+    {
+     "lon": 11.62,
+     "lat": 52.55,
+     "label": "Wilhelmshof"
+    }
+   ]
+  },
+  {
+   "at": "Nichts.",
+   "scene": "word",
+   "text": "NICHTS"
+  },
+  {
+   "at": "Kein Schuh",
+   "scene": "place",
+   "set": "forest",
+   "title": "Kein Schuh",
+   "sub": "Keine einzige Spur",
+   "subAt": "Spur",
+   "stamp": [
+    {
+     "text": "Kein Kleidungsstück",
+     "at": "Kleidungsstück",
+     "color": "white",
+     "y": 1120
+    },
+    {
+     "text": "Keine Spur",
+     "at": "Spur",
+     "y": 1260
+    }
+   ]
+  },
+  {
+   "at": "Die Polizei pumpt",
+   "scene": "place",
+   "set": "forest",
+   "title": "Teiche leergepumpt",
+   "sub": "Taucher im Wasser",
+   "subAt": "Taucher"
+  },
+  {
+   "at": "Archäologen graben",
+   "scene": "evidence",
+   "prop": "dna",
+   "bag": false,
+   "title": "Archäologen",
+   "sub": "graben im Waldboden",
+   "subAt": "graben"
+  },
+  {
+   "at": "Hunderte Hinweise",
+   "scene": "files",
+   "title": "Hunderte Hinweise",
+   "items": [
+    {
+     "head": "HINWEIS Nr. 14",
+     "lines": [
+      "Wald Wilhelmshof",
+      "keine Spur"
+     ]
+    },
+    {
+     "head": "HINWEIS Nr. 312",
+     "lines": [
+      "Suche erneut",
+      "ohne Ergebnis"
+     ],
+     "at": "Jahr"
+    }
+   ]
+  },
+  {
+   "at": "2025 nimmt",
+   "scene": "news",
+   "paper": "BKA",
+   "date": "2025",
+   "headline": "Spurlos verschwunden",
+   "silKind": "child",
+   "title": "2025",
+   "sub": "BKA",
+   "subAt": "BKA"
+  },
+  {
+   "at": "Spurlos verschwunden",
+   "scene": "word",
+   "text": "SPURLOS",
+   "size": 160,
+   "title": "Spurlos verschwunden"
+  },
+  {
+   "at": "2026 kommt",
+   "scene": "files",
+   "title": "Aktenzeichen XY",
+   "sub": "über hundert neue Hinweise",
+   "subAt": "hundert",
+   "items": [
+    {
+     "head": "XY · 2026",
+     "lines": [
+      "Fall Inga",
+      "neue Hinweise"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Doch Inga bleibt",
+   "scene": "word",
+   "text": "VERSCHWUNDEN",
+   "size": 130
+  },
+  {
+   "at": "Wie kann ein Kind",
+   "scene": "place",
+   "set": "forest",
+   "title": "Wie kann ein Kind",
+   "sub": "einfach verschwinden?",
+   "subAt": "verschwinden",
+   "zoom": 1.18
+  },
+  {
+   "at": "ohne eine einzige",
+   "scene": "evidence",
+   "prop": "horse",
+   "bag": false,
+   "title": "Ohne eine einzige Spur",
+   "stamp": {
+    "text": "Ungelöst",
+    "at": "Spur",
+    "y": 1240
+   }
+  },
+  {
+   "at": "Und du?",
+   "scene": "map",
+   "focus": true,
+   "showKreis": true,
+   "title": "Und du?",
+   "sub": "Was ist im Wald passiert?",
+   "subAt": "Wald",
+   "places": [
+    {
+     "lon": 11.62,
+     "lat": 52.55,
+     "label": "?"
+    }
+   ]
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

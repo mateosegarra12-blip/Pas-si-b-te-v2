@@ -41,7 +41,9 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 
 ## 5. Les 20 idées
 
-**Règle (17/12/2026) : uniquement des affaires de 1970 ou plus récentes.** (Hinterkaifeck, 1922, a été préparée avant cette règle.)
+**Règles du choix :**
+- uniquement des affaires de 1970 ou plus récentes (Hinterkaifeck, 1922, a été préparée avant cette règle) ;
+- (19/12/2026) des histoires **mystérieuses, non résolues ou bizarres** — pas un crime simplement élucidé. Gladbeck (1988, résolu) est gardé en réserve.
 
 | # | Kennzeichen · lieu | Affaire | Hook / twist |
 |---|---|---|---|
@@ -49,17 +51,17 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. |
 | 5 | B · Berlin | **Rebecca Reusch**, 2019 | Une ado de 15 ans disparaît un matin, dans la maison de sa sœur. Jamais retrouvée. *(personne n'est condamné : ne nommer aucun suspect)* |
 | 6 | HEF · Hersfeld-Rotenburg (HE) | **Le cannibale de Rotenburg**, 2001 | Une petite annonce sur Internet… et quelqu'un y répond. |
-| 8 | BI · Bielefeld (NW) | **Enlèvement Oetker**, 1976 | Héritier enfermé dans une caisse ; 21 millions de DM de rançon… et les billets réapparaissent à Londres 20 ans plus tard. |
-| 9 | DEL · Delmenhorst / OL · Oldenburg (NI) | **Niels Högel**, 2000–2005 | L'infirmier qui provoquait des arrêts cardiaques pour jouer au héros. Le pire tueur en série de l'Allemagne d'après-guerre. |
-| 11 | EU · Euskirchen (NW) | **Lolita Brieger**, 1982 | Résolue 29 ans après grâce à *Aktenzeichen XY*… mais le suspect repart libre à cause de la prescription. *(verdict à revérifier)* |
+| 8 | HDH · Heidenheim (BW) | **Maria Bögerl**, 2010 | Femme d'un directeur de banque enlevée chez elle ; la remise de rançon échoue ; on la retrouve morte des semaines plus tard. Jamais résolu. |
+| 9 | HH · Hamburg | **Hilal Ercan**, 1999 | Une fillette de 10 ans part acheter des bonbons… et disparaît sans laisser de trace. Toujours introuvable. |
+| 11 | M · München (BY) | **Sonja Engelbrecht**, 1995 | Une jeune femme disparaît après une soirée à Munich ; 25 ans plus tard, un os est retrouvé dans une forêt en Autriche. Le mystère reste entier. |
 | 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une caisse enterrée dans la forêt. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. |
 | 13 | HH · Hamburg | **Fritz Honka**, 1975 | Un incendie dans un immeuble de St. Pauli ; les pompiers ouvrent le grenier… |
 | 14 | ND · Neuburg-Schrobenhausen (BY) | **Bauer Rupp**, 2001 | Sa famille avoue l'avoir tué. En 2009, on sort sa Mercedes du Danube — lui dedans, intact. Les aveux étaient faux. *(ND déjà vu au #1 : « ce Landkreis a deux affaires »)* |
 | 15 | M · München (BY) | **Oktoberfest-Attentat**, 1980 | Une bombe à l'entrée de la fête de la bière : 13 morts. Un seul auteur ? L'enquête est rouverte en 2014. |
 | 16 | RA · Rastatt (BW) | **Harry Wörz**, 1997 | Condamné pour une agression qu'il n'a pas commise, il se bat 13 ans pour être acquitté. Le vrai coupable ? Jamais trouvé. |
-| 17 | K · Köln (NW) | **Schleyer-Entführung**, 1977 | Un patron enlevé en pleine rue à Cologne, 44 jours d'otage, le « Deutscher Herbst ». |
+| 17 | R · Regensburg (BY) | **Le fantôme « Chopper »**, 1981–82 | Une voix sortie des lavabos et des téléphones insulte les patients d'un dentiste près de Ratisbonne. La police, la poste, la télé s'en mêlent. *(bizarre)* |
 | 18 | HX · Höxter (NW) | **La maison de l'horreur de Höxter**, 2016 | Des petites annonces de rencontre, une ferme isolée, un couple. (traitement très sobre) |
-| 19 | M · München (BY) | **Walter Sedlmayr**, 1990 | Star de la télé tuée ; les condamnés, libérés, attaquent Wikipédia pour faire effacer leur nom. *(on ne les nomme pas)* |
+| 19 | PA · Passau (BY) | **Les morts de l'arbalète**, 2019 | Trois corps dans une chambre de pension, tués par des carreaux d'arbalète ; deux autres corps retrouvés à 600 km. *(bizarre ; traitement très sobre, sans détails)* |
 | 20 | B · Berlin | **Dagobert**, 1988–1994 | Le maître-chanteur des grands magasins qui échappait à la police avec des wagonnets de train miniature. *(épisode « respiration », moins sombre)* |
 
 ### Déjà utilisées
@@ -67,5 +69,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 
 | 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. | → script : `scripts/02-phantom-heilbronn.txt` (2026-12-17)
 | 10 | PB · Paderborn (NW) | **Frauke Liebs**, 2006 | Disparue, elle **appelle sa famille pendant une semaine** sans pouvoir dire où elle est. Jamais résolu. | → script : `scripts/03-frauke-liebs.txt` (2026-12-17)
-| 7 | RE · Recklinghausen (NW) | **Geiseldrama von Gladbeck**, 1988 | 54 heures de prise d'otages en direct ; des journalistes interviewent les preneurs d'otages, un monte même dans leur voiture. | → script : `scripts/04-gladbeck.txt` (2026-12-19)
+| 7 | RE · Recklinghausen (NW) | **Geiseldrama von Gladbeck**, 1988 | 54 heures de prise d'otages en direct ; des journalistes interviewent les preneurs d'otages, un monte même dans leur voiture. | → script : `scripts/04-gladbeck.txt` (2026-12-19, en réserve : résolu)
+| 21 | SDL · Stendal (ST) | **Inga Gehricke**, 2015 | Une fillette de 5 ans part chercher du bois dans la forêt pendant un barbecue et disparaît en quelques minutes. Jamais retrouvée. | → script : `scripts/05-inga.txt` (2026-12-19)
 | 1 | ND · Neuburg-Schrobenhausen (BY) | **Hinterkaifeck**, 1922 | 6 morts dans une ferme isolée ; des traces de pas *vers* la ferme dans la neige, aucune qui en repart. Jamais résolu. | → script : `scripts/01-hinterkaifeck.txt` (2026-12-17)

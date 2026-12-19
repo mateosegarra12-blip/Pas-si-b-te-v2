@@ -156,6 +156,21 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <circle cx={100} cy={180} r={12} fill={Math.sin(t * 6) > 0 ? C.red : '#400'} />
       <text x={180} y={240} textAnchor="middle" fontFamily={F.title} fontSize={34} fill="#fff">LIVE</text>
     </g>);
+    case 'horse': return v(<g transform={`rotate(${Math.sin(t * 2.2) * 6} 200 330)`}>
+      {/* vieux cheval à bascule en tôle, rouillé */}
+      <path d="M60 330 Q200 380 340 330" stroke="#6a5446" strokeWidth={16} fill="none" strokeLinecap="round" />
+      <path d="M110 250 L100 330 M150 255 L150 335 M250 255 L250 335 M290 250 L300 330" stroke="#8a7a6a" strokeWidth={14} strokeLinecap="round" />
+      <path d="M100 200 Q100 160 150 160 L260 160 Q290 160 300 130 L320 80 Q330 60 350 70 L360 100 Q370 120 350 130 L320 150 Q310 200 290 250 L120 255 Q95 245 100 200Z" fill="#9a8f80" stroke="#4a3f36" strokeWidth={5} />
+      <path d="M300 75 Q280 90 270 130 M315 70 Q300 100 290 140" stroke="#5a4b40" strokeWidth={8} fill="none" />
+      <path d="M100 200 Q60 210 50 260" stroke="#5a4b40" strokeWidth={12} fill="none" />
+      <circle cx={335} cy={95} r={6} fill="#1d1b1b" />
+      {[[140, 190], [220, 210], [180, 230], [260, 175]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={12 + i * 3} fill="#8a4a2a" opacity={0.55} />)}
+    </g>);
+    case 'campfire': return v(<g>
+      <ellipse cx={200} cy={330} rx={150} ry={26} fill="rgba(255,140,40,0.25)" />
+      <path d="M90 330 L310 290 M90 290 L310 330" stroke="#3a2418" strokeWidth={26} strokeLinecap="round" />
+      {Array.from({length: 6}).map((_, i) => { const x = 130 + i * 28, h = 90 + Math.abs(Math.sin(t * 8 + i * 1.7)) * 110; return <path key={i} d={`M${x - 30} 300 Q${x} ${300 - h} ${x + 30} 300Z`} fill={i % 2 ? '#e8701e' : '#f2b23a'} opacity={0.9} />; })}
+    </g>);
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);
