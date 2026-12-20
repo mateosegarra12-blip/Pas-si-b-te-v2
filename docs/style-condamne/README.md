@@ -38,46 +38,45 @@ Transcriptions mot à mot (Whisper, `studio/tools/transcribe.py`) : `references/
 4. **Squelette avec crâne + rouge partout** → gore, risque de censure TikTok, peu d'empathie.
 5. **Rien ne fait monter la tension entre deux compteurs.**
 
-## 2. Notre version : même DA globale, nouvelle identité
+## 2. Notre version : au plus près des refs
 
-### On garde
-Le cri d'ouverture, la formule de hook « supplice + cause absurde », « Lieu, année. »,
-« Tu as X ans, tu es… », les compteurs géants, les sous-titres 1–3 mots avec mot-clé coloré,
-les décors plats à dégradés, la chute ironique coupée net, ~1 000 caractères.
+Règle : **on copie la DA des refs**. On ne change que de petits détails pour que ce soit notre série.
 
-### On change
+### On garde tel quel
+- Néon **rouge** autour du perso en radiographie (squelette visible sous une peau translucide).
+- Fond **quasi noir en haut** qui s'ouvre sur des décors chauds : briques éclairées aux torches, bougies,
+  couchers de soleil rouge-orange, mer, lune.
+- Les autres persos **plats, sans radiographie**, avec un léger liseré rouge.
+- Sous-titres en haut, 1 à 3 mots, blanc + **mot-clé rouge**, typo condensée grasse (Roboto Condensed Black).
+- Compteurs géants blanc + chiffre rouge ; ondes rouges en arc pour la douleur ; flèches rouges.
+- Cri d'ouverture, hook « supplice + cause absurde », « Lieu, année. », chute ironique coupée net.
 
+### Petits changements de couleur
 | Élément | Référence | CONDAMNÉ |
 |---|---|---|
-| Néon du perso | rouge | **cyan radiographie** `#3FE0FF` |
-| Douleur | tout le corps rouge | **zone de chaleur orange braise** `#FF6A2B` uniquement sur la partie touchée, qui grossit |
-| Mot-clé des sous-titres et compteurs | rouge | **jaune ambre** `#FFC93C` |
-| Ciel | rouge-orange | **violet nuit → orange braise** (`#2A1745` → `#FF7A2F`) |
-| Fond | noir | **bleu nuit** `#0E1220` |
-| Rouge | partout | réservé au **cœur** et au **cardio** `#FF2E4D` |
+| Rouge (néon, mot-clé, compteur) | rouge pur | **rouge braise** `#FF3B2F`, un peu plus orangé |
+| Briques | brun-gris | **brun plus chaud** (`#6B4C3A`), éclairées par des torches orangées |
+| Couchers de soleil | rouge-orange | rouge-orange avec un **halo doré** plus marqué près du soleil |
 
-## 3. Notre personnage : « TOI » (voir `perso-toi.png`)
+## 3. Notre personnage principal (voir `perso-toi.png`)
 
-- Silhouette **translucide cyan** façon radio, squelette **léger** dessous (côtes, colonne, os des membres), **pas de crâne**.
-- **Tête ronde**, deux grands yeux blancs et sourcils → peur, douleur, défi, soulagement.
-- **Cœur rouge visible** qui bat ; il bat plus vite quand la tension monte.
-- Même perso dans toutes les vidéos ; seuls le costume d'époque (chapeau, perruque, chaînes…) et l'âge changent.
-- Les autres persos (juges, bourreau, foule) restent **plats et sombres, sans néon**, comme dans les refs.
-
-### Élément signature : le cardio
-Bandeau en bas à gauche : ligne de battement + `♥ 72`. Le chiffre monte à chaque étape (110 → 140 → 180).
-Mort = **ligne plate + bip** ; survie = retour à 72. Le spectateur reste pour savoir comment ça finit.
+- Même principe que les refs : **radiographie**, squelette complet visible sous une peau translucide, néon rouge braise.
+- Ce qui le rend différent du perso des refs :
+  - **grands yeux ronds blancs avec pupilles dans le crâne**, de face → il réagit (peur, douleur, défi) ;
+  - **cœur rouge visible** qui bat plus vite quand ça devient dur ;
+  - **coiffe rouge** propre à chaque époque (bonnet de galérien, chapeau de puritain, perruque…).
+- Même perso dans toutes les vidéos ; seuls la coiffe, les vêtements et l'âge changent.
 
 ## 4. Règles de montage
 
-- **Hook lumineux** : la 1re image est le moment le plus éclairé de l'histoire (feu, coucher de soleil, torches). Jamais de noir au début.
+- **Hook lumineux** : la 1re image est la plus éclairée de l'histoire (feu, torches, coucher de soleil), jamais de noir au début.
 - **Cri / impact à 0 s**, puis le hook dit à 1,5 s.
-- **Flèche ou rectangle ambre animé entre 1 et 2 s** sur l'objet du supplice (pierre, fer, corde).
-- **Pas de fondu** : coupes franches ; plans de **2,5–3 s minimum**, image qui bouge pendant le plan (zoom lent, objets qui tombent, foule qui bouge).
+- **Flèche ou rectangle rouge animé entre 1 et 2 s** sur l'objet du supplice (pierre, fer, chaîne).
+- **Pas de fondu** : coupes franches ; plans de **2,5–3 s minimum**, image qui bouge pendant le plan.
 - **Ce que dit la voix est à l'écran à l'instant précis** (alignement au mot avec `words.json`).
-- **De l'action dans chaque plan**, pas seulement le perso.
-- **Pas de carte d'abonnement plein écran** : petite bannière 2 s en bas vers 40 s.
-- **Fin coupée sur la chute**, dernière image qui fait écho au hook → la boucle relance la vidéo.
+- **De l'action dans chaque plan** (bourreau, foule, objets), pas seulement le perso.
+- **Pas de carte d'abonnement plein écran** au milieu.
+- **Fin coupée sur la chute**, dernière image qui fait écho au hook.
 
 ## 5. Script
 
