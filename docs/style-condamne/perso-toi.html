@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><style>
+body{margin:0;width:1080px;height:1920px;background:#0E1220;font-family:'Arial Narrow',Arial,sans-serif;overflow:hidden}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1220"/><stop offset=".35" stop-color="#2A1745"/><stop offset=".62" stop-color="#C2452A"/><stop offset=".72" stop-color="#FF7A2F"/></linearGradient>
+ <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A0"/><stop offset="1" stop-color="#FF7A2F" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <radialGradient id="heat" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB15A"/><stop offset=".5" stop-color="#FF6A2B" stop-opacity=".8"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0FF" stop-opacity=".30"/><stop offset="1" stop-color="#3FE0FF" stop-opacity=".12"/></linearGradient>
+</defs>
+<rect width="1080" height="1920" fill="url(#sky)"/>
+<circle cx="760" cy="1290" r="260" fill="url(#sun)"/>
+<!-- village silhouettes -->
+<g fill="#140F1E">
+ <path d="M0 1380 L0 1300 L60 1300 L60 1250 L110 1210 L160 1250 L160 1300 L230 1300 L230 1230 L260 1230 L260 1300 L330 1300 L380 1255 L430 1300 L430 1380Z"/>
+ <path d="M700 1380 L700 1290 L760 1240 L820 1290 L820 1260 L870 1260 L870 1180 L900 1150 L930 1180 L930 1260 L1000 1260 L1040 1230 L1080 1260 L1080 1380Z"/>
+ <rect y="1375" width="1080" height="545" fill="#1A1424"/>
+</g>
+<g fill="#FFC93C" opacity=".85"><rect x="90" y="1270" width="14" height="18"/><rect x="890" y="1200" width="12" height="20"/><rect x="760" y="1300" width="14" height="18"/></g>
+<!-- caption -->
+<text x="540" y="230" text-anchor="middle" font-size="68" font-weight="900" fill="#fff" letter-spacing="1">TU AS <tspan fill="#FFC93C">19 ANS.</tspan></text>
+<text x="540" y="440" text-anchor="middle" font-size="150" font-weight="900" fill="#fff" opacity=".95">JOUR <tspan fill="#FFC93C">3</tspan></text>
+<!-- character TOI -->
+<g transform="translate(540 1060)">
+ <ellipse cx="0" cy="420" rx="170" ry="26" fill="#000" opacity=".45"/>
+ <g filter="url(#glow)" stroke="#3FE0FF" stroke-width="7" fill="url(#body)" stroke-linejoin="round" stroke-linecap="round">
+  <!-- legs -->
+  <path d="M-62 150 L-78 405 L-30 405 L-12 170 Z"/>
+  <path d="M62 150 L78 405 L30 405 L12 170 Z"/>
+  <!-- torso -->
+  <path d="M-105 -120 Q0 -150 105 -120 L95 165 Q0 185 -95 165 Z"/>
+  <!-- arms -->
+  <path d="M-105 -105 Q-175 20 -150 160 L-118 160 Q-130 40 -85 -40 Z"/>
+  <path d="M105 -105 Q175 20 150 160 L118 160 Q130 40 85 -40 Z"/>
+  <!-- head -->
+  <circle cx="0" cy="-245" r="105"/>
+ </g>
+ <!-- light skeleton -->
+ <g stroke="#BFF6FF" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round">
+  <line x1="0" y1="-135" x2="0" y2="140"/>
+  <path d="M-60 -80 Q0 -60 60 -80 M-64 -45 Q0 -25 64 -45 M-62 -10 Q0 10 62 -10 M-56 25 Q0 42 56 25"/>
+  <path d="M-55 150 Q0 120 55 150"/>
+  <line x1="-50" y1="175" x2="-55" y2="390"/><line x1="50" y1="175" x2="55" y2="390"/>
+  <line x1="-135" y1="-60" x2="-135" y2="150"/><line x1="135" y1="-60" x2="135" y2="150"/>
+ </g>
+ <!-- pain heat on right hand -->
+ <circle cx="-138" cy="150" r="70" fill="url(#heat)" filter="url(#soft)"/>
+ <circle cx="-138" cy="150" r="34" fill="url(#heat)"/>
+ <!-- heart -->
+ <g transform="translate(-28 -55) scale(1.5)" filter="url(#glow)"><path d="M0 8 C0 -6 -22 -6 -22 8 C-22 20 0 30 0 38 C0 30 22 20 22 8 C22 -6 0 -6 0 8Z" fill="#FF2E4D"/></g>
+ <!-- face -->
+ <ellipse cx="-36" cy="-255" rx="17" ry="24" fill="#fff"/><ellipse cx="36" cy="-255" rx="17" ry="24" fill="#fff"/>
+ <circle cx="-32" cy="-250" r="8" fill="#0E1220"/><circle cx="40" cy="-250" r="8" fill="#0E1220"/>
+ <path d="M-62 -296 L-18 -284 M62 -296 L18 -284" stroke="#BFF6FF" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-22 -195 Q0 -210 22 -195" stroke="#BFF6FF" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <!-- pain waves -->
+ <g stroke="#FF6A2B" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9">
+  <path d="M-230 110 A100 100 0 0 0 -230 200"/><path d="M-262 85 A135 135 0 0 0 -262 225"/>
+ </g>
+</g>
+<!-- arrow attention -->
+<g stroke="#FFC93C" stroke-width="12" stroke-linecap="round" fill="none" filter="url(#glow)"><path d="M190 980 Q260 1050 330 1170"/><path d="M290 1150 L332 1176 L338 1128"/></g>
+<!-- cardio -->
+<g transform="translate(40 1700)">
+ <rect width="440" height="130" rx="22" fill="#000" opacity=".55"/>
+ <path d="M30 70 L110 70 L130 30 L150 112 L170 48 L185 70 L250 70" stroke="#FF2E4D" stroke-width="6" fill="none" filter="url(#glow)"/>
+ <text x="270" y="88" font-size="52" font-weight="900" fill="#fff">♥ <tspan fill="#FF2E4D">142</tspan></text>
+</g>
+<text x="1040" y="1880" text-anchor="end" font-size="30" font-weight="700" fill="#3FE0FF" opacity=".8" letter-spacing="6">CONDAMNÉ</text>
+</svg></body></html>

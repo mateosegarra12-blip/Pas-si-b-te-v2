@@ -1,0 +1,118 @@
+# Style « CONDAMNÉ » — supplices de l'Histoire racontés en « tu »
+
+Références : 6 vidéos FR du compte de référence (peine forte et dure/Salem 1692,
+masque de fer/1669, la « veille »/Naples 1601, île du Diable/1896,
+ordalie du fer rouge/an 1100, galériens/Marseille 1690).
+Transcriptions mot à mot (Whisper, `studio/tools/transcribe.py`) : `references/*.txt` et `references/*.words.json`.
+
+## 1. Analyse du style de référence (mesurée)
+
+| Élément | Ce qu'on voit / entend dans les 6 vidéos |
+|---|---|
+| Format | 9:16, 62–74 s, 30 i/s |
+| Rythme | 24 à 36 coupes par vidéo → **un plan toutes les 1,9–2,7 s** (détection automatique des changements de plan) |
+| Son d'ouverture | **0–1,6 s : cri / impact très fort** (pic à −1,2 dB) avant la première phrase |
+| Voix | narrateur grave, phrases courtes au présent, toujours « tu » ; **984–1 152 caractères**, **15,3–16,4 caractères/s** |
+| Palette | quasi noir, ciels de coucher de soleil rouge-orange, briques, bougies, lune |
+| Perso principal | corps en **radiographie** (squelette visible) entouré d'un **néon rouge** ; les autres persos sont plats, sans néon |
+| Sous-titres | en haut, 1 à 3 mots, majuscules grasses condensées, blanc + **mot-clé rouge** |
+| Compteurs | gros chiffres au centre, blanc + chiffre rouge : JOUR 1 → 2, 60 KG → 100 KG, PAS 2 → 5, 12 H → 36 H, 1 000 °C, 12 M |
+| Signes graphiques | ondes rouges en arc = douleur/cri ; flèches rouges = pression ; bulles de pensée ; carte de France |
+
+### Structure du script (identique dans les 6)
+
+| Temps | Bloc | Exemple réel (transcription) |
+|---|---|---|
+| 0–1,6 s | Cri / impact, image du supplice déjà en cours | — |
+| 1,6–4 s | **Hook = le supplice en une phrase + sa cause absurde** | « Écrasé sous des pierres parce que tu te tais. » / « Enchaîné à une rame pour un sac de sel. » / « Porter un fer rouge pour prouver ton innocence. » |
+| 4–6 s | **Lieu, année** | « Salem, Amérique, 1692. » |
+| 6–20 s | **Qui tu es + pourquoi tu es là** | « Tu as 80 ans, tu es fermier. Des jeunes filles crient que tu es un sorcier. » |
+| 20–55 s | **Le supplice étape par étape**, avec un compteur | « Une deuxième pierre. Une troisième. La planche s'enfonce. » / « 12 heures… 24 heures… 36 heures. » |
+| 55–70 s | **Chute ironique**, souvent coupée net (fin ouverte → commentaires + revisionnage) | « Juste assez pour deux mots. Tu les dis en regardant le juge : plus de poids. » / « Il regarde ta main. Puis il regarde le seigneur. » |
+
+### Ce qui peut être amélioré
+
+1. **Premières images sombres** (nuit, fond noir) → on perd des gens dès la 1re seconde.
+2. **Message « abonne-toi » plein écran au milieu** (vidéo masque de fer, 34–45 s) → casse le rythme.
+3. **Plans trop courts** (1,9 s en moyenne sur l'île du Diable) → pas le temps de comprendre l'image.
+4. **Squelette avec crâne + rouge partout** → gore, risque de censure TikTok, peu d'empathie.
+5. **Rien ne fait monter la tension entre deux compteurs.**
+
+## 2. Notre version : même DA globale, nouvelle identité
+
+### On garde
+Le cri d'ouverture, la formule de hook « supplice + cause absurde », « Lieu, année. »,
+« Tu as X ans, tu es… », les compteurs géants, les sous-titres 1–3 mots avec mot-clé coloré,
+les décors plats à dégradés, la chute ironique coupée net, ~1 000 caractères.
+
+### On change
+
+| Élément | Référence | CONDAMNÉ |
+|---|---|---|
+| Néon du perso | rouge | **cyan radiographie** `#3FE0FF` |
+| Douleur | tout le corps rouge | **zone de chaleur orange braise** `#FF6A2B` uniquement sur la partie touchée, qui grossit |
+| Mot-clé des sous-titres et compteurs | rouge | **jaune ambre** `#FFC93C` |
+| Ciel | rouge-orange | **violet nuit → orange braise** (`#2A1745` → `#FF7A2F`) |
+| Fond | noir | **bleu nuit** `#0E1220` |
+| Rouge | partout | réservé au **cœur** et au **cardio** `#FF2E4D` |
+
+## 3. Notre personnage : « TOI » (voir `perso-toi.png`)
+
+- Silhouette **translucide cyan** façon radio, squelette **léger** dessous (côtes, colonne, os des membres), **pas de crâne**.
+- **Tête ronde**, deux grands yeux blancs et sourcils → peur, douleur, défi, soulagement.
+- **Cœur rouge visible** qui bat ; il bat plus vite quand la tension monte.
+- Même perso dans toutes les vidéos ; seuls le costume d'époque (chapeau, perruque, chaînes…) et l'âge changent.
+- Les autres persos (juges, bourreau, foule) restent **plats et sombres, sans néon**, comme dans les refs.
+
+### Élément signature : le cardio
+Bandeau en bas à gauche : ligne de battement + `♥ 72`. Le chiffre monte à chaque étape (110 → 140 → 180).
+Mort = **ligne plate + bip** ; survie = retour à 72. Le spectateur reste pour savoir comment ça finit.
+
+## 4. Règles de montage
+
+- **Hook lumineux** : la 1re image est le moment le plus éclairé de l'histoire (feu, coucher de soleil, torches). Jamais de noir au début.
+- **Cri / impact à 0 s**, puis le hook dit à 1,5 s.
+- **Flèche ou rectangle ambre animé entre 1 et 2 s** sur l'objet du supplice (pierre, fer, corde).
+- **Pas de fondu** : coupes franches ; plans de **2,5–3 s minimum**, image qui bouge pendant le plan (zoom lent, objets qui tombent, foule qui bouge).
+- **Ce que dit la voix est à l'écran à l'instant précis** (alignement au mot avec `words.json`).
+- **De l'action dans chaque plan**, pas seulement le perso.
+- **Pas de carte d'abonnement plein écran** : petite bannière 2 s en bas vers 40 s.
+- **Fin coupée sur la chute**, dernière image qui fait écho au hook → la boucle relance la vidéo.
+
+## 5. Script
+
+- **950–1 100 caractères** → 60–70 s de voix (16 caractères/s mesurés).
+- Ordre : hook « supplice + cause absurde » → « Lieu, année. » → « Tu as X ans, tu es… » → accusation →
+  étapes avec compteur → chute ironique coupée net.
+- Phrases de 3 à 10 mots, au présent, en « tu ». Un chiffre concret toutes les ~10 s.
+- Chaque fait est revérifié en ligne au moment d'écrire le script ; les légendes sont dites comme des légendes.
+
+## 6. Les 20 idées
+
+Hooks écrits avec la formule des refs : **supplice + cause absurde**.
+
+| # | Lieu · année | Hook | Compteur | Chute |
+|---|---|---|---|---|
+| 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel |
+| 2 | Toulouse · 1762 | « Les os brisés sur une roue pour un fils que tu n'as pas tué. » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas |
+| 3 | Paris · 1757 | « Tiré par 4 chevaux pour un coup de canif. » | 1 H → 2 H | Les chevaux n'y arrivent pas : il faut couper tes tendons (Damiens) |
+| 4 | Loches · 1469 | « Enfermé dans une cage où tu ne peux ni te lever ni t'allonger. » | ANNÉE 1 → 11 | Tu en sors vivant et tu reviens en France… comme envoyé du pape (cardinal Balue) |
+| 5 | Paris · 1676 | « Un entonnoir dans la bouche, et on verse. » | PINTE 1 → 16 | La marquise de Brinvilliers avoue tous ses poisons |
+| 6 | Rouen · 1431 | « Brûlée à 19 ans pour avoir porté des habits d'homme. » | 1 AN de procès | 25 ans plus tard, on annule ton procès : Jeanne d'Arc |
+| 7 | Paris · 1756 | « 35 ans de prison pour une fausse bombe. » | ÉVASION 1 → 3 | Tu t'évades avec une échelle faite de tes chemises : Latude |
+| 8 | Loudun · 1634 | « Les jambes broyées parce que des nonnes disent que tu es le diable. » | COIN 1 → 8 | Les « possessions » continuent après ta mort : Urbain Grandier |
+| 9 | Paris · 1314 | « Brûlé vif, tu maudis le roi et le pape. » | MOIS 1 → 8 | Le pape meurt dans le mois, le roi dans l'année : Jacques de Molay |
+| 10 | Orléans · 1905 | « Ta tête tombe… et tu entends encore ton nom. » | SECONDE 1 → 30 | Un médecin t'appelle : tes yeux s'ouvrent (Henri Languille) |
+| 11 | Perse · −401 | « Enfermé entre deux barques pour t'être vanté d'un exploit. » | JOUR 1 → 17 | Le pire supplice de l'Antiquité (scaphisme) |
+| 12 | Angleterre · 1645 | « Jetée dans un étang : si tu flottes, tu es une sorcière. » | SECONDE 1 → 60 | Si tu coules, tu es innocente… et noyée |
+| 13 | Atlantique · 1816 | « 147 sur un radeau parce que les officiers ont gardé les canots. » | JOUR 1 → 13 | 15 survivants : le radeau de la Méduse |
+| 14 | Provence · 1721 | « Abattu si tu franchis un mur de pierre sèche. » | 27 KM | La peste passe quand même |
+| 15 | Strasbourg · 1518 | « Tu danses depuis 3 jours et tu ne peux pas t'arrêter. » | JOUR 1 → 30… 400 DANSEURS | Les médecins ordonnent… de danser plus |
+| 16 | Valachie · 1462 | « Tu es soldat du sultan, et tu entres dans une forêt de pieux. » | 20 000 | Le sultan fait demi-tour : Vlad, le vrai Dracula |
+| 17 | Carcassonne · 1300 | « Muré à vie dans le noir pour avoir caché des hérétiques. » | 1 M² | Le « Mur strict » de l'Inquisition |
+| 18 | Bologne · 1500 | « Une goutte d'eau sur ton front. Puis une autre. » | GOUTTE 1 → 10 000 | Rien ne te touche, et tu deviens fou |
+| 19 | Varennes · 1791 | « Tu t'endors avec des cheveux blonds, tu te réveilles avec des cheveux blancs. » | 1 NUIT | Le « syndrome Marie-Antoinette » existe vraiment |
+| 20 | Athènes · −399 | « Condamné à boire du poison pour avoir posé des questions. » | PIEDS → GENOUX → CŒUR | Tu bois toi-même : tu es Socrate |
+
+### Déjà utilisées
+*(déplacer ici chaque idée une fois le script écrit)*
