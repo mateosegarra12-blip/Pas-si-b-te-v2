@@ -46,5 +46,4 @@ Vidéo : `studio/out/case_<nom>.mp4`. Dans `kreis` : `name` = nom exact du comt�
 | # | Comté | Affaire | Script |
 |---|---|---|---|
 | 1 | Greater London | **Gareth Williams, « the spy in the bag »**, 2010 | `scripts/01-spy-in-the-bag.txt` (2026-12-19) |
-
 | 2 | South Yorkshire | **Andrew Gosden**, 2007 | `scripts/02-andrew-gosden.txt` (2026-12-20) |
