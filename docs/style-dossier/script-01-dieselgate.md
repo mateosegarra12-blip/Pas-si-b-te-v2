@@ -56,3 +56,14 @@ Alors, la tienne… elle était truquée ?
 - Condamnation de 4 ex-cadres, 26/05/2025, Brunswick ; procès Winterkorn suspendu pour santé : Euronews, Irish Times (mai 2025).
 - Coût total « plus de 30 milliards d'euros » : Euronews 2018, Caradisiac (selon la source et l'année : 25 à 33 Md€).
 - 11 millions de véhicules, avis de l'EPA du 18/09/2015, aveu du 22/09/2015, étude West Virginia University / ICCT 2014, Oliver Schmidt 7 ans (2017), Stadler arrêté 2018, étude MIT 2017 : faits largement repris dans la presse.
+
+## Description TikTok
+
+11 millions de voitures truquées. Et personne ne devait le savoir.
+Septembre 2015 : l'agence américaine de l'environnement accuse Volkswagen. Quatre jours plus tard, le groupe avoue. Un logiciel caché détectait les tests pour passer en « mode propre »… et polluait sur la route, jusqu'à 35 fois la limite.
+Plus de 30 milliards d'euros de coût, des cadres condamnés, et un ex-patron dont le procès est suspendu.
+Ta voiture était-elle dans le lot ? 👇
+
+#dieselgate #volkswagen #scandale #affaire #pollution #diesel #automobile #justice #apprendresurtiktok #culturegenerale
+
+Photos : Wikimedia Commons
