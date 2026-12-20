@@ -1,0 +1,29 @@
+# Moteur Diktator-LOTTO — une commande par vidéo
+
+1. Mettre la voix ElevenLabs (blancs coupés + accélérée, c'est OK) dans `studio/public/lotto/jobs/<nom>/voix.mp3`
+   avec `script.txt` (le texte), `story.json` (les plans) et éventuellement `prompt.txt` (noms propres) / `fix.json` (mots mal entendus).
+2. `cd studio && node scripts/lotto.mjs <nom>` → `studio/out/lotto_<nom>.mp4`
+
+## Minutage de la roulette (mesuré sur les 5 refs « Dictateur Roulette »)
+| Temps | Image | Voix |
+|---|---|---|
+| 0–4,3 s | machine de loto qui tourne vite, flèche dorée dès 0,35 s | phrase d'accroche (« Unter wem wirst du geboren? ») posée à 0,25 s |
+| 5,0 s | 1re boule sort | — |
+| 5,7–7,5 s | boule ouverte = mauvais dictateur, croix rouge + buzzer, « NEIN, WARTE… NICHT DER! » | (refs : « Non attends, pas lui ! ») |
+| 7,5–8,6 s | boule éjectée, la machine relance | — |
+| 8,6–9,1 s | 2e boule dorée + tampon « GEZOGEN! » | — |
+| 9,15 s | révélation glitch, yeux spirale | nom posé à 9,4 s, puis « Falsche Zahl. » |
+| 12,0 s | 1er plan de l'histoire | début de l'histoire |
+
+Le script `tools/lotto_prep.py` coupe la voix aux bons endroits et la replace sur ce minutage
+automatiquement (même si les blancs ont été coupés et la voix accélérée).
+
+## story.json (un plan = une phrase, ~2,5–3,5 s, coupe franche)
+- `at` : premiers mots de la phrase où le plan commence (ancrage sur la voix)
+- `set` : workshop, tribune, street, construction, border, press, night, map, facade, youthroom, office, wall, memorial, newspaper, stage
+- `actors` : personnages du CAST (`src/lotto/Char.tsx`) avec x, y (pieds), s, pose, mood, anim (bob/walk/shake/jumpy/none), enter, to, arc, at
+- `props` : tank, trabant, wire (draw), suitcase, radio, guitar, megaphone, presstable, net, globe, frame, chair, bricks, camera, wallseg
+- `cal` [mois, grand chiffre], `stamps`, `bubbles` (strikeAt), `arrows`, `counter`, `flash`, `cam`, `date`, `place`, `capY`
+- Mots-clés en or : liste `keywords`.
+
+Bruitages automatiques (roulette, buzzer, tampon, révélation, whoosh à chaque coupe) + musique `public/lotto/sfx/music.mp3`, son final −14 LUFS.

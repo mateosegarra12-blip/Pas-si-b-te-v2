@@ -2,3 +2,5 @@ node_modules/
 out/*.png
 public/jobs/_moustique/voice.wav
 out/*.mp4
+public/lotto/jobs/*/_v*.wav
+public/lotto/jobs/*/voice.wav

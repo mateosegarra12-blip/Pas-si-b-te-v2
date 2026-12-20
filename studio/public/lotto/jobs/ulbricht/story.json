@@ -1,0 +1,1281 @@
+{
+ "lang": "de",
+ "series": "Diktator-LOTTO",
+ "name": "ulbricht",
+ "hook": {
+  "name1": "WALTER",
+  "name2": "ULBRICHT",
+  "country": "DER DDR",
+  "cast": "ulbricht",
+  "flag": "ddr",
+  "fake": {
+   "cast": "amin",
+   "label": "AMIN"
+  },
+  "tagline": "UNTER WEM WIRST DU GEBOREN?",
+  "noText": "NEIN, WARTE…|NICHT DER!"
+ },
+ "keywords": [
+  "falsche",
+  "Tischler",
+  "Leipzig",
+  "Partei",
+  "Ost",
+  "mehr",
+  "Geld",
+  "streiken",
+  "Panzer",
+  "Westen",
+  "Millionen",
+  "Journalistin",
+  "Mauer",
+  "August",
+  "Nacht",
+  "Stacheldraht",
+  "Berlin",
+  "Oma",
+  "Land",
+  "Soldat",
+  "Welt",
+  "Fenster",
+  "Musik",
+  "yeah",
+  "Schluss",
+  "Honecker",
+  "1973",
+  "16",
+  "140",
+  "gebaut",
+  "durchhalten",
+  "Kommentare"
+ ],
+ "shots": [
+  {
+   "at": "Bevor",
+   "set": "workshop",
+   "date": "UM 1910",
+   "place": "LEIPZIG",
+   "actors": [
+    {
+     "c": "ulbrichtYoung",
+     "x": 540,
+     "y": 1330,
+     "s": 1.25,
+     "pose": "plane",
+     "anim": "bob"
+    }
+   ],
+   "stamps": [
+    {
+     "text": "TISCHLER",
+     "at": "Tischler",
+     "x": 540,
+     "y": 560,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "at": "1950",
+   "set": "tribune",
+   "date": "1950",
+   "place": "OST-BERLIN",
+   "cal": [
+    "JULI",
+    "1950"
+   ],
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 540,
+     "y": 1110,
+     "s": 1.05,
+     "pose": "fist",
+     "mood": "shout",
+     "enter": "pop"
+    },
+    {
+     "c": "citizen",
+     "x": 150,
+     "y": 1620,
+     "s": 1.05,
+     "pose": "armsUp",
+     "ph": 1
+    },
+    {
+     "c": "worker",
+     "x": 400,
+     "y": 1680,
+     "s": 1.05,
+     "pose": "armsUp",
+     "ph": 2
+    },
+    {
+     "c": "citizen2",
+     "x": 680,
+     "y": 1660,
+     "s": 1.05,
+     "pose": "armsUp",
+     "ph": 3
+    },
+    {
+     "c": "worker2",
+     "x": 930,
+     "y": 1620,
+     "s": 1.05,
+     "pose": "armsUp",
+     "ph": 4
+    }
+   ],
+   "stamps": [
+    {
+     "text": "PARTEICHEF",
+     "at": "Chef",
+     "x": 540,
+     "y": 560,
+     "rot": 6,
+     "color": "#E2342B"
+    }
+   ]
+  },
+  {
+   "at": "Und ab jetzt",
+   "set": "street",
+   "date": "1950er",
+   "place": "OST-BERLIN",
+   "actors": [
+    {
+     "c": "du",
+     "x": 540,
+     "y": 1520,
+     "s": 1.35,
+     "pose": "wave",
+     "mood": "happy",
+     "enter": "pop"
+    },
+    {
+     "c": "citizen",
+     "x": 160,
+     "y": 1440,
+     "s": 0.95,
+     "anim": "walk",
+     "to": [
+      60
+     ],
+     "toDur": 4
+    }
+   ],
+   "props": [
+    {
+     "k": "trabant",
+     "x": 860,
+     "y": 1460,
+     "s": 0.9,
+     "from": 1400,
+     "dur": 2.4
+    }
+   ],
+   "arrows": [
+    {
+     "x": 540,
+     "y": 860,
+     "label": "DU",
+     "at": "lebst"
+    }
+   ]
+  },
+  {
+   "at": "Juni 1953",
+   "set": "construction",
+   "date": "JUNI 1953",
+   "place": "STALINALLEE",
+   "cal": [
+    "JUNI",
+    "1953"
+   ],
+   "actors": [
+    {
+     "c": "worker",
+     "x": 240,
+     "y": 1530,
+     "s": 1.1,
+     "pose": "carry",
+     "anim": "walk",
+     "to": [
+      330
+     ],
+     "toDur": 4
+    },
+    {
+     "c": "worker2",
+     "x": 470,
+     "y": 1600,
+     "s": 1.1,
+     "pose": "carry",
+     "anim": "walk",
+     "to": [
+      560
+     ],
+     "toDur": 4,
+     "ph": 2
+    },
+    {
+     "c": "ulbricht",
+     "x": 830,
+     "y": 1560,
+     "s": 1.15,
+     "pose": "mic",
+     "mood": "shout",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "k": "bricks",
+     "x": 240,
+     "y": 1220,
+     "s": 1.0
+    },
+    {
+     "k": "bricks",
+     "x": 470,
+     "y": 1290,
+     "s": 1.0
+    },
+    {
+     "k": "megaphone",
+     "x": 735,
+     "y": 1395,
+     "s": 0.9,
+     "flip": true
+    }
+   ],
+   "stamps": [
+    {
+     "text": "+10 % ARBEIT",
+     "at": "mehr",
+     "x": 540,
+     "y": 640,
+     "rot": -7,
+     "color": "#E2342B"
+    }
+   ]
+  },
+  {
+   "at": "Für das",
+   "set": "construction",
+   "date": "JUNI 1953",
+   "place": "STALINALLEE",
+   "cam": {
+    "zoom": [
+     1.25,
+     1.35
+    ],
+    "focus": [
+     760,
+     1250
+    ]
+   },
+   "actors": [
+    {
+     "c": "worker2",
+     "x": 420,
+     "y": 1600,
+     "s": 1.1,
+     "pose": "carry",
+     "mood": "sad",
+     "anim": "walk",
+     "to": [
+      470
+     ],
+     "toDur": 3
+    },
+    {
+     "c": "ulbricht",
+     "x": 830,
+     "y": 1560,
+     "s": 1.15,
+     "pose": "mic",
+     "mood": "shout",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "k": "bricks",
+     "x": 420,
+     "y": 1290,
+     "s": 1.0
+    },
+    {
+     "k": "megaphone",
+     "x": 735,
+     "y": 1395,
+     "s": 0.9,
+     "flip": true
+    }
+   ],
+   "stamps": [
+    {
+     "text": "GLEICHES GELD",
+     "at": "Geld",
+     "x": 540,
+     "y": 700,
+     "rot": 5
+    }
+   ]
+  },
+  {
+   "at": "Am 17",
+   "set": "construction",
+   "date": "17. JUNI 1953",
+   "place": "OST-BERLIN",
+   "cal": [
+    "JUNI",
+    "17"
+   ],
+   "cam": {
+    "zoom": [
+     1.05,
+     1.12
+    ]
+   },
+   "actors": [
+    {
+     "c": "worker",
+     "x": 220,
+     "y": 1560,
+     "s": 1.15,
+     "pose": "fist",
+     "mood": "shout"
+    },
+    {
+     "c": "worker2",
+     "x": 540,
+     "y": 1620,
+     "s": 1.2,
+     "pose": "fist",
+     "mood": "angry",
+     "ph": 2
+    },
+    {
+     "c": "citizen",
+     "x": 860,
+     "y": 1560,
+     "s": 1.15,
+     "pose": "fist",
+     "mood": "shout",
+     "ph": 4
+    }
+   ],
+   "stamps": [
+    {
+     "text": "STREIK!",
+     "at": "streiken",
+     "x": 540,
+     "y": 600,
+     "rot": -8,
+     "color": "#E2342B"
+    }
+   ]
+  },
+  {
+   "at": "Die Antwort",
+   "set": "street",
+   "date": "17. JUNI 1953",
+   "place": "OST-BERLIN",
+   "actors": [
+    {
+     "c": "worker",
+     "x": 200,
+     "y": 1600,
+     "s": 1.1,
+     "mood": "scared",
+     "pose": "armsUp",
+     "anim": "shake"
+    },
+    {
+     "c": "citizen2",
+     "x": 420,
+     "y": 1660,
+     "s": 1.05,
+     "mood": "scared",
+     "pose": "armsUp",
+     "anim": "shake",
+     "ph": 3
+    }
+   ],
+   "props": [
+    {
+     "k": "tank",
+     "x": 800,
+     "y": 1540,
+     "s": 1.05,
+     "from": 1500,
+     "dur": 1.4,
+     "at": "Panzer"
+    }
+   ]
+  },
+  {
+   "at": "Also gehen",
+   "set": "border",
+   "date": "1949–1961",
+   "place": "BERLIN",
+   "actors": [
+    {
+     "c": "citizen",
+     "x": 120,
+     "y": 1560,
+     "s": 1.1,
+     "anim": "walk",
+     "to": [
+      620
+     ],
+     "toDur": 4
+    },
+    {
+     "c": "citizen2",
+     "x": -80,
+     "y": 1640,
+     "s": 1.05,
+     "anim": "walk",
+     "to": [
+      420
+     ],
+     "toDur": 4,
+     "ph": 2
+    },
+    {
+     "c": "du",
+     "x": -260,
+     "y": 1700,
+     "s": 0.9,
+     "anim": "walk",
+     "to": [
+      240
+     ],
+     "toDur": 4,
+     "ph": 4
+    }
+   ],
+   "props": [
+    {
+     "k": "suitcase",
+     "x": 210,
+     "y": 1520,
+     "s": 1.0,
+     "from": -290,
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "at": "Bis 1961",
+   "set": "border",
+   "date": "1949–1961",
+   "place": "BERLIN",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.04
+    ]
+   },
+   "actors": [
+    {
+     "c": "worker",
+     "x": -100,
+     "y": 1480,
+     "s": 0.85,
+     "anim": "walk",
+     "to": [
+      1200
+     ],
+     "toDur": 3.2
+    },
+    {
+     "c": "citizen2",
+     "x": -300,
+     "y": 1530,
+     "s": 0.85,
+     "anim": "walk",
+     "to": [
+      1000
+     ],
+     "toDur": 3.2,
+     "ph": 1
+    },
+    {
+     "c": "oma",
+     "x": -500,
+     "y": 1500,
+     "s": 0.85,
+     "anim": "walk",
+     "to": [
+      800
+     ],
+     "toDur": 3.2,
+     "ph": 2
+    },
+    {
+     "c": "citizen",
+     "x": -700,
+     "y": 1550,
+     "s": 0.85,
+     "anim": "walk",
+     "to": [
+      600
+     ],
+     "toDur": 3.2,
+     "ph": 3
+    },
+    {
+     "c": "worker2",
+     "x": -900,
+     "y": 1490,
+     "s": 0.85,
+     "anim": "walk",
+     "to": [
+      400
+     ],
+     "toDur": 3.2,
+     "ph": 4
+    }
+   ],
+   "counter": {
+    "label": "IN DEN WESTEN GEFLOHEN",
+    "from": 0,
+    "to": 2700000,
+    "at": "fast",
+    "dur": 1.6
+   },
+   "capY": 1180
+  },
+  {
+   "at": "15. Juni",
+   "set": "press",
+   "date": "15. JUNI 1961",
+   "place": "PRESSEKONFERENZ",
+   "cal": [
+    "JUNI",
+    "15"
+   ],
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 540,
+     "y": 1340,
+     "s": 1.05,
+     "mood": "neutral"
+    },
+    {
+     "c": "journalist",
+     "x": 220,
+     "y": 1720,
+     "s": 1.15,
+     "pose": "wave",
+     "flip": true,
+     "at": "Journalistin",
+     "enter": "pop"
+    },
+    {
+     "c": "citizen",
+     "x": 860,
+     "y": 1720,
+     "s": 1.05,
+     "ph": 3
+    }
+   ],
+   "props": [
+    {
+     "k": "presstable",
+     "x": 540,
+     "y": 1420,
+     "s": 1.0
+    }
+   ],
+   "bubbles": [
+    {
+     "text": "UND EINE MAUER?",
+     "at": "fragt",
+     "x": 330,
+     "y": 1020,
+     "w": 520,
+     "tail": -100
+    }
+   ]
+  },
+  {
+   "at": "Ulbricht antwortet",
+   "set": "press",
+   "date": "15. JUNI 1961",
+   "place": "PRESSEKONFERENZ",
+   "cam": {
+    "zoom": [
+     1.15,
+     1.25
+    ],
+    "focus": [
+     540,
+     1100
+    ]
+   },
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 540,
+     "y": 1340,
+     "s": 1.05,
+     "mood": "smug",
+     "pose": "mic"
+    }
+   ],
+   "props": [
+    {
+     "k": "presstable",
+     "x": 540,
+     "y": 1420,
+     "s": 1.0
+    }
+   ],
+   "bubbles": [
+    {
+     "text": "NIEMAND HAT DIE ABSICHT, EINE MAUER ZU ERRICHTEN!",
+     "at": "niemand",
+     "x": 540,
+     "y": 560,
+     "w": 820,
+     "tail": 0
+    }
+   ],
+   "capY": 1560
+  },
+  {
+   "at": "2 Monate",
+   "set": "night",
+   "date": "13. AUGUST 1961",
+   "place": "BERLIN · NACHTS",
+   "cal": [
+    "AUGUST",
+    "13"
+   ],
+   "calAt": "13",
+   "actors": [
+    {
+     "c": "soldier",
+     "x": 260,
+     "y": 1600,
+     "s": 1.1,
+     "pose": "hold",
+     "anim": "walk",
+     "to": [
+      700
+     ],
+     "toDur": 4
+    },
+    {
+     "c": "soldier",
+     "x": 80,
+     "y": 1640,
+     "s": 1.05,
+     "pose": "hold",
+     "anim": "walk",
+     "to": [
+      500
+     ],
+     "toDur": 4,
+     "ph": 3
+    }
+   ],
+   "props": [
+    {
+     "k": "wire",
+     "x": 0,
+     "y": 1560,
+     "s": 1.0,
+     "draw": 4.0,
+     "w": 1080,
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "at": "Stacheldraht",
+   "set": "map",
+   "date": "13. AUGUST 1961",
+   "place": "BERLIN",
+   "noPills": false,
+   "props": [
+    {
+     "k": "wire",
+     "x": 640,
+     "y": 420,
+     "s": 0.55,
+     "rot": 90,
+     "draw": 1.2,
+     "w": 1640
+    }
+   ],
+   "stamps": [
+    {
+     "text": "GETEILT",
+     "at": "quer",
+     "x": 540,
+     "y": 1500,
+     "rot": -6,
+     "color": "#E2342B"
+    }
+   ],
+   "capY": 1720
+  },
+  {
+   "at": "Du wachst",
+   "set": "night",
+   "date": "13. AUGUST 1961",
+   "place": "BERLIN",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "actors": [
+    {
+     "c": "du",
+     "x": 260,
+     "y": 1560,
+     "s": 1.15,
+     "mood": "scared",
+     "anim": "shake"
+    },
+    {
+     "c": "oma",
+     "x": 840,
+     "y": 1560,
+     "s": 1.15,
+     "pose": "wave",
+     "mood": "sad",
+     "flip": true,
+     "at": "Oma",
+     "enter": "pop"
+    }
+   ],
+   "props": [
+    {
+     "k": "wire",
+     "x": 470,
+     "y": 1520,
+     "s": 1.0,
+     "rot": 0,
+     "w": 140
+    }
+   ],
+   "arrows": [
+    {
+     "x": 840,
+     "y": 1080,
+     "label": "OMA",
+     "at": "Oma"
+    }
+   ],
+   "stamps": [
+    {
+     "text": "WEST",
+     "at": "anderen",
+     "x": 840,
+     "y": 560,
+     "rot": 6,
+     "color": "#FFC21A"
+    },
+    {
+     "text": "OST",
+     "at": "anderen",
+     "x": 260,
+     "y": 560,
+     "rot": -6,
+     "color": "#E2342B"
+    }
+   ]
+  },
+  {
+   "at": "2 Tage",
+   "set": "street",
+   "date": "15. AUGUST 1961",
+   "place": "BERNAUER STRASSE",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   },
+   "actors": [
+    {
+     "c": "soldier",
+     "x": 180,
+     "y": 1560,
+     "s": 1.15,
+     "pose": "jump",
+     "mood": "scared",
+     "anim": "none",
+     "arc": [
+      880,
+      1560
+     ],
+     "arcDur": 1.3,
+     "arcH": 420,
+     "at": "springt"
+    }
+   ],
+   "props": [
+    {
+     "k": "wire",
+     "x": 380,
+     "y": 1560,
+     "s": 1.0,
+     "w": 320,
+     "layer": "back"
+    },
+    {
+     "k": "camera",
+     "x": 960,
+     "y": 900,
+     "s": 1.2,
+     "at": "Draht",
+     "pop": true
+    }
+   ],
+   "flash": "Draht"
+  },
+  {
+   "at": "Das Foto",
+   "set": "newspaper",
+   "date": "AUGUST 1961",
+   "place": "WELTWEIT",
+   "actors": [
+    {
+     "c": "soldier",
+     "x": 540,
+     "y": 1050,
+     "s": 0.85,
+     "pose": "jump",
+     "mood": "scared",
+     "anim": "none"
+    }
+   ],
+   "props": [
+    {
+     "k": "globe",
+     "x": 870,
+     "y": 1560,
+     "s": 1.0,
+     "spin": 0,
+     "at": "Welt",
+     "pop": true
+    }
+   ],
+   "capY": 1260
+  },
+  {
+   "at": "In der Bernauer",
+   "set": "facade",
+   "date": "AUGUST 1961",
+   "place": "BERNAUER STRASSE",
+   "actors": [
+    {
+     "c": "citizen2",
+     "x": 450,
+     "y": 560,
+     "s": 0.8,
+     "pose": "jump",
+     "mood": "scared",
+     "anim": "none",
+     "arc": [
+      860,
+      1360
+     ],
+     "arcDur": 1.4,
+     "arcH": 120,
+     "at": "springen"
+    },
+    {
+     "c": "fireman",
+     "x": 720,
+     "y": 1700,
+     "s": 0.95,
+     "pose": "hold"
+    },
+    {
+     "c": "fireman",
+     "x": 990,
+     "y": 1700,
+     "s": 0.95,
+     "pose": "hold",
+     "flip": true,
+     "ph": 2
+    }
+   ],
+   "props": [
+    {
+     "k": "net",
+     "x": 860,
+     "y": 1560,
+     "s": 1.1
+    }
+   ],
+   "arrows": [
+    {
+     "x": 860,
+     "y": 1180,
+     "label": "WEST",
+     "at": "Westen"
+    }
+   ]
+  },
+  {
+   "at": "Und Ulbricht",
+   "set": "youthroom",
+   "date": "1965",
+   "place": "DDR",
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 830,
+     "y": 1540,
+     "s": 1.15,
+     "pose": "ears",
+     "mood": "angry",
+     "anim": "shake",
+     "flip": true
+    },
+    {
+     "c": "youth",
+     "x": 230,
+     "y": 1580,
+     "s": 1.1,
+     "pose": "armsUp",
+     "mood": "happy",
+     "anim": "jumpy",
+     "at": "Musik"
+    },
+    {
+     "c": "youth2",
+     "x": 470,
+     "y": 1620,
+     "s": 1.05,
+     "pose": "cheer",
+     "mood": "happy",
+     "anim": "jumpy",
+     "ph": 3,
+     "at": "Musik"
+    }
+   ],
+   "props": [
+    {
+     "k": "radio",
+     "x": 360,
+     "y": 1760,
+     "s": 1.0,
+     "at": "Musik",
+     "pop": true
+    }
+   ],
+   "bubbles": [],
+   "stamps": []
+  },
+  {
+   "at": "Mit diesem",
+   "set": "youthroom",
+   "date": "1965",
+   "place": "DDR",
+   "cam": {
+    "zoom": [
+     1.2,
+     1.3
+    ],
+    "focus": [
+     760,
+     1200
+    ]
+   },
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 760,
+     "y": 1560,
+     "s": 1.25,
+     "pose": "fist",
+     "mood": "shout",
+     "anim": "shake"
+    }
+   ],
+   "props": [
+    {
+     "k": "radio",
+     "x": 260,
+     "y": 1700,
+     "s": 1.1
+    }
+   ],
+   "bubbles": [
+    {
+     "text": "SCHLUSS MIT YEAH, YEAH, YEAH!",
+     "at": "diesem",
+     "x": 540,
+     "y": 620,
+     "w": 760,
+     "tail": 160
+    }
+   ],
+   "stamps": [
+    {
+     "text": "VERBOTEN",
+     "at": "Schluss",
+     "x": 300,
+     "y": 1380,
+     "rot": -10,
+     "color": "#E2342B"
+    }
+   ]
+  },
+  {
+   "at": "1971",
+   "set": "office",
+   "date": "1971",
+   "place": "OST-BERLIN",
+   "cal": [
+    "MAI",
+    "1971"
+   ],
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 470,
+     "y": 1560,
+     "s": 1.1,
+     "mood": "sad",
+     "exitAt": 0,
+     "exitDx": 0
+    },
+    {
+     "c": "honecker",
+     "x": 820,
+     "y": 1600,
+     "s": 1.15,
+     "pose": "push",
+     "mood": "smug",
+     "flip": true,
+     "at": "Nachfolger",
+     "enter": "right"
+    }
+   ],
+   "stamps": [
+    {
+     "text": "ABGESETZT",
+     "at": "Amt",
+     "x": 540,
+     "y": 640,
+     "rot": -7,
+     "color": "#E2342B"
+    }
+   ],
+   "arrows": [
+    {
+     "x": 820,
+     "y": 1080,
+     "label": "ERICH",
+     "at": "Erich"
+    }
+   ]
+  },
+  {
+   "at": "Ulbricht stirbt",
+   "set": "office",
+   "date": "1. AUGUST 1973",
+   "place": "OST-BERLIN",
+   "cal": [
+    "AUGUST",
+    "1973"
+   ],
+   "cam": {
+    "zoom": [
+     1.1,
+     1.18
+    ],
+    "focus": [
+     540,
+     600
+    ]
+   },
+   "actors": [
+    {
+     "c": "citizen",
+     "x": 300,
+     "y": 1650,
+     "s": 1.05,
+     "mood": "sad"
+    },
+    {
+     "c": "honecker",
+     "x": 780,
+     "y": 1650,
+     "s": 1.05,
+     "mood": "neutral",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "k": "frame",
+     "x": 540,
+     "y": 480,
+     "s": 0.95
+    }
+   ]
+  },
+  {
+   "at": "Seine Mauer",
+   "set": "wall",
+   "date": "1961–1989",
+   "place": "BERLINER MAUER",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "pan": -40
+   },
+   "actors": [
+    {
+     "c": "soldier",
+     "x": 880,
+     "y": 1580,
+     "s": 1.0,
+     "flip": true
+    }
+   ],
+   "counter": {
+    "label": "JAHRE NACH SEINEM TOD",
+    "from": 0,
+    "to": 16,
+    "at": "16",
+    "dur": 1.0
+   },
+   "capY": 1180
+  },
+  {
+   "at": "Mindestens",
+   "set": "memorial",
+   "date": "1961–1989",
+   "place": "BERLINER MAUER",
+   "counter": {
+    "label": "TOTE AN DER MAUER",
+    "from": 0,
+    "to": 140,
+    "at": "140",
+    "dur": 1.2
+   },
+   "capY": 1180
+  },
+  {
+   "at": "Der Mann",
+   "set": "press",
+   "date": "1961",
+   "place": "PRESSEKONFERENZ",
+   "cam": {
+    "zoom": [
+     1.15,
+     1.22
+    ],
+    "focus": [
+     540,
+     1100
+    ]
+   },
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 540,
+     "y": 1340,
+     "s": 1.05,
+     "mood": "smug",
+     "pose": "mic"
+    }
+   ],
+   "props": [
+    {
+     "k": "presstable",
+     "x": 540,
+     "y": 1420,
+     "s": 1.0
+    }
+   ],
+   "bubbles": [
+    {
+     "text": "NIEMAND HAT DIE ABSICHT, EINE MAUER ZU ERRICHTEN!",
+     "at": 0,
+     "x": 540,
+     "y": 560,
+     "w": 820,
+     "strikeAt": "wollte"
+    }
+   ],
+   "capY": 1560
+  },
+  {
+   "at": "hat die berühmteste",
+   "set": "wall",
+   "date": "1961–1989",
+   "place": "BERLIN",
+   "cam": {
+    "zoom": [
+     1.12,
+     1.0
+    ]
+   },
+   "stamps": [
+    {
+     "text": "MAUER",
+     "at": "Mauer",
+     "x": 540,
+     "y": 600,
+     "rot": -5,
+     "color": "#E2342B"
+    }
+   ]
+  },
+  {
+   "at": "Wie lange",
+   "set": "tribune",
+   "date": "",
+   "place": "",
+   "noPills": false,
+   "actors": [
+    {
+     "c": "ulbricht",
+     "x": 540,
+     "y": 1110,
+     "s": 1.05,
+     "mood": "smug",
+     "pose": "wave"
+    },
+    {
+     "c": "du",
+     "x": 540,
+     "y": 1760,
+     "s": 1.25,
+     "mood": "scared",
+     "anim": "shake"
+    }
+   ],
+   "arrows": [
+    {
+     "x": 540,
+     "y": 1340,
+     "label": "DU",
+     "at": 0.3
+    }
+   ],
+   "capY": 1230
+  }
+ ]
+}
