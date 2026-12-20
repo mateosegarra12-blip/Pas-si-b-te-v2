@@ -54,7 +54,9 @@
   "Antenne",
   "FDJ",
   "Dach",
-  "Beatles"
+  "Beatles",
+  "Bürgersteig",
+  "zumauern"
  ],
  "shots": [
   {
@@ -1029,6 +1031,54 @@
      "arcDur": 1.4,
      "arcH": 120,
      "at": "springen"
+    }
+   ],
+   "arrows": [
+    {
+     "x": 860,
+     "y": 1180,
+     "label": "WEST",
+     "at": "Westen"
+    }
+   ],
+   "stamps": [
+    {
+     "text": "OST",
+     "at": "Osten",
+     "x": 540,
+     "y": 560,
+     "rot": -5
+    },
+    {
+     "text": "WEST",
+     "at": "Westen",
+     "x": 540,
+     "y": 1750,
+     "rot": 5
+    }
+   ]
+  },
+  {
+   "at": "Also springen",
+   "set": "facade",
+   "date": "AUGUST 1961",
+   "place": "BERNAUER STRASSE",
+   "actors": [
+    {
+     "c": "citizen2",
+     "x": 450,
+     "y": 560,
+     "s": 0.8,
+     "pose": "jump",
+     "mood": "scared",
+     "anim": "none",
+     "arc": [
+      860,
+      1360
+     ],
+     "arcDur": 1.4,
+     "arcH": 120,
+     "at": "springen"
     },
     {
      "c": "fireman",
@@ -1061,6 +1111,30 @@
      "y": 1180,
      "label": "WEST",
      "at": "Westen"
+    }
+   ]
+  },
+  {
+   "at": "Ulbricht lässt",
+   "set": "facade",
+   "date": "AUGUST 1961",
+   "place": "BERNAUER STRASSE",
+   "actors": [],
+   "arrows": [
+    {
+     "x": 860,
+     "y": 1180,
+     "label": "WEST",
+     "at": "Westen"
+    }
+   ],
+   "stamps": [
+    {
+     "text": "ZUGEMAUERT",
+     "at": "zumauern",
+     "x": 540,
+     "y": 560,
+     "rot": -6
     }
    ]
   },

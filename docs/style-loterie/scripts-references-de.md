@@ -276,7 +276,7 @@ Deine Antenne zeigt nach Westen? Die FDJ klettert auf dein Dach und dreht sie um
 Also hauen die Leute ab. Einfach rüber in den Westen. Bis 1961 fast drei Millionen.
 15. Juni 1961. Eine Journalistin fragt ihn nach einer Mauer. Ulbricht sagt: Niemand hat die Absicht, eine Mauer zu errichten.
 Zwei Monate später. 13. August. Mitten in der Nacht: Stacheldraht. Quer durch Berlin. Du wachst auf, und deine Oma wohnt jetzt in einem anderen Land.
-In der Bernauer Straße springen Menschen aus dem Fenster. Direkt in den Westen.
+In der Bernauer Straße gehört dein Haus zum Osten. Der Bürgersteig davor zum Westen. Also springen die Leute aus dem Fenster. Direkt in den Westen. Ulbricht lässt die Fenster zumauern.
 1965. Ulbricht hat genug von den Beatles. Mit diesem Yeah, Yeah, Yeah muss Schluss sein.
 1971 drängt ihn sein eigener Ziehsohn aus dem Amt: Erich Honecker.
 1973 stirbt Ulbricht. Seine Mauer steht noch sechzehn Jahre. Mindestens 140 Menschen sterben an ihr.
