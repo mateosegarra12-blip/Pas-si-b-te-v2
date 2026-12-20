@@ -21,7 +21,7 @@ Chaque idée = « ce que tu crois » → « en vrai ».
 17. **Le « déjà-vu »** — ce n'est pas une prémonition : ton cerveau qui vérifie sa mémoire.
 18. **Les pieds qui puent** — ce n'est pas la sueur → les bactéries qui la mangent.
 19. **Se sentir tomber en s'endormant** — à vérifier qu'il n'est pas trop proche de la vidéo Pas si bête (sursaut hypnique) avant de l'utiliser.
-20. **Les oreilles qui sifflent après un concert** — tu crois que ça passe → en vrai des cellules de l'oreille abîmées, qui ne repoussent pas.
+20. **Les oreilles qui sifflent après un concert** — tu crois que ça passe → en vrai des cellules de l'oreille abîmées, qui ne repoussent pas. *(script 04 écrit)*
 
 
 ## Déjà utilisées
