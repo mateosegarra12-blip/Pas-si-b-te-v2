@@ -51,7 +51,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 5 | B · Berlin | **Rebecca Reusch**, 2019 | Une ado de 15 ans disparaît un matin, dans la maison de sa sœur. Jamais retrouvée. *(personne n'est condamné : ne nommer aucun suspect)* |
 | 6 | HEF · Hersfeld-Rotenburg (HE) | **Le cannibale de Rotenburg**, 2001 | Une petite annonce sur Internet… et quelqu'un y répond. |
 | 9 | HH · Hamburg | **Hilal Ercan**, 1999 | Une fillette de 10 ans part acheter des bonbons… et disparaît sans laisser de trace. Toujours introuvable. |
-| 11 | M · München (BY) | **Sonja Engelbrecht**, 1995 | Une jeune femme disparaît après une soirée à Munich ; 25 ans plus tard, un os est retrouvé dans une forêt en Autriche. Le mystère reste entier. |
 | 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une caisse enterrée dans la forêt. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. |
 | 13 | HH · Hamburg | **Fritz Honka**, 1975 | Un incendie dans un immeuble de St. Pauli ; les pompiers ouvrent le grenier… |
 | 14 | ND · Neuburg-Schrobenhausen (BY) | **Bauer Rupp**, 2001 | Sa famille avoue l'avoir tué. En 2009, on sort sa Mercedes du Danube — lui dedans, intact. Les aveux étaient faux. *(ND déjà vu au #1 : « ce Landkreis a deux affaires »)* |
@@ -65,6 +64,7 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| 11 | M · München (BY) | **Sonja Engelbrecht**, 1995 | Une jeune femme disparaît après une soirée à Munich ; 25 ans plus tard, un os est retrouvé dans une forêt près de Kipfenberg (Bavière). Le mystère reste entier. | → script : `scripts/08-sonja-engelbrecht.txt` (2026-12-20)
 | 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. | → script : `scripts/07-tanja-graeff.txt` (2026-12-20)
 | 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. | → script : `scripts/02-phantom-heilbronn.txt` (2026-12-17)
 | 10 | PB · Paderborn (NW) | **Frauke Liebs**, 2006 | Disparue, elle **appelle sa famille pendant une semaine** sans pouvoir dire où elle est. Jamais résolu. | → script : `scripts/03-frauke-liebs.txt` (2026-12-17)

@@ -165,6 +165,16 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       <circle cx={760} cy={700} r={70} fill="rgba(255,240,190,0.15)" />
       <path d="M730 680 L760 650 L790 680Z" fill="#2a1f22" />
     </g>;
+  } else if (set === 'crevice') {
+    // forêt + rochers calcaires avec une fente sombre au milieu
+    body = <g>
+      {Array.from({length: 10}).map((_, i) => { const x = rnd(i * 3.1) * 1080, h = 400 + rnd(i + 4) * 400; return <path key={i} d={`M${x} ${1100 - h} L${x + 80} 1100 L${x - 80} 1100Z`} fill="#120e0f" />; })}
+      <path d="M80 1380 L120 1020 L260 900 L470 870 L500 1380Z" fill="#4a4448" />
+      <path d="M580 1380 L560 880 L780 860 L960 960 L1010 1380Z" fill="#433d41" />
+      <path d="M470 870 L500 1380 L580 1380 L560 880 L520 860Z" fill="#050304" />
+      <path d="M150 1100 L460 1080 M120 1250 L480 1230 M600 1050 L980 1080 M610 1220 L1000 1240" stroke="#2e292c" strokeWidth={6} />
+      <ellipse cx={530} cy={1300} rx={60} ry={14} fill={`rgba(255,240,200,${0.08 + 0.05 * Math.sin(t * 3)})`} />
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {

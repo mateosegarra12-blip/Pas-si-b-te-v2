@@ -1,0 +1,314 @@
+{
+ "kreis": {
+  "name": "München",
+  "type": "Kreis",
+  "plate": "M",
+  "label": "M · APRIL 1995",
+  "city": "München"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "April 1995",
+   "scene": "mapzoom",
+   "title": "M · April 1995"
+  },
+  {
+   "at": "Sonja ist 19",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "woman",
+     "caption": "Sonja E., 19"
+    }
+   ],
+   "title": "Sonja",
+   "sub": "19 Jahre alt",
+   "subAt": "19"
+  },
+  {
+   "at": "Sie trifft sich",
+   "scene": "people",
+   "title": "Am Abend",
+   "sub": "mit einem alten Schulfreund",
+   "subAt": "Schulfreund",
+   "figures": [
+    {
+     "kind": "woman",
+     "label": "Sonja"
+    },
+    {
+     "kind": "man",
+     "label": "Schulfreund"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Gegen zwei Uhr",
+   "scene": "place",
+   "set": "town",
+   "windows": 0.3,
+   "title": "2 Uhr nachts",
+   "sub": "der Heimweg",
+   "subAt": "Heimweg",
+   "figures": [
+    {
+     "kind": "woman",
+     "x": 260,
+     "walk": 60
+    },
+    {
+     "kind": "man",
+     "x": 380,
+     "walk": 60
+    }
+   ]
+  },
+  {
+   "at": "An einer Haltestelle",
+   "scene": "place",
+   "set": "station",
+   "title": "Eine Haltestelle",
+   "sub": "Sonja bleibt allein zurück",
+   "subAt": "allein",
+   "figures": [
+    {
+     "kind": "woman",
+     "x": 300
+    }
+   ]
+  },
+  {
+   "at": "Sie kommt nie",
+   "scene": "place",
+   "set": "house",
+   "windows": 0.6,
+   "title": "Zu Hause",
+   "stamp": {
+    "text": "Nie angekommen",
+    "at": "nie",
+    "y": 1500
+   }
+  },
+  {
+   "at": "Kein Anruf",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Kein Anruf",
+   "stamp": {
+    "text": "Nichts",
+    "at": "Nichts",
+    "y": 1240
+   }
+  },
+  {
+   "at": "25 Jahre lang",
+   "scene": "number",
+   "from": 1995,
+   "to": 2020,
+   "color": "red",
+   "size": 300,
+   "title": "25 Jahre",
+   "sub": "keine Spur",
+   "subAt": "Spur"
+  },
+  {
+   "at": "Ein Waldarbeiter",
+   "scene": "place",
+   "set": "forest",
+   "title": "2020 · Kipfenberg",
+   "sub": "ein Waldarbeiter",
+   "subAt": "Waldarbeiter",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 400,
+     "walk": 40
+    }
+   ]
+  },
+  {
+   "at": "Über 80 Kilometer",
+   "scene": "map",
+   "focus": "places",
+   "route": true,
+   "title": "Über 80 km",
+   "sub": "von München entfernt",
+   "subAt": "München",
+   "places": [
+    {
+     "lon": 11.575,
+     "lat": 48.137,
+     "label": "München"
+    },
+    {
+     "lon": 11.39,
+     "lat": 48.95,
+     "label": "Kipfenberg",
+     "at": "Kilometer"
+    }
+   ]
+  },
+  {
+   "at": "Ein Oberschenkelknochen",
+   "scene": "evidence",
+   "prop": "bone",
+   "bag": true,
+   "title": "Ein Knochen",
+   "sub": "ein Oberschenkelknochen",
+   "subAt": "Oberschenkelknochen"
+  },
+  {
+   "at": "Die DNA-Analyse",
+   "scene": "dna",
+   "title": "DNA-Analyse",
+   "query": "KNOCHEN · KIPFENBERG",
+   "year": "2020",
+   "result": "SONJA E.",
+   "resultAt": "Sonja"
+  },
+  {
+   "at": "2022 suchen",
+   "scene": "place",
+   "set": "crevice",
+   "title": "2022",
+   "sub": "die Ermittler suchen erneut",
+   "subAt": "Ermittler",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 220
+    },
+    {
+     "kind": "cop",
+     "x": 860
+    }
+   ]
+  },
+  {
+   "at": "In einer Felsspalte",
+   "scene": "place",
+   "set": "crevice",
+   "title": "Eine Felsspalte",
+   "sub": "ihr Skelett",
+   "subAt": "Skelett",
+   "zoom": 1.15,
+   "stamp": {
+    "text": "Gefunden",
+    "at": "Skelett",
+    "y": 1520
+   }
+  },
+  {
+   "at": "Und daneben",
+   "scene": "evidence",
+   "prop": "blanket",
+   "bag": false,
+   "title": "Und daneben",
+   "sub": "eine blaue Decke",
+   "subAt": "Blau",
+   "tag": "Symbolbild"
+  },
+  {
+   "at": "Die Polizei zeigt",
+   "scene": "evidence",
+   "prop": "blanket",
+   "bag": true,
+   "title": "Wem gehörte",
+   "sub": "diese Decke?",
+   "subAt": "Decke",
+   "stamp": {
+    "text": "Gesucht",
+    "at": "gehört",
+    "y": 1240
+   },
+   "tag": "Symbolbild"
+  },
+  {
+   "at": "Die Ermittler sind",
+   "scene": "files",
+   "title": "Die Ermittler",
+   "items": [
+    {
+     "head": "AKTE ENGELBRECHT",
+     "lines": [
+      "Sonja wurde getötet"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Und der Täter",
+   "scene": "place",
+   "set": "crevice",
+   "title": "Der Täter",
+   "sub": "kannte diesen Wald",
+   "subAt": "Wald",
+   "figures": [
+    {
+     "kind": "hood",
+     "x": 820
+    }
+   ],
+   "zoom": 1.12
+  },
+  {
+   "at": "Aktenzeichen XY",
+   "scene": "evidence",
+   "prop": "tv",
+   "bag": false,
+   "title": "Aktenzeichen XY",
+   "sub": "rund 300 Hinweise",
+   "subAt": "Hinweise"
+  },
+  {
+   "at": "Doch 30 Jahre",
+   "scene": "word",
+   "text": "KEIN TÄTER",
+   "size": 150,
+   "title": "30 Jahre später"
+  },
+  {
+   "at": "Wie kam Sonja",
+   "scene": "map",
+   "focus": "places",
+   "route": true,
+   "title": "Wie kam Sonja",
+   "sub": "in diesen Wald?",
+   "subAt": "Wald",
+   "places": [
+    {
+     "lon": 11.575,
+     "lat": 48.137,
+     "label": "München"
+    },
+    {
+     "lon": 11.39,
+     "lat": 48.95,
+     "label": "?"
+    }
+   ]
+  },
+  {
+   "at": "Und du?",
+   "scene": "evidence",
+   "prop": "blanket",
+   "bag": false,
+   "title": "Und du?",
+   "sub": "Kennst du diese Decke?",
+   "subAt": "Decke",
+   "tag": "Symbolbild"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}
