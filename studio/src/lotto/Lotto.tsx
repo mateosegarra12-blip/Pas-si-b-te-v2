@@ -5,6 +5,7 @@ import {C, FONT, FONT_UI, FPS, H, W} from './theme';
 import {Char, CAST, CharSpec} from './Char';
 import {SETS, DDRFlag} from './Sets';
 import {PROPS} from './Props';
+import {RouletteHook, RouletteReveal} from './Roulette';
 
 export type Word = {s: number; e: number; w: string};
 export type Story = {
@@ -22,7 +23,7 @@ const Pills: React.FC<{lines: string[]}> = ({lines}) => (
   <g>
     {lines.filter(Boolean).map((l, i) => {
       const fs = i === 0 ? 30 : 24, w = l.length * fs * 0.62 + 50, h = fs + 22, y = 92 + i * 52;
-      return <g key={i}><rect x={540 - w / 2} y={y} width={w} height={h} rx={h / 2} fill={i === 0 ? C.navy : '#0B1430'} stroke={C.gold} strokeWidth={i === 0 ? 3 : 2} opacity={0.94} /><text x={540} y={y + h / 2 + fs * 0.36} fontFamily={FONT_UI} fontWeight={800} fontSize={fs} fill="#fff" textAnchor="middle" letterSpacing={1}>{l}</text></g>;
+      return <g key={i}><rect x={540 - w / 2} y={y} width={w} height={h} rx={h / 2} fill="#111" stroke="#ffffff40" strokeWidth={2} opacity={0.92} /><text x={540} y={y + h / 2 + fs * 0.36} fontFamily={FONT_UI} fontWeight={800} fontSize={fs} fill="#fff" textAnchor="middle" letterSpacing={1}>{l}</text></g>;
     })}
   </g>
 );
@@ -32,9 +33,9 @@ const Calendar: React.FC<{top: string; big: string; f: number; x?: number; y?: n
   return (
     <g transform={`translate(${x},${y - (1 - k) * 200}) rotate(${(1 - k) * -20 + Math.sin(f * 0.08) * 2})`} opacity={k}>
       <rect x={-105} y={-10} width={210} height={220} rx={16} fill="#fff" stroke={C.ink} strokeWidth={6} />
-      <rect x={-105} y={-10} width={210} height={62} rx={16} fill={C.navy} stroke={C.ink} strokeWidth={6} />
-      <circle cx={-55} cy={-10} r={9} fill={C.gold} /><circle cx={55} cy={-10} r={9} fill={C.gold} />
-      <text x={0} y={34} fontFamily={FONT} fontSize={34} fill={C.gold} textAnchor="middle">{top}</text>
+      <rect x={-105} y={-10} width={210} height={62} rx={16} fill={C.acc} stroke={C.ink} strokeWidth={6} />
+      <circle cx={-55} cy={-10} r={9} fill="#333" /><circle cx={55} cy={-10} r={9} fill="#333" />
+      <text x={0} y={34} fontFamily={FONT} fontSize={34} fill="#fff" textAnchor="middle">{top}</text>
       <text x={0} y={170} fontFamily={FONT} fontSize={big.length > 2 ? 92 : 120} fill={C.ink} textAnchor="middle">{big}</text>
     </g>
   );
@@ -47,14 +48,14 @@ const Counter: React.FC<{label: string; from: number; to: number; f: number; dur
   const pop = interpolate(f, [0, 6], [0.6, 1], {...clamp, easing: ease});
   return (
     <g transform={`translate(540,1630) scale(${pop})`}>
-      <rect x={-230} y={-80} width={460} height={170} rx={22} fill="#0B1430" stroke={C.gold} strokeWidth={4} opacity={0.96} />
+      <rect x={-230} y={-80} width={460} height={170} rx={22} fill="#111" stroke="#ffffff40" strokeWidth={3} opacity={0.94} />
       <text x={0} y={-36} fontFamily={FONT_UI} fontWeight={800} fontSize={26} fill="#C9D3F0" textAnchor="middle" letterSpacing={2}>{label}</text>
-      <text x={0} y={62} fontFamily={FONT} fontSize={96} fill={C.gold} textAnchor="middle">{txt}</text>
+      <text x={0} y={62} fontFamily={FONT} fontSize={96} fill={C.acc} textAnchor="middle">{txt}</text>
     </g>
   );
 };
 
-const Stamp: React.FC<{text: string; f: number; x?: number; y?: number; rot?: number; color?: string}> = ({text, f, x = 540, y = 560, rot = -8, color = C.orange}) => {
+const Stamp: React.FC<{text: string; f: number; x?: number; y?: number; rot?: number; color?: string}> = ({text, f, x = 540, y = 560, rot = -8, color = C.acc}) => {
   const s = interpolate(f, [0, 5], [2.4, 1], {...clamp, easing: Easing.out(Easing.back(2))});
   const o = interpolate(f, [0, 3], [0, 1], clamp);
   const w = text.length * 34 + 60;
@@ -124,7 +125,7 @@ const Captions: React.FC<{words: Word[]; t: number; startAt: number; keys: strin
   return (
     <g transform={`translate(540,${y}) scale(${s})`}>
       <text x={0} y={0} fontFamily={FONT} fontSize={fs} textAnchor="middle" stroke={C.ink} strokeWidth={14} strokeLinejoin="round" paintOrder="stroke" fill="#fff" letterSpacing={1}>
-        {text.map((w, i) => <tspan key={i} fill={i === keyIdx ? C.gold : '#fff'}>{w}{i < text.length - 1 ? ' ' : ''}</tspan>)}
+        {text.map((w, i) => <tspan key={i} fill={i === keyIdx ? C.acc : '#fff'}>{w}{i < text.length - 1 ? ' ' : ''}</tspan>)}
       </text>
     </g>
   );
@@ -337,10 +338,10 @@ export const Lotto: React.FC<{story: Story}> = ({story}) => {
   const sh = shots.find((s) => t >= s.s && t < s.e);
   const pillName = story.hook.name1 + ' ' + story.hook.name2;
   return (
-    <AbsoluteFill style={{background: C.navy}}>
+    <AbsoluteFill style={{background: C.casino2}}>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
-        {t < revealAt && <Hook t={t} story={story} />}
-        {t >= revealAt && !sh && <Reveal t={t} t0={revealAt} story={story} nameAt={nameAt} />}
+        {t < revealAt && ((story.hook as any).style === 'lotto' ? <Hook t={t} story={story} /> : <RouletteHook t={t} story={story} />)}
+        {t >= revealAt && !sh && ((story.hook as any).style === 'lotto' ? <Reveal t={t} t0={revealAt} story={story} nameAt={nameAt} /> : <RouletteReveal t={t} t0={revealAt} story={story} nameAt={nameAt} />)}
         {sh && <Shot sh={sh} t={t} story={story} />}
         {sh && !sh.noPills && <Pills lines={[`${story.series.toUpperCase()} · ${pillName}`, sh.date ?? '', sh.place ?? '']} />}
         {t >= capStart && <Captions words={story.words} t={t} startAt={capStart} keys={story.keywords} y={sh ? (sh.capY ?? 1150) : 1560} />}

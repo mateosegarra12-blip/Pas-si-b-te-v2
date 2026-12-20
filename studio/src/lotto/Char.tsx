@@ -10,7 +10,7 @@ export type CharSpec = {
   top?: string; pants?: string; tie?: string; suit?: boolean; overall?: boolean; label?: string;
   pose?: 'idle' | 'wave' | 'armsUp' | 'point' | 'fist' | 'carry' | 'ears' | 'jump' | 'mic' | 'hold' | 'plane' | 'push' | 'cheer';
   mood?: 'happy' | 'angry' | 'scared' | 'smug' | 'sad' | 'neutral' | 'shout';
-  eyes?: 'normal' | 'spiral';
+  eyes?: 'normal' | 'spiral'; eyeColor?: string;
 };
 
 const O = C.ink, SW = 7;
@@ -49,7 +49,7 @@ export const Char: React.FC<{s: CharSpec; t: number; flip?: boolean; anim?: stri
     <g>
       <circle cx={x} cy={-262} r={24} fill="#fff" stroke={O} strokeWidth={SW - 1} />
       {s.eyes === 'spiral' ? (
-        <g fill="none" stroke={C.gold} strokeWidth={5}>
+        <g fill="none" stroke={s.eyeColor ?? C.gold} strokeWidth={5}>
           <circle cx={x} cy={-262} r={16} /><circle cx={x} cy={-262} r={8} /><circle cx={x} cy={-262} r={3} fill={O} stroke="none" />
         </g>
       ) : (
@@ -124,5 +124,10 @@ export const CAST: Record<string, CharSpec> = {
   citizen: {hair: 'short', hairColor: '#333', top: '#8E7CC3', pants: '#3B3B55', mood: 'neutral'},
   citizen2: {hair: 'bob', hairColor: '#B05A2A', top: '#6AA84F', pants: '#3D4F33', mood: 'neutral'},
   fireman: {hair: 'short', hat: 'helmet', top: '#B83A2E', pants: '#2C2C2C', mood: 'shout'},
+  stalin: {hair: 'comb', hairColor: '#333', beard: 'mustache', top: '#8A8F6A', pants: '#5E624A', mood: 'smug'},
+  mao: {hair: 'comb', hairColor: '#222', top: '#7E8A7A', pants: '#5E6A5A', mood: 'neutral'},
+  franco: {hair: 'bald', beard: 'mustache', hairColor: '#444', hat: 'officer', top: '#6B7556', pants: '#4E563F', mood: 'smug'},
+  pinochet: {hair: 'side', hairColor: '#DDD', glasses: 'square', hat: 'officer', top: '#9A9A8A', pants: '#5E5E50', mood: 'angry'},
+  ceausescu: {hair: 'comb', hairColor: '#5A4A3A', top: '#4A4A55', pants: '#2E2E38', suit: true, tie: '#333', mood: 'smug'},
   amin: {hair: 'bald', skin: C.skinDark, top: '#5D7A46', pants: '#46603A', hat: 'officer', mood: 'smug'},
 };

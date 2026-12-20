@@ -39,8 +39,8 @@ story.shots[0].s = 11.95;
 story.shots.forEach((sh, i) => { sh.e = i + 1 < story.shots.length ? story.shots[i + 1].s : story.duration + 1; });
 // bruitages automatiques
 const sfx = [
-  {f: 'lotto/sfx/spin.mp3', t: 0, v: 0.55}, {f: 'lotto/sfx/pop_1.wav', t: 5.05, v: 0.7}, {f: 'lotto/sfx/buzzer.mp3', t: 6.05, v: 0.55},
-  {f: 'lotto/sfx/whoosh_1.wav', t: 7.45, v: 0.5}, {f: 'lotto/sfx/spin.mp3', t: 7.85, v: 0.35}, {f: 'lotto/sfx/pop_1.wav', t: 8.6, v: 0.7},
+  {f: 'lotto/sfx/roulette.mp3', t: 0, v: 0.6}, {f: 'lotto/sfx/buzzer.mp3', t: 6.05, v: 0.55},
+  {f: 'lotto/sfx/tick_1.wav', t: 7.95, v: 0.6}, {f: 'lotto/sfx/tick_1.wav', t: 8.3, v: 0.6}, {f: 'lotto/sfx/cell.mp3', t: 8.75, v: 0.7},
   {f: 'lotto/sfx/stamp.mp3', t: 8.95, v: 0.8}, {f: 'lotto/sfx/reveal.mp3', t: 9.1, v: 0.75},
 ];
 const at = (sh, a) => (a === undefined ? sh.s : typeof a === 'number' ? sh.s + a : findWord(a, sh.s - 0.1));
