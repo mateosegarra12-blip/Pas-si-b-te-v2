@@ -17,10 +17,11 @@ const pub = path.join(root, 'public', 'dossier', name);
 fs.mkdirSync(pub, {recursive: true});
 fs.mkdirSync(path.join(root, 'out'), {recursive: true});
 
+const plan0 = JSON.parse(fs.readFileSync(path.join(job, 'plan.json'), 'utf8')); // "lang": "en" pour une voix anglaise
 // 1. voix → mots horodatés (une seule fois)
 const voice = fs.readdirSync(job).find((f) => /^voix.*\.(mp3|wav|m4a)$/i.test(f));
 const wordsPath = path.join(job, 'words.json');
-if (!fs.existsSync(wordsPath)) execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), path.join(job, voice), wordsPath, 'fr', ''], {stdio: 'inherit'});
+if (!fs.existsSync(wordsPath)) execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), path.join(job, voice), wordsPath, plan0.lang ?? 'fr', ''], {stdio: 'inherit'});
 const words = JSON.parse(fs.readFileSync(wordsPath, 'utf8'));
 fs.copyFileSync(path.join(job, voice), path.join(pub, 'voix.mp3'));
 

@@ -63,7 +63,7 @@ Script conseillé : **≈ 1 300 à 1 600 caractères** par vidéo.
 2. **Lactalis** — du lait infantile contaminé à la salmonelle, des dizaines de bébés malades (2017).
 3. **Buitoni** — les pizzas Fraîch'Up contaminées à E. coli, des enfants gravement malades (2022).
 4. **Kinder** — l'usine d'Arlon, la salmonelle et les chocolats de Pâques rappelés dans toute l'Europe (2022).
-5. **Batterygate** — Apple ralentit les vieux iPhone en douce ; 25 M€ d'amende en France (2020).
+5. ~~**Batterygate**~~ (→ vidéo 2, en anglais) — Apple ralentit les vieux iPhone en douce ; 25 M€ d'amende en France (2020).
 6. **Coca-Cola et la science** — des chercheurs financés pour dire que le sucre n'est pas le problème (2015).
 7. **Shein** — l'enquête qui montre des journées de 18 h dans les ateliers (2022).
 8. **Rana Plaza** — l'immeuble qui s'effondre sur les ouvriers de nos marques de vêtements, plus de 1 100 morts (2013).
@@ -83,3 +83,4 @@ Script conseillé : **≈ 1 300 à 1 600 caractères** par vidéo.
 ## Déjà utilisées
 
 - 1. Dieselgate — script : script-01-dieselgate.md
+- 5. Batterygate (EN) — script : script-02-batterygate-en.md
