@@ -92,7 +92,6 @@ Hooks écrits avec la formule des refs : **supplice + cause absurde**.
 
 | # | Lieu · année | Hook | Compteur | Chute |
 |---|---|---|---|---|
-| 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel |
 | 2 | Toulouse · 1762 | « Les os brisés sur une roue pour un fils que tu n'as pas tué. » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas |
 | 3 | Paris · 1757 | « Tiré par 4 chevaux pour un coup de canif. » | 1 H → 2 H | Les chevaux n'y arrivent pas : il faut couper tes tendons (Damiens) |
 | 4 | Loches · 1469 | « Enfermé dans une cage où tu ne peux ni te lever ni t'allonger. » | ANNÉE 1 → 11 | Tu en sors vivant et tu reviens en France… comme envoyé du pape (cardinal Balue) |
@@ -115,3 +114,5 @@ Hooks écrits avec la formule des refs : **supplice + cause absurde**.
 
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
+
+| 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel | → script : `scripts/01-machiavel.txt` (2026-12-20)
