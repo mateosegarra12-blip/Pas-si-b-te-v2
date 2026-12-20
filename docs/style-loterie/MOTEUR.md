@@ -27,3 +27,8 @@ automatiquement (même si les blancs ont été coupés et la voix accélérée).
 - Mots-clés en or : liste `keywords`.
 
 Bruitages automatiques (roulette, buzzer, tampon, révélation, whoosh à chaque coupe) + musique `public/lotto/sfx/music.mp3`, son final −14 LUFS.
+
+## Style par défaut : ROULETTE casino (demande utilisateur)
+- `story.json` → `hook.style: "roulette"` (défaut). `"lotto"` = ancienne machine à boules.
+- Hook : couloir de cellules de prison qui défilent (0–4,3 s), zoom, X rouge sur le faux (6 s, `hook.fake`), « NEIN, WARTE… NICHT DER! », cible + tampon AUSGEBROCHEN (8,7–9 s), révélation rouge avec cône, drapeau, yeux hypnotiques (9,15 s).
+- Palette casino : rouge `#E3262E`, bordeaux `#5A0C14`, noir. Mot-clé des sous-titres en rouge.
