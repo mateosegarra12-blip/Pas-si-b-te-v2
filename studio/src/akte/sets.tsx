@@ -127,6 +127,20 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       <path d="M880 1040 L880 960 Q880 930 910 930 L940 930" fill="none" stroke="#9a9a9a" strokeWidth={14} />
       {item && <g><path d="M300 1050 Q300 990 350 985 L730 985 Q780 990 780 1050Z" fill="#b5221b" stroke="#5a1210" strokeWidth={6} /><rect x={520} y={990} width={40} height={34} rx={5} fill="#c9a65a" /></g>}
     </g>;
+  } else if (set === 'station') {
+    // quai de gare : auvent, horloge, train qui part
+    body = <g>
+      <path d="M0 760 L1080 640 L1080 700 L0 830Z" fill="#2a2224" />
+      {[120, 400, 680, 960].map((x, i) => <rect key={i} x={x} y={760 - x * 0.11} width={22} height={620} fill="#1d1617" />)}
+      <circle cx={540} cy={930} r={70} fill="#e9e2d2" stroke="#1d1617" strokeWidth={10} />
+      <line x1={540} y1={930} x2={540} y2={880} stroke="#111" strokeWidth={8} /><line x1={540} y1={930} x2={540 + 40 * Math.sin(t * 0.2)} y2={930 - 40 * Math.cos(t * 0.2)} stroke="#c4221c" strokeWidth={5} />
+      <g transform={`translate(${-((t * 120) % 1600) + 1080},0)`}>
+        <rect x={0} y={1120} width={900} height={230} rx={30} fill="#3a3a44" stroke="#1d1617" strokeWidth={6} />
+        {Array.from({length: 6}).map((_, i) => <rect key={i} x={40 + i * 140} y={1160} width={100} height={70} rx={8} fill={`rgba(255,226,170,${0.5 + 0.3 * Math.sin(i + t)})`} />)}
+        <rect x={0} y={1270} width={900} height={18} fill="#c4221c" />
+      </g>
+      <rect x={0} y={1350} width={1080} height={30} fill="#d8c94a" opacity={0.7} />
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {

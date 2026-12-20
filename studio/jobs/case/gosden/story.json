@@ -1,0 +1,29 @@
+{
+ "kreis": {"name": "South Yorkshire", "type": "Kreis", "plate": "S YORKS", "label": "S YORKS · SEPT 2007", "city": "Doncaster"},
+ "shots": [
+  {"scene": "lottery"},
+  {"at": "2007. Doncaster", "scene": "mapzoom", "title": "S Yorks · Sept 2007"},
+  {"at": "Andrew Gosden is", "scene": "photos", "items": [{"kind": "sil", "caption": "Andrew Gosden, 14"}], "title": "Andrew Gosden", "sub": "a bright, quiet boy", "subAt": "bright"},
+  {"at": "That morning", "scene": "place", "set": "house", "windows": 0.5, "title": "That morning", "sub": "he leaves for school", "subAt": "school", "figures": [{"kind": "child", "walk": true}]},
+  {"at": "But he never", "scene": "word", "text": "NEVER ARRIVES", "size": 130, "title": "School"},
+  {"at": "Instead, he goes", "scene": "place", "set": "house", "windows": 0.2, "title": "He goes back home", "sub": "out of his uniform", "subAt": "uniform", "zoom": 1.15},
+  {"at": "He takes two", "scene": "number", "to": 200, "prefix": "£", "color": "red", "size": 380, "title": "From his bank account"},
+  {"at": "Then he goes", "scene": "place", "set": "station", "title": "Doncaster station", "sub": "a ticket to London", "subAt": "London"},
+  {"at": "One way.", "scene": "evidence", "prop": "ticket:SINGLE|Doncaster|London KX|14 SEP 07", "bag": false, "title": "One way", "stamp": {"text": "Single", "at": "One", "y": 1240}},
+  {"at": "The clerk tells", "scene": "people", "title": "The clerk", "sub": "a return costs about the same", "subAt": "return", "figures": [{"kind": "man", "label": "Clerk"}, {"kind": "child", "label": "Andrew"}], "lamp": true},
+  {"at": "Andrew says no", "scene": "evidence", "prop": "ticket:SINGLE|Doncaster|London KX|14 SEP 07", "bag": false, "title": "Andrew says no", "sub": "only one way", "subAt": "only", "stamp": {"text": "No return", "at": "one way", "y": 1240}},
+  {"at": "11:25 in the", "scene": "map", "focus": "places", "route": true, "title": "11:25 AM", "sub": "King's Cross, London", "subAt": "King's", "places": [{"lon": -1.13, "lat": 53.52, "label": "Doncaster"}, {"lon": -0.124, "lat": 51.53, "label": "King's Cross", "at": "King's"}]},
+  {"at": "A camera films", "scene": "cctv", "set": "station", "date": "14/09/2007", "time": "11:2", "where": "King's Cross", "title": "The last image", "figures": [{"kind": "child", "walk": true}]},
+  {"at": "That is the last", "scene": "photos", "items": [{"kind": "sil", "caption": "Last seen 14/09/07"}], "title": "The last time", "sub": "anyone sees Andrew", "subAt": "anyone"},
+  {"at": "No message", "scene": "word", "text": "NO TRACE", "size": 170, "stamp": [{"text": "No message", "at": "message", "color": "white", "y": 1120}, {"text": "No goodbye", "at": "goodbye", "y": 1260}]},
+  {"at": "In 2021", "scene": "files", "title": "2021", "sub": "two men arrested", "subAt": "arrested", "items": [{"head": "ARREST · 2021", "lines": ["two men", "released"]}]},
+  {"at": "But police later", "scene": "doc", "head": "POLICE · STATEMENT", "text": "They played no part in Andrew's disappearance.", "hl": ["no part"], "title": "No part"},
+  {"at": "His family still", "scene": "people", "title": "His family", "sub": "still don't know why", "subAt": "why", "figures": [{"kind": "man", "label": "Dad"}, {"kind": "woman", "label": "Mum"}], "lamp": true},
+  {"at": "Or if he", "scene": "people", "title": "Was he meeting", "sub": "someone?", "subAt": "someone", "figures": [{"kind": "hood"}], "zoom": 1.16},
+  {"at": "Nineteen years later", "scene": "number", "to": 19, "color": "red", "size": 400, "title": "Years later", "sub": "his dad still wants answers", "subAt": "answers"},
+  {"at": "To this day", "scene": "word", "text": "MISSING", "size": 180, "title": "To this day"},
+  {"at": "Why does a", "scene": "evidence", "prop": "ticket:SINGLE|Doncaster|London KX|14 SEP 07", "bag": true, "title": "Why one way?", "sub": "a 14-year-old boy", "subAt": "boy"},
+  {"at": "So what do", "scene": "place", "set": "station", "title": "What happened", "sub": "outside that station?", "subAt": "station", "zoom": 1.16},
+  {"at": "Drop your county", "scene": "outro", "title": "And your county?", "sub": "Drop it in the comments 👇", "offAt": "dare"}
+ ]
+}

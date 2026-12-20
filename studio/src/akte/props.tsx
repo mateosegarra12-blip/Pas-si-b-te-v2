@@ -191,6 +191,15 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <g transform={`translate(200,${168 + Math.sin(t * 3) * 3})`}><path d="M-16 0 V-18 Q0 -36 16 -18 V0" fill="none" stroke="#c9c2b0" strokeWidth={7} /><rect x={-24} y={-2} width={48} height={40} rx={6} fill="#c9a65a" stroke="#6a5426" strokeWidth={4} /><circle cx={0} cy={16} r={5} fill="#3a2a10" /></g>
       <rect x={250} y={240} width={70} height={30} fill="#2a1a18" /><text x={285} y={262} textAnchor="middle" fontFamily={F.title} fontSize={18} fill="#fff">SPORT</text>
     </g>);
+    case 'ticket': { const [kind, from, to, day] = (arg ?? 'SINGLE').split('|'); return v(<g transform="rotate(-6 200 200)">
+      {/* billet de train « aller simple » */}
+      <rect x={30} y={120} width={340} height={170} rx={10} fill="#f1ead8" stroke="#a89f8c" strokeWidth={4} />
+      <rect x={30} y={120} width={340} height={40} rx={10} fill="#c4221c" />
+      <text x={200} y={150} textAnchor="middle" fontFamily={F.title} fontSize={26} fill="#fff" letterSpacing={3}>{kind.toUpperCase()}</text>
+      {from && <text x={60} y={205} fontFamily={F.type} fontSize={24} fill="#2a2420">FROM  {from.toUpperCase()}</text>}
+      {to && <text x={60} y={245} fontFamily={F.type} fontSize={24} fill="#2a2420">TO    {to.toUpperCase()}</text>}
+      {day && <text x={330} y={275} textAnchor="end" fontFamily={F.type} fontSize={18} fill="#6a6056">{day}</text>}
+    </g>); }
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);
