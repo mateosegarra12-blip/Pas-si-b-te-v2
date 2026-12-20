@@ -19,7 +19,7 @@ export const Sky: React.FC<{moon?: boolean; tone?: string}> = ({moon = true, ton
 
 export const Ground: React.FC<{y?: number}> = ({y = 1380}) => <rect x={0} y={y} width={1080} height={1920 - y} fill="#0a0707" />;
 
-export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number; snow?: boolean; tracks?: number; smoke?: boolean; attic?: boolean; item?: boolean}> = ({set, t, windows = 0.4, police, fire, lt = 0, snow, tracks, smoke, attic, item}) => {
+export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number; snow?: boolean; tracks?: number; smoke?: boolean; attic?: boolean; item?: boolean; ufo?: string; marks?: boolean}> = ({set, t, windows = 0.4, police, fire, lt = 0, snow, tracks, smoke, attic, item, ufo, marks}) => {
   const siren = police ? (Math.sin(t * 14) > 0 ? 'rgba(60,110,255,0.32)' : 'rgba(230,40,40,0.32)') : null;
   let body: React.ReactNode = null;
   if (set === 'house' || set === 'farm') {
@@ -152,6 +152,19 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       <path d="M640 1000 L700 900 M820 1150 L860 1040 M900 800 L940 700" stroke="#3a110c" strokeWidth={5} />
       {Array.from({length: 8}).map((_, i) => { const x = 790 + i * 40, y = 600 - (i % 2) * 8; return <path key={i} d={`M${x} ${y - 90} L${x + 26} ${y} L${x - 26} ${y}Z`} fill="#120e0f" />; })}
     </g>;
+  } else if (set === 'lighthouse') {
+    // côte la nuit : phare au loin dont le faisceau tourne
+    const a = Math.sin(t * 1.6);
+    body = <g>
+      <rect x={0} y={1180} width={1080} height={200} fill="#141c28" />
+      {Array.from({length: 7}).map((_, i) => <rect key={i} x={((i * 160 + t * 30) % 1200) - 120} y={1220 + (i % 3) * 40} width={100} height={4} fill="#5a6a80" opacity={0.5} />)}
+      <path d={`M760 700 L${760 - 1400 * Math.cos(a * 0.6)} ${700 - 160 + a * 120} L${760 - 1400 * Math.cos(a * 0.6)} ${700 + 160 + a * 120}Z`} fill="rgba(255,240,200,0.10)" />
+      <path d="M730 1180 L745 720 L775 720 L790 1180Z" fill="#2a1f22" />
+      {[800, 900, 1000, 1100].map((y) => <rect key={y} x={737} y={y} width={46} height={30} fill="#6b2318" />)}
+      <rect x={738} y={680} width={44} height={40} fill={`rgba(255,240,190,${0.7 + 0.3 * Math.abs(a)})`} />
+      <circle cx={760} cy={700} r={70} fill="rgba(255,240,190,0.15)" />
+      <path d="M730 680 L760 650 L790 680Z" fill="#2a1f22" />
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {
@@ -172,6 +185,23 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
         const n = 14, shown = Math.floor(n * tracks);
         return <g>{Array.from({length: shown}).map((_, i) => { const u = i / (n - 1); const x = 40 + u * 500 + (i % 2 ? 24 : -24); const y = 1890 - u * 500; return <ellipse key={i} cx={x} cy={y} rx={26 - u * 12} ry={42 - u * 20} fill="#1c1519" opacity={0.9} transform={`rotate(-45 ${x} ${y})`} />; })}</g>;
       })()}
+      {ufo === 'fall' && [0, 1, 2].map((i) => { const y = 300 + ((lt * 260 + i * 120) % 820); return <g key={i}><circle cx={430 + i * 110} cy={y} r={70} fill="rgba(255,235,200,0.12)" /><circle cx={430 + i * 110} cy={y} r={14} fill={i === 1 ? '#ff4a3a' : '#fff3d8'} /></g>; })}
+      {ufo === 'craft' && <g transform={`translate(540,${1060 + Math.sin(t * 2) * 12})`}>
+        <circle r={330} fill="rgba(255,250,235,0.10)" /><circle r={190} fill="rgba(255,250,235,0.14)" />
+        <path d="M0 -130 L150 110 L-150 110Z" fill="#8d8f96" stroke="#d9dbe2" strokeWidth={4} />
+        <path d="M0 -130 L150 110 L60 110Z" fill="#6d6f76" />
+        <circle cx={0} cy={-140} r={18 + 6 * Math.sin(t * 9)} fill="#ff3a2a" /><circle cx={0} cy={-140} r={60} fill={`rgba(255,60,40,${0.25 + 0.2 * Math.sin(t * 9)})`} />
+        {[-100, -35, 35, 100].map((x) => <circle key={x} cx={x} cy={122} r={12} fill={`rgba(90,150,255,${0.6 + 0.4 * Math.sin(t * 6 + x)})`} />)}
+      </g>}
+      {(ufo === 'red' || ufo === 'split') && (() => { const sp = ufo === 'split' ? Math.max(0, lt - 0.3) : 0; return <g>
+        {sp === 0 ? <g><circle cx={560} cy={1000} r={150} fill={`rgba(255,60,30,${0.18 + 0.1 * Math.sin(t * 7)})`} /><circle cx={560} cy={1000} r={60 + 8 * Math.sin(t * 7)} fill="#ff3d24" />
+          {Array.from({length: 10}).map((_, i) => <circle key={i} cx={560 + Math.sin(i * 2.1) * 40} cy={1060 + ((lt * 200 + i * 37) % 260)} r={5} fill="#ffb08a" opacity={0.8} />)}</g>
+          : Array.from({length: 5}).map((_, i) => { const ang = -Math.PI / 2 + (i - 2) * 0.55; const d = Math.min(1, sp) * 260; return <g key={i}><circle cx={560 + Math.cos(ang) * d} cy={1000 + Math.sin(ang) * d} r={50} fill="rgba(255,255,255,0.15)" /><circle cx={560 + Math.cos(ang) * d} cy={1000 + Math.sin(ang) * d} r={16} fill="#fff" /></g>; })}
+      </g>; })()}
+      {marks && (() => { const P = [[540, 1480], [360, 1720], [720, 1720]]; const g = 0.5 + 0.5 * Math.sin(t * 5); return <g>
+        <path d={`M${P[0]} L${P[1]} L${P[2]}Z`} fill="none" stroke="#c4221c" strokeWidth={5} strokeDasharray="18 14" opacity={Math.min(1, lt)} />
+        {P.map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx={70} ry={34} fill={`rgba(120,255,120,${0.10 * g})`} /><ellipse cx={x} cy={y} rx={46} ry={22} fill="#030202" stroke="#2a2020" strokeWidth={4} /></g>)}
+      </g>; })()}
       {snow && (set === 'farm' || set === 'house') && <path d={set === 'farm' ? 'M110 992 L540 728 L970 992 L940 1000 L540 752 L140 1000Z' : 'M230 1018 L540 776 L850 1018 L830 1026 L540 798 L250 1026Z'} fill="#cfc8d2" opacity={0.85} />}
       {smoke && Array.from({length: 6}).map((_, i) => <circle key={i} cx={760 + Math.sin(t * 0.8 + i) * 25} cy={820 - ((t * 45 + i * 55) % 330)} r={24 + ((t * 45 + i * 55) % 330) / 8} fill="rgba(200,190,190,0.16)" />)}
       {smoke && <rect x={735} y={800} width={50} height={110} fill="#1d1414" />}

@@ -200,6 +200,14 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       {to && <text x={60} y={245} fontFamily={F.type} fontSize={24} fill="#2a2420">TO    {to.toUpperCase()}</text>}
       {day && <text x={330} y={275} textAnchor="end" fontFamily={F.type} fontSize={18} fill="#6a6056">{day}</text>}
     </g>); }
+    case 'geiger': { const n = -50 + 70 * Math.abs(Math.sin(t * 3.1)) + 30 * Math.abs(Math.sin(t * 11)); return v(<g>
+      <rect x={70} y={120} width={260} height={200} rx={16} fill="#c9a65a" stroke="#5a4b2a" strokeWidth={5} />
+      <rect x={105} y={150} width={190} height={100} rx={8} fill="#efe6cf" stroke="#5a4b2a" strokeWidth={3} />
+      {[-50, -25, 0, 25, 50].map((a) => <line key={a} x1={200 + Math.sin(a * Math.PI / 180) * 70} y1={245 - Math.cos(a * Math.PI / 180) * 70} x2={200 + Math.sin(a * Math.PI / 180) * 82} y2={245 - Math.cos(a * Math.PI / 180) * 82} stroke={a > 20 ? C.red : '#333'} strokeWidth={4} />)}
+      <line x1={200} y1={245} x2={200 + Math.sin(n * Math.PI / 180) * 80} y2={245 - Math.cos(n * Math.PI / 180) * 80} stroke={C.red} strokeWidth={5} />
+      <text x={200} y={290} textAnchor="middle" fontFamily={F.title} fontSize={24} fill="#3a2a10">mR/h</text>
+      <path d="M330 220 Q390 230 380 300" fill="none" stroke="#222" strokeWidth={10} /><rect x={350} y={290} width={60} height={30} rx={8} fill="#333" />
+    </g>); }
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);

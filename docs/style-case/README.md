@@ -32,7 +32,6 @@ Vidéo : `studio/out/case_<nom>.mp4`. Dans `kreis` : `name` = nom exact du comt�
 |---|---|---|---|
 | 2 | Greater London | **Suzy Lamplugh**, 1986 | Agente immobilière partie faire visiter une maison à un certain « Mr Kipper ». Jamais retrouvée. *(ne nommer aucun suspect)* |
 | 3 | North Yorkshire | **Claudia Lawrence**, 2009 | Une cheffe de cuisine de York ne vient pas travailler un matin. Disparue. |
-| 4 | Suffolk | **Rendlesham Forest**, 1980 | Des militaires américains voient des lumières dans la forêt et trouvent des traces au sol. *(bizarre)* |
 | 6 | Greater London | **Jill Dando**, 1999 | Une présentatrice star de la BBC abattue devant chez elle. Toujours pas de coupable. *(un homme acquitté : ne pas le nommer)* |
 | 7 | Greater London | **Lord Lucan**, 1974 | Une nounou tuée, un lord disparu pour toujours. Sa voiture retrouvée près de la mer. |
 | 8 | Suffolk | **Corrie McKeague**, 2016 | Un jeune militaire sort de boîte, entre dans une zone de poubelles… et disparaît. |
@@ -47,3 +46,4 @@ Vidéo : `studio/out/case_<nom>.mp4`. Dans `kreis` : `name` = nom exact du comt�
 |---|---|---|---|
 | 1 | Greater London | **Gareth Williams, « the spy in the bag »**, 2010 | `scripts/01-spy-in-the-bag.txt` (2026-12-19) |
 | 2 | South Yorkshire | **Andrew Gosden**, 2007 | `scripts/02-andrew-gosden.txt` (2026-12-20) |
+| 3 | Suffolk | **Rendlesham Forest**, 1980 | `scripts/03-rendlesham.txt` (2026-12-20) |

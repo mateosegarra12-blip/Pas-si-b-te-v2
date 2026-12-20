@@ -142,7 +142,7 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
   place: ({c}) => {
     const figs = (c.shot.figures ?? []) as any[];
     return <>
-      <SetSvg set={c.shot.set ?? 'house'} t={c.t} lt={c.lt} windows={c.shot.windows ?? 0.4} police={c.shot.police} fire={c.shot.fire} snow={c.shot.snow} smoke={c.shot.smoke} attic={c.shot.attic} item={c.shot.item} tracks={c.shot.tracks ? (c.shot.tracksDone ? 1 : clamp(c.lt / Math.max(0.8, c.d * 0.8))) : undefined} />
+      <SetSvg set={c.shot.set ?? 'house'} t={c.t} lt={c.lt} windows={c.shot.windows ?? 0.4} police={c.shot.police} fire={c.shot.fire} snow={c.shot.snow} smoke={c.shot.smoke} attic={c.shot.attic} item={c.shot.item} ufo={c.shot.ufo} marks={c.shot.marks} tracks={c.shot.tracks ? (c.shot.tracksDone ? 1 : clamp(c.lt / Math.max(0.8, c.d * 0.8))) : undefined} />
       <svg width={1080} height={1920} style={{position: 'absolute'}}>
         {figs.map((f, j) => {
           const walk = f.walk ? c.lt * 1.4 : undefined;

@@ -1,0 +1,283 @@
+{
+ "kreis": {
+  "name": "Suffolk",
+  "type": "Kreis",
+  "plate": "SUFFOLK",
+  "label": "SUFFOLK · DEC 1980",
+  "city": "Rendlesham"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "December 1980",
+   "scene": "mapzoom",
+   "title": "Suffolk · Dec 1980"
+  },
+  {
+   "at": "Rendlesham Forest, right",
+   "scene": "map",
+   "focus": true,
+   "title": "Rendlesham Forest",
+   "sub": "next to two US air bases",
+   "subAt": "air",
+   "places": [
+    {
+     "lon": 1.43,
+     "lat": 52.085,
+     "label": "Rendlesham Forest"
+    }
+   ],
+   "showKreis": true
+  },
+  {
+   "at": "Around three",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "fall",
+   "title": "3 AM",
+   "sub": "strange lights",
+   "subAt": "lights",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 220
+    },
+    {
+     "kind": "cop",
+     "x": 340
+    }
+   ]
+  },
+  {
+   "at": "The airmen go",
+   "scene": "place",
+   "set": "forest",
+   "title": "The airmen go in",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 180,
+     "walk": 90
+    },
+    {
+     "kind": "cop",
+     "x": 320,
+     "walk": 90
+    }
+   ],
+   "zoom": 1.1
+  },
+  {
+   "at": "They describe",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "craft",
+   "title": "A metallic object",
+   "sub": "two to three metres wide",
+   "subAt": "metres",
+   "stamp": {
+    "text": "Triangular",
+    "at": "Triangular",
+    "y": 1500
+   }
+  },
+  {
+   "at": "A red light pulsing",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "craft",
+   "title": "A red light",
+   "sub": "pulsing on top",
+   "subAt": "pulsing",
+   "zoom": 1.2
+  },
+  {
+   "at": "On a nearby farm",
+   "scene": "place",
+   "set": "farm",
+   "windows": 0.3,
+   "title": "A nearby farm",
+   "sub": "the animals go into a frenzy",
+   "subAt": "frenzy",
+   "zoom": 1.1
+  },
+  {
+   "at": "Then the object",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "fall",
+   "title": "Between the trees",
+   "stamp": {
+    "text": "Gone",
+    "at": "gone",
+    "y": 1500
+   }
+  },
+  {
+   "at": "The next day",
+   "scene": "place",
+   "set": "forest",
+   "marks": true,
+   "title": "The next day",
+   "sub": "three marks in the ground",
+   "subAt": "marks"
+  },
+  {
+   "at": "Together, they",
+   "scene": "word",
+   "text": "▲ A TRIANGLE",
+   "size": 150,
+   "title": "Together, they form"
+  },
+  {
+   "at": "Two nights later",
+   "scene": "people",
+   "title": "Two nights later",
+   "sub": "the deputy base commander",
+   "subAt": "deputy",
+   "figures": [
+    {
+     "kind": "cop",
+     "label": "Lt Col Halt"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Lieutenant Colonel",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Lt Col Charles Halt"
+    }
+   ],
+   "title": "Lt Col Charles Halt",
+   "sub": "deputy base commander",
+   "subAt": "Halt"
+  },
+  {
+   "at": "He takes a Geiger",
+   "scene": "evidence",
+   "prop": "geiger",
+   "bag": false,
+   "title": "A Geiger counter",
+   "sub": "and a tape recorder",
+   "subAt": "tape"
+  },
+  {
+   "at": "The radiation peaks",
+   "scene": "place",
+   "set": "forest",
+   "marks": true,
+   "title": "The radiation",
+   "sub": "peaks inside the marks",
+   "subAt": "inside",
+   "prop": "geiger",
+   "propX": 860,
+   "propY": 1300,
+   "propSize": 260
+  },
+  {
+   "at": "Then a red light",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "red",
+   "title": "A red light",
+   "sub": "between the trees",
+   "subAt": "between",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 200
+    }
+   ]
+  },
+  {
+   "at": "It throws off",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "red",
+   "title": "Glowing particles",
+   "zoom": 1.15
+  },
+  {
+   "at": "Then it breaks",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "split",
+   "title": "Five white objects",
+   "zoom": 1.12
+  },
+  {
+   "at": "Halt writes",
+   "scene": "doc",
+   "head": "MEMO · USAF · 13 JAN 1981",
+   "text": "Subject: Unexplained Lights",
+   "hl": [
+    "Unexplained Lights"
+   ],
+   "title": "An official memo"
+  },
+  {
+   "at": "Sceptics say",
+   "scene": "place",
+   "set": "lighthouse",
+   "title": "Sceptics say",
+   "sub": "a lighthouse, five miles away",
+   "subAt": "lighthouse"
+  },
+  {
+   "at": "And the marks",
+   "scene": "word",
+   "text": "RABBITS?",
+   "size": 190,
+   "title": "And the marks?"
+  },
+  {
+   "at": "More than forty",
+   "scene": "number",
+   "from": 1980,
+   "to": 2026,
+   "color": "red",
+   "size": 300,
+   "title": "Decades later",
+   "sub": "nothing proved",
+   "subAt": "proved"
+  },
+  {
+   "at": "What came down",
+   "scene": "place",
+   "set": "forest",
+   "ufo": "craft",
+   "title": "What came down",
+   "sub": "in Rendlesham Forest?",
+   "subAt": "Rendlesham",
+   "zoom": 1.12
+  },
+  {
+   "at": "So would you",
+   "scene": "place",
+   "set": "forest",
+   "title": "Would you walk in",
+   "sub": "at night?",
+   "subAt": "night",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 200,
+     "walk": 80
+    }
+   ]
+  },
+  {
+   "at": "Drop your county",
+   "scene": "outro",
+   "title": "And your county?",
+   "sub": "Drop it in the comments 👇",
+   "offAt": "dare"
+  }
+ ]
+}
