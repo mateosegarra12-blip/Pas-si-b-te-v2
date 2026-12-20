@@ -42,23 +42,44 @@ def rms(t): i = int(t * SR); return float(np.sqrt(np.mean(a[i:i + 160] ** 2))) i
 def cut_near(t): return float(min(np.arange(max(0, t - 0.15), t + 0.15, 0.01), key=rms))
 
 import os
-if os.path.exists(f'{job}/script.txt'):
-    first = open(f'{job}/script.txt').read().split('?')[0]
-    iq = len(first.split()) - 1
-else:
-    iq = next(i for i, x in enumerate(words) if x['w'].endswith('?'))
-iz = next(i for i, x in enumerate(words) if re.search(r'(zahl|numéro)', x['w'].lower()) and i > iq)
-cA = cut_near(words[iq + 1]['s'])
-cB = cut_near(words[iz + 1]['s'])
+def nrm(x): return re.sub(r'[^a-zäöüßéèàùçâêîôûœ0-9]', '', x.lower())
+lines = [l.strip() for l in open(f'{job}/script.txt').read().splitlines() if l.strip()] if os.path.exists(f'{job}/script.txt') else []
 total = len(a) / SR
-POS_A, POS_B, POS_C = 0.25, 9.40, 12.0
-segs_out = [(0.0, cA, POS_A), (cA, cB, POS_B), (cB, total, POS_C)]
+if len(lines) >= 4 and re.search(r'(lieber|plutôt|plutot)', lines[1].lower()):
+    # NOUVEAU FORMAT (= vidéos de référence) : ligne 1 accroche, ligne 2 « Nein, warte… Wir nehmen lieber… »,
+    # ligne 3 « Nom, aus Land. Du bist komplett geliefert. », puis l'histoire.
+    def find_line(k, approx):
+        first = nrm(lines[k].split()[0])
+        cand = [i for i, x in enumerate(words) if nrm(x['w']).startswith(first[:5]) and i >= approx - 3]
+        return cand[0]
+    n = [len(l.split()) for l in lines]
+    iB = find_line(1, n[0]); iC = find_line(2, iB + n[1]); iS = find_line(3, iC + n[2])
+    cB, cC, cS = cut_near(words[iB]['s']), cut_near(words[iC]['s']), cut_near(words[iS]['s'])
+    # minutage mesuré sur les références : accroche 0 s, « non pas lui » 5,8 s, nom 9,4 s, histoire 12,6 s
+    pA = 0.15
+    pB = max(5.8, pA + cB + 0.3)
+    pC = max(9.4, pB + (cC - cB) + 0.2)
+    pS = max(12.6, pC + (cS - cC) + 0.15)
+    segs_out = [(0.0, cB, pA), (cB, cC, pB), (cC, cS, pC), (cS, total, pS)]
+    cut_list, cap_start, story_start = [cB, cC, cS], pC, pS
+else:
+    # ancien format : « question ? Nom. Falsche Zahl. » puis histoire
+    if lines:
+        iq = len(' '.join(lines).split('?')[0].split()) - 1
+    else:
+        iq = next(i for i, x in enumerate(words) if x['w'].endswith('?'))
+    iz = next(i for i, x in enumerate(words) if re.search(r'(zahl|numéro)', x['w'].lower()) and i > iq)
+    cA = cut_near(words[iq + 1]['s'])
+    cB = cut_near(words[iz + 1]['s'])
+    segs_out = [(0.0, cA, 0.25), (cA, cB, 9.40), (cB, total, 12.0)]
+    cut_list, cap_start, story_start = [cA, cB], 9.40, 12.0
 out_words = []
 for x in words:
     for s0, s1, p in segs_out:
         if s0 - 0.02 <= x['s'] < s1:
             out_words.append({'s': round(x['s'] - s0 + p, 3), 'e': round(min(x['e'], s1) - s0 + p, 3), 'w': x['w']}); break
-dur = total - cB + POS_C
+s_last, _, p_last = segs_out[-1][0], 0, segs_out[-1][2]
+dur = total - s_last + p_last
 # montage audio 48 kHz
 w48 = wave.open(f'{job}/_v48.wav'); b = np.frombuffer(w48.readframes(w48.getnframes()), np.int16).reshape(-1, 2)
 outlen = int((dur + 1.5) * 48000)
@@ -67,5 +88,5 @@ for s0, s1, p in segs_out:
     seg = b[int(s0 * 48000):int(s1 * 48000)]
     st = int(p * 48000); o[st:st + len(seg)] = seg[:max(0, outlen - st)]
 wo = wave.open(f'{job}/voice.wav', 'wb'); wo.setnchannels(2); wo.setsampwidth(2); wo.setframerate(48000); wo.writeframes(o.tobytes()); wo.close()
-json.dump({'words': out_words, 'duration': round(dur + 1.3, 2), 'cuts': [cA, cB]}, open(f'{job}/words.json', 'w'), ensure_ascii=False, indent=0)
-print(f'voix replacée : accroche {cA:.2f}s, nom {cB - cA:.2f}s, histoire à {POS_C}s, durée vidéo {dur + 1.3:.1f}s, {len(out_words)} mots')
+json.dump({'words': out_words, 'duration': round(dur + 1.3, 2), 'cuts': cut_list, 'capStart': round(cap_start, 2), 'storyStart': round(story_start, 2)}, open(f'{job}/words.json', 'w'), ensure_ascii=False, indent=0)
+print(f'voix replacée : coupes {[round(c,2) for c in cut_list]}, nom à {cap_start:.2f}s, histoire à {story_start:.2f}s, durée vidéo {dur + 1.3:.1f}s, {len(out_words)} mots')

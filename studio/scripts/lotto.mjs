@@ -20,7 +20,7 @@ if (!fs.existsSync(wj) || fs.statSync(wj).mtimeMs < fs.statSync(path.join(job, '
   console.log(execFileSync('python3', ['-I', path.join(root, 'tools/lotto_prep.py'), job, story.lang ?? 'de']).toString().trim());
 }
 const W = JSON.parse(fs.readFileSync(wj, 'utf8'));
-story.words = W.words; story.duration = W.duration; story.dir = jobRel;
+story.words = W.words; story.duration = W.duration; story.dir = jobRel; story.storyStart = W.storyStart; story.capStart = W.capStart;
 story.music = story.music ?? 'lotto/sfx/music.mp3';
 
 const norm = (s) => s.toLowerCase().replace(/[^a-zäöüßéèàùç0-9]/g, '');
@@ -33,9 +33,10 @@ function findWord(phrase, after = 0) {
   throw new Error(`Ancre introuvable dans la voix : « ${phrase} » (après ${after.toFixed(1)} s)`);
 }
 // plans : chaque plan commence sur son mot d'ancrage, finit au plan suivant (coupe franche, pas de fondu)
-let prev = 11.9;
+const storyStart = story.storyStart ?? 12.0;
+let prev = storyStart - 0.1;
 for (const sh of story.shots) { sh.s = Math.max(prev, findWord(sh.at, prev) - 0.06); prev = sh.s + 0.3; }
-story.shots[0].s = 11.95;
+story.shots[0].s = storyStart - 0.05;
 story.shots.forEach((sh, i) => { sh.e = i + 1 < story.shots.length ? story.shots[i + 1].s : story.duration + 1; });
 // bruitages automatiques
 const sfx = [

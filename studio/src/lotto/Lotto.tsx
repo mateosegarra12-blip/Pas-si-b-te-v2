@@ -11,7 +11,7 @@ export type Word = {s: number; e: number; w: string};
 export type Story = {
   series: string; name: string; dir: string; duration: number;
   hook: {name1: string; name2: string; country: string; cast: string; fake: {cast: string; label: string}; flag?: string; tagline: string; noText: string};
-  keywords: string[]; shots: any[]; words: Word[]; sfx: {f: string; t: number; v?: number}[]; music?: string; musicVol?: number;
+  keywords: string[]; shots: any[]; words: Word[]; sfx: {f: string; t: number; v?: number}[]; music?: string; capStart?: number; storyStart?: number; musicVol?: number;
 };
 
 const ease = Easing.bezier(0.2, 0.8, 0.2, 1);
@@ -334,7 +334,7 @@ export const Lotto: React.FC<{story: Story}> = ({story}) => {
   const shots = story.shots;
   const nameAt = findWord(story.words, story.hook.name1);
   const revealAt = 9.15;
-  const capStart = findWord(story.words, 'falsche');
+  const capStart = story.capStart ?? findWord(story.words, 'falsche');
   const sh = shots.find((s) => t >= s.s && t < s.e);
   const pillName = story.hook.name1 + ' ' + story.hook.name2;
   return (

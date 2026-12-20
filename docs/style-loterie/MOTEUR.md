@@ -32,3 +32,9 @@ Bruitages automatiques (roulette, buzzer, tampon, révélation, whoosh à chaque
 - `story.json` → `hook.style: "roulette"` (défaut). `"lotto"` = ancienne machine à boules.
 - Hook : couloir de cellules de prison qui défilent (0–4,3 s), zoom, X rouge sur le faux (6 s, `hook.fake`), « NEIN, WARTE… NICHT DER! », cible + tampon AUSGEBROCHEN (8,7–9 s), révélation rouge avec cône, drapeau, yeux hypnotiques (9,15 s).
 - Palette casino : rouge `#E3262E`, bordeaux `#5A0C14`, noir. Mot-clé des sous-titres en rouge.
+
+## Format de script = vidéos de référence (depuis ulbricht2)
+`script.txt` : ligne 1 accroche (« Heute Nacht ist ein Diktator… »), ligne 2 faux choix (doit contenir « lieber » ou « plutôt »),
+ligne 3 « Nom, aus Land. Du bist komplett geliefert. », puis l'histoire. `lotto_prep.py` le détecte seul et place :
+accroche 0,15 s · faux choix 5,8 s · nom 9,4 s · histoire 12,6 s (jamais de chevauchement si la voix est plus lente).
+Les sous-titres commencent sur le nom, les plans à l'histoire. Recette complète : `scripts-references-de.md`.
