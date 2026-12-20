@@ -42,11 +42,24 @@ Typo : Bebas Neue (titres) + Inter petit (sous-titres). Tout le reste identique 
 
 Script conseillé : **≈ 1 300 à 1 600 caractères** par vidéo.
 
+## 5. Analyse des voix (transcription des 4 références)
+
+- **1re phrase = sujet + choc**, sans introduction : « Nestlé, le baby killer. » / « Le Pen, condamnée deux fois… Et pourtant, candidate. »
+- **Phrases très courtes** (3 à 10 mots), souvent sans verbe : « Mai 2025. » « En Europe, zéro. » « Nestlé gagne. »
+- **Les dates sont des phrases à elles seules**, et la vidéo avance comme une chronologie.
+- **Répétition qui frappe** : « 2005, raté. 2008, raté. 2010, raté. »
+- **Retournement** : « On dirait des infirmières. Ce sont des vendeuses. »
+- **Prudence juridique systématique** : « Selon la justice », « Selon l'ONG », « Nestlé conteste », « C'est une estimation, pas une condamnation ».
+- **Chiffres précis et ronds** répétés (« 18 283 enfants. 18 000. »).
+- **Vraies phrases d'archives** glissées dans la voix (extraits de discours) dans la vidéo qui marche le mieux.
+- **Fin = une question** qui renvoie au spectateur : « Qui a récolté le cacao de ton chocolat ? »
+- Débit : ≈ 15 caractères par seconde → 1 455 caractères ≈ 95 s.
+
 ## 4. Les 20 idées
 
 > Règle : quand on en utilise une, on la déplace dans « Déjà utilisées ». Faits à revérifier en ligne au moment d'écrire le script.
 
-1. **Dieselgate** — Volkswagen truque 11 millions de voitures pour tromper les tests antipollution (2015).
+1. ~~**Dieselgate**~~ (→ vidéo 1) — Volkswagen truque 11 millions de voitures pour tromper les tests antipollution (2015).
 2. **Lactalis** — du lait infantile contaminé à la salmonelle, des dizaines de bébés malades (2017).
 3. **Buitoni** — les pizzas Fraîch'Up contaminées à E. coli, des enfants gravement malades (2022).
 4. **Kinder** — l'usine d'Arlon, la salmonelle et les chocolats de Pâques rappelés dans toute l'Europe (2022).
@@ -69,4 +82,4 @@ Script conseillé : **≈ 1 300 à 1 600 caractères** par vidéo.
 
 ## Déjà utilisées
 
-_(vide)_
+- 1. Dieselgate — script : script-01-dieselgate.md
