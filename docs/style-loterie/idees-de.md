@@ -45,4 +45,4 @@ Retirés de la version française pour l'Allemagne : Marcos, Trujillo (moins con
 Hitler : volontairement exclu (sujet trop sensible pour ce ton humoristique + risque de blocage TikTok, et lois allemandes sur les symboles nazis).
 
 ## Déjà utilisées
-(vide)
+- 01 — Walter Ulbricht (script-01-ulbricht-de.md)
