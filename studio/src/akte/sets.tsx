@@ -141,6 +141,17 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       </g>
       <rect x={0} y={1350} width={1080} height={30} fill="#d8c94a" opacity={0.7} />
     </g>;
+  } else if (set === 'cliff') {
+    // falaise de grès rouge au-dessus d'une rivière, lumières de la ville au loin
+    body = <g>
+      {Array.from({length: 18}).map((_, i) => <circle key={i} cx={30 + i * 30} cy={1215 - (i % 3) * 14} r={4} fill={`rgba(240,190,90,${0.4 + 0.3 * Math.sin(t * 2 + i)})`} />)}
+      <rect x={0} y={1240} width={1080} height={140} fill="#141c28" />
+      {Array.from({length: 7}).map((_, i) => <rect key={i} x={((i * 150 + t * 40) % 1200) - 120} y={1270 + (i % 3) * 30} width={90} height={4} fill="#5a6a80" opacity={0.5} />)}
+      <path d="M470 1380 L520 1120 L560 980 L610 860 L680 740 L760 650 L880 590 L1080 560 L1080 1380Z" fill="#6b2318" />
+      <path d="M560 980 L1080 940 M610 860 L1080 820 M680 740 L1080 720 M520 1120 L1080 1090 M500 1250 L1080 1230" stroke="#4a160f" strokeWidth={8} />
+      <path d="M640 1000 L700 900 M820 1150 L860 1040 M900 800 L940 700" stroke="#3a110c" strokeWidth={5} />
+      {Array.from({length: 8}).map((_, i) => { const x = 790 + i * 40, y = 600 - (i % 2) * 8; return <path key={i} d={`M${x} ${y - 90} L${x + 26} ${y} L${x - 26} ${y}Z`} fill="#120e0f" />; })}
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {

@@ -1,0 +1,306 @@
+{
+ "kreis": {
+  "name": "Trier Städte",
+  "type": "Stadt",
+  "plate": "TR",
+  "label": "TR · JUNI 2007",
+  "city": "Trier"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "Juni 2007",
+   "scene": "mapzoom",
+   "title": "TR · Juni 2007"
+  },
+  {
+   "at": "Die Hochschule feiert",
+   "scene": "place",
+   "set": "fair",
+   "title": "Hochschule Trier",
+   "sub": "das Sommerfest",
+   "subAt": "Sommerfest",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 300
+    },
+    {
+     "kind": "woman",
+     "x": 540
+    },
+    {
+     "kind": "man",
+     "x": 780
+    }
+   ]
+  },
+  {
+   "at": "Musik, Bier",
+   "scene": "people",
+   "title": "Musik, Bier",
+   "sub": "eine lange Sommernacht",
+   "subAt": "Sommernacht",
+   "figures": [
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "woman",
+     "label": "Tanja"
+    },
+    {
+     "kind": "man"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Tanja ist 21",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "woman",
+     "caption": "Tanja G., 21"
+    }
+   ],
+   "title": "Tanja",
+   "sub": "Studentin, 21",
+   "subAt": "Studentin"
+  },
+  {
+   "at": "Mitten in der Nacht",
+   "scene": "place",
+   "set": "fair",
+   "windows": 0.3,
+   "title": "Mitten in der Nacht",
+   "figures": [
+    {
+     "kind": "woman",
+     "walk": 1
+    }
+   ],
+   "stamp": {
+    "text": "Weg",
+    "at": "weg",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Danach sieht",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "zuletzt gesehen 7.6.2007"
+    }
+   ],
+   "title": "Danach",
+   "sub": "sieht sie niemand mehr",
+   "subAt": "niemand",
+   "stamp": {
+    "text": "Vermisst",
+    "at": "niemand",
+    "y": 1250
+   }
+  },
+  {
+   "at": "In derselben Nacht",
+   "scene": "place",
+   "set": "cliff",
+   "title": "In derselben Nacht",
+   "sub": "ein Zeuge an der Mosel",
+   "subAt": "Mosel",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 260
+    }
+   ]
+  },
+  {
+   "at": "Den panischen Schrei",
+   "scene": "word",
+   "text": "EIN SCHREI",
+   "size": 160,
+   "title": "Eine Frau schreit"
+  },
+  {
+   "at": "Die Polizei sucht",
+   "scene": "number",
+   "from": 0,
+   "to": 900,
+   "prefix": "> ",
+   "color": "red",
+   "size": 300,
+   "title": "Die Polizei sucht",
+   "sub": "Spuren",
+   "subAt": "Spuren",
+   "stamp": {
+    "text": "Nichts",
+    "at": "Nichts",
+    "y": 1300
+   }
+  },
+  {
+   "at": "Acht Jahre lang",
+   "scene": "number",
+   "from": 2007,
+   "to": 2015,
+   "color": "red",
+   "size": 300,
+   "title": "Acht Jahre",
+   "sub": "Tanja bleibt verschwunden",
+   "subAt": "verschwunden"
+  },
+  {
+   "at": "Forstarbeiter sind",
+   "scene": "place",
+   "set": "forest",
+   "title": "Mai 2015 · Forstarbeiter",
+   "sub": "Waldarbeiten",
+   "subAt": "Forstarbeiter",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 380,
+     "walk": 1
+    },
+    {
+     "kind": "man",
+     "x": 700
+    }
+   ]
+  },
+  {
+   "at": "am Fuß der Roten",
+   "scene": "place",
+   "set": "cliff",
+   "windows": 0.5,
+   "title": "Die Roten Felsen",
+   "sub": "am Stadtrand von Trier",
+   "subAt": "Stadtrand"
+  },
+  {
+   "at": "Unter dem Felsen",
+   "scene": "place",
+   "set": "cliff",
+   "title": "Unter dem Felsen",
+   "sub": "ein Skelett",
+   "subAt": "Skelett",
+   "police": true,
+   "stamp": {
+    "text": "Gefunden",
+    "at": "Tanja",
+    "y": 1500
+   }
+  },
+  {
+   "at": "Lag sie",
+   "scene": "map",
+   "focus": true,
+   "showKreis": true,
+   "title": "Acht Jahre hier?",
+   "sub": "mitten in der Stadt",
+   "subAt": "Stadt",
+   "places": [
+    {
+     "lon": 6.625,
+     "lat": 49.765,
+     "label": "Rote Felsen"
+    }
+   ]
+  },
+  {
+   "at": "Die Staatsanwaltschaft",
+   "scene": "doc",
+   "head": "STAATSANWALTSCHAFT TRIER",
+   "text": "Ermittlungen eingestellt. Wahrscheinlich ein Sturz vom Felsen.",
+   "hl": [
+    "Sturz"
+   ],
+   "title": "Die Staatsanwaltschaft"
+  },
+  {
+   "at": "Wahrscheinlich ein Sturz",
+   "scene": "place",
+   "set": "cliff",
+   "title": "Wahrscheinlich",
+   "sub": "ein Sturz vom Felsen",
+   "subAt": "Sturz"
+  },
+  {
+   "at": "Doch beweisen",
+   "scene": "word",
+   "text": "BEWEIS?",
+   "size": 190,
+   "title": "Doch beweisen kann das",
+   "sub": "niemand",
+   "subAt": "niemand"
+  },
+  {
+   "at": "Der Anwalt",
+   "scene": "people",
+   "title": "Der Anwalt der Mutter",
+   "sub": "nicht nachvollziehbar",
+   "subAt": "nachvollziehbar",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Anwalt"
+    },
+    {
+     "kind": "woman",
+     "label": "Mutter"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Wie kam Tanja",
+   "scene": "place",
+   "set": "cliff",
+   "title": "Wie kam Tanja",
+   "sub": "nachts zu diesem Felsen?",
+   "subAt": "Felsen",
+   "figures": [
+    {
+     "kind": "woman",
+     "x": 820,
+     "walk": 1
+    }
+   ]
+  },
+  {
+   "at": "Und wessen Schrei",
+   "scene": "word",
+   "text": "WER SCHRIE?",
+   "size": 160,
+   "title": "Und der Schrei?"
+  },
+  {
+   "at": "Bis heute",
+   "scene": "word",
+   "text": "UNGEKLÄRT",
+   "size": 160,
+   "title": "Bis heute"
+  },
+  {
+   "at": "Und du?",
+   "scene": "split",
+   "left": "UNFALL",
+   "right": "MEHR?",
+   "rightAt": "mehr",
+   "title": "Und du?"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

@@ -48,7 +48,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | # | Kennzeichen · lieu | Affaire | Hook / twist |
 |---|---|---|---|
 | 3 | HO · Hof (BY) | **Fall Peggy**, 2001 | Un homme condamné, puis acquitté en 2014 ; ses restes retrouvés en 2016 en Thuringe… à côté de l'ADN d'un terroriste du NSU — contamination. Toujours sans coupable. |
-| 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. |
 | 5 | B · Berlin | **Rebecca Reusch**, 2019 | Une ado de 15 ans disparaît un matin, dans la maison de sa sœur. Jamais retrouvée. *(personne n'est condamné : ne nommer aucun suspect)* |
 | 6 | HEF · Hersfeld-Rotenburg (HE) | **Le cannibale de Rotenburg**, 2001 | Une petite annonce sur Internet… et quelqu'un y répond. |
 | 9 | HH · Hamburg | **Hilal Ercan**, 1999 | Une fillette de 10 ans part acheter des bonbons… et disparaît sans laisser de trace. Toujours introuvable. |
@@ -66,6 +65,7 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. | → script : `scripts/07-tanja-graeff.txt` (2026-12-20)
 | 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. | → script : `scripts/02-phantom-heilbronn.txt` (2026-12-17)
 | 10 | PB · Paderborn (NW) | **Frauke Liebs**, 2006 | Disparue, elle **appelle sa famille pendant une semaine** sans pouvoir dire où elle est. Jamais résolu. | → script : `scripts/03-frauke-liebs.txt` (2026-12-17)
 | 7 | RE · Recklinghausen (NW) | **Geiseldrama von Gladbeck**, 1988 | 54 heures de prise d'otages en direct ; des journalistes interviewent les preneurs d'otages, un monte même dans leur voiture. | → script : `scripts/04-gladbeck.txt` (2026-12-19, en réserve : résolu)

@@ -40,7 +40,7 @@ Champs communs : `at` (phrase de la voix qui déclenche le plan), `title`, `sub`
 | number | `from`, `to`, `count`, `prefix`, `suffix`, `color` |
 | word | `text`, `color`, `size` |
 | people | `figures` [{kind man/woman/child/cop/hood/old, label, at, x}], `lamp`, `quote`, `quoteAt` |
-| place | `set` house/farm/flats/fair/factory/road/forest, `windows`, `police`, `fire`, `figures` (+ `walk`), `prop` |
+| place | `set` house/farm/flats/fair/factory/road/forest/town/bank/highway/street/kloster/bathroom/station/hill/cliff (falaise rouge au bord d'une rivière), `windows`, `police`, `fire`, `figures` (+ `walk`), `prop` |
 | cctv | comme place + `date`, `time`, `where` |
 | doc | `head`, `text` (frappé, `hl` surlignés), `rows` [[gauche, droite, "red"]], `lines` |
 | files | `items` [{head, lines, at}] |
