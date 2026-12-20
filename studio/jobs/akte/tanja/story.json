@@ -128,6 +128,35 @@
    "title": "Eine Frau schreit"
   },
   {
+   "at": "Jahre später stellen",
+   "scene": "place",
+   "set": "cliff",
+   "title": "Jahre später",
+   "sub": "der Schrei wird nachgestellt",
+   "subAt": "Moselufer",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 230
+    },
+    {
+     "kind": "cop",
+     "x": 380
+    }
+   ]
+  },
+  {
+   "at": "Kann es Tanja",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "woman",
+     "caption": "Tanja G., 21"
+    }
+   ],
+   "title": "War es Tanja?"
+  },
+  {
    "at": "Die Polizei sucht",
    "scene": "number",
    "from": 0,
@@ -198,6 +227,23 @@
    }
   },
   {
+   "at": "Die Rechtsmedizin",
+   "scene": "doc",
+   "head": "RECHTSMEDIZIN",
+   "text": "Keine Kopfverletzung.",
+   "hl": [
+    "Kopfverletzung"
+   ],
+   "title": "Die Rechtsmedizin"
+  },
+  {
+   "at": "Wie sie gestorben",
+   "scene": "word",
+   "text": "UNKLAR",
+   "size": 180,
+   "title": "Wie starb Tanja?"
+  },
+  {
    "at": "Lag sie",
    "scene": "map",
    "focus": true,
@@ -230,6 +276,20 @@
    "title": "Wahrscheinlich",
    "sub": "ein Sturz vom Felsen",
    "subAt": "Sturz"
+  },
+  {
+   "at": "Selbst der Staatsanwalt",
+   "scene": "people",
+   "title": "Selbst der Staatsanwalt",
+   "sub": "nur eine mögliche Erklärung",
+   "subAt": "Erklärung",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Staatsanwalt"
+    }
+   ],
+   "lamp": true
   },
   {
    "at": "Doch beweisen",
