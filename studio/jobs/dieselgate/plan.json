@@ -31,7 +31,8 @@
      "text": "SECRET",
      "sub": "personne ne devait le savoir"
     }
-   ]
+   ],
+   "img2": "werk.jpg"
   },
   {
    "at": "2014",
@@ -49,7 +50,8 @@
      "text": "CHERCHEURS",
      "sub": "université de Virginie-Occidentale"
     }
-   ]
+   ],
+   "img2": "exhaust.jpg"
   },
   {
    "at": "pas en laboratoire",
@@ -66,7 +68,8 @@
      "at": "route",
      "text": "SUR LA|ROUTE"
     }
-   ]
+   ],
+   "img2": "golf.jpg"
   },
   {
    "at": "resultat",
@@ -86,7 +89,8 @@
      "sub": "la limite de pollution",
      "boxAt": "limite"
     }
-   ]
+   ],
+   "img2": "exhaust.jpg"
   },
   {
    "at": "au labo",
@@ -121,7 +125,8 @@
      "at": "moteur",
      "text": "CACHÉ"
     }
-   ]
+   ],
+   "img2": "tacho.jpg"
   },
   {
    "at": "quand la voiture",
@@ -204,7 +209,8 @@
      "sub": "véhicules dans le monde",
      "boxAt": "monde"
     }
-   ]
+   ],
+   "img2": "kraftwerk.jpg"
   },
   {
    "at": "le patron martin",
@@ -247,7 +253,8 @@
      "size": 300,
      "sub": "de sa valeur en deux jours"
     }
-   ]
+   ],
+   "img2": "werk.jpg"
   },
   {
    "at": "2017",
@@ -445,7 +452,8 @@
      "text": "N°2|MONDIAL",
      "color": "cream"
     }
-   ]
+   ],
+   "img2": "werk.jpg"
   },
   {
    "at": "et ses voitures",
@@ -457,7 +465,8 @@
      "at": "et ses voitures",
      "text": "ELLES ROULENT|ENCORE"
     }
-   ]
+   ],
+   "img2": "night2.jpg"
   },
   {
    "at": "alors",
@@ -471,9 +480,10 @@
      "text": "ET LA|TIENNE ?",
      "glitch": true
     }
-   ]
+   ],
+   "img2": "golf.jpg"
   }
  ],
  "music": "musique.mp3",
- "musicVolume": 0.16
+ "musicVolume": 0.11
 }

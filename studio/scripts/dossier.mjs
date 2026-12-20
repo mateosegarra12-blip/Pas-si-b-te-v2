@@ -56,25 +56,69 @@ const shots = plan.shots.map((s) => {
   };
   return {...s, t, words: ws, silhouette: sil, clip, grid, img: img(s.img), img2: img(s.img2)};
 });
-// calage musique : chaque coupe glisse sur le temps fort le plus proche (au plus 0,25 s plus tôt, jamais après la voix)
-const musicFile = plan.music && fs.existsSync(path.join(job, plan.music)) ? path.join(job, plan.music) : null;
-let beats = [];
-if (musicFile) {
-  beats = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/beats.py'), musicFile]).toString()).map((b) => b - (plan.musicStart ?? 0)).filter((b) => b > 0);
-  let snapped = 0;
-  shots.forEach((s, i) => {
-    if (i === 0) return;
-    const b = beats.filter((x) => x <= s.t + 0.06 && x >= s.t - 0.25 && x > shots[i - 1].t + 1).pop();
-    if (b !== undefined) { const d = b - s.t; s.t = b; s.words.forEach((w, k) => { if (k === 0) w.t = b; }); snapped++; }
-  });
-  console.log(`MUSIQUE : ${beats.length} temps forts, ${snapped}/${shots.length - 1} coupes calées sur la musique`);
-}
 shots.forEach((s, i) => { s.end = i + 1 < shots.length ? shots[i + 1].t : dur; });
+
+// ── MUSIQUE : grille de temps régulière (tempo + phase estimés sur les attaques) ──
+const musicFile = plan.music && fs.existsSync(path.join(job, plan.music)) ? path.join(job, plan.music) : null;
+let grid = [];
+if (musicFile) {
+  const on = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/beats.py'), musicFile]).toString());
+  const iv = on.slice(1).map((x, i) => x - on[i]).sort((a, b) => a - b);
+  const period = iv[Math.floor(iv.length / 2)];
+  const ph = on.map((x) => ((x % period) + period) % period).sort((a, b) => a - b)[Math.floor(on.length / 2)];
+  for (let b = ph - (plan.musicStart ?? 0); b < dur + 1; b += period) if (b > 0) grid.push(+b.toFixed(3));
+  console.log(`MUSIQUE : tempo ${(60 / period).toFixed(1)} BPM (un temps toutes les ${period.toFixed(3)} s)`);
+}
+const beatIn = (lo, hi) => grid.filter((b) => b >= lo && b <= hi);
+// une coupe sur la voix glisse sur le temps le plus proche, au plus 0,22 s plus tôt et jamais après le mot
+const snapVoice = (t) => { const c = beatIn(t - 0.22, t + 0.06); return c.length ? c.reduce((a, b) => (Math.abs(b - t) < Math.abs(a - t) ? b : a)) : t; };
+const nextBeat = (t) => grid.find((b) => b >= t) ?? t;
+
+// ── DÉCOUPAGE DYNAMIQUE (comme les références) : mot sur la photo → photo seule plein cadre → mot…
+// un changement d'image toutes les ~1,25 s (3 temps), jamais plus de ~1,7 s sans coupe
+const STEP = grid.length > 2 ? (grid[1] - grid[0]) * 3 : 1.25;
+let rnd = 7;
+const rand = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647);
+const cuts = [];
+const finalText = (w) => (w.count !== undefined ? w.text.replace('#', Math.round(w.count).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')) : w.text);
+shots.forEach((s, si) => {
+  const base = {layout: s.layout, img: s.img, img2: s.img2, focus: s.focus, zoom: s.zoom, silhouette: s.silhouette, grid: s.grid};
+  let alt = 0;
+  s.words.forEach((w, wi) => {
+    let a = wi === 0 && si === 0 ? 0 : snapVoice(w.t);
+    const b = wi + 1 < s.words.length ? s.words[wi + 1].t : s.end;
+    const push = (c) => cuts.push(c);
+    push({...base, t: a, words: [{...w, t: a}], flash: wi === 0 && si > 0});
+    if (s.clip && s.clip.t >= w.t && s.clip.t < b) { push({...base, t: snapVoice(s.clip.t), words: [], clip: s.clip}); return; }
+    const lock = Math.max(a + 0.75, (w.strike ?? 0) + 0.45, (w.box ?? 0) + 0.55, w.count !== undefined ? a + 1.25 : 0);
+    let t = nextBeat(lock);
+    const reprise = {...w, glitch: false, count: undefined, text: finalText(w)};
+    const last = si === shots.length - 1; // la question finale reste à l'écran jusqu'au bout
+    while (!last && b - t >= 0.7) {
+      const pieceEnd = b - t > STEP * 1.6 ? nextBeat(t + STEP) : b;
+      if (s.img && s.layout !== 'grid') {
+        // plan de coupe : la photo seule, plein cadre, détail recadré qui bouge
+        const im = alt % 2 === 1 && s.img2 ? s.img2 : s.img; alt++;
+        push({layout: 'full', img: im, t, words: [], focus: `${Math.round(20 + rand() * 60)}% ${Math.round(10 + rand() * 50)}%`, zoomFrom: 1.35 + rand() * 0.2, zoomTo: 1.6 + rand() * 0.25, pan: (rand() - 0.5) * 220});
+      } else {
+        // carton texte : saut de cadre (le mot revient plus gros)
+        push({...base, t, words: [{...reprise, t, size: Math.round((w.size ?? 220) * 1.18)}], punch: true});
+      }
+      t = pieceEnd;
+      if (b - t >= 0.7 && s.img && s.layout !== 'grid') { push({...base, t, words: [{...reprise, t}]}); t = nextBeat(t + STEP); }
+    }
+  });
+});
+cuts.sort((x, y) => x.t - y.t);
+for (let i = cuts.length - 1; i > 0; i--) if (cuts[i].t - cuts[i - 1].t < 0.3) cuts.splice(i - 1, 1); // pas de coupe trop courte
+cuts.forEach((c, i) => { c.end = i + 1 < cuts.length ? cuts[i + 1].t : dur; });
+const beats = grid;
+console.log(`MONTAGE : ${shots.length} plans → ${cuts.length} coupes (une toutes les ${(dur / cuts.length).toFixed(2)} s)`);
 const music = musicFile ? (fs.copyFileSync(musicFile, path.join(pub, 'musique.mp3')), `dossier/${name}/musique.mp3`) : undefined;
-const sb = {audio: `dossier/${name}/voix.mp3`, music, musicVolume: plan.musicVolume, musicStart: plan.musicStart ?? 0, beats, duration: dur, shots, dir: name};
+const sb = {audio: `dossier/${name}/voix.mp3`, music, musicVolume: plan.musicVolume, musicStart: plan.musicStart ?? 0, beats, duration: dur, shots: cuts, dir: name};
 fs.writeFileSync(path.join(job, 'storyboard.json'), JSON.stringify(sb, null, 1));
 // contrôle : plans trop courts / trop longs
-shots.forEach((s, i) => { const d = s.end - s.t; if (d < 1.2 || d > 7) console.log(`RYTHME plan ${i + 1} (${s.t.toFixed(1)} s) : ${d.toFixed(1)} s`); });
+cuts.forEach((s, i) => { const d = s.end - s.t; if (d > 1.9) console.log(`RYTHME coupe ${i + 1} (${s.t.toFixed(1)} s) : ${d.toFixed(1)} s sans changement`); });
 
 // 4. rendu
 const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';

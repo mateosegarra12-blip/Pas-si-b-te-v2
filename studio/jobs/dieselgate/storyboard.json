@@ -1,16 +1,195 @@
 {
  "audio": "dossier/dieselgate/voix.mp3",
- "musicVolume": 0.16,
+ "music": "dossier/dieselgate/musique.mp3",
+ "musicVolume": 0.11,
  "musicStart": 0,
- "beats": [],
+ "beats": [
+  0.185,
+  0.603,
+  1.021,
+  1.439,
+  1.857,
+  2.275,
+  2.693,
+  3.111,
+  3.529,
+  3.947,
+  4.365,
+  4.783,
+  5.201,
+  5.619,
+  6.037,
+  6.455,
+  6.873,
+  7.291,
+  7.709,
+  8.127,
+  8.545,
+  8.963,
+  9.381,
+  9.799,
+  10.217,
+  10.635,
+  11.053,
+  11.471,
+  11.889,
+  12.307,
+  12.725,
+  13.143,
+  13.561,
+  13.979,
+  14.397,
+  14.815,
+  15.233,
+  15.651,
+  16.069,
+  16.487,
+  16.905,
+  17.323,
+  17.741,
+  18.159,
+  18.577,
+  18.995,
+  19.413,
+  19.831,
+  20.249,
+  20.667,
+  21.085,
+  21.503,
+  21.921,
+  22.339,
+  22.757,
+  23.175,
+  23.593,
+  24.011,
+  24.429,
+  24.847,
+  25.265,
+  25.683,
+  26.101,
+  26.519,
+  26.937,
+  27.355,
+  27.773,
+  28.191,
+  28.609,
+  29.027,
+  29.445,
+  29.863,
+  30.281,
+  30.699,
+  31.117,
+  31.535,
+  31.953,
+  32.371,
+  32.789,
+  33.207,
+  33.625,
+  34.043,
+  34.461,
+  34.879,
+  35.297,
+  35.715,
+  36.133,
+  36.551,
+  36.969,
+  37.387,
+  37.805,
+  38.223,
+  38.641,
+  39.059,
+  39.477,
+  39.895,
+  40.313,
+  40.731,
+  41.149,
+  41.567,
+  41.985,
+  42.403,
+  42.821,
+  43.239,
+  43.657,
+  44.075,
+  44.493,
+  44.911,
+  45.329,
+  45.747,
+  46.165,
+  46.583,
+  47.001,
+  47.419,
+  47.837,
+  48.255,
+  48.673,
+  49.091,
+  49.509,
+  49.927,
+  50.345,
+  50.763,
+  51.181,
+  51.599,
+  52.017,
+  52.435,
+  52.853,
+  53.271,
+  53.689,
+  54.107,
+  54.525,
+  54.943,
+  55.361,
+  55.779,
+  56.197,
+  56.615,
+  57.033,
+  57.451,
+  57.869,
+  58.287,
+  58.705,
+  59.123,
+  59.541,
+  59.959,
+  60.377,
+  60.795,
+  61.213,
+  61.631,
+  62.049,
+  62.467,
+  62.885,
+  63.303,
+  63.721,
+  64.139,
+  64.557,
+  64.975,
+  65.393,
+  65.811,
+  66.229,
+  66.647,
+  67.065,
+  67.483,
+  67.901,
+  68.319,
+  68.737,
+  69.155,
+  69.573,
+  69.991,
+  70.409,
+  70.827,
+  71.245,
+  71.663,
+  72.081,
+  72.499,
+  72.917,
+  73.335
+ ],
  "duration": 72.61999999999999,
  "shots": [
   {
-   "at": 0,
    "layout": "left",
    "img": "dossier/dieselgate/kraftwerk.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
    "focus": "20% 50%",
    "zoom": "in",
+   "t": 0,
    "words": [
     {
      "at": "Volkswagen",
@@ -18,7 +197,19 @@
      "glitch": true,
      "sub": "Wolfsburg, Allemagne",
      "t": 0
-    },
+    }
+   ],
+   "flash": false,
+   "end": 0.603
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/kraftwerk.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
+   "focus": "20% 50%",
+   "zoom": "in",
+   "t": 0.603,
+   "words": [
     {
      "at": "11 millions",
      "text": "#",
@@ -26,52 +217,122 @@
      "color": "cream",
      "sub": "voitures",
      "boxAt": "voitures",
-     "t": 0.7899999999999999,
+     "t": 0.603,
      "box": 1.49
-    },
+    }
+   ],
+   "flash": false,
+   "end": 1.79
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/kraftwerk.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
+   "focus": "20% 50%",
+   "zoom": "in",
+   "t": 1.79,
+   "words": [
     {
      "at": "truquees",
      "text": "TRUQUÉES",
      "glitch": true,
      "t": 1.79
-    },
+    }
+   ],
+   "flash": false,
+   "end": 2.275
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/kraftwerk.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
+   "focus": "20% 50%",
+   "zoom": "in",
+   "t": 2.275,
+   "words": [
     {
      "at": "personne",
      "text": "SECRET",
      "sub": "personne ne devait le savoir",
-     "t": 2.45
+     "t": 2.275
     }
    ],
-   "t": 0,
-   "end": 3.99
+   "flash": false,
+   "end": 3.111
   },
   {
-   "at": "2014",
+   "layout": "full",
+   "img": "dossier/dieselgate/kraftwerk.jpg",
+   "t": 3.111,
+   "words": [],
+   "focus": "20% 56%",
+   "zoomFrom": 1.4078474510730465,
+   "zoomTo": 1.6526377308660363,
+   "pan": 50.461545614740594,
+   "end": 3.947
+  },
+  {
    "layout": "right",
    "img": "dossier/dieselgate/golf.jpg",
+   "img2": "dossier/dieselgate/exhaust.jpg",
    "focus": "60% 50%",
+   "t": 3.947,
    "words": [
     {
      "at": "2014",
      "text": "2014",
      "sub": "Virginie-Occidentale, États-Unis",
-     "t": 3.99
-    },
+     "t": 3.947
+    }
+   ],
+   "flash": true,
+   "end": 4.783
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/golf.jpg",
+   "t": 4.783,
+   "words": [],
+   "focus": "52% 26%",
+   "zoomFrom": 1.5004106036156466,
+   "zoomTo": 1.7887687102140715,
+   "pan": 9.427059748874537,
+   "end": 6.455
+  },
+  {
+   "layout": "right",
+   "img": "dossier/dieselgate/golf.jpg",
+   "img2": "dossier/dieselgate/exhaust.jpg",
+   "focus": "60% 50%",
+   "t": 6.455,
+   "words": [
     {
      "at": "chercheurs",
      "text": "CHERCHEURS",
      "sub": "université de Virginie-Occidentale",
-     "t": 6.47
+     "t": 6.455
     }
    ],
-   "t": 3.99,
+   "flash": false,
+   "end": 7.291
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/exhaust.jpg",
+   "t": 7.291,
+   "words": [],
+   "focus": "61% 42%",
+   "zoomFrom": 1.5133514845573117,
+   "zoomTo": 1.6605011934230576,
+   "pan": -27.66908203143118,
    "end": 8.37
   },
   {
-   "at": "pas en laboratoire",
    "layout": "left",
    "img": "dossier/dieselgate/tacho.jpg",
+   "img2": "dossier/dieselgate/golf.jpg",
    "zoom": "in",
+   "t": 8.37,
    "words": [
     {
      "at": "pas en laboratoire",
@@ -79,27 +340,50 @@
      "strikeAt": "sur la route",
      "t": 8.37,
      "strike": 9.43
-    },
+    }
+   ],
+   "flash": true,
+   "end": 9.729999999999999
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/tacho.jpg",
+   "img2": "dossier/dieselgate/golf.jpg",
+   "zoom": "in",
+   "t": 9.729999999999999,
+   "words": [
     {
      "at": "route",
      "text": "SUR LA|ROUTE",
      "t": 9.729999999999999
     }
    ],
-   "t": 8.37,
-   "end": 10.37
+   "flash": false,
+   "end": 10.217
   },
   {
-   "at": "resultat",
    "layout": "left",
    "img": "dossier/dieselgate/wvuchart.jpg",
+   "img2": "dossier/dieselgate/exhaust.jpg",
    "focus": "center",
+   "t": 10.217,
    "words": [
     {
      "at": "resultat",
      "text": "RÉSULTAT",
-     "t": 10.37
-    },
+     "t": 10.217
+    }
+   ],
+   "flash": true,
+   "end": 11.389999999999999
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/wvuchart.jpg",
+   "img2": "dossier/dieselgate/exhaust.jpg",
+   "focus": "center",
+   "t": 11.389999999999999,
+   "words": [
     {
      "at": "35",
      "text": "× #",
@@ -111,69 +395,121 @@
      "box": 12.309999999999999
     }
    ],
-   "t": 10.37,
-   "end": 13.25
+   "flash": false,
+   "end": 13.143
   },
   {
-   "at": "au labo",
    "layout": "none",
+   "t": 13.143,
    "words": [
     {
      "at": "au labo",
      "text": "AU LABO",
      "sub": "en test",
-     "t": 13.25
-    },
+     "t": 13.143
+    }
+   ],
+   "flash": true,
+   "end": 14.397
+  },
+  {
+   "layout": "none",
+   "t": 14.397,
+   "words": [
     {
      "at": "parfait",
      "text": "PARFAIT",
      "strikeAt": "le secret",
-     "t": 14.41,
+     "t": 14.397,
      "strike": 14.989999999999998
     }
    ],
-   "t": 13.25,
-   "end": 15.61
+   "flash": false,
+   "end": 15.651
   },
   {
-   "at": "un logiciel",
    "layout": "right",
    "img": "dossier/dieselgate/golf.jpg",
+   "img2": "dossier/dieselgate/tacho.jpg",
    "focus": "20% 50%",
    "zoom": "out",
+   "t": 15.651,
    "words": [
     {
      "at": "un logiciel",
      "text": "LOGICIEL",
      "glitch": true,
      "sub": "caché dans le moteur",
-     "t": 15.61
-    },
+     "t": 15.651
+    }
+   ],
+   "flash": true,
+   "end": 16.79
+  },
+  {
+   "layout": "right",
+   "img": "dossier/dieselgate/golf.jpg",
+   "img2": "dossier/dieselgate/tacho.jpg",
+   "focus": "20% 50%",
+   "zoom": "out",
+   "t": 16.79,
+   "words": [
     {
      "at": "moteur",
      "text": "CACHÉ",
      "t": 16.79
     }
    ],
-   "t": 15.61,
-   "end": 17.49
+   "flash": false,
+   "end": 17.323
   },
   {
-   "at": "quand la voiture",
    "layout": "split",
    "img": "dossier/dieselgate/golf.jpg",
    "img2": "dossier/dieselgate/exhaust.jpg",
+   "t": 17.323,
    "words": [
     {
      "at": "quand la voiture",
      "text": "TEST|DÉTECTÉ",
-     "t": 17.49
-    },
+     "t": 17.323
+    }
+   ],
+   "flash": true,
+   "end": 18.159
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/golf.jpg",
+   "t": 18.159,
+   "words": [],
+   "focus": "62% 45%",
+   "zoomFrom": 1.3607774606956065,
+   "zoomTo": 1.7709773888210663,
+   "pan": -7.062954221415781,
+   "end": 19.413
+  },
+  {
+   "layout": "split",
+   "img": "dossier/dieselgate/golf.jpg",
+   "img2": "dossier/dieselgate/exhaust.jpg",
+   "t": 19.413,
+   "words": [
     {
      "at": "propre",
      "text": "MODE PROPRE",
-     "t": 19.49
-    },
+     "t": 19.413
+    }
+   ],
+   "flash": false,
+   "end": 20.93
+  },
+  {
+   "layout": "split",
+   "img": "dossier/dieselgate/golf.jpg",
+   "img2": "dossier/dieselgate/exhaust.jpg",
+   "t": 20.93,
+   "words": [
     {
      "at": "pollue",
      "text": "POLLUE",
@@ -181,28 +517,44 @@
      "t": 20.93
     }
    ],
-   "t": 17.49,
-   "end": 21.49
+   "flash": false,
+   "end": 21.503
   },
   {
-   "at": "18 septembre",
    "layout": "none",
+   "t": 21.503,
    "words": [
     {
      "at": "18 septembre",
      "text": "18.09.2015",
      "size": 280,
      "sub": "Washington",
-     "t": 21.49
+     "t": 21.503
     }
    ],
-   "t": 21.49,
+   "flash": true,
+   "end": 22.339
+  },
+  {
+   "layout": "none",
+   "t": 22.339,
+   "words": [
+    {
+     "at": "18 septembre",
+     "text": "18.09.2015",
+     "size": 330,
+     "sub": "Washington",
+     "t": 22.339,
+     "glitch": false
+    }
+   ],
+   "punch": true,
    "end": 23.05
   },
   {
-   "at": "agence americaine",
    "layout": "left",
    "img": "dossier/dieselgate/epa.jpg",
+   "t": 23.05,
    "words": [
     {
      "at": "agence americaine",
@@ -210,7 +562,16 @@
      "size": 300,
      "sub": "agence américaine de l'environnement",
      "t": 23.05
-    },
+    }
+   ],
+   "flash": true,
+   "end": 24.29
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/epa.jpg",
+   "t": 24.29,
+   "words": [
     {
      "at": "accuse",
      "text": "ACCUSE",
@@ -218,34 +579,43 @@
      "t": 24.29
     }
    ],
-   "t": 23.05,
-   "end": 25.73
+   "flash": false,
+   "end": 25.683
   },
   {
-   "at": "4 jours",
    "layout": "none",
+   "t": 25.683,
    "words": [
     {
      "at": "4 jours",
      "text": "4 JOURS|PLUS TARD",
-     "t": 25.73
-    },
+     "t": 25.683
+    }
+   ],
+   "flash": true,
+   "end": 26.937
+  },
+  {
+   "layout": "none",
+   "t": 26.937,
+   "words": [
     {
      "at": "avoue",
      "text": "AVEU",
      "glitch": true,
      "size": 300,
-     "t": 27.009999999999998
+     "t": 26.937
     }
    ],
-   "t": 25.73,
+   "flash": false,
    "end": 27.65
   },
   {
-   "at": "11 millions de vehicules",
    "layout": "left",
    "img": "dossier/dieselgate/werk.jpg",
+   "img2": "dossier/dieselgate/kraftwerk.jpg",
    "focus": "30% 50%",
+   "t": 27.65,
    "words": [
     {
      "at": "11 millions de vehicules",
@@ -258,22 +628,44 @@
      "box": 28.89
     }
    ],
-   "t": 27.65,
-   "end": 29.05
+   "flash": true,
+   "end": 29.027
   },
   {
-   "at": "le patron martin",
    "layout": "left",
    "img": "dossier/dieselgate/winterkorn.jpg",
    "focus": "50% 20%",
-   "revealAt": "demissionne",
+   "silhouette": 30.99,
+   "t": 29.027,
    "words": [
     {
      "at": "le patron martin",
      "text": "MARTIN|WINTERKORN",
      "sub": "patron de Volkswagen",
-     "t": 29.05
-    },
+     "t": 29.027
+    }
+   ],
+   "flash": true,
+   "end": 29.863
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/winterkorn.jpg",
+   "t": 29.863,
+   "words": [],
+   "focus": "75% 50%",
+   "zoomFrom": 1.3745672999995608,
+   "zoomTo": 1.728263865773689,
+   "pan": 93.09701138320239,
+   "end": 30.99
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/winterkorn.jpg",
+   "focus": "50% 20%",
+   "silhouette": 30.99,
+   "t": 30.99,
+   "words": [
     {
      "at": "demissionne",
      "text": "DÉMISSION",
@@ -281,27 +673,58 @@
      "t": 30.99
     }
    ],
+   "flash": false,
+   "end": 31.953
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/winterkorn.jpg",
+   "focus": "50% 20%",
+   "silhouette": 30.99,
+   "t": 31.953,
+   "words": [],
    "clip": {
     "at": "affirme",
     "head": "Wolfsburg · 23 septembre 2015",
     "body": "Le patron de Volkswagen démissionne et affirme ne pas avoir été au courant.",
     "t": 31.99
    },
-   "t": 29.05,
-   "silhouette": 30.99,
-   "end": 33.370000000000005
+   "end": 33.207
   },
   {
-   "at": "en bourse",
    "layout": "right",
    "img": "dossier/dieselgate/autostadt.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
    "focus": "50% 50%",
+   "t": 33.207,
    "words": [
     {
      "at": "en bourse",
      "text": "BOURSE",
-     "t": 33.370000000000005
-    },
+     "t": 33.207
+    }
+   ],
+   "flash": true,
+   "end": 34.043
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/autostadt.jpg",
+   "t": 34.043,
+   "words": [],
+   "focus": "61% 42%",
+   "zoomFrom": 1.4654865472183967,
+   "zoomTo": 1.8279988744892175,
+   "pan": 89.83351544469294,
+   "end": 35.13
+  },
+  {
+   "layout": "right",
+   "img": "dossier/dieselgate/autostadt.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
+   "focus": "50% 50%",
+   "t": 35.13,
+   "words": [
     {
      "at": "un tiers",
      "text": "− 1/3",
@@ -311,12 +734,12 @@
      "t": 35.13
     }
    ],
-   "t": 33.370000000000005,
+   "flash": false,
    "end": 36.830000000000005
   },
   {
-   "at": "2017",
    "layout": "none",
+   "t": 36.830000000000005,
    "words": [
     {
      "at": "2017",
@@ -324,84 +747,182 @@
      "size": 300,
      "sub": "États-Unis",
      "t": 36.830000000000005
-    },
+    }
+   ],
+   "flash": true,
+   "end": 37.805
+  },
+  {
+   "layout": "none",
+   "t": 37.805,
+   "words": [
+    {
+     "at": "2017",
+     "text": "2017",
+     "size": 354,
+     "sub": "États-Unis",
+     "t": 37.805,
+     "glitch": false
+    }
+   ],
+   "punch": true,
+   "end": 38.641
+  },
+  {
+   "layout": "none",
+   "t": 38.641,
+   "words": [
     {
      "at": "groupe plait",
      "text": "COUPABLE",
      "glitch": true,
      "sub": "Volkswagen plaide coupable",
-     "t": 38.650000000000006
+     "t": 38.641
     }
    ],
-   "t": 36.830000000000005,
+   "flash": false,
    "end": 39.77
   },
   {
-   "at": "un cadre",
    "layout": "none",
+   "t": 39.77,
    "words": [
     {
      "at": "un cadre",
      "text": "OLIVER|SCHMIDT",
      "sub": "cadre de Volkswagen",
      "t": 39.77
-    },
+    }
+   ],
+   "flash": true,
+   "end": 41.149
+  },
+  {
+   "layout": "none",
+   "t": 41.149,
+   "words": [
     {
      "at": "7 ans",
      "text": "7 ANS",
      "color": "cream",
      "size": 300,
      "sub": "de prison",
-     "t": 41.35
+     "t": 41.149
     }
    ],
-   "t": 39.77,
-   "end": 42.370000000000005
+   "flash": false,
+   "end": 42.403
   },
   {
-   "at": "2018",
    "layout": "left",
    "img": "dossier/dieselgate/stadler.jpg",
    "focus": "50% 15%",
-   "revealAt": "rupert",
+   "silhouette": 44.17,
+   "t": 42.403,
    "words": [
     {
      "at": "2018",
      "text": "2018",
      "size": 280,
-     "t": 42.370000000000005
-    },
+     "t": 42.403
+    }
+   ],
+   "flash": true,
+   "end": 43.239
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/stadler.jpg",
+   "t": 43.239,
+   "words": [],
+   "focus": "42% 27%",
+   "zoomFrom": 1.5174341911298384,
+   "zoomTo": 1.6830628989883993,
+   "pan": -76.43389773854703,
+   "end": 44.075
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/stadler.jpg",
+   "focus": "50% 15%",
+   "silhouette": 44.17,
+   "t": 44.075,
+   "words": [
     {
      "at": "rupert",
      "text": "RUPERT|STADLER",
      "sub": "patron d'Audi",
-     "t": 44.17
-    },
+     "t": 44.075
+    }
+   ],
+   "flash": false,
+   "end": 44.911
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/stadler.jpg",
+   "focus": "50% 15%",
+   "silhouette": 44.17,
+   "t": 44.911,
+   "words": [
     {
      "at": "arrete",
      "text": "ARRÊTÉ",
      "glitch": true,
-     "t": 45.11
-    },
+     "t": 44.911
+    }
+   ],
+   "flash": false,
+   "end": 46.07
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/stadler.jpg",
+   "focus": "50% 15%",
+   "silhouette": 44.17,
+   "t": 46.07,
+   "words": [
     {
      "at": "condamne avec sursis",
      "text": "SURSIS",
      "t": 46.07
     }
    ],
-   "t": 42.370000000000005,
-   "silhouette": 44.17,
-   "end": 47.39
+   "flash": false,
+   "end": 47.419
   },
   {
-   "at": "au total",
    "layout": "none",
+   "t": 47.419,
    "words": [
     {
      "at": "au total",
      "text": "AU TOTAL",
-     "t": 47.39
-    },
+     "t": 47.419
+    }
+   ],
+   "flash": true,
+   "end": 48.255
+  },
+  {
+   "layout": "none",
+   "t": 48.255,
+   "words": [
+    {
+     "at": "au total",
+     "text": "AU TOTAL",
+     "t": 48.255,
+     "glitch": false,
+     "size": 260
+    }
+   ],
+   "punch": true,
+   "end": 49.091
+  },
+  {
+   "layout": "none",
+   "t": 49.091,
+   "words": [
     {
      "at": "30 milliards",
      "text": "+ DE # MD€",
@@ -410,42 +931,52 @@
      "size": 260,
      "sub": "le coût du scandale",
      "boxAt": "euros",
-     "t": 49.11,
+     "t": 49.091,
      "box": 49.95
     }
    ],
-   "t": 47.39,
-   "end": 50.290000000000006
+   "flash": false,
+   "end": 50.345
   },
   {
-   "at": "mais le vrai",
    "layout": "full",
    "img": "dossier/dieselgate/smog.jpg",
    "zoom": "in",
+   "t": 50.345,
    "words": [
     {
      "at": "mais le vrai",
      "text": "LE VRAI PRIX",
-     "t": 50.290000000000006
-    },
+     "t": 50.345
+    }
+   ],
+   "flash": true,
+   "end": 51.181
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/smog.jpg",
+   "zoom": "in",
+   "t": 51.181,
+   "words": [
     {
      "at": "c est l air",
      "text": "L'AIR",
      "size": 300,
-     "t": 51.21
+     "t": 51.181
     }
    ],
-   "t": 50.290000000000006,
+   "flash": false,
    "end": 51.93
   },
   {
-   "at": "selon une etude",
    "layout": "grid",
    "grid": {
     "total": 1200,
     "at": "1200",
     "t": 54.99
    },
+   "t": 51.93,
    "words": [
     {
      "at": "selon une etude",
@@ -453,20 +984,96 @@
      "size": 300,
      "sub": "selon une étude",
      "t": 51.93
-    },
+    }
+   ],
+   "flash": true,
+   "end": 52.853
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 1200,
+    "at": "1200",
+    "t": 54.99
+   },
+   "t": 52.853,
+   "words": [
+    {
+     "at": "selon une etude",
+     "text": "MIT",
+     "size": 354,
+     "sub": "selon une étude",
+     "t": 52.853,
+     "glitch": false
+    }
+   ],
+   "punch": true,
+   "end": 54.107
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 1200,
+    "at": "1200",
+    "t": 54.99
+   },
+   "t": 54.107,
+   "words": [
+    {
+     "at": "selon une etude",
+     "text": "MIT",
+     "size": 354,
+     "sub": "selon une étude",
+     "t": 54.107,
+     "glitch": false
+    }
+   ],
+   "punch": true,
+   "end": 54.943
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 1200,
+    "at": "1200",
+    "t": 54.99
+   },
+   "t": 54.943,
+   "words": [
     {
      "at": "1200",
      "text": "1 200|MORTS",
      "sub": "prématurées en Europe (estimation)",
-     "t": 54.99
+     "t": 54.943
     }
    ],
-   "t": 51.93,
+   "flash": false,
+   "end": 55.779
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 1200,
+    "at": "1200",
+    "t": 54.99
+   },
+   "t": 55.779,
+   "words": [
+    {
+     "at": "1200",
+     "text": "1 200|MORTS",
+     "sub": "prématurées en Europe (estimation)",
+     "t": 55.779,
+     "glitch": false,
+     "size": 260
+    }
+   ],
+   "punch": true,
    "end": 56.970000000000006
   },
   {
-   "at": "may 2025",
    "layout": "none",
+   "t": 56.970000000000006,
    "words": [
     {
      "at": "may 2025",
@@ -476,58 +1083,140 @@
      "t": 56.970000000000006
     }
    ],
-   "t": 56.970000000000006,
-   "end": 59.17
+   "flash": true,
+   "end": 57.869
   },
   {
-   "at": "4 anciens",
+   "layout": "none",
+   "t": 57.869,
+   "words": [
+    {
+     "at": "may 2025",
+     "text": "MAI 2025",
+     "size": 330,
+     "sub": "10 ans après",
+     "t": 57.869,
+     "glitch": false
+    }
+   ],
+   "punch": true,
+   "end": 59.123
+  },
+  {
    "layout": "left",
    "img": "dossier/dieselgate/braunschweig.jpg",
    "focus": "50% 40%",
+   "t": 59.123,
    "words": [
     {
      "at": "4 anciens",
      "text": "4 CADRES",
      "sub": "Brunswick, Allemagne",
-     "t": 59.17
-    },
+     "t": 59.123
+    }
+   ],
+   "flash": true,
+   "end": 59.959
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/braunschweig.jpg",
+   "focus": "50% 40%",
+   "t": 59.959,
+   "words": [
     {
      "at": "condamnes",
      "text": "CONDAMNÉS",
      "glitch": true,
      "sub": "pour fraude",
-     "t": 60.11
-    },
+     "t": 59.959
+    }
+   ],
+   "flash": false,
+   "end": 60.795
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/braunschweig.jpg",
+   "t": 60.795,
+   "words": [],
+   "focus": "38% 31%",
+   "zoomFrom": 1.4089746803319896,
+   "zoomTo": 1.834315424684582,
+   "pan": 12.621552917464424,
+   "end": 61.631
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/braunschweig.jpg",
+   "focus": "50% 40%",
+   "t": 61.631,
+   "words": [
     {
      "at": "2 vont",
      "text": "2 EN|PRISON",
      "color": "cream",
-     "t": 61.63
+     "t": 61.631
     }
    ],
-   "t": 59.17,
-   "end": 62.59
+   "flash": false,
+   "end": 62.467
   },
   {
-   "at": "et winterkorn",
    "layout": "left",
    "img": "dossier/dieselgate/winterkorn.jpg",
    "focus": "50% 20%",
-   "silhouette": -1,
    "zoom": "out",
+   "silhouette": -1,
+   "t": 62.467,
    "words": [
     {
      "at": "et winterkorn",
      "text": "WINTERKORN ?",
-     "t": 62.59
-    },
+     "t": 62.467
+    }
+   ],
+   "flash": true,
+   "end": 63.303
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/winterkorn.jpg",
+   "t": 63.303,
+   "words": [],
+   "focus": "64% 54%",
+   "zoomFrom": 1.3617245610857964,
+   "zoomTo": 1.6683727112218611,
+   "pan": 13.338605120470104,
+   "end": 64.03
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/winterkorn.jpg",
+   "focus": "50% 20%",
+   "zoom": "out",
+   "silhouette": -1,
+   "t": 64.03,
+   "words": [
     {
      "at": "suspendu",
      "text": "SUSPENDU",
      "strikeAt": "raison",
      "t": 64.03,
      "strike": 64.79
-    },
+    }
+   ],
+   "flash": false,
+   "end": 64.79
+  },
+  {
+   "layout": "left",
+   "img": "dossier/dieselgate/winterkorn.jpg",
+   "focus": "50% 20%",
+   "zoom": "out",
+   "silhouette": -1,
+   "t": 64.79,
+   "words": [
     {
      "at": "raison",
      "text": "SANTÉ",
@@ -535,51 +1224,87 @@
      "t": 64.79
     }
    ],
-   "t": 62.59,
-   "end": 65.55
+   "flash": false,
+   "end": 65.393
   },
   {
-   "at": "aujourd",
    "layout": "right",
    "img": "dossier/dieselgate/kraftwerk.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
    "focus": "20% 50%",
+   "t": 65.393,
    "words": [
     {
      "at": "aujourd",
      "text": "AUJOURD'HUI",
-     "t": 65.55
-    },
+     "t": 65.393
+    }
+   ],
+   "flash": true,
+   "end": 66.229
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/kraftwerk.jpg",
+   "t": 66.229,
+   "words": [],
+   "focus": "51% 31%",
+   "zoomFrom": 1.3885899800055614,
+   "zoomTo": 1.8272424418373232,
+   "pan": -97.9264352973208,
+   "end": 67.065
+  },
+  {
+   "layout": "right",
+   "img": "dossier/dieselgate/kraftwerk.jpg",
+   "img2": "dossier/dieselgate/werk.jpg",
+   "focus": "20% 50%",
+   "t": 67.065,
+   "words": [
     {
      "at": "numero 2",
      "text": "N°2|MONDIAL",
      "color": "cream",
-     "t": 67.11
+     "t": 67.065
     }
    ],
-   "t": 65.55,
-   "end": 68.35000000000001
+   "flash": false,
+   "end": 68.319
   },
   {
-   "at": "et ses voitures",
    "layout": "full",
    "img": "dossier/dieselgate/night.jpg",
+   "img2": "dossier/dieselgate/night2.jpg",
    "zoom": "in",
+   "t": 68.319,
    "words": [
     {
      "at": "et ses voitures",
      "text": "ELLES ROULENT|ENCORE",
-     "t": 68.35000000000001
+     "t": 68.319
     }
    ],
-   "t": 68.35000000000001,
+   "flash": true,
+   "end": 69.155
+  },
+  {
+   "layout": "full",
+   "img": "dossier/dieselgate/night.jpg",
+   "t": 69.155,
+   "words": [],
+   "focus": "42% 27%",
+   "zoomFrom": 1.4828842071503794,
+   "zoomTo": 1.8310869705309565,
+   "pan": 3.268068131649904,
    "end": 69.91
   },
   {
-   "at": "alors",
    "layout": "left",
    "img": "dossier/dieselgate/tacho.jpg",
+   "img2": "dossier/dieselgate/golf.jpg",
    "focus": "70% 50%",
    "zoom": "in",
+   "t": 69.91,
    "words": [
     {
      "at": "alors",
@@ -588,7 +1313,7 @@
      "t": 69.91
     }
    ],
-   "t": 69.91,
+   "flash": true,
    "end": 72.61999999999999
   }
  ],

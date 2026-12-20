@@ -42,6 +42,9 @@ export type DShot = {
   grid?: {total: number; t: number};
   zoom?: 'in' | 'out';
   focus?: string; // object-position de la photo
+  zoomFrom?: number; zoomTo?: number; pan?: number; // plans de coupe : recadrage serré qui bouge
+  flash?: boolean; // image noire d'une frame à la coupe (changement de sujet)
+  punch?: boolean; // carton texte qui revient en plus gros (saut de cadre)
 };
 export type DossierSB = {audio: string; music?: string; musicVolume?: number; musicStart?: number; beats?: number[]; duration: number; shots: DShot[]; dir: string};
 
@@ -55,16 +58,16 @@ const RedBg: React.FC = () => {
 };
 
 // photo en bichromie : gris → multiplié sur le rouge (blancs = rouge, noirs = noir encre)
-const Photo: React.FC<{src: string; dur: number; zoom?: 'in' | 'out'; silhouette?: number; mask?: string; focus?: string; seed: number}> = ({src, dur, zoom, silhouette, mask, focus, seed}) => {
+const Photo: React.FC<{src: string; dur: number; zoom?: 'in' | 'out'; silhouette?: number; mask?: string; focus?: string; seed: number; zf?: number; zt?: number; pan?: number}> = ({src, dur, zoom, silhouette, mask, focus, seed, zf, zt, pan}) => {
   const f = useCurrentFrame();
   const p = Math.min(1, f / (dur * DFPS));
-  const s = zoom === 'out' ? interpolate(p, [0, 1], [1.16, 1.05]) : interpolate(p, [0, 1], [1.05, 1.16]);
-  const dx = interpolate(p, [0, 1], [0, (random(seed) - 0.5) * 50]);
-  let bright = 1;
-  if (silhouette !== undefined) {
-    if (silhouette < 0) bright = 0.16;
-    else bright = interpolate(f2s(f), [silhouette, silhouette + 0.6], [0.16, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  }
+  const s = zf !== undefined ? interpolate(p, [0, 1], [zf, zt ?? zf + 0.15]) : zoom === 'out' ? interpolate(p, [0, 1], [1.2, 1.06]) : interpolate(p, [0, 1], [1.06, 1.2]);
+  const dx = interpolate(p, [0, 1], [0, pan ?? (random(seed) - 0.5) * 120]);
+  // silhouette façon référence : fond clair → rouge, personnage → noir encre ; puis le visage se révèle
+  let k = 0;
+  if (silhouette !== undefined) k = silhouette < 0 ? 1 : interpolate(f2s(f), [silhouette, silhouette + 0.5], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const bri = interpolate(k, [0, 1], [zf !== undefined ? 1.22 : 1.08, 0.7]);
+  const con = interpolate(k, [0, 1], [1.35, 7]);
   return (
     <AbsoluteFill style={{overflow: 'hidden', WebkitMaskImage: mask, maskImage: mask}}>
       <AbsoluteFill style={{background: D.red}}>
@@ -73,7 +76,7 @@ const Photo: React.FC<{src: string; dur: number; zoom?: 'in' | 'out'; silhouette
           style={{
             width: '100%', height: '100%', objectFit: 'cover', objectPosition: focus ?? 'center 30%',
             transform: `translateX(${dx}px) scale(${s})`,
-            filter: `grayscale(1) contrast(1.35) brightness(${bright * 1.08})`,
+            filter: `grayscale(1) brightness(${bri}) contrast(${con})`,
             mixBlendMode: 'multiply',
           }}
         />
@@ -87,8 +90,8 @@ const fmtCount = (n: number) => Math.round(n).toLocaleString('fr-FR').replace(/\
 const Word: React.FC<{w: DWord; next: number; area: {left: number; width: number}; block?: boolean}> = ({w, next, area, block}) => {
   const f = useCurrentFrame(); // relatif au début du mot
   const t = f2s(f);
-  const pop = interpolate(f, [0, 5], [1.12, 1], {extrapolateRight: 'clamp'});
-  const op = interpolate(f, [0, 2], [0, 1], {extrapolateRight: 'clamp'});
+  const pop = interpolate(f, [0, 5], [1.12, 1], {extrapolateRight: 'clamp'}) * interpolate(t, [0, Math.max(0.5, next - w.t)], [1, 1.06]);
+  const op = 1; // coupe franche : le mot est là dès la première image
   let text = w.text;
   if (w.count !== undefined) {
     const v = interpolate(t, [0, Math.min(1.2, (next - w.t) * 0.7)], [0, w.count], {extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
@@ -161,8 +164,8 @@ const Shot: React.FC<{s: DShot; idx: number}> = ({s: s0, idx}) => {
   const dur = s0.end - s0.t;
   // instants du plan rendus relatifs au début du plan
   const s = {...s0, silhouette: s0.silhouette !== undefined && s0.silhouette >= 0 ? s0.silhouette - s0.t : s0.silhouette};
-  const fadeR = 'linear-gradient(90deg, #000 0%, #000 42%, transparent 66%)';
-  const fadeL = 'linear-gradient(270deg, #000 0%, #000 42%, transparent 66%)';
+  const fadeR = 'linear-gradient(90deg, #000 0%, #000 62%, transparent 98%)';
+  const fadeL = 'linear-gradient(270deg, #000 0%, #000 62%, transparent 98%)';
   let area = {left: 0, width: DW};
   if (s.layout === 'left' || s.layout === 'grid') area = {left: 860, width: 1000};
   if (s.layout === 'right') area = {left: 60, width: 1000};
@@ -172,9 +175,9 @@ const Shot: React.FC<{s: DShot; idx: number}> = ({s: s0, idx}) => {
   return (
     <AbsoluteFill style={{transform: `scale(${cam})`}}>
       <RedBg />
-      {s.img && s.layout === 'left' ? <Photo src={`${s.img}`} dur={dur} zoom={s.zoom} silhouette={s.silhouette} mask={fadeR} focus={s.focus} seed={idx} /> : null}
-      {s.img && s.layout === 'right' ? <Photo src={`${s.img}`} dur={dur} zoom={s.zoom} silhouette={s.silhouette} mask={fadeL} focus={s.focus} seed={idx} /> : null}
-      {s.img && s.layout === 'full' ? <Photo src={`${s.img}`} dur={dur} zoom={s.zoom} silhouette={s.silhouette} focus={s.focus} seed={idx} /> : null}
+      {s.img && s.layout === 'left' ? <AbsoluteFill style={{width: 1240}}><Photo src={`${s.img}`} dur={dur} zoom={s.zoom} silhouette={s.silhouette} mask={fadeR} focus={s.focus} seed={idx} /></AbsoluteFill> : null}
+      {s.img && s.layout === 'right' ? <AbsoluteFill style={{left: 680, width: 1240}}><Photo src={`${s.img}`} dur={dur} zoom={s.zoom} silhouette={s.silhouette} mask={fadeL} focus={s.focus} seed={idx} /></AbsoluteFill> : null}
+      {s.img && s.layout === 'full' ? <Photo src={`${s.img}`} dur={dur} zoom={s.zoom} silhouette={s.silhouette} focus={s.focus} seed={idx} zf={s.zoomFrom} zt={s.zoomTo} pan={s.pan} /> : null}
       {s.layout === 'split' && s.img && s.img2 ? (
         <>
           <AbsoluteFill style={{width: DW / 2 - 6}}><Photo src={s.img} dur={dur} zoom="in" silhouette={s.silhouette} focus={s.focus} seed={idx} /></AbsoluteFill>
@@ -192,8 +195,10 @@ const Shot: React.FC<{s: DShot; idx: number}> = ({s: s0, idx}) => {
           </Sequence>
         );
       })}
+      {f < 4 ? <AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 4], [0.14, 0]), mixBlendMode: 'soft-light'}} /> : null}
+      {s.flash && f < 1 ? <AbsoluteFill style={{background: '#000'}} /> : null}
       {s.clip ? (
-        <Sequence from={Math.round((s.clip.t - s.t) * DFPS)} layout="none">
+        <Sequence from={Math.max(0, Math.round((s.clip.t - s.t) * DFPS))} layout="none">
           <Clip head={s.clip.head} body={s.clip.body} />
         </Sequence>
       ) : null}
@@ -216,8 +221,8 @@ const Grain: React.FC = () => {
 const Pulse: React.FC<{beats: number[]; children: React.ReactNode}> = ({beats, children}) => {
   const t = f2s(useCurrentFrame());
   const last = beats.filter((b) => b <= t).pop();
-  const k = last === undefined ? 0 : Math.exp(-(t - last) * 9);
-  return <AbsoluteFill style={{transform: `scale(${1 + 0.018 * k})`}}>{children}</AbsoluteFill>;
+  const k = last === undefined ? 0 : Math.exp(-(t - last) * 10);
+  return <AbsoluteFill style={{transform: `scale(${1 + 0.014 * k})`}}>{children}</AbsoluteFill>;
 };
 
 export const Dossier: React.FC<{sb: DossierSB}> = ({sb}) => (
