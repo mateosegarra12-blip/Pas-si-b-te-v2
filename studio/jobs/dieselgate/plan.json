@@ -1,0 +1,479 @@
+{
+ "shots": [
+  {
+   "at": 0,
+   "layout": "left",
+   "img": "kraftwerk.jpg",
+   "focus": "20% 50%",
+   "zoom": "in",
+   "words": [
+    {
+     "at": "Volkswagen",
+     "text": "VOLKSWAGEN",
+     "glitch": true,
+     "sub": "Wolfsburg, Allemagne"
+    },
+    {
+     "at": "11 millions",
+     "text": "#",
+     "count": 11000000,
+     "color": "cream",
+     "sub": "voitures",
+     "boxAt": "voitures"
+    },
+    {
+     "at": "truquees",
+     "text": "TRUQUÉES",
+     "glitch": true
+    },
+    {
+     "at": "personne",
+     "text": "SECRET",
+     "sub": "personne ne devait le savoir"
+    }
+   ]
+  },
+  {
+   "at": "2014",
+   "layout": "right",
+   "img": "golf.jpg",
+   "focus": "60% 50%",
+   "words": [
+    {
+     "at": "2014",
+     "text": "2014",
+     "sub": "Virginie-Occidentale, États-Unis"
+    },
+    {
+     "at": "chercheurs",
+     "text": "CHERCHEURS",
+     "sub": "université de Virginie-Occidentale"
+    }
+   ]
+  },
+  {
+   "at": "pas en laboratoire",
+   "layout": "left",
+   "img": "tacho.jpg",
+   "zoom": "in",
+   "words": [
+    {
+     "at": "pas en laboratoire",
+     "text": "LABO",
+     "strikeAt": "sur la route"
+    },
+    {
+     "at": "route",
+     "text": "SUR LA|ROUTE"
+    }
+   ]
+  },
+  {
+   "at": "resultat",
+   "layout": "left",
+   "img": "wvuchart.jpg",
+   "focus": "center",
+   "words": [
+    {
+     "at": "resultat",
+     "text": "RÉSULTAT"
+    },
+    {
+     "at": "35",
+     "text": "× #",
+     "count": 35,
+     "color": "cream",
+     "sub": "la limite de pollution",
+     "boxAt": "limite"
+    }
+   ]
+  },
+  {
+   "at": "au labo",
+   "layout": "none",
+   "words": [
+    {
+     "at": "au labo",
+     "text": "AU LABO",
+     "sub": "en test"
+    },
+    {
+     "at": "parfait",
+     "text": "PARFAIT",
+     "strikeAt": "le secret"
+    }
+   ]
+  },
+  {
+   "at": "un logiciel",
+   "layout": "right",
+   "img": "golf.jpg",
+   "focus": "20% 50%",
+   "zoom": "out",
+   "words": [
+    {
+     "at": "un logiciel",
+     "text": "LOGICIEL",
+     "glitch": true,
+     "sub": "caché dans le moteur"
+    },
+    {
+     "at": "moteur",
+     "text": "CACHÉ"
+    }
+   ]
+  },
+  {
+   "at": "quand la voiture",
+   "layout": "split",
+   "img": "golf.jpg",
+   "img2": "exhaust.jpg",
+   "words": [
+    {
+     "at": "quand la voiture",
+     "text": "TEST|DÉTECTÉ"
+    },
+    {
+     "at": "propre",
+     "text": "MODE PROPRE"
+    },
+    {
+     "at": "pollue",
+     "text": "POLLUE",
+     "glitch": true
+    }
+   ]
+  },
+  {
+   "at": "18 septembre",
+   "layout": "none",
+   "words": [
+    {
+     "at": "18 septembre",
+     "text": "18.09.2015",
+     "size": 280,
+     "sub": "Washington"
+    }
+   ]
+  },
+  {
+   "at": "agence americaine",
+   "layout": "left",
+   "img": "epa.jpg",
+   "words": [
+    {
+     "at": "agence americaine",
+     "text": "EPA",
+     "size": 300,
+     "sub": "agence américaine de l'environnement"
+    },
+    {
+     "at": "accuse",
+     "text": "ACCUSE",
+     "glitch": true
+    }
+   ]
+  },
+  {
+   "at": "4 jours",
+   "layout": "none",
+   "words": [
+    {
+     "at": "4 jours",
+     "text": "4 JOURS|PLUS TARD"
+    },
+    {
+     "at": "avoue",
+     "text": "AVEU",
+     "glitch": true,
+     "size": 300
+    }
+   ]
+  },
+  {
+   "at": "11 millions de vehicules",
+   "layout": "left",
+   "img": "werk.jpg",
+   "focus": "30% 50%",
+   "words": [
+    {
+     "at": "11 millions de vehicules",
+     "text": "#",
+     "count": 11000000,
+     "color": "cream",
+     "sub": "véhicules dans le monde",
+     "boxAt": "monde"
+    }
+   ]
+  },
+  {
+   "at": "le patron martin",
+   "layout": "left",
+   "img": "winterkorn.jpg",
+   "focus": "50% 20%",
+   "revealAt": "demissionne",
+   "words": [
+    {
+     "at": "le patron martin",
+     "text": "MARTIN|WINTERKORN",
+     "sub": "patron de Volkswagen"
+    },
+    {
+     "at": "demissionne",
+     "text": "DÉMISSION",
+     "glitch": true
+    }
+   ],
+   "clip": {
+    "at": "affirme",
+    "head": "Wolfsburg · 23 septembre 2015",
+    "body": "Le patron de Volkswagen démissionne et affirme ne pas avoir été au courant."
+   }
+  },
+  {
+   "at": "en bourse",
+   "layout": "right",
+   "img": "autostadt.jpg",
+   "focus": "50% 50%",
+   "words": [
+    {
+     "at": "en bourse",
+     "text": "BOURSE"
+    },
+    {
+     "at": "un tiers",
+     "text": "− 1/3",
+     "color": "cream",
+     "size": 300,
+     "sub": "de sa valeur en deux jours"
+    }
+   ]
+  },
+  {
+   "at": "2017",
+   "layout": "none",
+   "words": [
+    {
+     "at": "2017",
+     "text": "2017",
+     "size": 300,
+     "sub": "États-Unis"
+    },
+    {
+     "at": "groupe plait",
+     "text": "COUPABLE",
+     "glitch": true,
+     "sub": "Volkswagen plaide coupable"
+    }
+   ]
+  },
+  {
+   "at": "un cadre",
+   "layout": "none",
+   "words": [
+    {
+     "at": "un cadre",
+     "text": "OLIVER|SCHMIDT",
+     "sub": "cadre de Volkswagen"
+    },
+    {
+     "at": "7 ans",
+     "text": "7 ANS",
+     "color": "cream",
+     "size": 300,
+     "sub": "de prison"
+    }
+   ]
+  },
+  {
+   "at": "2018",
+   "layout": "left",
+   "img": "stadler.jpg",
+   "focus": "50% 15%",
+   "revealAt": "rupert",
+   "words": [
+    {
+     "at": "2018",
+     "text": "2018",
+     "size": 280
+    },
+    {
+     "at": "rupert",
+     "text": "RUPERT|STADLER",
+     "sub": "patron d'Audi"
+    },
+    {
+     "at": "arrete",
+     "text": "ARRÊTÉ",
+     "glitch": true
+    },
+    {
+     "at": "condamne avec sursis",
+     "text": "SURSIS"
+    }
+   ]
+  },
+  {
+   "at": "au total",
+   "layout": "none",
+   "words": [
+    {
+     "at": "au total",
+     "text": "AU TOTAL"
+    },
+    {
+     "at": "30 milliards",
+     "text": "+ DE # MD€",
+     "count": 30,
+     "color": "cream",
+     "size": 260,
+     "sub": "le coût du scandale",
+     "boxAt": "euros"
+    }
+   ]
+  },
+  {
+   "at": "mais le vrai",
+   "layout": "full",
+   "img": "smog.jpg",
+   "zoom": "in",
+   "words": [
+    {
+     "at": "mais le vrai",
+     "text": "LE VRAI PRIX"
+    },
+    {
+     "at": "c est l air",
+     "text": "L'AIR",
+     "size": 300
+    }
+   ]
+  },
+  {
+   "at": "selon une etude",
+   "layout": "grid",
+   "grid": {
+    "total": 1200,
+    "at": "1200"
+   },
+   "words": [
+    {
+     "at": "selon une etude",
+     "text": "MIT",
+     "size": 300,
+     "sub": "selon une étude"
+    },
+    {
+     "at": "1200",
+     "text": "1 200|MORTS",
+     "sub": "prématurées en Europe (estimation)"
+    }
+   ]
+  },
+  {
+   "at": "may 2025",
+   "layout": "none",
+   "words": [
+    {
+     "at": "may 2025",
+     "text": "MAI 2025",
+     "size": 280,
+     "sub": "10 ans après"
+    }
+   ]
+  },
+  {
+   "at": "4 anciens",
+   "layout": "left",
+   "img": "braunschweig.jpg",
+   "focus": "50% 40%",
+   "words": [
+    {
+     "at": "4 anciens",
+     "text": "4 CADRES",
+     "sub": "Brunswick, Allemagne"
+    },
+    {
+     "at": "condamnes",
+     "text": "CONDAMNÉS",
+     "glitch": true,
+     "sub": "pour fraude"
+    },
+    {
+     "at": "2 vont",
+     "text": "2 EN|PRISON",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "at": "et winterkorn",
+   "layout": "left",
+   "img": "winterkorn.jpg",
+   "focus": "50% 20%",
+   "silhouette": -1,
+   "zoom": "out",
+   "words": [
+    {
+     "at": "et winterkorn",
+     "text": "WINTERKORN ?"
+    },
+    {
+     "at": "suspendu",
+     "text": "SUSPENDU",
+     "strikeAt": "raison"
+    },
+    {
+     "at": "raison",
+     "text": "SANTÉ",
+     "sub": "procès suspendu"
+    }
+   ]
+  },
+  {
+   "at": "aujourd",
+   "layout": "right",
+   "img": "kraftwerk.jpg",
+   "focus": "20% 50%",
+   "words": [
+    {
+     "at": "aujourd",
+     "text": "AUJOURD'HUI"
+    },
+    {
+     "at": "numero 2",
+     "text": "N°2|MONDIAL",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "at": "et ses voitures",
+   "layout": "full",
+   "img": "night.jpg",
+   "zoom": "in",
+   "words": [
+    {
+     "at": "et ses voitures",
+     "text": "ELLES ROULENT|ENCORE"
+    }
+   ]
+  },
+  {
+   "at": "alors",
+   "layout": "left",
+   "img": "tacho.jpg",
+   "focus": "70% 50%",
+   "zoom": "in",
+   "words": [
+    {
+     "at": "alors",
+     "text": "ET LA|TIENNE ?",
+     "glitch": true
+    }
+   ]
+  }
+ ],
+ "music": "musique.mp3",
+ "musicVolume": 0.16
+}
