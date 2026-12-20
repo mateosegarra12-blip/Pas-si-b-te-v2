@@ -1,5 +1,6 @@
 // Scènes « vision » : la tache aveugle (réutilisables pour tout sujet sur l'œil et le cerveau).
 import React from 'react';
+import {Scene4} from './scenes4';
 import {BG, C, F} from './theme';
 import {clamp, eInOut, eOut, prog, rnd, spring} from './lib';
 import {Brain, Face, Sacha} from './chars';
@@ -260,6 +261,6 @@ export const Scene3: React.FC<{c: Ctx}> = ({c}) => {
         {shot.phase !== 'intro' && <Onomato text="COUIC !" x={820} y={930} t0={td + 0.2} t={t} rot={10} size={100} dur={2.5} />}
       </>;
     }
-    default: return null;
+    default: return <Scene4 c={c} />;
   }
 };

@@ -1,0 +1,27 @@
+{
+  "shots": [
+    {"at": "Si tes oreilles", "scene": "concert_hook", "label": "Après un concert", "label2": {"text": "Tes oreilles sifflent", "at": "soirée"}, "sfx": [{"at": "Si", "f": "impact_1", "v": 0.4}, {"at": "sifflé", "f": "whoosh_2", "v": 0.3}]},
+    {"at": "il y a de grandes", "scene": "ear_loss", "label": "Audition perdue", "lossAt": "perdu", "stampAt": "toujours", "sfx": [{"at": "perdu", "f": "impact_2", "v": 0.4}, {"at": "toujours", "f": "impact_1", "v": 0.4}]},
+    {"at": "même si le sifflement", "scene": "morning", "label": "Le lendemain", "sfx": [{"at": "disparu", "f": "pop_1", "v": 0.3}]},
+    {"at": "Tout le monde croit", "scene": "ear_rest", "label": "L'oreille se repose ?", "crossAt": "faux", "sfx": [{"at": "faux", "f": "impact_2", "v": 0.4}]},
+    {"at": "En vrai", "scene": "card", "sfx": [{"at": "En", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "il y a une petite coquille", "scene": "cochlea", "label": "Au fond de l'oreille", "label2": {"text": "La cochlée", "at": "cochlée"}, "nameAt": "cochlée", "sfx": [{"at": "cochlée", "f": "pop_2", "v": 0.35}]},
+    {"at": "et dedans", "scene": "cells", "phase": "count", "label": "Des cellules", "stampAt": "quinze", "sfx": [{"at": "quinze", "f": "impact_1", "v": 0.4}]},
+    {"at": "avec des petits poils", "scene": "cells", "phase": "dance", "label": "Avec des petits poils", "label2": {"text": "Le son va au cerveau", "at": "l'envoyer"}, "sfx": [{"at": "dansent", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "Quand le son", "scene": "cells", "phase": "break", "label": "Son trop fort", "label2": {"text": "Les cellules meurent", "at": "meurent"}, "bendAt": "tordent", "breakAt": "cassent", "deadAt": "meurent", "sfx": [{"at": "Quand", "f": "impact_1", "v": 0.4}, {"at": "cassent", "f": "impact_2", "v": 0.45}]},
+    {"at": "et chez l'humain", "scene": "regrow", "label": "Humain contre oiseau", "stampAt": "jamais", "birdAt": "oiseaux", "sfx": [{"at": "jamais", "f": "impact_1", "v": 0.4}, {"at": "pousser", "f": "sparkle_1", "v": 0.35}]},
+    {"at": "Le sifflement", "scene": "brain_volume", "phase": "empty", "label": "Le sifflement", "label2": {"text": "Le cerveau ne reçoit rien", "at": "reçoit"}, "sfx": [{"at": "rien", "f": "boing_1", "v": 0.3}]},
+    {"at": "et qui monte le volume", "scene": "brain_volume", "phase": "volume", "label": "Il monte le volume", "sfx": [{"at": "volume", "f": "whoosh_1", "v": 0.3}]},
+    {"at": "comme une radio", "scene": "radio", "label": "Comme une radio mal réglée", "sfx": [{"at": "radio", "f": "pop_1", "v": 0.3}]},
+    {"at": "Et le pire", "scene": "lab", "label": "Le pire", "label2": {"text": "Harvard : souris", "at": "Harvard"}, "stampAt": "2009", "boomAt": "gros", "sfx": [{"at": "2009", "f": "impact_1", "v": 0.4}, {"at": "gros", "f": "impact_2", "v": 0.45}]},
+    {"at": "même quand l'audition", "scene": "synapse", "label": "L'audition revient…", "label2": {"text": "Connexions perdues", "at": "connexions"}, "cutAt": "moitié", "sfx": [{"at": "moitié", "f": "impact_1", "v": 0.4}, {"at": "perdues", "f": "pop_3", "v": 0.3}]},
+    {"at": "une surdité cachée", "scene": "hearing_test", "label": "Surdité cachée", "label2": {"text": "Le test ne voit rien", "at": "test"}, "blindAt": "voit", "sfx": [{"at": "test", "f": "pop_2", "v": 0.3}, {"at": "voit", "f": "impact_2", "v": 0.35}]},
+    {"at": "Un concert", "scene": "db", "label": "Un concert", "dbAt": "cent", "sfx": [{"at": "cent", "f": "impact_1", "v": 0.4}]},
+    {"at": "et à ce niveau", "scene": "db", "phase": "time", "label": "Dose max : 15 min", "label2": {"text": "Le concert : 2 h", "at": "concert"}, "minAt": "quinze", "hAt": "heures", "sfx": [{"at": "quinze", "f": "tick_1", "v": 0.35}, {"at": "heures", "f": "impact_2", "v": 0.4}]},
+    {"at": "et d'après l'OMS", "scene": "crowd", "label": "D'après l'OMS", "stampAt": "milliard", "sfx": [{"at": "milliard", "f": "impact_1", "v": 0.4}]},
+    {"at": "La solution", "scene": "plugs", "phase": "price", "label": "La solution", "sfx": [{"at": "euros", "f": "sparkle_1", "v": 0.3}]},
+    {"at": "des bouchons", "scene": "plugs", "phase": "wear", "label": "Bouchons spécial concert", "label2": {"text": "La musique reste", "at": "gâcher"}, "dbAt": "vingt", "sfx": [{"at": "bouchons", "f": "pop_1", "v": 0.35}, {"at": "vingt", "f": "impact_1", "v": 0.35}]},
+    {"at": "et une pause", "scene": "pause", "label": "Et une pause", "sfx": [{"at": "pause", "f": "pop_2", "v": 0.3}]},
+    {"at": "Alors", "scene": "cta", "label": "Ton record ?", "label2": {"text": "En commentaire", "at": "dis-le"}, "bubbleAt": "dis-le", "pills": ["1 heure", "1 nuit", "2 jours"], "sfx": [{"at": "combien", "f": "pop_1", "v": 0.3}, {"at": "dis-le", "f": "pop_2", "v": 0.3}]}
+  ]
+}

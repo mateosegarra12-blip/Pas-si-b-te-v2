@@ -27,6 +27,11 @@ eye_section (œil en coupe : phase cable / spot avec flèche + « ZÉRO »), vis
 `stamp` pour un tampon libre), photoshop (le cerveau copie-colle ; phase nonstop = horloge + 24 H/24 + autre œil,
 `"eye": false` / `"stampAt": false` pour les cacher), blind_test (test à faire sur l'écran), savant (perruque, 1668),
 king (Charles II ; phase intro = pas encore de têtes coupées).
+Scènes « oreille / son » (studio/src/corps/scenes4.tsx) : concert_hook (enceintes + flèche sur l'oreille),
+ear_loss (oreille triste + barre qui casse), morning, ear_rest (idée reçue + croix), cochlea, cells (phase count /
+dance / break : cellules à poils), regrow (humain contre oiseau), brain_volume (phase empty / volume), radio,
+lab (souris, 2009), synapse (connexions coupées), hearing_test, db (phase meter / time), crowd, plugs (phase price /
+wear), pause. Éléments réutilisables : Speaker, Waves, Ring (sifflement), EarChar, HairCell, Gauge.
 Options de plan : `"still": true` = caméra immobile (obligatoire quand le spectateur fait un test sur son écran) ;
 `"labels": [{"text": "…", "at": "mot"}, …]` = l'étiquette change plusieurs fois dans le même plan.
 Bruitages par plan : `"sfx": [{"at": "mot", "f": "pop_2", "v": 0.3}]`.
