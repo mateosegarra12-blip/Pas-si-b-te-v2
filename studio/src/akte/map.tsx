@@ -44,9 +44,10 @@ export const kreisView = (i: number, px = 300, max = 9): MapView => {
 export const mixView = (a: MapView, b: MapView, t: number): MapView => {
   // interpolation logarithmique du zoom (mouvement de caméra naturel)
   const s = Math.exp(Math.log(a.scale) + (Math.log(b.scale) - Math.log(a.scale)) * t);
-  const u = (s - a.scale) / ((b.scale - a.scale) || 1);
-  const w = Math.abs(b.scale - a.scale) < 1e-6 ? t : clamp(u);
-  return {cx: a.cx + (b.cx - a.cx) * w, cy: a.cy + (b.cy - a.cy) * w, scale: s};
+  // la cible (centre de b) glisse en ligne droite vers le centre de l'écran : elle ne sort jamais du cadre,
+  // même pour un Landkreis tout au bord de la carte
+  const k = (a.scale * (1 - t)) / s;
+  return {cx: b.cx - (b.cx - a.cx) * k, cy: b.cy - (b.cy - a.cy) * k, scale: s};
 };
 
 export const GermanyMap: React.FC<{
