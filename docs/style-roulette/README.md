@@ -1,0 +1,41 @@
+# Style « 24h-Roulette » (allemand)
+
+Refait à partir de 6 vidéos de référence (cheveux roux, aphte, gastro, gale, hyperhidrose, Verneuil).
+
+## Ce que font les références (mesuré)
+- 9:16, 30 i/s, **62,5 s** ; 12 à 24 changements d'image, une scène toutes les 3 à 5 s, coupes franches.
+- **Accroche 0 → 6,5 s** : la roulette tourne dès la 1re image (20 à 24 cases), ralentit case par case, flash blanc, cadre rouge, nom en grosse étiquette rouge.
+- **La journée** : barre de progression + heure (6 h 40 → 20 h), une couleur de fond par scène.
+- Étiquettes penchées de 2-3 mots au moment où la voix dit le mot ; sous-titres de 1 à 3 mots, mot actif en couleur.
+- **Fin** : la roulette repart, « tu veux que la roulette tombe sur quoi la prochaine fois ? ».
+
+## Structure exacte du script
+1. « Das Roulette wählt eine Krankheit, und du erlebst sie vierundzwanzig Stunden lang. »
+2. Trois faux noms : « A, B, C... und es stoppt bei: X. »
+3. Un chiffre simple (1 sur 20…), puis la cause en une image.
+4. La journée au « du », phrases très courtes : « Sieben Uhr: … », « Neun Uhr: … », école, midi…
+5. Un piège ou une idée reçue (« Irrtum. »), puis le médecin et le traitement.
+6. Bonne ou mauvaise nouvelle, conseil.
+7. « Und, worauf soll das Roulette beim nächsten Mal fallen? »
+
+Longueur : 950 à 1 150 caractères (62 à 67 s à la vitesse ×1,14).
+
+## Son (extrait des références)
+| Fichier (`studio/public/roulette/sfx`) | Rôle | Origine |
+|---|---|---|
+| `musik.mp3` | fond, 15 dB sous la voix, boucle de 40 s | isolée en croisant les 6 vidéos |
+| `musik_original_62s.mp3` | version longue (un peu de voix dans les 2 premières secondes) | idem |
+| `tock.wav` | chaque case de la roulette, chaque étiquette, chaque coupe | son d'origine, moyenne de 118 occurrences |
+| `stopp.wav` | impact grave à l'arrêt | recréé d'après la courbe mesurée (ressemblance 0,999) |
+| `swoosh.wav` | souffle de 0,2 s à chaque changement de scène | recréé d'après la mesure (bruit aléatoire dans les réfs) |
+
+Le ralentissement de la roulette reprend les instants relevés image par image, étirés selon la voix.
+
+## Notre patte
+Prune `#2A1546` + menthe `#4DF2C2` (au lieu de bleu nuit + jaune), personnage « Flo » (cheveux en nuage violets, sweat mandarine),
+soleil qui devient lune après 18 h, objets avec une tête, titres « WELCHE KRANKHEIT HEUTE? » / « WAS KOMMT ALS NÄCHSTES? ».
+
+## Faire une vidéo
+`jobs/roulette/<nom>/` contient `voix.mp3` et `story.json` (modèle : `nierenstein`), puis `node scripts/roulette.mjs <nom>`.
+Si `words.json` manque, il est créé par Whisper (`tools/transcribe.py`, demande l'accès à huggingface.co).
+Contrôle rapide : `--still=1,8,20`.
