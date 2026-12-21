@@ -25,8 +25,9 @@ const capsPath = path.join(job, 'caps.json');
 execFileSync('python3', ['-I', path.join(root, 'tools/condamne_caps.py'), path.join(job, 'script.txt'), wordsPath, capsPath], {stdio: 'inherit'});
 const plan = JSON.parse(fs.readFileSync(path.join(job, 'plan.json'), 'utf8'));
 // CRI D'OUVERTURE (comme les refs) : 1,75 s de cri avant la voix, avec le nom du supplice à l'écran.
-// La voix et tout le montage sont décalés d'autant. "cri": 1..6 choisit le cri, "cri": false le retire.
-const criN = plan.cri === false ? 0 : (plan.cri ?? 1 + ([...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 6));
+// La voix et tout le montage sont décalés d'autant. Depuis le 21/12 : PAS de cri par défaut, la vidéo démarre
+// directement sur « Qu'est-ce que ça fait… ? » (avec un impact). "cri": 1..6 le remet si on le veut.
+const criN = typeof plan.cri === 'number' ? plan.cri : 0;
 const lead = criN ? 1.75 : 0;
 const words = JSON.parse(fs.readFileSync(wordsPath, 'utf8')).map((w) => ({...w, s: w.s + lead, e: w.e + lead}));
 const caps = JSON.parse(fs.readFileSync(capsPath, 'utf8')).map((c) => ({...c, t: c.t + lead, end: c.end + lead, wt: (c.wt ?? []).map((x) => x + lead)}));

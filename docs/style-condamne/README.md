@@ -77,7 +77,7 @@ Règle : **on copie la DA des refs**. On ne change que de petits détails pour q
 ## 4. Règles de montage
 
 - **Hook lumineux** : la 1re image est la plus éclairée de l'histoire (feu, torches, coucher de soleil), jamais de noir au début.
-- **Cri d'ouverture des refs à 0 s** (1,75 s, fichiers `studio/public/sfx/cris/cri_1…6.wav`), **sans titre à l'écran** : pendant le cri, l'image seule (coups rapides, flash rouge à chaque impact). **Hook = caméra seulement, pas de flèche ni de rectangle** : dézoom violent 1,6→1 (0–0,45 s), zoom « coup de poing » ×1,32 à 0,9 s, ×1,45 à 1,45 s, dézoom quand la voix démarre, puis lente avancée jusqu'à la coupe (automatique dans le moteur). Puis seulement les sous-titres. La voix démarre juste après, au même niveau sonore que le cri.
+- **Pas de cri d'ouverture (depuis le 21/12)** : la vidéo démarre directement sur la voix « Qu'est-ce que ça fait… ? », sans titre, avec un impact sonore à 0 s. Le hook se joue en zooms / dézooms automatiques (dézoom violent 1,6→1 sur 0,45 s, zoom « coup de poing » ×1,32 à 0,9 s, ×1,45 à 1,45 s, dézoom, puis lente avancée jusqu'à la coupe). Le cri des refs reste possible avec `"cri": 1…6` dans plan.json.
 - **Dynamisme (toutes les vidéos, automatique)** : petit « punch » de zoom à chaque coupe (sans fondu), mouvements de caméra plus amples, légère caméra à l'épaule (aucune image figée), secousse quand un compteur tombe, sous-titres qui « pop ».
 - **Sous-titres karaoké** : le mot rouge avance mot par mot au rythme exact de la voix (le mot dit grossit un peu) ; sous-titres placés plus bas (haut du texte à 400 px), compteurs juste en dessous (530 px).
 - Pas de flèche ni de rectangle rouge dans le hook : le hook se joue en zooms / dézooms (voir plus haut). Les flèches restent possibles plus loin dans la vidéo.
@@ -136,5 +136,5 @@ Le dossier `studio/jobs/<nom>/` contient `voix.mp3`, `script.txt` et `plan.json`
 - La transcription mot à mot (`words.json`) et les sous-titres (`caps.json`, texte du script calé sur la voix) se font tout seuls.
 - Chaque plan, compteur et son est accroché à un mot de la voix (`"at": "florence"`), donc l'image change pile au bon mot.
 - Les scènes (décors, perso, accessoires) sont dans `studio/src/condamne/`.
-- Le cri d'ouverture est ajouté tout seul (un des 6 cris des refs, choisi selon le nom de la vidéo ; `"cri": 3` pour en imposer un, `"cri": false` pour l'enlever). Toute la voix est décalée de 1,75 s.
+- Pas de cri d'ouverture par défaut : la vidéo démarre sur la voix avec un impact (`"cri": 1…6` pour remettre un des 6 cris des refs).
 - `--until=6` ne rend que les 6 premières secondes (pour vérifier le hook vite).
