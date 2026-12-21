@@ -232,6 +232,19 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
         <rect x={230} y={165} width={140} height={20} rx={8} fill="#7a4a26" />
       </g>
     </g>);
+    case 'sms': { const lines = (arg ?? '').split('|'); return v(<g>
+      <rect x={110} y={20} width={180} height={360} rx={26} fill="#151313" stroke="#4a3a36" strokeWidth={6} />
+      <rect x={124} y={50} width={152} height={290} rx={8} fill="#1d2024" />
+      {lines.map((l, i) => { const a = Math.min(1, Math.max(0, t * 1.5 - i * 0.9)); return <g key={i} opacity={a} transform={`translate(0,${(1 - a) * 12})`}>
+        <rect x={134} y={70 + i * 70} width={132} height={56} rx={12} fill={i % 2 ? '#3a3f46' : '#2f7d55'} />
+        <text x={200} y={105 + i * 70} textAnchor="middle" fontFamily={F.cap} fontWeight={700} fontSize={19} fill="#fff">{l}</text></g>; })}
+    </g>); }
+    case 'suitcase': return v(<g>
+      <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
+      <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />
+      <rect x={80} y={120} width={240} height={200} rx={20} fill="#5a2a22" stroke="#2a1410" strokeWidth={5} />
+      <line x1={140} y1={125} x2={140} y2={315} stroke="#3a1a14" strokeWidth={8} /><line x1={260} y1={125} x2={260} y2={315} stroke="#3a1a14" strokeWidth={8} />
+    </g>);
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);

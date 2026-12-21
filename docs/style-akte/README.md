@@ -63,6 +63,7 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| 22 | HEI · Dithmarschen (SH) | **Lars Mittank**, 2014 | Un jeune de Marne s'enfuit en courant de l'aéroport de Varna (Bulgarie), filmé par une caméra, et disparaît. Jamais retrouvé. | → script : `scripts/10-lars-mittank.txt` (2026-12-21)
 | 14 | ND · Neuburg-Schrobenhausen (BY) | **Bauer Rupp**, 2001 | Sa famille avoue l'avoir tué. En 2009, on sort sa Mercedes du Danube — lui dedans, intact. Les aveux étaient faux. *(ND déjà vu au #1 : « ce Landkreis a deux affaires »)* | → script : `scripts/09-bauer-rupp.txt` (2026-12-21)
 | 11 | M · München (BY) | **Sonja Engelbrecht**, 1995 | Une jeune femme disparaît après une soirée à Munich ; 25 ans plus tard, un os est retrouvé dans une forêt près de Kipfenberg (Bavière). Le mystère reste entier. | → script : `scripts/08-sonja-engelbrecht.txt` (2026-12-20)
 | 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. | → script : `scripts/07-tanja-graeff.txt` (2026-12-20)

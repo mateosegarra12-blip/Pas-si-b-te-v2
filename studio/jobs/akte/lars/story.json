@@ -1,0 +1,339 @@
+{
+ "kreis": {
+  "name": "Dithmarschen",
+  "type": "Kreis",
+  "plate": "HEI",
+  "label": "HEI · JULI 2014",
+  "city": "Marne"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "Juli 2014",
+   "scene": "mapzoom",
+   "title": "HEI · Juli 2014"
+  },
+  {
+   "at": "ist 28",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Lars M., 28"
+    }
+   ],
+   "title": "Lars",
+   "sub": "28 Jahre alt",
+   "subAt": "28"
+  },
+  {
+   "at": "Er macht mit",
+   "scene": "place",
+   "set": "beach",
+   "title": "Goldstrand · Bulgarien",
+   "sub": "Urlaub mit Freunden",
+   "subAt": "Freunden",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 330
+    },
+    {
+     "kind": "man",
+     "x": 540
+    },
+    {
+     "kind": "man",
+     "x": 750
+    }
+   ]
+  },
+  {
+   "at": "In einer Bar",
+   "scene": "people",
+   "title": "Streit in einer Bar",
+   "sub": "es geht um Fußball",
+   "subAt": "Fußball",
+   "figures": [
+    {
+     "kind": "man"
+    },
+    {
+     "kind": "man",
+     "label": "Lars"
+    },
+    {
+     "kind": "hood"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Lars bekommt",
+   "scene": "word",
+   "text": "SCHLAG AUFS OHR",
+   "size": 130,
+   "title": "Lars bekommt einen"
+  },
+  {
+   "at": "Seine Freunde fliegen",
+   "scene": "place",
+   "set": "airport",
+   "title": "Die Freunde fliegen heim",
+   "sub": "Lars bleibt",
+   "subAt": "bleibt",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 260
+    }
+   ]
+  },
+  {
+   "at": "Er zieht in",
+   "scene": "place",
+   "set": "flats",
+   "windows": 0.4,
+   "title": "Ein Hotel",
+   "sub": "nahe dem Flughafen Varna",
+   "subAt": "Flughafen",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 300,
+     "walk": 60
+    }
+   ]
+  },
+  {
+   "at": "Dann bekommt seine",
+   "scene": "evidence",
+   "prop": "sms:Medikamente?|Karten sperren!",
+   "bag": false,
+   "title": "Seltsame Nachrichten",
+   "sub": "an seine Mutter",
+   "subAt": "Mutter",
+   "size": 760
+  },
+  {
+   "at": "Sie soll seine",
+   "scene": "evidence",
+   "prop": "sms:Medikamente?|Karten sperren!",
+   "bag": false,
+   "title": "Kreditkarten sperren",
+   "zoom": 1.1,
+   "size": 760
+  },
+  {
+   "at": "8. Juli 2014",
+   "scene": "evidence",
+   "prop": "sms:Bin am Flughafen",
+   "bag": false,
+   "title": "8. Juli 2014",
+   "sub": "am Flughafen angekommen",
+   "subAt": "angekommen",
+   "size": 760
+  },
+  {
+   "at": "Kurz darauf sitzt",
+   "scene": "people",
+   "title": "Beim Flughafenarzt",
+   "sub": "sehr unruhig",
+   "subAt": "unruhig",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Lars"
+    },
+    {
+     "kind": "old",
+     "label": "Arzt"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Dann springt Lars",
+   "scene": "word",
+   "text": "ER SPRINGT AUF",
+   "size": 140,
+   "title": "Plötzlich"
+  },
+  {
+   "at": "Er lässt alles",
+   "scene": "evidence",
+   "prop": "suitcase",
+   "bag": true,
+   "title": "Er lässt alles zurück",
+   "stamp": [
+    {
+     "text": "Handy",
+     "at": "Handy",
+     "y": 1220,
+     "color": "white"
+    },
+    {
+     "text": "Geld",
+     "at": "Geld",
+     "y": 1320
+    }
+   ]
+  },
+  {
+   "at": "Eine Überwachungskamera",
+   "scene": "cctv",
+   "set": "airport",
+   "date": "08/07/2014",
+   "time": "10:1",
+   "where": "Flughafen Varna",
+   "title": "Die Kamera",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 300,
+     "walk": 260
+    }
+   ]
+  },
+  {
+   "at": "Über einen Zaun",
+   "scene": "place",
+   "set": "airport",
+   "item": true,
+   "title": "Über einen Zaun",
+   "sub": "in die Felder",
+   "subAt": "Felder",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 420,
+     "y": 1560,
+     "walk": 200
+    }
+   ]
+  },
+  {
+   "at": "Das ist das letzte",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "zuletzt gesehen 8.7.2014"
+    }
+   ],
+   "title": "Das letzte Bild",
+   "stamp": {
+    "text": "Vermisst",
+    "at": "Mittank",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Das Video geht",
+   "scene": "number",
+   "to": 1000000,
+   "suffix": "+",
+   "color": "red",
+   "size": 200,
+   "title": "Das Video geht um die Welt",
+   "sub": "Aufrufe",
+   "subAt": "Millionen"
+  },
+  {
+   "at": "Es gibt angebliche",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "Sichtung?"
+    },
+    {
+     "kind": "q",
+     "caption": "Sichtung?"
+    },
+    {
+     "kind": "q",
+     "caption": "Sichtung?"
+    }
+   ],
+   "title": "Angebliche Sichtungen",
+   "sub": "in anderen Ländern",
+   "subAt": "Ländern"
+  },
+  {
+   "at": "2020 ein Foto",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "Düsseldorf, 2020"
+    }
+   ],
+   "title": "2020 · Düsseldorf",
+   "stamp": {
+    "text": "Nicht bestätigt",
+    "at": "Bestätigt",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Eine Theorie",
+   "scene": "doc",
+   "head": "THEORIE",
+   "text": "Antibiotikum. Selten: Panik, Verwirrung.",
+   "hl": [
+    "Panik"
+   ],
+   "title": "Eine Theorie",
+   "stamp": {
+    "text": "Nicht bewiesen",
+    "at": "Bewiesen",
+    "y": 1300
+   }
+  },
+  {
+   "at": "Seine Mutter gibt",
+   "scene": "people",
+   "title": "Seine Mutter",
+   "sub": "gibt nicht auf",
+   "subAt": "auf",
+   "figures": [
+    {
+     "kind": "woman",
+     "label": "Mutter"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Wovor ist Lars",
+   "scene": "place",
+   "set": "airport",
+   "item": true,
+   "title": "Wovor ist Lars",
+   "sub": "davongerannt?",
+   "subAt": "davongerannt",
+   "zoom": 1.15
+  },
+  {
+   "at": "Und du?",
+   "scene": "cctv",
+   "set": "airport",
+   "date": "08/07/2014",
+   "time": "10:1",
+   "where": "Flughafen Varna",
+   "title": "Und du?",
+   "sub": "Was hat er gesehen?",
+   "subAt": "gesehen"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

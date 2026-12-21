@@ -40,7 +40,7 @@ Champs communs : `at` (phrase de la voix qui déclenche le plan), `title`, `sub`
 | number | `from`, `to`, `count`, `prefix`, `suffix`, `color` |
 | word | `text`, `color`, `size` |
 | people | `figures` [{kind man/woman/child/cop/hood/old, label, at, x}], `lamp`, `quote`, `quoteAt` |
-| place | `set` house/farm/flats/fair/factory/road/forest/town/bank/highway/street/kloster/bathroom/station/hill/cliff (falaise rouge au bord d'une rivière)/lighthouse (phare, faisceau qui tourne)/crevice (rochers en forêt avec une fente)/river (fleuve ; avec `item` une grue sort une voiture de l'eau), `ufo` fall/craft/red/split (lumières qui tombent, objet triangulaire, lumière rouge, éclatement en 5), `marks` (3 traces au sol en triangle), `windows`, `police`, `fire`, `figures` (+ `walk`), `prop` |
+| place | `set` house/farm/flats/fair/factory/road/forest/town/bank/highway/street/kloster/bathroom/station/hill/cliff (falaise rouge au bord d'une rivière)/lighthouse (phare, faisceau qui tourne)/crevice (rochers en forêt avec une fente)/river (fleuve ; avec `item` une grue sort une voiture de l'eau)/airport (terminal + avion ; avec `item` grillage et champ)/beach (plage la nuit), `ufo` fall/craft/red/split (lumières qui tombent, objet triangulaire, lumière rouge, éclatement en 5), `marks` (3 traces au sol en triangle), `windows`, `police`, `fire`, `figures` (+ `walk`), `prop` |
 | cctv | comme place + `date`, `time`, `where` |
 | doc | `head`, `text` (frappé, `hl` surlignés), `rows` [[gauche, droite, "red"]], `lines` |
 | files | `items` [{head, lines, at}] |
@@ -48,7 +48,7 @@ Champs communs : `at` (phrase de la voix qui déclenche le plan), `title`, `sub`
 | photos | `items` [{kind sil/phantom/woman/q/blank, caption, at}], `string` |
 | wanted | `head`, `kind`, `who`, `amount` |
 | dna | `query`, `year`, `result`, `resultAt` |
-| evidence | `prop` (dog, gavel, blanket, bone, geiger, swab, gun, phone, letter, key, money, car, police, camper, dna, bike, cassette, radio), `tag` |
+| evidence | `prop` (sms:ligne1|ligne2, suitcase, dog, gavel, blanket, bone, geiger, swab, gun, phone, letter, key, money, car, police, camper, dna, bike, cassette, radio), `tag` |
 | theo | `action` open/light, `prop` |
 | tally | `n` |
 | split | `left`, `right`, `rightAt` |

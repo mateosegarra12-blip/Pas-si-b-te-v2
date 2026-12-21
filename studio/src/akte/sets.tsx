@@ -198,6 +198,34 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
         {up < 1 && <rect x={0} y={Math.max(1180, cy + 60)} width={1080} height={200} fill="#141c28" opacity={0.85} />}
       </g>}
     </g>;
+  } else if (set === 'airport') {
+    // terminal vitré, avion qui décolle ; avec item : grillage au premier plan + champ
+    const px = ((lt * 220) % 1500) - 300;
+    body = <g>
+      <path d={`M${px} ${700 - (px + 300) * 0.18} l120 -20 l40 -30 l20 0 l-20 40 l80 -5 l10 12 l-240 30Z`} fill="#2a2224" />
+      {[0, 1, 2].map((i) => <circle key={i} cx={px + 40 + i * 70} cy={700 - (px + 300) * 0.18 - 10} r={4} fill={i === 1 ? '#ff4a3a' : '#fff'} opacity={0.5 + 0.5 * Math.sin(t * 6 + i)} />)}
+      <rect x={60} y={900} width={960} height={480} fill="#1d1719" />
+      <path d="M40 900 L540 820 L1040 900Z" fill="#2a2224" />
+      {Array.from({length: 8}).map((_, i) => <rect key={i} x={90 + i * 118} y={960} width={96} height={300} fill={`rgba(240,200,120,${0.18 + 0.08 * Math.sin(t + i)})`} stroke="#2a1f1f" strokeWidth={4} />)}
+      <rect x={430} y={1170} width={220} height={210} fill="#0d0a0b" stroke="#3a2e30" strokeWidth={5} />
+      <text x={540} y={880} textAnchor="middle" fontFamily="Oswald, sans-serif" fontSize={54} fill="#c9bfb4" letterSpacing={8}>AIRPORT · VARNA</text>
+      {item && <g>
+        <rect x={0} y={1380} width={1080} height={540} fill="#1a1608" />
+        {Array.from({length: 40}).map((_, i) => <circle key={i} cx={rnd(i) * 1080} cy={1420 + rnd(i + 30) * 480} r={14} fill="#6b5a1a" opacity={0.7} />)}
+        <g stroke="#7a7470" strokeWidth={3} opacity={0.8}>{Array.from({length: 28}).map((_, i) => <line key={i} x1={i * 40} y1={1150} x2={i * 40 + 160} y2={1420} />)}{Array.from({length: 28}).map((_, i) => <line key={'b' + i} x1={i * 40 + 160} y1={1150} x2={i * 40} y2={1420} />)}</g>
+        <rect x={0} y={1140} width={1080} height={10} fill="#8a8480" />
+      </g>}
+    </g>;
+  } else if (set === 'beach') {
+    // plage la nuit : mer, parasols, lumières d'hôtels
+    body = <g>
+      {Array.from({length: 14}).map((_, i) => <rect key={i} x={20 + i * 76} y={1020 - (i % 4) * 60} width={60} height={160 + (i % 4) * 60} fill="#1d1719" />)}
+      {Array.from({length: 40}).map((_, i) => <rect key={'w' + i} x={30 + (i % 14) * 76 + (i % 2) * 22} y={1050 - ((i % 14) % 4) * 60 + Math.floor(i / 14) * 40} width={14} height={14} fill={`rgba(240,190,90,${rnd(i) > 0.4 ? 0.7 : 0.1})`} />)}
+      <rect x={0} y={1180} width={1080} height={110} fill="#141c28" />
+      {Array.from({length: 7}).map((_, i) => <rect key={i} x={((i * 160 + t * 40) % 1250) - 140} y={1200 + (i % 3) * 30} width={100} height={4} fill="#5a6a80" opacity={0.5} />)}
+      <rect x={0} y={1290} width={1080} height={90} fill="#3a2e22" />
+      {[200, 540, 880].map((x, i) => <g key={i}><line x1={x} y1={1380} x2={x} y2={1230} stroke="#2a2224" strokeWidth={8} /><path d={`M${x - 110} 1250 Q${x} 1170 ${x + 110} 1250Z`} fill={i === 1 ? '#7a1f18' : '#2a2224'} /></g>)}
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {
