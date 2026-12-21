@@ -2,6 +2,7 @@
 // Origine = entre les pieds, au sol. Hauteur ≈ 620 px à l'échelle 1.
 import React from 'react';
 import {K, lerp} from './theme';
+import {Head} from './Head';
 
 export type P = [number, number];
 export type Pose = {
@@ -157,16 +158,6 @@ export const Toi: React.FC<{
       <circle cx={p.haR[0]} cy={p.haR[1]} r={13} fill={K.bone} opacity={0.9} />
     </g>
   );
-  // regard
-  const ex = look[0] * 7;
-  const ey = look[1] * 6;
-  const brow =
-    mood === 'fear' ? {l: 'M-48 -44 L-12 -58', r: 'M48 -44 L12 -58'} :
-    mood === 'pain' ? {l: 'M-50 -60 L-12 -44', r: 'M50 -60 L12 -44'} :
-    mood === 'defiant' ? {l: 'M-50 -62 L-10 -48', r: 'M50 -62 L10 -48'} :
-    mood === 'sad' ? {l: 'M-48 -46 L-12 -58', r: 'M48 -46 L12 -58'} : {l: 'M-48 -56 L-12 -56', r: 'M48 -56 L12 -56'};
-  const eyeH = mood === 'pain' ? 9 : mood === 'defiant' ? 14 : 22;
-  const heartS = 1 + beat * 0.22;
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
       <ellipse cx={0} cy={6} rx={110} ry={16} fill="#000" opacity={0.35} />
@@ -197,10 +188,6 @@ export const Toi: React.FC<{
         ))}
         <path d="M-60 22 L-6 14 M60 22 L6 14" strokeWidth={10} />
       </g>
-      {/* cœur */}
-      <g transform={`translate(${p.neck[0] - 18} ${p.neck[1] + 88}) scale(${1.25 * heartS})`}>
-        <path d="M0 8 C0 -6 -20 -6 -20 8 C-20 18 0 28 0 34 C0 28 20 18 20 8 C20 -6 0 -6 0 8Z" fill="#E0202E" opacity={0.92} filter="url(#glowS)" />
-      </g>
       {/* douleur aux épaules */}
       {heatShoulders > 0 && (
         <g opacity={heatShoulders}>
@@ -221,37 +208,8 @@ export const Toi: React.FC<{
         </g>
       )}
       {/* tête */}
-      <g transform={`translate(${p.head[0]} ${p.head[1]}) rotate(${tilt})`}>
-        <ellipse cx={0} cy={0} rx={72} ry={84} fill={K.red} filter="url(#glow)" />
-        <ellipse cx={0} cy={0} rx={68} ry={80} fill={K.body} />
-        {back ? (
-          <g>
-            <path d="M-56 -10 Q-56 -80 2 -80 Q60 -80 58 -10 Q58 40 30 60 L-26 60 Q-56 40 -56 -10Z" fill="url(#boneGrad)" stroke={K.boneShade} strokeWidth={3} />
-            {costume.hat === 'berretto' && <path d="M-62 -52 Q-60 -112 6 -114 Q72 -112 66 -52 Q34 -70 2 -71 Q-32 -70 -62 -52Z" fill={costume.hatColor ?? K.redDeep} stroke="#3A0A0C" strokeWidth={4} />}
-          </g>
-        ) : (<g>
-        {/* crâne */}
-        <path d="M-56 -18 Q-54 -78 2 -78 Q58 -78 58 -18 Q60 28 42 46 L38 74 L-34 74 L-40 46 Q-60 26 -56 -18Z" fill="url(#boneGrad)" stroke={K.boneShade} strokeWidth={3} />
-        <ellipse cx={-24} cy={-8} rx={21} ry={25} fill="#2A1612" />
-        <ellipse cx={24} cy={-8} rx={21} ry={25} fill="#2A1612" />
-        <ellipse cx={-22 + ex} cy={-6 + ey} rx={13} ry={Math.min(13, eyeH * 0.6)} fill="#fff" />
-        <ellipse cx={22 + ex} cy={-6 + ey} rx={13} ry={Math.min(13, eyeH * 0.6)} fill="#fff" />
-        <circle cx={-20 + ex * 1.4} cy={-5 + ey} r={5.5} fill="#000" />
-        <circle cx={24 + ex * 1.4} cy={-5 + ey} r={5.5} fill="#000" />
-        <g stroke={K.red} strokeWidth={7} strokeLinecap="round">
-          <path d={brow.l} />
-          <path d={brow.r} />
-        </g>
-        <path d="M0 18 L-9 36 L9 36Z" fill="#2A1612" />
-        <g fill="#fff" stroke="#9C8E7E" strokeWidth={2}>
-          {[-30, -18, -6, 6, 18].map((xx) => (
-            <rect key={xx} x={xx} y={mood === 'pain' ? 48 : 50} width={12} height={mood === 'pain' ? 22 : 18} rx={2} />
-          ))}
-        </g>
-        {costume.hat === 'berretto' && (
-          <path d="M-62 -52 Q-60 -112 6 -114 Q72 -112 66 -52 Q34 -70 2 -71 Q-32 -70 -62 -52Z" fill={costume.hatColor ?? K.redDeep} stroke="#3A0A0C" strokeWidth={4} />
-        )}
-        </g>)}
+      <g transform={`translate(${p.head[0]} ${p.head[1]}) rotate(${tilt}) scale(0.92)`}>
+        <Head mood={mood} look={look} back={back} />
       </g>
     </g>
   );

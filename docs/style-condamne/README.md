@@ -60,12 +60,13 @@ Règle : **on copie la DA des refs**. On ne change que de petits détails pour q
 
 ## 3. Notre personnage principal (voir `perso-toi.png`)
 
-- Même principe que les refs : **radiographie**, squelette complet visible sous une peau translucide, néon rouge braise.
-- Ce qui le rend différent du perso des refs :
-  - **grands yeux ronds blancs avec pupilles dans le crâne**, de face → il réagit (peur, douleur, défi) ;
-  - **cœur rouge visible** qui bat plus vite quand ça devient dur ;
-  - **coiffe rouge** propre à chaque époque (bonnet de galérien, chapeau de puritain, perruque…).
-- Même perso dans toutes les vidéos ; seuls la coiffe, les vêtements et l'âge changent.
+- Même principe que les refs : **radiographie**, squelette visible sous une peau sombre translucide, néon rouge braise.
+- **Tête (mise à jour du 21/12/2026)** : vraie tête humaine translucide (cheveux courts, oreilles, ligne du nez et des lèvres)
+  avec un **crâne réaliste** dedans (orbites, pommettes, mâchoire qui s'ouvre quand il a mal) et des **yeux humains** dans les orbites.
+  Expressions : calme, peur, douleur, défi, tristesse (sourcils + ouverture des yeux + mâchoire).
+- **Pas de cœur visible** (retiré : aucun intérêt).
+- Même perso dans toutes les vidéos ; seuls les vêtements d'époque et l'âge changent.
+- Le portrait et les logos sont générés avec la même tête que les vidéos : `node studio/scripts/condamne_assets.mjs`.
 
 ## 4. Règles de montage
 

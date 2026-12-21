@@ -10,7 +10,7 @@ type Out = {el: React.ReactNode; zoom?: [number, number, number, number]; shake?
 // zoom = [x, y, échelle début, échelle fin] (caméra lente pendant le plan)
 
 const ph = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
-const MACHIA = {torso: '#6E1418', legs: '#2A1412', hat: 'berretto' as const, hatColor: '#9E1E22'};
+const MACHIA = {torso: '#6E1418', legs: '#2A1412'};
 const PRISON = {torso: '#3A2A22', legs: '#2A1A14'};
 
 // ondes de douleur (arcs rouges)
