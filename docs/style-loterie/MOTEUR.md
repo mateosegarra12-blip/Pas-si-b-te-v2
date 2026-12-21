@@ -38,3 +38,9 @@ Bruitages automatiques (roulette, buzzer, tampon, révélation, whoosh à chaque
 ligne 3 « Nom, aus Land. Du bist komplett geliefert. », puis l'histoire. `lotto_prep.py` le détecte seul et place :
 accroche 0,15 s · faux choix 5,8 s · nom 9,4 s · histoire 12,6 s (jamais de chevauchement si la voix est plus lente).
 Les sous-titres commencent sur le nom, les plans à l'histoire. Recette complète : `scripts-references-de.md`.
+
+## Corrections (vidéo Ulbricht v2) — appliquées à toutes les futures vidéos
+- Roulette : vrai flou de mouvement horizontal (plus de cellules en double), départ déjà lancé dès la 1re image, freinage continu.
+- Sous-titres : commencent à « Du bist komplett geliefert » (le nom est déjà écrit en gros, comme les refs).
+- Sous-titres : hauteur choisie automatiquement pour ne jamais cacher un visage (1360 px par défaut, comme les refs). `capYLock: true` pour forcer une hauteur.
+- Voix : chaque mot est rangé dans le segment de SA ligne du script ; `fix.json` accepte les corrections sur 2 mots (« Bürger steigt » → « Bürgersteig »).

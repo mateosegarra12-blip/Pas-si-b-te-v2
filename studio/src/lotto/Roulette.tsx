@@ -14,8 +14,9 @@ const FAKE = 26, TARGET = 28;
 
 // position de la bande (en cellules) selon le temps — minutage mesuré sur les refs
 export function stripPos(t: number) {
-  if (t < 4.3) return interpolate(t, [0, 4.3], [0, 23.2], {...clamp, easing: Easing.bezier(0.3, 0, 0.7, 1)});
-  if (t < 5.0) return interpolate(t, [4.3, 5.0], [23.2, FAKE], {...clamp, easing: Easing.out(Easing.cubic)});
+  // départ déjà lancé (pas d'image statique), vitesse constante, puis freinage continu jusqu'au faux choix
+  if (t < 3.8) return interpolate(t, [0, 3.8], [0, 22.7], clamp);
+  if (t < 5.0) return interpolate(t, [3.8, 5.0], [22.7, FAKE], {...clamp, easing: Easing.out(Easing.quad)});
   if (t < 7.9) return FAKE;
   return interpolate(t, [7.9, 8.7], [FAKE, TARGET], {...clamp, easing: Easing.inOut(Easing.cubic)});
 }
@@ -73,8 +74,10 @@ export const RouletteHook: React.FC<{t: number; story: any}> = ({t, story}) => {
         <rect x={150} y={ROW_Y - 290} width={780} height={120} rx={20} fill="#140205" opacity={0.85} /><text x={540} y={ROW_Y - 205} fontFamily={FONT_UI} fontWeight={900} fontSize={80} textAnchor="middle" fill="#fff">{(h.title ?? 'Diktator ROULETTE').split(' ')[0]} <tspan fill="#FF2B3A">{(h.title ?? 'Diktator ROULETTE').split(' ')[1]}</tspan></text>
         <rect x={0} y={ROW_Y - 100} width={1080} height={CH + 140} fill="#1A0306" opacity={0.55} />
         {/* bande de cellules (+ traînées de flou en vitesse) */}
-        {blur > 2 && [-1, 1].map((d) => <g key={d} opacity={0.25}>{cells.map((i) => <Cell key={i} x={540 + (i - p) * STEP + d * blur} {...cellAt(i)} f={f} blur={blur} />)}</g>)}
-        {cells.map((i) => <Cell key={i} x={540 + (i - p) * STEP} {...cellAt(i)} f={f} blur={blur} open={i === TARGET ? open : 0} hot={i === TARGET && t > 8.7} />)}
+        <filter id="mblur" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation={`${blur * 0.9} 0`} /></filter>
+        <g filter={blur > 2 ? 'url(#mblur)' : undefined}>
+          {cells.map((i) => <Cell key={i} x={540 + (i - p) * STEP} {...cellAt(i)} f={f} blur={blur} open={i === TARGET ? open : 0} hot={i === TARGET && t > 8.7} />)}
+        </g>
         {blur > 2 && <rect x={0} y={ROW_Y - 80} width={1080} height={CH + 100} fill="#2a0a0e" opacity={Math.min(0.35, blur / 100)} />}
         {/* croix rouge sur la fausse cellule */}
         {xk > 0 && t < 7.9 && <g stroke={C.acc} strokeWidth={30} strokeLinecap="round" opacity={xk}><line x1={420} y1={ROW_Y + 120} x2={420 + 240 * xk} y2={ROW_Y + 120 + 280 * xk} /><line x1={660} y1={ROW_Y + 120} x2={660 - 240 * xk} y2={ROW_Y + 120 + 280 * xk} /></g>}

@@ -38,6 +38,14 @@ let prev = storyStart - 0.1;
 for (const sh of story.shots) { sh.s = Math.max(prev, findWord(sh.at, prev) - 0.06); prev = sh.s + 0.3; }
 story.shots[0].s = storyStart - 0.05;
 story.shots.forEach((sh, i) => { sh.e = i + 1 < story.shots.length ? story.shots[i + 1].s : story.duration + 1; });
+// sous-titres : hauteur choisie automatiquement pour ne jamais cacher un visage (refs : ~1360 px)
+const CAP_TRY = [1360, 1470, 1250, 1580, 1150, 1690];
+for (const sh of story.shots) {
+  if (sh.capYLock) continue;
+  const heads = (sh.actors ?? []).map((a) => { const sc = (a.s ?? 1) * 360; return [a.y - sc * 1.02, a.y - sc * 0.42]; });
+  const free = (y) => heads.every(([top, bot]) => y + 20 < top || y - 75 > bot);
+  sh.capY = CAP_TRY.find(free) ?? 1360;
+}
 // bruitages automatiques
 const sfx = [
   {f: 'lotto/sfx/roulette.mp3', t: 0, v: 0.6}, {f: 'lotto/sfx/buzzer.mp3', t: 6.05, v: 0.55},

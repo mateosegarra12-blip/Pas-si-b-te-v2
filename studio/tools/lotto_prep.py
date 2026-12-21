@@ -75,7 +75,10 @@ if len(lines) >= 4 and re.search(r'(lieber|plutôt|plutot)', lines[1].lower()):
     pC = max(9.4, pB + (cC - cB) + 0.2)
     pS = max(12.6, pC + (cS - cC) + 0.15)
     segs_out = [(0.0, cB, pA), (cB, cC, pB), (cC, cS, pC), (cS, total, pS)]
-    cut_list, cap_start, story_start = [cB, cC, cS], pC, pS
+    # 1er mot de la 2e phrase de la ligne 3 (« Du bist… ») : les refs n'écrivent pas le nom en sous-titre
+    n_name = len(re.split(r'(?<=[.!?])\s+', lines[2])[0].split())
+    iD = min(iC + n_name, iS - 1)
+    cut_list, cap_start, story_start = [cB, cC, cS], pC + max(0.0, words[iD]['s'] - cC), pS
     bounds = [iB, iC, iS]  # chaque mot va dans le segment de SA ligne du script (les temps Whisper des nombres sont imprécis)
 else:
     # ancien format : « question ? Nom. Falsche Zahl. » puis histoire
