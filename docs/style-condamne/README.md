@@ -93,7 +93,6 @@ Hooks écrits avec la formule des refs : **supplice + cause absurde**.
 
 | # | Lieu · année | Hook | Compteur | Chute |
 |---|---|---|---|---|
-| 2 | Toulouse · 1762 | « Les os brisés sur une roue pour un fils que tu n'as pas tué. » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas |
 | 3 | Paris · 1757 | « Tiré par 4 chevaux pour un coup de canif. » | 1 H → 2 H | Les chevaux n'y arrivent pas : il faut couper tes tendons (Damiens) |
 | 4 | Loches · 1469 | « Enfermé dans une cage où tu ne peux ni te lever ni t'allonger. » | ANNÉE 1 → 11 | Tu en sors vivant et tu reviens en France… comme envoyé du pape (cardinal Balue) |
 | 5 | Paris · 1676 | « Un entonnoir dans la bouche, et on verse. » | PINTE 1 → 16 | La marquise de Brinvilliers avoue tous ses poisons |
@@ -129,3 +128,4 @@ Le dossier `studio/jobs/<nom>/` contient `voix.mp3`, `script.txt` et `plan.json`
 - Les scènes (décors, perso, accessoires) sont dans `studio/src/condamne/`.
 - Le cri d'ouverture est ajouté tout seul (un des 6 cris des refs, choisi selon le nom de la vidéo ; `"cri": 3` pour en imposer un, `"cri": false` pour l'enlever). Toute la voix est décalée de 1,75 s.
 - `--until=6` ne rend que les 6 premières secondes (pour vérifier le hook vite).
+| 2 | Toulouse · 1762 | « Les os brisés sur une roue pour un fils que tu n'as pas tué. » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
