@@ -116,3 +116,13 @@ Hooks écrits avec la formule des refs : **supplice + cause absurde**.
 *(déplacer ici chaque idée une fois le script écrit)*
 
 | 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel | → script : `scripts/01-machiavel.txt` (2026-12-20)
+
+## 7. Moteur de montage
+
+Une seule commande fait toute la vidéo :
+`node studio/scripts/condamne.mjs <nom>` → `studio/out/<nom>.mp4`
+
+Le dossier `studio/jobs/<nom>/` contient `voix.mp3`, `script.txt` et `plan.json`.
+- La transcription mot à mot (`words.json`) et les sous-titres (`caps.json`, texte du script calé sur la voix) se font tout seuls.
+- Chaque plan, compteur et son est accroché à un mot de la voix (`"at": "florence"`), donc l'image change pile au bon mot.
+- Les scènes (décors, perso, accessoires) sont dans `studio/src/condamne/`.

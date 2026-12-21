@@ -1,0 +1,264 @@
+{
+ "tail": 0.6,
+ "shots": [
+  {
+   "at": 0,
+   "scene": "hook"
+  },
+  {
+   "at": "florence",
+   "scene": "florence"
+  },
+  {
+   "at": "mais les medicis",
+   "scene": "medici"
+  },
+  {
+   "at": "on te chasse",
+   "scene": "chasse",
+   "marks": {
+    "florins": "mille"
+   }
+  },
+  {
+   "at": "un jour",
+   "scene": "feuille"
+  },
+  {
+   "at": "une liste de 20",
+   "scene": "liste",
+   "marks": {
+    "tien": "tien"
+   }
+  },
+  {
+   "at": "tu ne connais",
+   "scene": "juges",
+   "marks": {
+    "personne": "personne"
+   }
+  },
+  {
+   "at": "on t enferme",
+   "scene": "stinche"
+  },
+  {
+   "at": "des chaines",
+   "scene": "cellule",
+   "marks": {
+    "poux": "poux",
+    "odeur": "odeur"
+   }
+  },
+  {
+   "at": "on t attache",
+   "scene": "attache",
+   "marks": {
+    "corde": "la corde passe"
+   }
+  },
+  {
+   "at": "on te hisse",
+   "scene": "hisse",
+   "marks": {
+    "epaules": "epaules portent"
+   }
+  },
+  {
+   "at": "puis on lache",
+   "scene": "lache",
+   "marks": {
+    "lache": "lache",
+    "arrete": "elle s arrete",
+    "craquent": "craquent"
+   }
+  },
+  {
+   "at": "une chute",
+   "scene": "chutes",
+   "marks": {
+    "c1": "chute",
+    "c2": "deux chutes",
+    "c3": "trois",
+    "avoue": "a vous",
+    "c4": "quatre",
+    "c5": "cinq",
+    "c6": "six",
+    "rien": "il n avoue"
+   }
+  },
+  {
+   "at": "plus tard tu",
+   "scene": "lettre"
+  },
+  {
+   "at": "dans ta cellule",
+   "scene": "poemes",
+   "marks": {
+    "poemes": "poemes"
+   }
+  },
+  {
+   "at": "les deux comploteurs",
+   "scene": "execution",
+   "marks": {
+    "tranchee": "tranchee",
+    "toi": "toi tu attends"
+   }
+  },
+  {
+   "at": "trois semaines",
+   "scene": "pape",
+   "marks": {
+    "pape": "devient pape"
+   }
+  },
+  {
+   "at": "pour feter",
+   "scene": "sortie"
+  },
+  {
+   "at": "tu rentres",
+   "scene": "ferme"
+  },
+  {
+   "at": "chaque soir",
+   "scene": "livre",
+   "marks": {
+    "prince": "le prince"
+   }
+  },
+  {
+   "at": "et tu le dedies",
+   "scene": "dedicace",
+   "marks": {
+    "famille": "famille"
+   }
+  }
+ ],
+ "counters": [
+  {
+   "at": "43",
+   "num": "43",
+   "post": " ANS",
+   "until": "mais les medicis"
+  },
+  {
+   "at": "mille",
+   "num": "1 000",
+   "post": " FLORINS",
+   "size": 130
+  },
+  {
+   "at": "20 noms",
+   "num": "20",
+   "post": " NOMS"
+  },
+  {
+   "at": "chute",
+   "pre": "CHUTE ",
+   "num": "1"
+  },
+  {
+   "at": "deux chutes",
+   "pre": "CHUTE ",
+   "num": "2"
+  },
+  {
+   "at": "trois",
+   "pre": "CHUTE ",
+   "num": "3"
+  },
+  {
+   "at": "quatre",
+   "pre": "CHUTE ",
+   "num": "4"
+  },
+  {
+   "at": "cinq",
+   "pre": "CHUTE ",
+   "num": "5"
+  },
+  {
+   "at": "six",
+   "pre": "CHUTE ",
+   "num": "6"
+  },
+  {
+   "at": "trois semaines",
+   "num": "3",
+   "post": " SEMAINES"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "florence",
+   "file": "whoosh_1.wav",
+   "pre": 0.15
+  },
+  {
+   "at": "medicis reprennent",
+   "file": "whoosh_2.wav",
+   "pre": 0.15
+  },
+  {
+   "at": "chasse",
+   "file": "thud_1.wav"
+  },
+  {
+   "at": "un jour",
+   "file": "whoosh_3.wav",
+   "pre": 0.15
+  },
+  {
+   "at": "tien",
+   "file": "pop_1.wav"
+  },
+  {
+   "at": "on t enferme",
+   "file": "impact_2.wav",
+   "vol": 0.3
+  },
+  {
+   "at": "poux",
+   "file": "pop_2.wav"
+  },
+  {
+   "at": "on te hisse",
+   "file": "whoosh_1.wav"
+  },
+  {
+   "at": "elle s arrete",
+   "file": "impact_1.wav",
+   "vol": 0.7
+  },
+  {
+   "at": "craquent",
+   "file": "impact_2.wav",
+   "vol": 0.6
+  },
+  {
+   "at": "tranchee",
+   "file": "impact_1.wav",
+   "vol": 0.55
+  },
+  {
+   "at": "devient pape",
+   "file": "sparkle_1.wav"
+  },
+  {
+   "at": "pour feter",
+   "file": "whoosh_2.wav",
+   "pre": 0.15
+  },
+  {
+   "at": "le prince",
+   "file": "sparkle_1.wav"
+  },
+  {
+   "at": "torture",
+   "file": "impact_1.wav",
+   "vol": 0.7
+  }
+ ]
+}
