@@ -159,7 +159,7 @@
      "x": 740,
      "y": 980,
      "s": 1.4,
-     "text": "4-6",
+     "text": "4-7",
      "sub": "WOCHEN"
     },
     {
@@ -690,13 +690,6 @@
      "x": 540,
      "y": 650,
      "gross": true
-    },
-    {
-     "text": "DER ERWACHSENEN",
-     "farbe": "violet",
-     "ab": "Erwachsenen",
-     "x": 540,
-     "y": 1370
     }
    ]
   },
