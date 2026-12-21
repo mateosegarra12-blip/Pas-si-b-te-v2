@@ -11,7 +11,6 @@ Règle : dès qu'un thème est choisi, il passe dans « Déjà utilisées ». Ch
 7. **Gehirnerschütterung** — un ballon dans la tête, et tu répètes trois fois la même question
 8. **Narkolepsie** — tu ris… et tes jambes lâchent
 9. **Tinnitus** — un sifflement que personne d'autre n'entend
-10. **Pfeiffersches Drüsenfieber** — la « maladie du baiser » qui t'éteint pendant des semaines
 11. **Hexenschuss** — tu ramasses une chaussette, tu restes bloqué en deux
 12. **Lebensmittelvergiftung** — le riz d'hier, laissé dehors
 13. **Tourette-Syndrom** — ce que les films montrent de faux
@@ -25,4 +24,5 @@ Règle : dès qu'un thème est choisi, il passe dans « Déjà utilisées ». Ch
 
 ## Déjà utilisées
 - Nierenstein (épisode 01, pilote)
+- Pfeiffersches Drüsenfieber (épisode 02)
 - Dans tes vidéos françaises de référence : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil

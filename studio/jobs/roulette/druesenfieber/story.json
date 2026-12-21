@@ -1,0 +1,737 @@
+{
+ "frage": "WELCHE KRANKHEIT HEUTE?",
+ "treffer": "DRÜSENFIEBER",
+ "tempo": 1.14,
+ "bgStart": "tuerkis",
+ "bgEnde": "magenta",
+ "rad": [
+  [
+   "icon_schluckauf",
+   "SCHLUCKAUF"
+  ],
+  [
+   "icon_laeuse",
+   "LÄUSE"
+  ],
+  [
+   "icon_grippe",
+   "GRIPPE"
+  ],
+  [
+   "icon_druesen",
+   "DRÜSENFIEBER"
+  ],
+  [
+   "icon_zahn",
+   "ZAHNSCHMERZEN"
+  ],
+  [
+   "icon_migraene",
+   "MIGRÄNE"
+  ],
+  [
+   "icon_kraetze",
+   "KRÄTZE"
+  ],
+  [
+   "icon_niere",
+   "NIERENSTEIN"
+  ],
+  [
+   "icon_erfrierung",
+   "ERFRIERUNG"
+  ]
+ ],
+ "stop": "bei:",
+ "start": "Besser bekannt",
+ "ende": "Und, worauf",
+ "endTag": "SCHREIB'S IN DIE KOMMENTARE",
+ "endTagAb": "nächsten",
+ "endFrage": "WAS KOMMT ALS NÄCHSTES?",
+ "szenen": [
+  {
+   "ab": "Besser bekannt",
+   "bg": "rosa",
+   "uhr": [
+    6.6,
+    6.7
+   ],
+   "dinge": [
+    {
+     "el": "lippen",
+     "x": 540,
+     "y": 1010,
+     "s": 1.3
+    }
+   ],
+   "tags": [
+    {
+     "text": "KUSSKRANKHEIT",
+     "farbe": "red",
+     "ab": "Kusskrankheit",
+     "x": 540,
+     "y": 1340,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Das Virus steckt",
+   "bg": "limette",
+   "uhr": [
+    6.7,
+    6.8
+   ],
+   "dinge": [
+    {
+     "el": "virus",
+     "x": 540,
+     "y": 980,
+     "s": 1.6
+    }
+   ],
+   "tags": [
+    {
+     "text": "IM SPEICHEL",
+     "farbe": "blue",
+     "ab": "Speichel",
+     "x": 540,
+     "y": 1340
+    }
+   ]
+  },
+  {
+   "ab": "Ein Kuss",
+   "bg": "pfirsich",
+   "uhr": [
+    6.8,
+    6.9
+   ],
+   "dinge": [
+    {
+     "el": "lippen",
+     "x": 300,
+     "y": 960,
+     "s": 0.85
+    },
+    {
+     "el": "flasche",
+     "x": 780,
+     "y": 980,
+     "s": 1.15,
+     "ab": "Flasche"
+    },
+    {
+     "el": "virus",
+     "x": 560,
+     "y": 1200,
+     "s": 0.45,
+     "ab": "Flasche"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 KUSS REICHT",
+     "farbe": "red",
+     "ab": "reicht",
+     "x": 330,
+     "y": 680
+    },
+    {
+     "text": "GETEILTE FLASCHE",
+     "farbe": "white",
+     "ab": "geteilte",
+     "x": 740,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Und das Fiese",
+   "bg": "sonne",
+   "uhr": [
+    6.9,
+    6.97
+   ],
+   "dinge": [
+    {
+     "el": "kalender",
+     "x": 740,
+     "y": 980,
+     "s": 1.4,
+     "text": "4-6",
+     "sub": "WOCHEN"
+    },
+    {
+     "el": "figur",
+     "x": 320,
+     "y": 890,
+     "s": 0.95,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schock",
+       "Wochen"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ERST WOCHEN SPÄTER",
+     "farbe": "orange",
+     "ab": "Wochen",
+     "x": 540,
+     "y": 640
+    }
+   ]
+  },
+  {
+   "ab": "Sieben Uhr",
+   "bg": "koralle",
+   "uhr": [
+    7,
+    7.5
+   ],
+   "dinge": [
+    {
+     "el": "rachen",
+     "x": 540,
+     "y": 960,
+     "s": 1.35
+    }
+   ],
+   "tags": [
+    {
+     "text": "HALS BRENNT",
+     "farbe": "yellow",
+     "ab": "brennt",
+     "x": 540,
+     "y": 650
+    }
+   ]
+  },
+  {
+   "ab": "Jedes Schlucken",
+   "bg": "himmel",
+   "uhr": [
+    7.5,
+    7.9
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 360,
+     "y": 890,
+     "s": 1.02,
+     "mood": "schmerz",
+     "pose": "kopf"
+    },
+    {
+     "el": "klinge",
+     "x": 780,
+     "y": 900,
+     "s": 1.1,
+     "ab": "wie"
+    },
+    {
+     "el": "klinge",
+     "x": 800,
+     "y": 1120,
+     "s": 0.8,
+     "ab": "Rasierklingen"
+    }
+   ],
+   "tags": [
+    {
+     "text": "WIE RASIERKLINGEN",
+     "farbe": "red",
+     "ab": "Rasierklingen",
+     "x": 540,
+     "y": 1370
+    }
+   ]
+  },
+  {
+   "ab": "Acht Uhr",
+   "bg": "mint",
+   "uhr": [
+    8,
+    8.8
+   ],
+   "dinge": [
+    {
+     "el": "spiegel",
+     "x": 540,
+     "y": 1000,
+     "s": 1.05,
+     "knubbel": [
+      "siehst",
+      "Knubbel"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "KNUBBEL AM HALS",
+     "farbe": "orange",
+     "ab": "Knubbel",
+     "x": 540,
+     "y": 1370
+    },
+    {
+     "text": "LYMPHKNOTEN",
+     "farbe": "violet",
+     "ab": "Lymphknoten",
+     "x": 790,
+     "y": 650
+    }
+   ]
+  },
+  {
+   "ab": "Zehn Uhr",
+   "bg": "rosa",
+   "uhr": [
+    10,
+    10.5
+   ],
+   "dinge": [
+    {
+     "el": "tafel",
+     "x": 540,
+     "y": 860,
+     "s": 1.1
+    },
+    {
+     "el": "figur",
+     "x": 390,
+     "y": 960,
+     "s": 0.9,
+     "mood": "muede",
+     "sweat": true
+    },
+    {
+     "el": "thermometer",
+     "x": 790,
+     "y": 1050,
+     "s": 1,
+     "q": [
+      "Neununddreißig",
+      "Fieber"
+     ],
+     "ab": "Neununddreißig"
+    }
+   ],
+   "tags": [
+    {
+     "text": "39 °C",
+     "farbe": "red",
+     "ab": "Grad",
+     "x": 800,
+     "y": 690,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "und du schläfst",
+   "bg": "lila",
+   "uhr": [
+    10.5,
+    11
+   ],
+   "dinge": [
+    {
+     "el": "schultisch",
+     "x": 540,
+     "y": 1060,
+     "s": 1.15
+    }
+   ],
+   "tags": [
+    {
+     "text": "EINGESCHLAFEN",
+     "farbe": "white",
+     "ab": "Tisch",
+     "x": 540,
+     "y": 650
+    }
+   ]
+  },
+  {
+   "ab": "Nur eine",
+   "bg": "sonne",
+   "uhr": [
+    11,
+    11.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 880,
+     "s": 1.02,
+     "pose": [
+      [
+       "kopf"
+      ],
+      [
+       "normal",
+       "Irrtum"
+      ]
+     ],
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schock",
+       "Irrtum"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUR EINE GRIPPE?",
+     "farbe": "white",
+     "ab": "Grippe",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "IRRTUM!",
+     "farbe": "red",
+     "ab": "Irrtum",
+     "x": 540,
+     "y": 1410,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dreizehn Uhr",
+   "bg": "himmel",
+   "uhr": [
+    13,
+    13.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 890,
+     "s": 0.98,
+     "look": "arzt",
+     "pose": "zeigen"
+    },
+    {
+     "el": "blut",
+     "x": 730,
+     "y": 960,
+     "s": 1.2,
+     "ab": "Bluttest"
+    },
+    {
+     "el": "virus",
+     "x": 900,
+     "y": 1160,
+     "s": 0.5,
+     "ab": "Virus"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BLUTTEST",
+     "farbe": "violet",
+     "ab": "Bluttest",
+     "x": 740,
+     "y": 660
+    },
+    {
+     "text": "DA IST ES",
+     "farbe": "mint",
+     "ab": "Virus",
+     "x": 700,
+     "y": 1340
+    }
+   ]
+  },
+  {
+   "ab": "Antibiotika",
+   "bg": "pfirsich",
+   "uhr": [
+    13.6,
+    14.2
+   ],
+   "dinge": [
+    {
+     "el": "pillen",
+     "x": 540,
+     "y": 930,
+     "s": 1.35,
+     "q": [
+      "Helfen",
+      "gegen"
+     ]
+    },
+    {
+     "el": "virus",
+     "x": 540,
+     "y": 1240,
+     "s": 0.55,
+     "ab": "Viren",
+     "col": "#7CCB6A"
+    }
+   ],
+   "tags": [
+    {
+     "text": "ANTIBIOTIKA?",
+     "farbe": "white",
+     "ab": "Antibiotika",
+     "x": 540,
+     "y": 660
+    }
+   ]
+  },
+  {
+   "ab": "Sechzehn Uhr",
+   "bg": "limette",
+   "uhr": [
+    16,
+    16.5
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 250,
+     "y": 900,
+     "s": 0.82,
+     "look": "a",
+     "pose": "jubel",
+     "mood": "froh"
+    },
+    {
+     "el": "figur",
+     "x": 830,
+     "y": 900,
+     "s": 0.82,
+     "look": "b",
+     "pose": "jubel",
+     "mood": "froh",
+     "seed": 2
+    },
+    {
+     "el": "fussball",
+     "x": 540,
+     "y": 1160,
+     "s": 1
+    },
+    {
+     "el": "verbot",
+     "x": 540,
+     "y": 1090,
+     "s": 1.05,
+     "ab": "Verboten"
+    }
+   ],
+   "tags": [
+    {
+     "text": "VERBOTEN!",
+     "farbe": "red",
+     "ab": "Verboten",
+     "x": 540,
+     "y": 680,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Deine Milz",
+   "bg": "blau",
+   "uhr": [
+    16.5,
+    17.6
+   ],
+   "dinge": [
+    {
+     "el": "milz",
+     "x": 540,
+     "y": 985,
+     "s": 0.98,
+     "q": [
+      "Milz",
+      "anschwellen"
+     ],
+     "riss": [
+      "reißen",
+      "lassen"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "MILZ",
+     "farbe": "violet",
+     "ab": "Milz",
+     "x": 850,
+     "y": 760
+    },
+    {
+     "text": "GEFÄHRLICH!",
+     "farbe": "red",
+     "ab": "reißen",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Zwanzig Uhr",
+   "bg": "nacht",
+   "uhr": [
+    20,
+    20.8
+   ],
+   "dinge": [
+    {
+     "el": "schlafbett",
+     "x": 540,
+     "y": 1060,
+     "s": 1.12
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUR NOCH SCHLAFEN",
+     "farbe": "white",
+     "ab": "schlafen",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "WOCHENLANG MÜDE",
+     "farbe": "orange",
+     "ab": "Wochen",
+     "x": 540,
+     "y": 1340
+    }
+   ]
+  },
+  {
+   "ab": "Die gute",
+   "bg": "mint",
+   "uhr": [
+    21,
+    21.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 880,
+     "s": 1.05,
+     "mood": "froh",
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "jubel",
+       "heilt"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "GUTE NACHRICHT",
+     "farbe": "green",
+     "ab": "gute",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "HEILT VON ALLEIN",
+     "farbe": "white",
+     "ab": "allein",
+     "x": 540,
+     "y": 1400
+    }
+   ]
+  },
+  {
+   "ab": "Die verrückte",
+   "bg": "lila",
+   "uhr": [
+    21.7,
+    22.4
+   ],
+   "dinge": [
+    {
+     "el": "neunzig",
+     "x": 540,
+     "y": 1010,
+     "s": 1,
+     "q": [
+      "neunzig",
+      "Erwachsenen"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "90 %",
+     "farbe": "red",
+     "ab": "neunzig",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    },
+    {
+     "text": "DER ERWACHSENEN",
+     "farbe": "violet",
+     "ab": "Erwachsenen",
+     "x": 540,
+     "y": 1370
+    }
+   ]
+  },
+  {
+   "ab": "Ein Leben",
+   "bg": "tuerkis",
+   "uhr": [
+    22.4,
+    22.8
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 890,
+     "s": 1.02,
+     "mood": "schock"
+    },
+    {
+     "el": "virus",
+     "x": 780,
+     "y": 960,
+     "s": 0.95
+    }
+   ],
+   "tags": [
+    {
+     "text": "EIN LEBEN LANG",
+     "farbe": "red",
+     "ab": "Leben",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  }
+ ]
+}
