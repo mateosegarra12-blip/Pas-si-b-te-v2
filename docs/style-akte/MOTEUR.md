@@ -45,7 +45,8 @@ Champs communs : `at` (phrase de la voix qui déclenche le plan), `title`, `sub`
 | doc | `head`, `text` (frappé, `hl` surlignés), `rows` [[gauche, droite, "red"]], `lines` |
 | files | `items` [{head, lines, at}] |
 | news | `paper`, `date`, `headline`, `kicker` |
-| photos | `items` [{kind sil/phantom/woman/q/blank, caption, at}], `string` |
+| photos | `items` [{kind sil/phantom/woman/q/blank, caption, at, `img` vraie photo}], `string` |
+| photo | vraie photo en grand : `img` (fichier de `jobs/<série>/<nom>/img/`), `credit`, `full` (plein écran), `pos`, `zoomFrom`/`zoomTo`, `panX`, `color` |
 | wanted | `head`, `kind`, `who`, `amount` |
 | dna | `query`, `year`, `result`, `resultAt` |
 | evidence | `prop` (sms:ligne1|ligne2, suitcase, dog, gavel, blanket, bone, geiger, swab, gun, phone, letter, key, money, car, police, camper, dna, bike, cassette, radio), `tag` |
@@ -61,3 +62,9 @@ La voix ElevenLabs lit souvent plus vite que prévu : une date courte (« 19. Ma
 - Une date ou un mot isolé ne fait **pas** un plan à lui seul : on le met dans le titre du plan suivant (ex. « 19. Mai · Aktenzeichen XY »).
 - Un mot-choc en fin de phrase devient un tampon (`stamp`) dans le plan en cours.
 - Filet de sécurité : le moteur fusionne automatiquement tout plan de moins de 0,6 s avec le suivant.
+
+
+### Vraies photos (ajouté le 21/12/2026)
+- Les photos d'une histoire vont dans `jobs/<série>/<nom>/img/` ; la commande les copie toute seule pour le rendu.
+- Dans `story.json` : `{"scene": "photo", "img": "lieu.jpg", "credit": "Foto: …"}` (zoom lent + étalonnage noir/rouge), ou dans un Polaroid : `"items": [{"img": "portrait.jpg", "caption": "…"}]`.
+- Toujours indiquer la source (`credit`). Privilégier : photos libres (Wikimedia Commons), documents officiels, photos publiées par la police pour un avis de recherche, photos fournies par l'utilisateur avec leurs droits.

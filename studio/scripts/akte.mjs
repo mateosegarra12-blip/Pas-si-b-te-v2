@@ -37,6 +37,10 @@ execFileSync('python3', ['-I', path.join(root, 'tools/akte_align.py'), wh, path.
 const storyPath = opts.story ?? path.join(job, 'story.json');
 if (!fs.existsSync(storyPath)) { console.log(`Storyboard manquant : ${storyPath}`); process.exit(1); }
 const story = JSON.parse(fs.readFileSync(storyPath, 'utf8'));
+// vraies photos : tout fichier de jobs/<série>/<nom>/img/ est copié et utilisable par son nom ("img": "photo1.jpg")
+const imgDir = path.join(job, 'img');
+if (fs.existsSync(imgDir)) { fs.mkdirSync(path.join(pub, 'img'), {recursive: true}); for (const f of fs.readdirSync(imgDir)) fs.copyFileSync(path.join(imgDir, f), path.join(pub, 'img', f)); }
+story.imgBase = `jobs/${series}/${name}/img/`;
 story.name = name; story.country = country; story.audio = `jobs/${series}/${name}/voix.mp3`; story.voiceDur = dur;
 story.words = JSON.parse(fs.readFileSync(path.join(job, 'words.json'), 'utf8'));
 

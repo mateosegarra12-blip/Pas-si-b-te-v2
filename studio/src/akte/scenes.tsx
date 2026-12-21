@@ -1,6 +1,6 @@
 // Bibliothèque de scènes du style AKTE. Chaque plan du storyboard choisit une scène + ses paramètres.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {C, F} from './theme';
 import {clamp, eInOut, eOut, lerp, noise1, prog, rnd, spring} from './lib';
 import {Cone} from './bg';
@@ -14,6 +14,7 @@ import type {Shot, Story} from './types';
 export type Ctx = {t: number; lt: number; d: number; shot: Shot; story: Story; at: (p?: string, d?: number) => number};
 
 const center: React.CSSProperties = {position: 'absolute', left: '50%', top: '50%'};
+const imgSrc = (story: Story, f: string) => (/^https?:/.test(f) ? f : staticFile(`${(story as any).imgBase ?? ''}${f}`));
 const kIndex = (story: Story) => findKreis(story.kreis.name, story.kreis.type);
 
 // plaque d'immatriculation allemande
@@ -229,14 +230,30 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
 
   // ---------- 12. Polaroids punaisés + fil rouge ----------
   photos: ({c}) => {
-    const items = (c.shot.items ?? []) as {kind: any; caption?: string; at?: string}[];
+    const items = (c.shot.items ?? []) as {kind: any; caption?: string; at?: string; img?: string}[];
     const n = items.length;
     const pos = items.map((_, j) => ({x: n === 1 ? 540 : 540 + (j - (n - 1) / 2) * (n > 2 ? 300 : 380), y: 900 + (n > 2 ? (j % 2) * 140 - 70 : 0)}));
     const as = items.map((it, j) => prog(c.lt, c.at(it.at, j * 0.45) - c.shot.start!, 0.4));
     return <>
       <Cone x={540} y={-40} w={900} h={1500} a={0.12} t={c.t} />
       {c.shot.string && n > 1 && <svg width={1080} height={1920} style={{position: 'absolute'}}>{pos.slice(1).map((p, j) => <line key={j} x1={pos[j].x} y1={pos[j].y - 200} x2={pos[j].x + (p.x - pos[j].x) * clamp(as[j + 1] * 2)} y2={pos[j].y - 200 + (p.y - pos[j].y) * clamp(as[j + 1] * 2)} stroke={C.red} strokeWidth={5} />)}</svg>}
-      {items.map((it, j) => <div key={j} style={{position: 'absolute', left: pos[j].x, top: pos[j].y, transform: 'translate(-50%,-50%)'}}><Polaroid kind={it.kind} caption={it.caption} w={n > 2 ? 300 : n === 2 ? 380 : 460} rot={j % 2 ? 4 : -3} p={as[j]} /></div>)}
+      {items.map((it, j) => <div key={j} style={{position: 'absolute', left: pos[j].x, top: pos[j].y, transform: 'translate(-50%,-50%)'}}><Polaroid kind={it.kind} caption={it.caption} w={n > 2 ? 300 : n === 2 ? 380 : 460} rot={j % 2 ? 4 : -3} p={as[j]} src={it.img ? imgSrc(c.story, it.img) : undefined} /></div>)}
+    </>;
+  },
+
+  // ---------- Vraie photo plein écran (zoom lent, étalonnage noir/rouge, crédit) ----------
+  photo: ({c}) => {
+    const s = c.shot;
+    const z = (s.zoomFrom ?? 1.0) + ((s.zoomTo ?? 1.12) - (s.zoomFrom ?? 1.0)) * clamp(c.lt / Math.max(1, c.d));
+    const ox = (s.panX ?? 0) * clamp(c.lt / Math.max(1, c.d));
+    const a = prog(c.lt, 0, 0.25);
+    return <>
+      <div style={{position: 'absolute', left: 0, top: s.full ? 0 : 330, width: 1080, height: s.full ? 1920 : 1120, overflow: 'hidden', opacity: clamp(a * 3)}}>
+        <Img src={imgSrc(c.story, s.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? 'center', transform: `scale(${z}) translateX(${ox}px)`, filter: `grayscale(${s.color ? 0.2 : 0.75}) sepia(.25) contrast(1.15) brightness(.85)`}} />
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,4,4,.55) 0%, rgba(120,10,10,.12) 45%, rgba(10,4,4,.75) 100%)', mixBlendMode: 'multiply'}} />
+        <AbsoluteFill style={{boxShadow: 'inset 0 0 220px rgba(0,0,0,.9)'}} />
+      </div>
+      {s.credit && <div style={{position: 'absolute', right: 40, top: s.full ? 1860 : 1420, fontFamily: F.type, fontSize: 22, color: 'rgba(255,255,255,.65)'}}>{s.credit}</div>}
     </>;
   },
 

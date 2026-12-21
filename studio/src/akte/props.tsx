@@ -1,6 +1,7 @@
 // Éléments graphiques du style : silhouettes, papiers, tampons, polaroids, journaux, objets.
 import {T} from './locale';
 import React from 'react';
+import {Img} from 'remotion';
 import {C, F} from './theme';
 import {clamp, eOut, rnd, spring} from './lib';
 
@@ -108,12 +109,12 @@ export const Portrait: React.FC<{kind: Face; w: number; h: number}> = ({kind, w,
   </svg>
 );
 
-export const Polaroid: React.FC<{kind: Face; caption?: string; w?: number; rot?: number; p?: number; sepia?: boolean}> = ({kind, caption, w = 360, rot = 0, p = 1, sepia = true}) => {
+export const Polaroid: React.FC<{kind: Face; caption?: string; w?: number; rot?: number; p?: number; sepia?: boolean; src?: string}> = ({kind, caption, w = 360, rot = 0, p = 1, sepia = true, src}) => {
   const s = 0.6 + 0.4 * spring(p, 10);
   return (
     <div style={{position: 'relative', width: w, padding: w * 0.05, paddingBottom: w * 0.15, background: '#efe9dd', boxShadow: '0 24px 50px rgba(0,0,0,.75)', transform: `rotate(${rot}deg) scale(${s})`, opacity: clamp(p * 4), filter: sepia ? 'sepia(.35)' : undefined}}>
       <div style={{position: 'absolute', top: -10, left: '50%', width: 22, height: 22, marginLeft: -11, borderRadius: '50%', background: C.red, boxShadow: '0 3px 4px rgba(0,0,0,.5)'}} />
-      <Portrait kind={kind} w={w * 0.9} h={w * 0.95} />
+      {src ? <Img src={src} style={{width: w * 0.9, height: w * 0.95, objectFit: 'cover', display: 'block', filter: 'grayscale(.35) contrast(1.05)'}} /> : <Portrait kind={kind} w={w * 0.9} h={w * 0.95} />}
       {caption && <div style={{position: 'absolute', bottom: w * 0.035, left: 0, right: 0, textAlign: 'center', fontFamily: F.type, fontSize: w * 0.05, color: '#3a342e', letterSpacing: 1}}>{caption.toUpperCase()}</div>}
     </div>
   );
