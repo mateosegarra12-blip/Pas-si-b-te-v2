@@ -1,0 +1,295 @@
+{
+ "kreis": {
+  "name": "Neuburg-Schrobenhausen",
+  "type": "Kreis",
+  "plate": "ND",
+  "label": "ND · OKTOBER 2001",
+  "city": "Neuburg an der Donau"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "Oktober 2001",
+   "scene": "mapzoom",
+   "title": "ND · Oktober 2001"
+  },
+  {
+   "at": "Rudolf Rupp ist",
+   "scene": "place",
+   "set": "farm",
+   "windows": 0.5,
+   "title": "Rudolf Rupp",
+   "sub": "Bauer",
+   "subAt": "Bauer",
+   "figures": [
+    {
+     "kind": "old",
+     "x": 260
+    }
+   ]
+  },
+  {
+   "at": "Am Abend fährt",
+   "scene": "place",
+   "set": "road",
+   "title": "Am Abend",
+   "sub": "mit seinem Mercedes",
+   "subAt": "Mercedes",
+   "prop": "car",
+   "propX": 540,
+   "propY": 1400,
+   "propSize": 520
+  },
+  {
+   "at": "Danach ist er",
+   "scene": "place",
+   "set": "road",
+   "title": "Mann und Auto",
+   "stamp": {
+    "text": "Spurlos",
+    "at": "spurlos",
+    "y": 1450
+   }
+  },
+  {
+   "at": "Die Ermittler haben",
+   "scene": "people",
+   "title": "Der Verdacht",
+   "sub": "die eigene Familie",
+   "subAt": "Familie",
+   "figures": [
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "man"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Dann kommen Geständnisse",
+   "scene": "doc",
+   "head": "VERNEHMUNG · GESTÄNDNIS",
+   "text": "erschlagen. zerstückelt. an die Hunde verfüttert.",
+   "hl": [
+    "erschlagen",
+    "zerstückelt",
+    "Hunde"
+   ],
+   "title": "Die Geständnisse"
+  },
+  {
+   "at": "Und an die Hofhunde",
+   "scene": "evidence",
+   "prop": "dog",
+   "bag": false,
+   "title": "Die Hofhunde"
+  },
+  {
+   "at": "Die Aussagen widersprechen",
+   "scene": "files",
+   "title": "Die Aussagen",
+   "sub": "widersprechen sich",
+   "subAt": "widersprechen",
+   "items": [
+    {
+     "head": "AUSSAGE 1",
+     "lines": [
+      "…"
+     ]
+    },
+    {
+     "head": "AUSSAGE 2",
+     "lines": [
+      "…"
+     ]
+    },
+    {
+     "head": "AUSSAGE 3",
+     "lines": [
+      "…"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Trotzdem verurteilt",
+   "scene": "evidence",
+   "prop": "gavel",
+   "bag": false,
+   "title": "2005 · Landgericht Ingolstadt",
+   "sub": "verurteilt",
+   "subAt": "verurteilt"
+  },
+  {
+   "at": "die Familie und den Freund",
+   "scene": "people",
+   "title": "Verurteilt",
+   "sub": "die Familie und ein Freund",
+   "subAt": "Freund",
+   "figures": [
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "man"
+    }
+   ],
+   "zoom": 1.1,
+   "stamp": {
+    "text": "Haft",
+    "at": "Freund",
+    "y": 1500
+   }
+  },
+  {
+   "at": "Bis zu achteinhalb",
+   "scene": "word",
+   "text": "8,5 JAHRE",
+   "size": 180,
+   "title": "Bis zu",
+   "sub": "Haft",
+   "subAt": "Haft"
+  },
+  {
+   "at": "Doch eine Frage",
+   "scene": "word",
+   "text": "DER MERCEDES?",
+   "size": 150,
+   "title": "Doch eine Frage bleibt"
+  },
+  {
+   "at": "2009. Bei Neuburg",
+   "scene": "place",
+   "set": "river",
+   "item": true,
+   "title": "2009 · Die Donau",
+   "sub": "ein Auto wird geborgen",
+   "subAt": "Auto"
+  },
+  {
+   "at": "Es ist der Mercedes",
+   "scene": "place",
+   "set": "river",
+   "item": true,
+   "title": "Rupps Mercedes",
+   "sub": "auf dem Fahrersitz: er selbst",
+   "subAt": "Fahrersitz",
+   "zoom": 1.12,
+   "police": true
+  },
+  {
+   "at": "Nicht zerstückelt",
+   "scene": "word",
+   "text": "NICHT ZERSTÜCKELT",
+   "size": 120,
+   "title": "Rudolf Rupp",
+   "stamp": {
+    "text": "Nicht verfüttert",
+    "at": "verfüttert",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Erschlagen wurde",
+   "scene": "doc",
+   "head": "RECHTSMEDIZIN",
+   "text": "Kein Hinweis auf Erschlagen.",
+   "hl": [
+    "Kein Hinweis"
+   ],
+   "title": "Die Rechtsmedizin"
+  },
+  {
+   "at": "Die Geständnisse können",
+   "scene": "split",
+   "left": "GESTÄNDNIS",
+   "right": "LEICHE",
+   "rightAt": "stimmen",
+   "title": "Das passt nicht"
+  },
+  {
+   "at": "2011 wird der Fall",
+   "scene": "evidence",
+   "prop": "gavel",
+   "bag": false,
+   "title": "2011 · Neuer Prozess",
+   "stamp": {
+    "text": "Freispruch",
+    "at": "freigesprochen",
+    "y": 1240
+   }
+  },
+  {
+   "at": "Ihre Strafen haben",
+   "scene": "word",
+   "text": "ABGESESSEN",
+   "size": 160,
+   "title": "Die Strafen"
+  },
+  {
+   "at": "Wie kam der Bauer",
+   "scene": "place",
+   "set": "river",
+   "title": "Wie kam er",
+   "sub": "in die Donau?",
+   "subAt": "Donau"
+  },
+  {
+   "at": "Ein Unfall?",
+   "scene": "split",
+   "left": "UNFALL?",
+   "right": "ODER …?",
+   "rightAt": "anderes",
+   "title": "Das weiß bis heute niemand"
+  },
+  {
+   "at": "Und warum gesteht",
+   "scene": "people",
+   "title": "Warum gesteht man",
+   "sub": "eine Tat, die so nie passiert ist?",
+   "subAt": "nie",
+   "figures": [
+    {
+     "kind": "woman"
+    },
+    {
+     "kind": "man"
+    }
+   ],
+   "zoom": 1.15
+  },
+  {
+   "at": "Und du?",
+   "scene": "doc",
+   "head": "GESTÄNDNIS",
+   "text": "Hättest du es geglaubt?",
+   "hl": [
+    "geglaubt"
+   ],
+   "title": "Und du?"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

@@ -220,6 +220,18 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       {[[80, 182], [80, 222], [320, 182], [320, 222]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={30} fill="#d8cfbf" />)}
       <rect x={110} y={192} width={180} height={8} rx={4} fill="#b8ad99" />
     </g>);
+    case 'dog': return v(<g transform={`translate(0,${Math.abs(Math.sin(t * 6)) * -4})`}>
+      <path d="M60 300 L80 210 Q100 170 170 170 L270 175 L300 120 L320 100 L340 125 L370 140 L360 170 L320 185 L320 300 L295 300 L290 230 L180 235 L150 300 L125 300 L130 240 L95 250 L85 300Z" fill="#141111" stroke="#3b2323" strokeWidth={3} />
+      <path d="M80 215 Q40 190 50 150" stroke="#141111" strokeWidth={14} fill="none" strokeLinecap="round" />
+      <circle cx={338} cy={135} r={6} fill={C.red} /><circle cx={338} cy={135} r={16} fill={`rgba(196,34,28,${0.25 + 0.2 * Math.sin(t * 5)})`} />
+    </g>);
+    case 'gavel': return v(<g>
+      <rect x={60} y={290} width={280} height={30} rx={6} fill="#5a3a22" />
+      <g transform={`rotate(${-25 + 25 * Math.abs(Math.sin(t * 2.5))} 300 250)`}>
+        <rect x={110} y={140} width={130} height={70} rx={14} fill="#7a4a26" stroke="#3a2414" strokeWidth={4} />
+        <rect x={230} y={165} width={140} height={20} rx={8} fill="#7a4a26" />
+      </g>
+    </g>);
     case 'key': return v(<g fill="none" stroke="#c9a65a" strokeWidth={26} strokeLinecap="round"><circle cx={110} cy={200} r={70} /><circle cx={110} cy={200} r={22} strokeWidth={12} /><path d="M180 200 H370 M320 200 v60 M360 200 v45" /></g>);
     case 'money': return v(<g>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 14},${-i * 14})`}><rect x={70} y={150} width={260} height={130} rx={8} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={4} /><circle cx={200} cy={215} r={34} fill="none" stroke="#2c4a33" strokeWidth={4} /></g>)}</g>);
     case 'car': return v(<g><path d="M40 260 L60 200 Q90 150 150 145 L260 145 Q310 150 340 200 L365 260 Z" fill="#141111" stroke="#3b2323" strokeWidth={3} /><rect x={30} y={250} width={340} height={40} rx={14} fill="#141111" /><circle cx={110} cy={292} r={30} fill="#050404" /><circle cx={290} cy={292} r={30} fill="#050404" /></g>);

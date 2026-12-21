@@ -53,7 +53,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 9 | HH · Hamburg | **Hilal Ercan**, 1999 | Une fillette de 10 ans part acheter des bonbons… et disparaît sans laisser de trace. Toujours introuvable. |
 | 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une caisse enterrée dans la forêt. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. |
 | 13 | HH · Hamburg | **Fritz Honka**, 1975 | Un incendie dans un immeuble de St. Pauli ; les pompiers ouvrent le grenier… |
-| 14 | ND · Neuburg-Schrobenhausen (BY) | **Bauer Rupp**, 2001 | Sa famille avoue l'avoir tué. En 2009, on sort sa Mercedes du Danube — lui dedans, intact. Les aveux étaient faux. *(ND déjà vu au #1 : « ce Landkreis a deux affaires »)* |
 | 15 | M · München (BY) | **Oktoberfest-Attentat**, 1980 | Une bombe à l'entrée de la fête de la bière : 13 morts. Un seul auteur ? L'enquête est rouverte en 2014. |
 | 16 | RA · Rastatt (BW) | **Harry Wörz**, 1997 | Condamné pour une agression qu'il n'a pas commise, il se bat 13 ans pour être acquitté. Le vrai coupable ? Jamais trouvé. |
 | 17 | R · Regensburg (BY) | **Le fantôme « Chopper »**, 1981–82 | Une voix sortie des lavabos et des téléphones insulte les patients d'un dentiste près de Ratisbonne. La police, la poste, la télé s'en mêlent. *(bizarre)* |
@@ -64,6 +63,7 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| 14 | ND · Neuburg-Schrobenhausen (BY) | **Bauer Rupp**, 2001 | Sa famille avoue l'avoir tué. En 2009, on sort sa Mercedes du Danube — lui dedans, intact. Les aveux étaient faux. *(ND déjà vu au #1 : « ce Landkreis a deux affaires »)* | → script : `scripts/09-bauer-rupp.txt` (2026-12-21)
 | 11 | M · München (BY) | **Sonja Engelbrecht**, 1995 | Une jeune femme disparaît après une soirée à Munich ; 25 ans plus tard, un os est retrouvé dans une forêt près de Kipfenberg (Bavière). Le mystère reste entier. | → script : `scripts/08-sonja-engelbrecht.txt` (2026-12-20)
 | 4 | TR · Trier (RP) | **Tanja Gräff**, 2007 | Une étudiante quitte une fête la nuit… On la retrouve 8 ans plus tard au pied d'une falaise, à quelques centaines de mètres. Ce qui s'est passé reste un mystère. | → script : `scripts/07-tanja-graeff.txt` (2026-12-20)
 | 2 | HN · Heilbronn (BW) | **Das Phantom von Heilbronn**, 1993–2009 | Une tueuse « sans visage » laisse son ADN sur 40 scènes de crime… c'était l'ADN d'une ouvrière qui emballait les cotons-tiges de la police. | → script : `scripts/02-phantom-heilbronn.txt` (2026-12-17)

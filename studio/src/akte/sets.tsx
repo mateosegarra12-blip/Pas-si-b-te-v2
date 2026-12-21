@@ -175,6 +175,29 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       <path d="M150 1100 L460 1080 M120 1250 L480 1230 M600 1050 L980 1080 M610 1220 L1000 1240" stroke="#2e292c" strokeWidth={6} />
       <ellipse cx={530} cy={1300} rx={60} ry={14} fill={`rgba(255,240,200,${0.08 + 0.05 * Math.sin(t * 3)})`} />
     </g>;
+  } else if (set === 'river') {
+    // fleuve la nuit ; avec item : une grue sort une voiture de l'eau (elle monte pendant le plan)
+    const up = item ? Math.min(1, lt / 2.2) : 0;
+    const cy = 1250 - up * 330;
+    body = <g>
+      <path d="M0 1120 L1080 1090 L1080 1180 L0 1200Z" fill="#100c0d" />
+      {Array.from({length: 6}).map((_, i) => { const x = 60 + i * 190, h = 160 + rnd(i * 7) * 160; return <path key={i} d={`M${x} ${1110 - h} L${x + 50} 1110 L${x - 50} 1110Z`} fill="#120e0f" />; })}
+      <rect x={0} y={1180} width={1080} height={200} fill="#141c28" />
+      {Array.from({length: 9}).map((_, i) => <rect key={i} x={((i * 140 + t * 50) % 1250) - 140} y={1210 + (i % 4) * 40} width={110} height={4} fill="#5a6a80" opacity={0.5} />)}
+      {item && <g>
+        <path d="M900 1380 L900 640 L940 640 L940 1380Z" fill="#2a2224" />
+        <path d="M920 650 L470 600 L470 625 L920 680Z" fill="#3a2e30" />
+        <line x1={540} y1={612} x2={540} y2={cy - 80} stroke="#8a7a70" strokeWidth={5} />
+        <g transform={`translate(380,${cy - 150}) rotate(${-6 + Math.sin(t * 2) * 2} 160 150)`}>
+          <path d="M20 240 L45 180 Q75 135 130 130 L230 130 Q280 135 305 180 L330 240Z" fill="#3a4048" stroke="#1c2024" strokeWidth={4} />
+          <rect x={10} y={232} width={330} height={44} rx={14} fill="#2c3238" />
+          <path d="M95 175 Q120 148 150 146 L170 146 L170 180Z" fill="#141a20" /><path d="M190 146 L225 146 Q255 150 275 180 L190 180Z" fill="#141a20" />
+          <circle cx={90} cy={280} r={30} fill="#0c0c0c" /><circle cx={270} cy={280} r={30} fill="#0c0c0c" />
+          {Array.from({length: 8}).map((_, i) => <circle key={i} cx={30 + i * 42} cy={290 + ((t * 300 + i * 50) % 140)} r={5} fill="#8fa6c0" opacity={0.7} />)}
+        </g>
+        {up < 1 && <rect x={0} y={Math.max(1180, cy + 60)} width={1080} height={200} fill="#141c28" opacity={0.85} />}
+      </g>}
+    </g>;
   } else if (set === 'hill') {
     body = <g><path d="M-50 1400 Q300 900 620 980 Q900 1040 1130 1400Z" fill="#1c1517" /><path d="M520 1000 Q600 930 700 1010" stroke="#3a2a2a" strokeWidth={6} fill="none" /></g>;
   } else if (set === 'forest') {
