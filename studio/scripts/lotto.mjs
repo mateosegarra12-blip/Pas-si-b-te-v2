@@ -43,7 +43,7 @@ story.shots.forEach((sh, i) => { sh.e = i + 1 < story.shots.length ? story.shots
 const CAP_TRY = [1360, 1470, 1250, 1580, 1150, 1690];
 for (const sh of story.shots) {
   if (sh.capYLock) continue;
-  const heads = (sh.actors ?? []).map((a) => { const sc = (a.s ?? 1) * 360; return [a.y - sc * 1.02, a.y - sc * 0.42]; });
+  const heads = (sh.actors ?? []).map((a) => { const sc = (a.s ?? 1) * 360; return [a.y - sc * 1.05, a.y - sc * 0.3]; });
   const free = (y) => heads.every(([top, bot]) => y + 20 < top || y - 75 > bot);
   sh.capY = CAP_TRY.find(free) ?? 1360;
 }
