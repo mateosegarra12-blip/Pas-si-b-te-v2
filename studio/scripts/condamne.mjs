@@ -30,7 +30,8 @@ const criN = plan.cri === false ? 0 : (plan.cri ?? 1 + ([...name].reduce((a, c) 
 const lead = criN ? 1.75 : 0;
 const words = JSON.parse(fs.readFileSync(wordsPath, 'utf8')).map((w) => ({...w, s: w.s + lead, e: w.e + lead}));
 const caps = JSON.parse(fs.readFileSync(capsPath, 'utf8')).map((c) => ({...c, t: c.t + lead, end: c.end + lead}));
-if (lead && plan.title) {
+// titre affiché pendant le cri : désactivé par défaut (le cri seul + l'image font le hook) ; "showTitle": true pour le remettre
+if (lead && plan.title && plan.showTitle) {
   const tw = plan.title.toUpperCase().split(/\s+/);
   caps.unshift({t: 0, end: lead, words: tw, red: tw.length === 1 ? [0] : tw.map((_, i) => i).slice(Math.max(1, tw.length - (plan.titleRed ?? Math.ceil(tw.length / 2))))});
 }

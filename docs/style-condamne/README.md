@@ -71,7 +71,8 @@ Règle : **on copie la DA des refs**. On ne change que de petits détails pour q
 ## 4. Règles de montage
 
 - **Hook lumineux** : la 1re image est la plus éclairée de l'histoire (feu, torches, coucher de soleil), jamais de noir au début.
-- **Cri d'ouverture des refs à 0 s** (1,75 s, fichiers `studio/public/sfx/cris/cri_1…6.wav`) avec le **nom du supplice en rouge** à l'écran (`"title"` dans `plan.json`) ; la voix démarre juste après, mise au même niveau sonore que le cri.
+- **Cri d'ouverture des refs à 0 s** (1,75 s, fichiers `studio/public/sfx/cris/cri_1…6.wav`), **sans titre à l'écran** : pendant le cri, l'image seule (coups rapides, flash rouge à chaque impact, flèche à 0,25 s, rectangle à 0,5 s, zoom « coup de poing » 1,45→1). Puis seulement les sous-titres. La voix démarre juste après, au même niveau sonore que le cri.
+- **Dynamisme (toutes les vidéos, automatique)** : petit « punch » de zoom à chaque coupe (sans fondu), mouvements de caméra plus amples, légère caméra à l'épaule (aucune image figée), secousse quand un compteur tombe, sous-titres qui « pop ».
 - **Flèche ou rectangle rouge animé entre 1 et 2 s** sur l'objet du supplice (pierre, fer, chaîne).
 - **Pas de fondu** : coupes franches ; plans de **2,5–3 s minimum**, image qui bouge pendant le plan.
 - **Ce que dit la voix est à l'écran à l'instant précis** (alignement au mot avec `words.json`).

@@ -156,22 +156,27 @@ const Lying: React.FC<{x: number; y: number; s?: number; mood?: any; pull?: numb
 export const SCENES_CALAS: Record<string, (p: SceneProps) => Out> = {
   // HOOK : sur la roue, sur la place, au coucher du soleil (image lumineuse), le bourreau lève la barre
   calHook: ({t}) => {
-    const hit = (t % 1.3) / 1.3;
-    const bar = hit < 0.25 ? lerp(160, 40, hit / 0.25) : lerp(40, 160, ease((hit - 0.25) / 0.75));
+    // pendant le cri (0–1,75 s) : coups rapides + flash rouge à chaque impact ; ensuite rythme plus lent
+    const per = t < 1.75 ? 0.58 : 1.1;
+    const hit = (t % per) / per;
+    const bar = hit < 0.3 ? lerp(165, 35, ease(hit / 0.3)) : lerp(35, 165, ease((hit - 0.3) / 0.7));
+    const impact = hit > 0.28 && hit < 0.4;
     return {
       el: (
         <g>
           <Square t={t} />
           <Crowd y={1700} n={9} seed={3} t={t} />
           <Wheel x={540} y={1180} spin={0} />
-          <Lying x={180} y={1170} s={0.9} mood="pain" heat={0.6 + 0.4 * Math.sin(t * 8)} />
+          <Lying x={180} y={1170} s={0.9} mood="pain" heat={impact ? 1 : 0.6} />
           <Person x={860} y={1780} s={0.9} robe="#141010" hat="hood" armR={bar} armL={bar - 10} hold="hammer" flip />
-          <Waves x={760} y={1150} t={t} side={1} />
-          {t > 0.95 && <Arrow x={560} y={900} ang={60} t={t - 0.95} />}
+          <Waves x={760} y={1150} t={t} side={1} s={impact ? 1.4 : 1} />
+          {t > 0.25 && <Arrow x={430} y={880} ang={55} t={t - 0.25} />}
+          {t > 0.5 && <Box x={110} y={1060} w={860} h={220} t={t - 0.5} />}
+          {impact && <rect x={-200} y={-200} width={1480} height={2320} fill={K.red} opacity={0.22} />}
         </g>
       ),
-      zoom: [540, 1150, 1.08, 1.0],
-      shake: hit > 0.24 && hit < 0.3 ? 12 : 0,
+      zoom: [700, 1160, 1.12, 1.0],
+      shake: impact ? 18 : 0,
     };
   },
 

@@ -12,9 +12,9 @@ export type CSfx = {t: number; file: string; vol?: number};
 export type CSB = {audio: string; voiceAt?: number; duration: number; shots: CShot[]; caps: CCap[]; counters: CCount[]; sfx: CSfx[]};
 
 const Caption: React.FC<{c: CCap; t: number}> = ({c, t}) => {
-  const k = clamp01((t - c.t) / 0.08);
+  const k = pop((t - c.t) / 0.22);
   return (
-    <div style={{position: 'absolute', top: 268, left: 60, right: 60, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 74, lineHeight: 1.05, letterSpacing: 1, color: '#fff', textTransform: 'uppercase', textShadow: '0 4px 14px rgba(0,0,0,.9)', transform: `scale(${0.94 + 0.06 * k})`}}>
+    <div style={{position: 'absolute', top: 268, left: 60, right: 60, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 74, lineHeight: 1.05, letterSpacing: 1, color: '#fff', textTransform: 'uppercase', textShadow: '0 4px 14px rgba(0,0,0,.9)', transform: `scale(${0.7 + 0.3 * k})`}}>
       {c.words.map((w, i) => (
         <span key={i} style={{color: c.red.includes(i) ? K.red : '#fff'}}>{w}{i < c.words.length - 1 ? ' ' : ''}</span>
       ))}
@@ -41,17 +41,22 @@ export const Condamne: React.FC<{sb: CSB}> = ({sb}) => {
   const d = shot.end - shot.t;
   const out = SCENES[shot.scene]({t: lt, d, m: shot.m});
   const [zx, zy, z0, z1] = out.zoom ?? [540, 960, 1, 1.05];
-  const z = z0 + (z1 - z0) * clamp01(lt / d);
-  const sh = out.shake ?? 0;
-  const sx = sh ? Math.sin(f * 2.3) * sh : 0;
-  const sy = sh ? Math.cos(f * 3.1) * sh : 0;
+  // dynamisme (toutes les vidéos) : mouvement de caméra plus ample, « punch » à chaque coupe,
+  // secousse quand un compteur tombe, caméra à l'épaule très légère pour qu'aucune image ne soit figée
+  const drift = 1.6;
+  const z = z0 + (z1 - z0) * drift * clamp01(lt / d);
+  const punch = shot.t === 0 ? 0.45 * Math.pow(1 - clamp01(lt / 0.55), 3) : 0.1 * Math.pow(1 - clamp01(lt / 0.3), 2);
   const cap = sb.caps.find((c) => t >= c.t && t < c.end);
   const cnt = sb.counters.find((c) => t >= c.t && t < c.end);
+  const cntHit = cnt && t - cnt.t < 0.2 ? 14 * (1 - (t - cnt.t) / 0.2) : 0;
+  const sh = Math.max(out.shake ?? 0, cntHit);
+  const sx = (sh ? Math.sin(f * 2.3) * sh : 0) + Math.sin(t * 1.3) * 4;
+  const sy = (sh ? Math.cos(f * 3.1) * sh : 0) + Math.cos(t * 1.1) * 4;
   return (
     <AbsoluteFill style={{background: K.night}}>
       <svg width={CW} height={CH} viewBox={`0 0 ${CW} ${CH}`} style={{position: 'absolute'}}>
         <Defs />
-        <g transform={`translate(${sx} ${sy}) translate(${zx} ${zy}) scale(${z}) translate(${-zx} ${-zy})`}>{out.el}</g>
+        <g transform={`translate(${sx} ${sy}) translate(${zx} ${zy}) scale(${z * (1 + punch)}) translate(${-zx} ${-zy})`}>{out.el}</g>
         {/* vignette légère */}
         <radialGradient id="vig" cx=".5" cy=".55" r=".75">
           <stop offset=".6" stopColor="#000" stopOpacity="0" />
