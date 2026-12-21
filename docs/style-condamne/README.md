@@ -71,7 +71,7 @@ Règle : **on copie la DA des refs**. On ne change que de petits détails pour q
 ## 4. Règles de montage
 
 - **Hook lumineux** : la 1re image est la plus éclairée de l'histoire (feu, torches, coucher de soleil), jamais de noir au début.
-- **Cri / impact à 0 s**, puis le hook dit à 1,5 s.
+- **Cri d'ouverture des refs à 0 s** (1,75 s, fichiers `studio/public/sfx/cris/cri_1…6.wav`) avec le **nom du supplice en rouge** à l'écran (`"title"` dans `plan.json`) ; la voix démarre juste après, mise au même niveau sonore que le cri.
 - **Flèche ou rectangle rouge animé entre 1 et 2 s** sur l'objet du supplice (pierre, fer, chaîne).
 - **Pas de fondu** : coupes franches ; plans de **2,5–3 s minimum**, image qui bouge pendant le plan.
 - **Ce que dit la voix est à l'écran à l'instant précis** (alignement au mot avec `words.json`).
@@ -127,3 +127,5 @@ Le dossier `studio/jobs/<nom>/` contient `voix.mp3`, `script.txt` et `plan.json`
 - La transcription mot à mot (`words.json`) et les sous-titres (`caps.json`, texte du script calé sur la voix) se font tout seuls.
 - Chaque plan, compteur et son est accroché à un mot de la voix (`"at": "florence"`), donc l'image change pile au bon mot.
 - Les scènes (décors, perso, accessoires) sont dans `studio/src/condamne/`.
+- Le cri d'ouverture est ajouté tout seul (un des 6 cris des refs, choisi selon le nom de la vidéo ; `"cri": 3` pour en imposer un, `"cri": false` pour l'enlever). Toute la voix est décalée de 1,75 s.
+- `--until=6` ne rend que les 6 premières secondes (pour vérifier le hook vite).

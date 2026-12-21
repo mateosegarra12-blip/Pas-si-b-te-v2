@@ -7,7 +7,7 @@ export type CShot = {scene: string; t: number; end: number; m: Record<string, nu
 export type CCap = {t: number; end: number; words: string[]; red: number[]};
 export type CCount = {t: number; end: number; pre: string; num: string; post: string; y?: number; size?: number};
 export type CSfx = {t: number; file: string; vol?: number};
-export type CSB = {audio: string; duration: number; shots: CShot[]; caps: CCap[]; counters: CCount[]; sfx: CSfx[]};
+export type CSB = {audio: string; voiceAt?: number; duration: number; shots: CShot[]; caps: CCap[]; counters: CCount[]; sfx: CSfx[]};
 
 const Caption: React.FC<{c: CCap; t: number}> = ({c, t}) => {
   const k = clamp01((t - c.t) / 0.08);
@@ -59,7 +59,11 @@ export const Condamne: React.FC<{sb: CSB}> = ({sb}) => {
       </svg>
       {cnt && <Counter c={cnt} t={t} />}
       {cap && <Caption c={cap} t={t} />}
-      {sb.audio && <Audio src={staticFile(sb.audio)} />}
+      {sb.audio && (
+        <Sequence from={Math.round((sb.voiceAt ?? 0) * CFPS)}>
+          <Audio src={staticFile(sb.audio)} />
+        </Sequence>
+      )}
       {sb.sfx.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(s.t * CFPS))}>
           <Audio src={staticFile(s.file)} volume={s.vol ?? 0.5} />

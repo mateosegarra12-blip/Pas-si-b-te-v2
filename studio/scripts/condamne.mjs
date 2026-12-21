@@ -23,9 +23,19 @@ const wordsPath = path.join(job, 'words.json');
 if (!fs.existsSync(wordsPath)) execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), path.join(job, voice), wordsPath, 'fr', ''], {stdio: 'inherit'});
 const capsPath = path.join(job, 'caps.json');
 execFileSync('python3', ['-I', path.join(root, 'tools/condamne_caps.py'), path.join(job, 'script.txt'), wordsPath, capsPath], {stdio: 'inherit'});
-const words = JSON.parse(fs.readFileSync(wordsPath, 'utf8'));
-const caps = JSON.parse(fs.readFileSync(capsPath, 'utf8'));
-fs.copyFileSync(path.join(job, voice), path.join(pub, 'voix.mp3'));
+const plan = JSON.parse(fs.readFileSync(path.join(job, 'plan.json'), 'utf8'));
+// CRI D'OUVERTURE (comme les refs) : 1,75 s de cri avant la voix, avec le nom du supplice à l'écran.
+// La voix et tout le montage sont décalés d'autant. "cri": 1..6 choisit le cri, "cri": false le retire.
+const criN = plan.cri === false ? 0 : (plan.cri ?? 1 + ([...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 6));
+const lead = criN ? 1.75 : 0;
+const words = JSON.parse(fs.readFileSync(wordsPath, 'utf8')).map((w) => ({...w, s: w.s + lead, e: w.e + lead}));
+const caps = JSON.parse(fs.readFileSync(capsPath, 'utf8')).map((c) => ({...c, t: c.t + lead, end: c.end + lead}));
+if (lead && plan.title) {
+  const tw = plan.title.toUpperCase().split(/\s+/);
+  caps.unshift({t: 0, end: lead, words: tw, red: tw.length === 1 ? [0] : tw.map((_, i) => i).slice(Math.max(1, tw.length - (plan.titleRed ?? Math.ceil(tw.length / 2))))});
+}
+// voix mise au niveau des refs (fort et régulier, comme le cri d'ouverture)
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(job, voice), '-af', 'acompressor=threshold=-24dB:ratio=3:attack=5:release=120,loudnorm=I=-12:TP=-1:LRA=7', '-ar', '44100', path.join(pub, 'voix.mp3')]);
 
 // 2. ancrage du plan sur la voix
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
@@ -36,7 +46,6 @@ const find = (at, from) => {
   for (let i = from; i < toks.length; i++) if (q.every((x, k) => toks[i + k] && toks[i + k].t.startsWith(x))) return i;
   throw new Error(`Ancre introuvable dans la voix : « ${at} » (après ${toks[from]?.s ?? '?'} s)`);
 };
-const plan = JSON.parse(fs.readFileSync(path.join(job, 'plan.json'), 'utf8'));
 const dur = +(words[words.length - 1].e + (plan.tail ?? 0.7)).toFixed(2);
 let cursor = 0;
 const shots = plan.shots.map((s, n) => {
@@ -67,12 +76,12 @@ counters.forEach((c, i) => {
 
 // 3. sons : impact au début, whoosh sur les coupes marquées, impacts sur les repères demandés
 fs.mkdirSync(path.join(root, 'public', 'sfx'), {recursive: true});
-const sfx = [{t: 0, file: 'sfx/impact_1.wav', vol: 0.7}];
+const sfx = criN ? [{t: 0, file: `sfx/cris/cri_${criN}.wav`, vol: 1}] : [{t: 0, file: 'sfx/impact_1.wav', vol: 0.7}];
 let c3 = 0;
 for (const s of plan.sfx ?? []) { c3 = find(s.at, c3); sfx.push({t: Math.max(0, toks[c3].s - (s.pre ?? 0.05)), file: `sfx/${s.file}`, vol: s.vol ?? 0.45}); }
 for (const c of counters) sfx.push({t: c.t, file: 'sfx/thud_1.wav', vol: 0.35});
 
-const sb = {audio: `condamne/${name}/voix.mp3`, duration: dur, shots, caps, counters, sfx};
+const sb = {audio: `condamne/${name}/voix.mp3`, voiceAt: lead, duration: dur, shots, caps, counters, sfx};
 fs.writeFileSync(path.join(job, 'storyboard.json'), JSON.stringify(sb, null, 1));
 console.log(`${shots.length} plans, ${caps.length} sous-titres, ${counters.length} compteurs, durée ${dur} s`);
 
@@ -87,8 +96,8 @@ if (opts.still) {
     console.log(output);
   }
 } else {
-  const output = path.join(root, 'out', `${name}.mp4`);
-  await renderMedia({composition: comp, serveUrl, codec: 'h264', outputLocation: output, inputProps: {sb}, browserExecutable, crf: 18, concurrency: opts.conc ? +opts.conc : null,
+  const output = path.join(root, 'out', opts.until ? `${name}_debut.mp4` : `${name}.mp4`);
+  await renderMedia({composition: comp, serveUrl, codec: 'h264', outputLocation: output, inputProps: {sb}, browserExecutable, crf: 18, frameRange: opts.until ? [0, Math.round(+opts.until * 30) - 1] : null, concurrency: opts.conc ? +opts.conc : null,
     onProgress: ({progress}) => { const p = Math.round(progress * 100); if (p % 10 === 0 && p !== globalThis.__p) { globalThis.__p = p; console.log(`${p} %`); } }});
   console.log(output);
 }
