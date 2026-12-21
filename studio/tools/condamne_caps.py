@@ -73,7 +73,7 @@ for ci, c in enumerate(chunks):
     red = [k for k, i in enumerate(c) if re.search(r"\d", sw_disp[i]) or len(norm(sw_disp[i])) >= 4 and norm(sw_disp[i]) not in {"mais", "dans", "pour", "puis", "avec", "plus", "elle", "tout", "chaque"}]
     red = red[-1:]
     t0 = times[c[0]][0]
-    caps.append({"t": round(max(0, t0 - 0.04), 3), "words": disp, "red": red, "last": times[c[-1]][1]})
+    caps.append({"t": round(max(0, t0 - 0.04), 3), "words": disp, "red": red, "wt": [round(times[i][0], 3) for i in c], "last": times[c[-1]][1]})
 for i, c in enumerate(caps):
     nxt = caps[i + 1]["t"] if i + 1 < len(caps) else c["last"] + 0.8
     c["end"] = round(min(nxt, c["last"] + 0.7) if nxt - c["last"] > 0.7 else nxt, 3)
