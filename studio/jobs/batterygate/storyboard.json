@@ -1,0 +1,1178 @@
+{
+ "audio": "dossier/batterygate/voix.mp3",
+ "music": "dossier/batterygate/musique.mp3",
+ "musicVolume": 0.11,
+ "musicStart": 0,
+ "beats": [
+  0.185,
+  0.603,
+  1.021,
+  1.439,
+  1.857,
+  2.275,
+  2.693,
+  3.111,
+  3.529,
+  3.947,
+  4.365,
+  4.783,
+  5.201,
+  5.619,
+  6.037,
+  6.455,
+  6.873,
+  7.291,
+  7.709,
+  8.127,
+  8.545,
+  8.963,
+  9.381,
+  9.799,
+  10.217,
+  10.635,
+  11.053,
+  11.471,
+  11.889,
+  12.307,
+  12.725,
+  13.143,
+  13.561,
+  13.979,
+  14.397,
+  14.815,
+  15.233,
+  15.651,
+  16.069,
+  16.487,
+  16.905,
+  17.323,
+  17.741,
+  18.159,
+  18.577,
+  18.995,
+  19.413,
+  19.831,
+  20.249,
+  20.667,
+  21.085,
+  21.503,
+  21.921,
+  22.339,
+  22.757,
+  23.175,
+  23.593,
+  24.011,
+  24.429,
+  24.847,
+  25.265,
+  25.683,
+  26.101,
+  26.519,
+  26.937,
+  27.355,
+  27.773,
+  28.191,
+  28.609,
+  29.027,
+  29.445,
+  29.863,
+  30.281,
+  30.699,
+  31.117,
+  31.535,
+  31.953,
+  32.371,
+  32.789,
+  33.207,
+  33.625,
+  34.043,
+  34.461,
+  34.879,
+  35.297,
+  35.715,
+  36.133,
+  36.551,
+  36.969,
+  37.387,
+  37.805,
+  38.223,
+  38.641,
+  39.059,
+  39.477,
+  39.895,
+  40.313,
+  40.731,
+  41.149,
+  41.567,
+  41.985,
+  42.403,
+  42.821,
+  43.239,
+  43.657,
+  44.075,
+  44.493,
+  44.911,
+  45.329,
+  45.747,
+  46.165,
+  46.583,
+  47.001,
+  47.419,
+  47.837,
+  48.255,
+  48.673,
+  49.091,
+  49.509,
+  49.927,
+  50.345,
+  50.763,
+  51.181,
+  51.599,
+  52.017,
+  52.435,
+  52.853,
+  53.271,
+  53.689,
+  54.107,
+  54.525,
+  54.943,
+  55.361,
+  55.779,
+  56.197,
+  56.615,
+  57.033,
+  57.451,
+  57.869,
+  58.287,
+  58.705,
+  59.123,
+  59.541,
+  59.959,
+  60.377,
+  60.795,
+  61.213,
+  61.631,
+  62.049,
+  62.467,
+  62.885,
+  63.303,
+  63.721,
+  64.139,
+  64.557,
+  64.975,
+  65.393,
+  65.811,
+  66.229,
+  66.647,
+  67.065,
+  67.483,
+  67.901,
+  68.319,
+  68.737,
+  69.155,
+  69.573,
+  69.991
+ ],
+ "duration": 69.17999999999999,
+ "shots": [
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/applelogo.jpg",
+   "img2": "dossier/batterygate/line.jpg",
+   "focus": "50% 50%",
+   "zoom": "in",
+   "t": 0,
+   "words": [
+    {
+     "at": "apple",
+     "text": "APPLE",
+     "glitch": true,
+     "size": 300,
+     "t": 0
+    }
+   ],
+   "flash": false,
+   "end": 0.87
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/applelogo.jpg",
+   "img2": "dossier/batterygate/line.jpg",
+   "focus": "50% 50%",
+   "zoom": "in",
+   "t": 0.87,
+   "words": [
+    {
+     "at": "wasn t",
+     "text": "NOT DYING",
+     "t": 0.87
+    }
+   ],
+   "flash": false,
+   "end": 2.275
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/applelogo.jpg",
+   "img2": "dossier/batterygate/line.jpg",
+   "focus": "50% 50%",
+   "zoom": "in",
+   "t": 2.275,
+   "words": [
+    {
+     "at": "slowed down",
+     "text": "SLOWED DOWN",
+     "boxAt": "down",
+     "color": "cream",
+     "t": 2.275,
+     "box": 2.5900000000000003
+    }
+   ],
+   "flash": false,
+   "end": 3.111
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/applelogo.jpg",
+   "img2": "dossier/batterygate/line.jpg",
+   "focus": "50% 50%",
+   "zoom": "in",
+   "t": 3.111,
+   "words": [
+    {
+     "at": "on purpose",
+     "text": "ON PURPOSE",
+     "glitch": true,
+     "t": 3.111
+    }
+   ],
+   "flash": false,
+   "end": 4.365
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "focus": "50% 50%",
+   "t": 4.365,
+   "words": [
+    {
+     "at": "december",
+     "text": "12.2017",
+     "size": 260,
+     "sub": "Reddit",
+     "t": 4.365
+    }
+   ],
+   "flash": true,
+   "end": 5.201
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "t": 5.201,
+   "words": [],
+   "focus": "20% 56%",
+   "zoomFrom": 1.4078474510730465,
+   "zoomTo": 1.6526377308660363,
+   "pan": 50.461545614740594,
+   "end": 6.037
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "focus": "50% 50%",
+   "t": 6.037,
+   "words": [
+    {
+     "at": "replaces",
+     "text": "NEW BATTERY",
+     "sub": "iPhone 6s",
+     "t": 6.037
+    }
+   ],
+   "flash": false,
+   "end": 6.873
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/iphones.jpg",
+   "t": 6.873,
+   "words": [],
+   "focus": "52% 26%",
+   "zoomFrom": 1.5004106036156466,
+   "zoomTo": 1.7887687102140715,
+   "pan": 9.427059748874537,
+   "end": 8.127
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "focus": "50% 50%",
+   "t": 8.127,
+   "words": [
+    {
+     "at": "replaces",
+     "text": "NEW BATTERY",
+     "sub": "iPhone 6s",
+     "t": 8.127,
+     "glitch": false
+    }
+   ],
+   "end": 8.963
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "focus": "50% 50%",
+   "t": 8.963,
+   "words": [
+    {
+     "at": "suddenly",
+     "text": "FAST AGAIN",
+     "t": 8.963
+    }
+   ],
+   "flash": false,
+   "end": 9.799
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "t": 9.799,
+   "words": [],
+   "focus": "61% 42%",
+   "zoomFrom": 1.5133514845573117,
+   "zoomTo": 1.6605011934230576,
+   "pan": -27.66908203143118,
+   "end": 10.889999999999999
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "focus": "50% 50%",
+   "t": 10.889999999999999,
+   "words": [
+    {
+     "at": "like new",
+     "text": "LIKE NEW",
+     "color": "cream",
+     "t": 10.889999999999999
+    }
+   ],
+   "flash": false,
+   "end": 11.471
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/iphones.jpg",
+   "img2": "dossier/batterygate/iphone6s.jpg",
+   "t": 11.471,
+   "words": [
+    {
+     "at": "days later",
+     "text": "DAYS LATER",
+     "t": 11.471
+    }
+   ],
+   "flash": true,
+   "end": 12.307
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/iphones.jpg",
+   "t": 12.307,
+   "words": [],
+   "focus": "62% 45%",
+   "zoomFrom": 1.3607774606956065,
+   "zoomTo": 1.7709773888210663,
+   "pan": -7.062954221415781,
+   "end": 13.049999999999999
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/iphones.jpg",
+   "img2": "dossier/batterygate/iphone6s.jpg",
+   "t": 13.049999999999999,
+   "words": [
+    {
+     "at": "thousands",
+     "text": "THOUSANDS",
+     "sub": "of iPhones tested",
+     "t": 13.049999999999999
+    }
+   ],
+   "flash": false,
+   "end": 14.397
+  },
+  {
+   "layout": "none",
+   "t": 14.397,
+   "words": [
+    {
+     "at": "the result",
+     "text": "SAME RESULT",
+     "t": 14.397
+    }
+   ],
+   "flash": true,
+   "end": 15.651
+  },
+  {
+   "layout": "none",
+   "t": 15.651,
+   "words": [
+    {
+     "at": "older",
+     "text": "OLD BATTERY",
+     "t": 15.651
+    }
+   ],
+   "flash": false,
+   "end": 16.905
+  },
+  {
+   "layout": "none",
+   "t": 16.905,
+   "words": [
+    {
+     "at": "slower",
+     "text": "SLOWER PHONE",
+     "glitch": true,
+     "t": 16.905
+    }
+   ],
+   "flash": false,
+   "end": 17.741
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/hq.jpg",
+   "img2": "dossier/batterygate/park.jpg",
+   "focus": "50% 50%",
+   "t": 17.741,
+   "words": [
+    {
+     "at": "then apple",
+     "text": "CONFIRMED",
+     "sub": "Apple, December 2017",
+     "t": 17.741
+    }
+   ],
+   "flash": true,
+   "end": 18.577
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/hq.jpg",
+   "t": 18.577,
+   "words": [],
+   "focus": "75% 50%",
+   "zoomFrom": 1.3745672999995608,
+   "zoomTo": 1.728263865773689,
+   "pan": 93.09701138320239,
+   "end": 19.413
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/hq.jpg",
+   "img2": "dossier/batterygate/park.jpg",
+   "focus": "50% 50%",
+   "t": 19.413,
+   "words": [
+    {
+     "at": "since an update",
+     "text": "iOS UPDATE",
+     "sub": "early 2017",
+     "t": 19.413
+    }
+   ],
+   "flash": false,
+   "end": 21.085
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/hq.jpg",
+   "img2": "dossier/batterygate/park.jpg",
+   "focus": "50% 50%",
+   "t": 21.085,
+   "words": [],
+   "clip": {
+    "at": "iphones with worn",
+    "head": "Cupertino · December 2017",
+    "body": "Apple confirms iPhones with worn batteries are slowed down.",
+    "t": 21.27
+   },
+   "end": 23.593
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/hq.jpg",
+   "img2": "dossier/batterygate/park.jpg",
+   "focus": "50% 50%",
+   "t": 23.593,
+   "words": [
+    {
+     "at": "quietly",
+     "text": "QUIETLY",
+     "glitch": true,
+     "t": 23.593
+    }
+   ],
+   "flash": false,
+   "end": 24.29
+  },
+  {
+   "layout": "split",
+   "img": "dossier/batterygate/iphones.jpg",
+   "img2": "dossier/batterygate/iphone6s.jpg",
+   "t": 24.29,
+   "words": [
+    {
+     "at": "iphone 6",
+     "text": "iPHONE 6",
+     "t": 24.29
+    }
+   ],
+   "flash": true,
+   "end": 25.265
+  },
+  {
+   "layout": "split",
+   "img": "dossier/batterygate/iphones.jpg",
+   "img2": "dossier/batterygate/iphone6s.jpg",
+   "t": 25.265,
+   "words": [
+    {
+     "at": "6s",
+     "text": "6S",
+     "t": 25.265
+    }
+   ],
+   "flash": false,
+   "end": 26.101
+  },
+  {
+   "layout": "split",
+   "img": "dossier/batterygate/iphones.jpg",
+   "img2": "dossier/batterygate/iphone6s.jpg",
+   "t": 26.101,
+   "words": [
+    {
+     "at": "se",
+     "text": "SE",
+     "t": 26.101
+    }
+   ],
+   "flash": false,
+   "end": 26.519
+  },
+  {
+   "layout": "split",
+   "img": "dossier/batterygate/iphones.jpg",
+   "img2": "dossier/batterygate/iphone6s.jpg",
+   "t": 26.519,
+   "words": [
+    {
+     "at": "then the iphone 7",
+     "text": "iPHONE 7",
+     "t": 26.519
+    }
+   ],
+   "flash": false,
+   "end": 27.773
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/cracked.jpg",
+   "focus": "50% 40%",
+   "t": 27.773,
+   "words": [
+    {
+     "at": "apple s explanation",
+     "text": "THE EXCUSE ?",
+     "t": 27.773
+    }
+   ],
+   "flash": true,
+   "end": 28.609
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/cracked.jpg",
+   "t": 28.609,
+   "words": [],
+   "focus": "61% 42%",
+   "zoomFrom": 1.4654865472183967,
+   "zoomTo": 1.8279988744892175,
+   "pan": 89.83351544469294,
+   "end": 30.281
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/cracked.jpg",
+   "focus": "50% 40%",
+   "t": 30.281,
+   "words": [
+    {
+     "at": "shutting",
+     "text": "SHUTDOWNS",
+     "sub": "old batteries",
+     "t": 30.281
+    }
+   ],
+   "flash": false,
+   "end": 31.41
+  },
+  {
+   "layout": "none",
+   "t": 31.41,
+   "words": [
+    {
+     "at": "the problem",
+     "text": "THE PROBLEM",
+     "t": 31.41
+    }
+   ],
+   "flash": true,
+   "end": 31.953
+  },
+  {
+   "layout": "none",
+   "t": 31.953,
+   "words": [
+    {
+     "at": "nobody",
+     "text": "NOBODY KNEW",
+     "strikeAt": "told",
+     "size": 240,
+     "t": 31.953,
+     "strike": 32.57
+    }
+   ],
+   "flash": false,
+   "end": 33.207
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cta.jpg",
+   "img2": "dossier/batterygate/dark.jpg",
+   "focus": "40% 50%",
+   "t": 33.207,
+   "words": [
+    {
+     "at": "millions",
+     "text": "MILLIONS",
+     "sub": "of iPhone owners",
+     "t": 33.207
+    }
+   ],
+   "flash": true,
+   "end": 33.95
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cta.jpg",
+   "img2": "dossier/batterygate/dark.jpg",
+   "focus": "40% 50%",
+   "t": 33.95,
+   "words": [
+    {
+     "at": "thought",
+     "text": "\"IT'S DYING\"",
+     "t": 33.95
+    }
+   ],
+   "flash": false,
+   "end": 35.297
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/line.jpg",
+   "img2": "dossier/batterygate/waiting.jpg",
+   "t": 35.297,
+   "words": [
+    {
+     "at": "some of them",
+     "text": "NEW iPHONE",
+     "sub": "bought to replace it",
+     "t": 35.297
+    }
+   ],
+   "flash": true,
+   "end": 36.133
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/line.jpg",
+   "t": 36.133,
+   "words": [],
+   "focus": "42% 27%",
+   "zoomFrom": 1.5174341911298384,
+   "zoomTo": 1.6830628989883993,
+   "pan": -76.43389773854703,
+   "end": 36.969
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cook.jpg",
+   "focus": "50% 25%",
+   "silhouette": 38.370000000000005,
+   "t": 36.969,
+   "words": [
+    {
+     "at": "apple apologizes",
+     "text": "SORRY",
+     "glitch": true,
+     "size": 300,
+     "sub": "Apple apologizes",
+     "t": 36.969
+    }
+   ],
+   "flash": true,
+   "end": 38.223
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cook.jpg",
+   "focus": "50% 25%",
+   "silhouette": 38.370000000000005,
+   "t": 38.223,
+   "words": [
+    {
+     "at": "battery replacement",
+     "text": "BATTERY SWAP",
+     "t": 38.223
+    }
+   ],
+   "flash": false,
+   "end": 39.477
+  },
+  {
+   "layout": "none",
+   "t": 39.477,
+   "words": [
+    {
+     "at": "from 79",
+     "text": "$79",
+     "size": 300,
+     "strikeAt": "to 29",
+     "t": 39.477,
+     "strike": 40.230000000000004
+    }
+   ],
+   "flash": true,
+   "end": 40.230000000000004
+  },
+  {
+   "layout": "none",
+   "t": 40.230000000000004,
+   "words": [
+    {
+     "at": "to 29",
+     "text": "$29",
+     "color": "cream",
+     "size": 300,
+     "sub": "new battery price",
+     "t": 40.230000000000004
+    }
+   ],
+   "flash": false,
+   "end": 41.567
+  },
+  {
+   "layout": "none",
+   "t": 41.567,
+   "words": [
+    {
+     "at": "february",
+     "text": "02.2020",
+     "size": 280,
+     "sub": "France",
+     "t": 41.567
+    }
+   ],
+   "flash": true,
+   "end": 42.821
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/euros.jpg",
+   "img2": "dossier/batterygate/gavel.jpg",
+   "t": 42.821,
+   "words": [
+    {
+     "at": "france",
+     "text": "FRANCE",
+     "t": 42.821
+    }
+   ],
+   "flash": true,
+   "end": 43.910000000000004
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/euros.jpg",
+   "img2": "dossier/batterygate/gavel.jpg",
+   "t": 43.910000000000004,
+   "words": [
+    {
+     "at": "25 million",
+     "text": "€#M",
+     "count": 25,
+     "color": "cream",
+     "size": 300,
+     "sub": "fine",
+     "boxAt": "euros",
+     "t": 43.910000000000004,
+     "box": 45.050000000000004
+    }
+   ],
+   "flash": false,
+   "end": 46.050000000000004
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/euros.jpg",
+   "img2": "dossier/batterygate/gavel.jpg",
+   "t": 46.050000000000004,
+   "words": [
+    {
+     "at": "misleading",
+     "text": "MISLEADING",
+     "sub": "omission",
+     "t": 46.050000000000004
+    }
+   ],
+   "flash": false,
+   "end": 47.001
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/gavel.jpg",
+   "img2": "dossier/batterygate/dollar.jpg",
+   "focus": "50% 50%",
+   "t": 47.001,
+   "words": [
+    {
+     "at": "in the united",
+     "text": "USA",
+     "t": 47.001
+    }
+   ],
+   "flash": true,
+   "end": 48.255
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/gavel.jpg",
+   "img2": "dossier/batterygate/dollar.jpg",
+   "focus": "50% 50%",
+   "t": 48.255,
+   "words": [
+    {
+     "at": "class action",
+     "text": "CLASS ACTION",
+     "t": 48.255
+    }
+   ],
+   "flash": false,
+   "end": 49.091
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/gavel.jpg",
+   "t": 49.091,
+   "words": [],
+   "focus": "38% 31%",
+   "zoomFrom": 1.4089746803319896,
+   "zoomTo": 1.834315424684582,
+   "pan": 12.621552917464424,
+   "end": 49.927
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/gavel.jpg",
+   "img2": "dossier/batterygate/dollar.jpg",
+   "focus": "50% 50%",
+   "t": 49.927,
+   "words": [
+    {
+     "at": "up to 500",
+     "text": "$#M",
+     "count": 500,
+     "color": "cream",
+     "size": 300,
+     "sub": "settlement, up to",
+     "t": 49.927
+    }
+   ],
+   "flash": false,
+   "end": 51.830000000000005
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cook.jpg",
+   "focus": "50% 25%",
+   "zoom": "out",
+   "silhouette": -1,
+   "t": 51.830000000000005,
+   "words": [
+    {
+     "at": "apple admits",
+     "text": "NO WRONGDOING",
+     "sub": "admitted by Apple",
+     "t": 51.830000000000005
+    }
+   ],
+   "flash": true,
+   "end": 53.271
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/dollar.jpg",
+   "focus": "50% 50%",
+   "t": 53.271,
+   "words": [
+    {
+     "at": "2024",
+     "text": "2024",
+     "size": 300,
+     "t": 53.271
+    }
+   ],
+   "flash": true,
+   "end": 54.525
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/dollar.jpg",
+   "focus": "50% 50%",
+   "t": 54.525,
+   "words": [
+    {
+     "at": "checks",
+     "text": "CHECKS",
+     "t": 54.525
+    }
+   ],
+   "flash": false,
+   "end": 55.361
+  },
+  {
+   "layout": "right",
+   "img": "dossier/batterygate/dollar.jpg",
+   "focus": "50% 50%",
+   "t": 55.361,
+   "words": [
+    {
+     "at": "92",
+     "text": "$92",
+     "color": "cream",
+     "size": 320,
+     "sub": "per claim",
+     "t": 55.361
+    }
+   ],
+   "flash": false,
+   "end": 56.197
+  },
+  {
+   "layout": "full",
+   "img": "dossier/batterygate/dollar.jpg",
+   "t": 56.197,
+   "words": [],
+   "focus": "64% 54%",
+   "zoomFrom": 1.3617245610857964,
+   "zoomTo": 1.6683727112218611,
+   "pan": 13.338605120470104,
+   "end": 56.910000000000004
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 100,
+    "fill": 3,
+    "at": "only 3",
+    "t": 59.61
+   },
+   "t": 56.910000000000004,
+   "words": [
+    {
+     "at": "but out of",
+     "text": "100M|OWNERS",
+     "sub": "eligible",
+     "t": 56.910000000000004
+    }
+   ],
+   "flash": true,
+   "end": 57.869
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 100,
+    "fill": 3,
+    "at": "only 3",
+    "t": 59.61
+   },
+   "t": 57.869,
+   "words": [
+    {
+     "at": "but out of",
+     "text": "100M|OWNERS",
+     "sub": "eligible",
+     "t": 57.869,
+     "glitch": false,
+     "size": 260
+    }
+   ],
+   "punch": true,
+   "end": 59.541
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 100,
+    "fill": 3,
+    "at": "only 3",
+    "t": 59.61
+   },
+   "t": 59.541,
+   "words": [
+    {
+     "at": "only 3",
+     "text": "ONLY 3M",
+     "color": "cream",
+     "sub": "asked for their money",
+     "t": 59.541
+    }
+   ],
+   "flash": false,
+   "end": 60.377
+  },
+  {
+   "layout": "grid",
+   "grid": {
+    "total": 100,
+    "fill": 3,
+    "at": "only 3",
+    "t": 59.61
+   },
+   "t": 60.377,
+   "words": [
+    {
+     "at": "only 3",
+     "text": "ONLY 3M",
+     "color": "cream",
+     "sub": "asked for their money",
+     "t": 60.377,
+     "glitch": false,
+     "size": 260
+    }
+   ],
+   "punch": true,
+   "end": 61.631
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "t": 61.631,
+   "words": [
+    {
+     "at": "today",
+     "text": "TODAY",
+     "t": 61.631
+    }
+   ],
+   "flash": true,
+   "end": 62.885
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "t": 62.885,
+   "words": [
+    {
+     "at": "battery health",
+     "text": "BATTERY|HEALTH",
+     "t": 62.885
+    }
+   ],
+   "flash": false,
+   "end": 63.59
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/iphone6s.jpg",
+   "img2": "dossier/batterygate/iphones.jpg",
+   "t": 63.59,
+   "words": [
+    {
+     "at": "because",
+     "text": "BECAUSE OF IT",
+     "t": 63.59
+    }
+   ],
+   "flash": false,
+   "end": 64.83
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cracked.jpg",
+   "focus": "50% 40%",
+   "zoom": "in",
+   "t": 64.83,
+   "words": [
+    {
+     "at": "so think",
+     "text": "YOUR OLD PHONE",
+     "t": 64.83
+    }
+   ],
+   "flash": true,
+   "end": 66.229
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cracked.jpg",
+   "focus": "50% 40%",
+   "zoom": "in",
+   "t": 66.229,
+   "words": [
+    {
+     "at": "was it really",
+     "text": "DYING…",
+     "glitch": true,
+     "t": 66.229
+    }
+   ],
+   "flash": false,
+   "end": 67.35000000000001
+  },
+  {
+   "layout": "left",
+   "img": "dossier/batterygate/cracked.jpg",
+   "focus": "50% 40%",
+   "zoom": "in",
+   "t": 67.35000000000001,
+   "words": [
+    {
+     "at": "or was it",
+     "text": "OR SLOWED ?",
+     "glitch": true,
+     "t": 67.35000000000001
+    }
+   ],
+   "flash": false,
+   "end": 69.17999999999999
+  }
+ ],
+ "dir": "batterygate"
+}

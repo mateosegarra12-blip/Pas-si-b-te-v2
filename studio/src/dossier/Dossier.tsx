@@ -144,15 +144,17 @@ const Clip: React.FC<{head: string; body: string}> = ({head, body}) => {
   );
 };
 
-const Grid: React.FC<{total: number; start: number}> = ({total, start}) => {
+const Grid: React.FC<{total: number; start: number; fill?: number}> = ({total, start, fill}) => {
   const f = useCurrentFrame();
-  const cols = 50;
-  const filled = Math.round(interpolate(f2s(f), [start, start + 2.2], [0, total], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const big = total <= 200; // peu de points : gros points (ex. 3 sur 100)
+  const cols = big ? 10 : 50;
+  const d = big ? 52 : 11;
+  const filled = Math.round(interpolate(f2s(f), [start, start + (big ? 0.8 : 2.2)], [0, fill ?? total], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   return (
     <AbsoluteFill style={{left: 1000, width: 820, justifyContent: 'center'}}>
-      <div style={{display: 'flex', flexWrap: 'wrap', width: cols * 15, gap: 0}}>
+      <div style={{display: 'flex', flexWrap: 'wrap', width: cols * (d + 4), gap: 0}}>
         {Array.from({length: total}, (_, i) => (
-          <div key={i} style={{width: 11, height: 11, margin: 2, borderRadius: 6, background: i < filled ? D.ink : 'rgba(18,7,8,.18)'}} />
+          <div key={i} style={{width: d, height: d, margin: 2, borderRadius: d, background: i < filled ? (big ? D.cream : D.ink) : 'rgba(18,7,8,.22)'}} />
         ))}
       </div>
     </AbsoluteFill>
@@ -184,7 +186,7 @@ const Shot: React.FC<{s: DShot; idx: number}> = ({s: s0, idx}) => {
           <AbsoluteFill style={{left: DW / 2 + 6, width: DW / 2 - 6}}><Photo src={s.img2} dur={dur} zoom="out" focus={s.focus} seed={idx + 7} /></AbsoluteFill>
         </>
       ) : null}
-      {s.grid ? <Grid total={s.grid.total} start={s.grid.t - s.t} /> : null}
+      {s.grid ? <Grid total={s.grid.total} fill={(s.grid as any).fill} start={s.grid.t - s.t} /> : null}
       {s.words.map((w, i) => {
         const from = Math.round((w.t - s.t) * DFPS);
         const nextT = i + 1 < s.words.length ? s.words[i + 1].t : s.end;

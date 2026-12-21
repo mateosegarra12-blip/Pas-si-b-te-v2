@@ -1,0 +1,78 @@
+{
+ "lang": "en",
+ "music": "musique.mp3",
+ "musicVolume": 0.11,
+ "shots": [
+  {"at": 0, "layout": "left", "img": "applelogo.jpg", "img2": "line.jpg", "focus": "50% 50%", "zoom": "in", "words": [
+    {"at": "apple", "text": "APPLE", "glitch": true, "size": 300},
+    {"at": "wasn t", "text": "NOT DYING"},
+    {"at": "slowed down", "text": "SLOWED DOWN", "boxAt": "down", "color": "cream"},
+    {"at": "on purpose", "text": "ON PURPOSE", "glitch": true}]},
+  {"at": "december", "layout": "right", "img": "iphone6s.jpg", "img2": "iphones.jpg", "focus": "50% 50%", "words": [
+    {"at": "december", "text": "12.2017", "size": 260, "sub": "Reddit"},
+    {"at": "replaces", "text": "NEW BATTERY", "sub": "iPhone 6s"},
+    {"at": "suddenly", "text": "FAST AGAIN"},
+    {"at": "like new", "text": "LIKE NEW", "color": "cream"}]},
+  {"at": "days later", "layout": "left", "img": "iphones.jpg", "img2": "iphone6s.jpg", "words": [
+    {"at": "days later", "text": "DAYS LATER"},
+    {"at": "thousands", "text": "THOUSANDS", "sub": "of iPhones tested"}]},
+  {"at": "the result", "layout": "none", "words": [
+    {"at": "the result", "text": "SAME RESULT"},
+    {"at": "older", "text": "OLD BATTERY"},
+    {"at": "slower", "text": "SLOWER PHONE", "glitch": true}]},
+  {"at": "then apple", "layout": "left", "img": "hq.jpg", "img2": "park.jpg", "focus": "50% 50%", "words": [
+    {"at": "then apple", "text": "CONFIRMED", "sub": "Apple, December 2017"},
+    {"at": "since an update", "text": "iOS UPDATE", "sub": "early 2017"},
+    {"at": "quietly", "text": "QUIETLY", "glitch": true}],
+    "clip": {"at": "iphones with worn", "head": "Cupertino · December 2017", "body": "Apple confirms iPhones with worn batteries are slowed down."}},
+  {"at": "iphone 6", "layout": "split", "img": "iphones.jpg", "img2": "iphone6s.jpg", "words": [
+    {"at": "iphone 6", "text": "iPHONE 6"},
+    {"at": "6s", "text": "6S"},
+    {"at": "se", "text": "SE"},
+    {"at": "then the iphone 7", "text": "iPHONE 7"}]},
+  {"at": "apple s explanation", "layout": "right", "img": "cracked.jpg", "focus": "50% 40%", "words": [
+    {"at": "apple s explanation", "text": "THE EXCUSE ?"},
+    {"at": "shutting", "text": "SHUTDOWNS", "sub": "old batteries"}]},
+  {"at": "the problem", "layout": "none", "words": [
+    {"at": "the problem", "text": "THE PROBLEM"},
+    {"at": "nobody", "text": "NOBODY KNEW", "strikeAt": "told", "size": 240}]},
+  {"at": "millions", "layout": "left", "img": "cta.jpg", "img2": "dark.jpg", "focus": "40% 50%", "words": [
+    {"at": "millions", "text": "MILLIONS", "sub": "of iPhone owners"},
+    {"at": "thought", "text": "\"IT'S DYING\""}]},
+  {"at": "some of them", "layout": "left", "img": "line.jpg", "img2": "waiting.jpg", "words": [
+    {"at": "some of them", "text": "NEW iPHONE", "sub": "bought to replace it"}]},
+  {"at": "apple apologizes", "layout": "left", "img": "cook.jpg", "focus": "50% 25%", "revealAt": "battery replacement", "words": [
+    {"at": "apple apologizes", "text": "SORRY", "glitch": true, "size": 300, "sub": "Apple apologizes"},
+    {"at": "battery replacement", "text": "BATTERY SWAP"}]},
+  {"at": "from 79", "layout": "none", "words": [
+    {"at": "from 79", "text": "$79", "size": 300, "strikeAt": "to 29"},
+    {"at": "to 29", "text": "$29", "color": "cream", "size": 300, "sub": "new battery price"}]},
+  {"at": "february", "layout": "none", "words": [
+    {"at": "february", "text": "02.2020", "size": 280, "sub": "France"}]},
+  {"at": "france", "layout": "left", "img": "euros.jpg", "img2": "gavel.jpg", "words": [
+    {"at": "france", "text": "FRANCE"},
+    {"at": "25 million", "text": "€#M", "count": 25, "color": "cream", "size": 300, "sub": "fine", "boxAt": "euros"},
+    {"at": "misleading", "text": "MISLEADING", "sub": "omission"}]},
+  {"at": "in the united", "layout": "right", "img": "gavel.jpg", "img2": "dollar.jpg", "focus": "50% 50%", "words": [
+    {"at": "in the united", "text": "USA"},
+    {"at": "class action", "text": "CLASS ACTION"},
+    {"at": "up to 500", "text": "$#M", "count": 500, "color": "cream", "size": 300, "sub": "settlement, up to"}]},
+  {"at": "apple admits", "layout": "left", "img": "cook.jpg", "focus": "50% 25%", "silhouette": -1, "zoom": "out", "words": [
+    {"at": "apple admits", "text": "NO WRONGDOING", "sub": "admitted by Apple"}]},
+  {"at": "2024", "layout": "right", "img": "dollar.jpg", "focus": "50% 50%", "words": [
+    {"at": "2024", "text": "2024", "size": 300},
+    {"at": "checks", "text": "CHECKS"},
+    {"at": "92", "text": "$92", "color": "cream", "size": 320, "sub": "per claim"}]},
+  {"at": "but out of", "layout": "grid", "grid": {"total": 100, "fill": 3, "at": "only 3"}, "words": [
+    {"at": "but out of", "text": "100M|OWNERS", "sub": "eligible"},
+    {"at": "only 3", "text": "ONLY 3M", "color": "cream", "sub": "asked for their money"}]},
+  {"at": "today", "layout": "left", "img": "iphone6s.jpg", "img2": "iphones.jpg", "words": [
+    {"at": "today", "text": "TODAY"},
+    {"at": "battery health", "text": "BATTERY|HEALTH"},
+    {"at": "because", "text": "BECAUSE OF IT"}]},
+  {"at": "so think", "layout": "left", "img": "cracked.jpg", "focus": "50% 40%", "zoom": "in", "words": [
+    {"at": "so think", "text": "YOUR OLD PHONE"},
+    {"at": "was it really", "text": "DYING…", "glitch": true},
+    {"at": "or was it", "text": "OR SLOWED ?", "glitch": true}]}
+ ]
+}
