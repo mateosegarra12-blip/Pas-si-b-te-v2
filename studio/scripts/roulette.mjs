@@ -7,7 +7,7 @@ const root = path.resolve(import.meta.dirname, '..'), [name, ...rest] = process.
 const dir = path.join(root, 'jobs/roulette', name), F = (f) => path.join(dir, f), pub = path.join(root, 'public/roulette');
 if (!fs.existsSync(F('words.json'))) { // minutage automatique de la voix, puis texte exact du script
   const py = (f, ...a) => execFileSync('python3', ['-I', path.join(root, 'tools', f), ...a], {stdio: 'inherit'}), txt = fs.existsSync(F('script.txt')), raw = F(txt ? 'entendu.json' : 'words.json');
-  py('transcribe.py', F('voix.mp3'), raw, 'de', 'Das Roulette wählt eine Krankheit.'); if (txt) { py('align_script.py', raw, F('script.txt'), F('words.json')); fs.rmSync(raw); }
+  py('transcribe.py', F('voix.mp3'), raw, 'de', 'Roulette, Krankheit, Arzt.'); if (txt) { py('align_script.py', raw, F('script.txt'), F('words.json')); fs.rmSync(raw); }
 }
 const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1;
 const W = JSON.parse(fs.readFileSync(F('words.json'), 'utf8')).map((w) => ({w: w.w, s: w.s / sp, e: w.e / sp}));
