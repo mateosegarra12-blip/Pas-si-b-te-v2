@@ -54,3 +54,7 @@ Aucune musique dans le rendu (demande de l'utilisateur) : voix + bruitages seule
 - Tics de ralentissement de la roulette (4,25 → 5,15 s) pour ne jamais avoir de trou de son.
 - roulette.mp3 (+14 dB) et cell.mp3 (+9,5 dB) remontés une fois pour toutes (ils étaient trop faibles).
 - Pas de musique (l'utilisateur ajoute la sienne).
+
+## Sous-titres karaoké + roulette dès la 1re image
+- Le mot en rouge est celui que la voix prononce à cet instant (il avance mot par mot).
+- roulette.mp3 : début silencieux coupé (0,17 s) et poids ×1,8 dans le mixage → on l'entend dès la première image.

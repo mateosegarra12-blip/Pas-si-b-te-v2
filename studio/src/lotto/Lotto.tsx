@@ -99,9 +99,9 @@ const Arrow: React.FC<{x: number; y: number; f: number; label?: string; dir?: 'd
 
 // ---------- sous-titres ----------
 function buildCaptions(words: Word[], startAt: number) {
-  const out: {s: number; e: number; ws: string[]}[] = [];
+  const out: {s: number; e: number; ws: string[]; ts: number[]}[] = [];
   let cur: Word[] = [];
-  const flush = () => { if (cur.length) out.push({s: cur[0].s, e: cur[cur.length - 1].e, ws: cur.map((w) => w.w)}); cur = []; };
+  const flush = () => { if (cur.length) out.push({s: cur[0].s, e: cur[cur.length - 1].e, ws: cur.map((w) => w.w), ts: cur.map((w) => w.s)}); cur = []; };
   for (const w of words) {
     if (w.s < startAt - 0.01) continue;
     cur.push(w);
@@ -119,7 +119,9 @@ const Captions: React.FC<{words: Word[]; t: number; startAt: number; keys: strin
   if (!c) return null;
   const f = (t - c.s) * FPS;
   const s = interpolate(f, [0, 4], [0.86, 1], {...clamp, easing: ease});
-  const keyIdx = c.ws.findIndex((w) => keys.some((k) => norm(w).startsWith(norm(k)) && norm(k).length > 0));
+  // karaoké : le mot en rouge est celui que la voix dit À CET INSTANT (suit la voix mot par mot)
+  let keyIdx = 0;
+  c.ts.forEach((ts, i) => { if (t >= ts - 0.04) keyIdx = i; });
   const text = c.ws.map((w) => w.replace(/[„“"]/g, '').toUpperCase());
   const fs = text.join(' ').length > 15 ? 76 : 88;
   return (

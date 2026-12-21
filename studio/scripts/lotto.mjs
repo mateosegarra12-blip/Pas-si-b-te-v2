@@ -76,7 +76,7 @@ const measure = (rel) => {
 };
 const voiceLvl = measure(`${jobRel}/voice.wav`);
 const speaking = (t) => story.words.some((w) => w.e >= t - 0.1 && w.s <= t + 0.5);
-const WEIGHT = {'lotto/sfx/whoosh_1.wav': 0.7};
+const WEIGHT = {'lotto/sfx/whoosh_1.wav': 0.7, 'lotto/sfx/roulette.mp3': 1.8}; // roulette bien audible dès la 1re image
 for (const x of sfx) {
   const target = voiceLvl - (speaking(x.t) ? 10 : 4);
   x.v = +Math.min(1, Math.pow(10, (target - measure(x.f)) / 20) * (WEIGHT[x.f] ?? 1)).toFixed(3);
