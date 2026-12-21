@@ -139,7 +139,7 @@ const Bucher: React.FC<{x: number; y: number; t: number; fire?: number}> = ({x, 
   </g>
 );
 
-const Bubble: React.FC<{x: number; y: number; t: number; text: string; w?: number}> = ({x, y, t, text, w = 340}) => (
+export const Bubble: React.FC<{x: number; y: number; t: number; text: string; w?: number}> = ({x, y, t, text, w = 340}) => (
   <g transform={`translate(${x} ${y}) scale(${pop(t / 0.4)})`}>
     <path d={`M${-w / 2} -70 Q${-w / 2} -110 ${-w / 2 + 40} -110 L${w / 2 - 40} -110 Q${w / 2} -110 ${w / 2} -70 L${w / 2} 10 Q${w / 2} 50 ${w / 2 - 40} 50 L-40 50 L-90 110 L-70 50 L${-w / 2 + 40} 50 Q${-w / 2} 50 ${-w / 2} 10Z`} fill="#fff" stroke={K.red} strokeWidth={6} />
     <text x={0} y={-12} textAnchor="middle" fontFamily="'Roboto Condensed', sans-serif" fontWeight={900} fontSize={62} fill={K.ink}>{text}</text>

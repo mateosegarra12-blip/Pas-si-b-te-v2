@@ -2,7 +2,7 @@
 import React from 'react';
 import {K} from './theme';
 
-export type Hat = 'none' | 'beret' | 'helmet' | 'judge' | 'hood' | 'tiara' | 'cap' | 'wig' | 'whiteHood' | 'bonnet' | 'tricorne';
+export type Hat = 'none' | 'beret' | 'helmet' | 'judge' | 'hood' | 'tiara' | 'cap' | 'wig' | 'whiteHood' | 'bonnet' | 'tricorne' | 'nkvd';
 
 export const Person: React.FC<{
   x: number; y: number; s?: number; flip?: boolean;
@@ -108,6 +108,14 @@ export const Person: React.FC<{
           </g>
         )}
         {hat === 'bonnet' && <path d="M-60 -10 Q-64 -80 0 -82 Q64 -80 60 -10 Q30 -30 0 -30 Q-30 -30 -60 -10Z" fill="#F4F0E6" stroke="#C9C2B4" strokeWidth={3} />}
+        {hat === 'nkvd' && (
+          <g>
+            <path d="M-72 -44 Q-70 -96 4 -100 Q78 -96 74 -44Z" fill="#1E3A7A" />
+            <rect x={-66} y={-48} width={136} height={18} fill="#B3262A" />
+            <path d="M-50 -30 Q4 -10 60 -30 L56 -22 Q4 -2 -46 -22Z" fill="#0E0E10" />
+            <path d="M4 -86 L8 -76 L18 -76 L10 -70 L13 -60 L4 -66 L-5 -60 L-2 -70 L-10 -76 L0 -76Z" fill="#FF3B2F" />
+          </g>
+        )}
         {hat === 'tricorne' && <path d="M-90 -30 Q0 -120 90 -30 Q50 -50 0 -50 Q-50 -50 -90 -30Z" fill={hatColor} />}
         {hat === 'tiara' && (
           <g>

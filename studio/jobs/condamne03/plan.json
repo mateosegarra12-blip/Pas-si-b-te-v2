@@ -1,0 +1,48 @@
+{
+ "title": "Le konveyer",
+ "tail": 0.8,
+ "shots": [
+  {"at": 0, "scene": "kHook"},
+  {"at": "moscou", "scene": "moscou"},
+  {"at": "tu es ingenieur", "scene": "ingenieur", "marks": {"denonce": "denonce"}},
+  {"at": "prison de la", "scene": "loubianka"},
+  {"at": "sur un tabouret", "scene": "assis", "marks": {"regle": "regle", "signe": "signe"}},
+  {"at": "tu n as pas le droit", "scene": "droit", "marks": {"yeux": "yeux", "mur": "mur"}},
+  {"at": "les interrogateurs", "scene": "relais", "marks": {"dorment": "eux dorment", "lampe": "la lampe"}},
+  {"at": "heure 24", "scene": "h24", "marks": {"mains": "mains", "froid": "froid"}},
+  {"at": "heure 48", "scene": "h48", "marks": {"frappe": "frappe", "e1": "encore", "e2": "et encore"}},
+  {"at": "heure 72", "scene": "h72", "marks": {"femme": "ta femme", "la": "pas la"}},
+  {"at": "heure 96", "scene": "h96", "marks": {"chevilles": "chevilles"}},
+  {"at": "heure 5", "scene": "j5", "marks": {"pleures": "pleures"}},
+  {"at": "heure 7", "scene": "j7", "marks": {"japonais": "espion japonais", "signe": "tu signes"}},
+  {"at": "tu dors 14", "scene": "dort", "marks": {"camp": "condamne"}},
+  {"at": "mais deux ans", "scene": "iejov", "marks": {"nom": "nikolai", "arrete": "arrete"}},
+  {"at": "enferme", "scene": "iejovFin", "marks": {"avoue": "avoue"}}
+ ],
+ "counters": [
+  {"at": "1937", "num": "1937", "until": "tu es ingenieur"},
+  {"at": "huit heures", "num": "8", "post": " H", "until": "eux dorment"},
+  {"at": "heure 24", "pre": "HEURE ", "num": "24"},
+  {"at": "heure 48", "pre": "HEURE ", "num": "48"},
+  {"at": "3 secondes", "num": "3", "post": " SECONDES", "size": 130},
+  {"at": "heure 72", "pre": "HEURE ", "num": "72"},
+  {"at": "heure 96", "pre": "HEURE ", "num": "96"},
+  {"at": "heure 5", "pre": "JOUR ", "num": "5"},
+  {"at": "heure 7", "pre": "JOUR ", "num": "7"},
+  {"at": "14 heures", "num": "14", "post": " HEURES"},
+  {"at": "deux ans plus", "num": "2", "post": " ANS PLUS TARD", "size": 120}
+ ],
+ "sfx": [
+  {"at": "moscou", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "denonce", "file": "pop_1.wav"},
+  {"at": "prison de la", "file": "whoosh_2.wav", "pre": 0.15},
+  {"at": "on t assoit", "file": "tick_1.wav"},
+  {"at": "frappe", "file": "impact_1.wav"},
+  {"at": "encore", "file": "impact_2.wav"},
+  {"at": "et encore", "file": "impact_1.wav"},
+  {"at": "espion japonais", "file": "impact_2.wav"},
+  {"at": "condamne", "file": "impact_1.wav"},
+  {"at": "arrete", "file": "impact_2.wav"},
+  {"at": "avoue", "file": "pop_2.wav"}
+ ]
+}

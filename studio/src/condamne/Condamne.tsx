@@ -3,7 +3,8 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remoti
 import {CFPS, CH, CW, Defs, FONT, K, clamp01, pop} from './theme';
 import {SCENES as S1} from './Shots';
 import {SCENES_CALAS} from './ShotsCalas';
-const SCENES = {...S1, ...SCENES_CALAS};
+import {SCENES_KONV} from './ShotsKonveyer';
+const SCENES = {...S1, ...SCENES_CALAS, ...SCENES_KONV};
 
 export type CShot = {scene: string; t: number; end: number; m: Record<string, number>};
 export type CCap = {t: number; end: number; words: string[]; red: number[]; wt?: number[]};

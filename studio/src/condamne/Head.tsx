@@ -8,7 +8,7 @@ export type Mood = 'fear' | 'pain' | 'defiant' | 'calm' | 'sad';
 
 const SKIN = 'M-60 -22 Q-64 -96 0 -100 Q64 -96 60 -22 Q61 26 47 58 Q32 92 0 98 Q-32 92 -47 58 Q-61 26 -60 -22Z';
 
-export const Head: React.FC<{mood?: Mood; look?: [number, number]; back?: boolean; hair?: string}> = ({mood = 'calm', look = [0, 0], back, hair = '#140C0A'}) => {
+export const Head: React.FC<{mood?: Mood; look?: [number, number]; back?: boolean; hair?: string; lids?: number}> = ({mood = 'calm', look = [0, 0], back, hair = '#140C0A', lids = 0}) => {
   const ex = look[0] * 4;
   const ey = look[1] * 3;
   // sourcils (sur la peau, au-dessus des orbites)
@@ -19,7 +19,7 @@ export const Head: React.FC<{mood?: Mood; look?: [number, number]; back?: boolea
     pain: ['M-44 -46 Q-26 -40 -8 -30', 'M44 -46 Q26 -40 8 -30'],
     defiant: ['M-44 -44 Q-26 -38 -8 -32', 'M44 -44 Q26 -38 8 -32'],
   };
-  const eyeOpen = mood === 'pain' ? 2.5 : mood === 'defiant' ? 5 : mood === 'fear' ? 9 : 7;
+  const eyeOpen = Math.max(0.6, (mood === 'pain' ? 2.5 : mood === 'defiant' ? 5 : mood === 'fear' ? 9 : 7) * (1 - lids)); // lids : 0 ouverts → 1 fermés
   const jaw = mood === 'pain' ? 9 : mood === 'fear' ? 4 : 0;
   return (
     <g>

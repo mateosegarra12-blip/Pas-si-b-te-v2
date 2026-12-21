@@ -73,6 +73,18 @@ export const POSES: Record<string, Pose> = {
     shL: [-60, -456], shR: [64, -456], elL: [-90, -350], elR: [95, -352], haL: [-40, -300], haR: [40, -300],
     hipL: [-32, -270], hipR: [32, -270], knL: [-36, -138], knR: [36, -138], ftL: [-40, 0], ftR: [40, 0],
   },
+  // assis sur un tabouret, vu de face (genoux écartés)
+  sit: {
+    head: [0, -450], neck: [0, -380],
+    shL: [-62, -358], shR: [62, -358], elL: [-80, -245], elR: [80, -245], haL: [-60, -150], haR: [60, -150],
+    hipL: [-34, -165], hipR: [34, -165], knL: [-78, -120], knR: [78, -120], ftL: [-62, 0], ftR: [62, 0],
+  },
+  // assis, épuisé : tête qui tombe, bras ballants
+  sitSlump: {
+    head: [14, -415], neck: [6, -366], tilt: 24,
+    shL: [-58, -346], shR: [64, -342], elL: [-74, -235], elR: [82, -232], haL: [-70, -128], haR: [76, -126],
+    hipL: [-34, -165], hipR: [34, -165], knL: [-78, -120], knR: [78, -120], ftL: [-62, 0], ftR: [62, 0],
+  },
   writeLimp: {
     head: [10, -540], neck: [4, -478], tilt: 20,
     shL: [-58, -452], shR: [62, -450], elL: [-74, -345], elR: [84, -340], haL: [-46, -262], haR: [30, -268],
@@ -154,7 +166,8 @@ export const Toi: React.FC<{
   heatShoulders?: number; // 0..1 douleur aux épaules
   chains?: boolean;
   back?: boolean; // vu de dos : pas de visage, bras devant le torse
-}> = ({pose: p, x, y, s = 1, flip, costume = {}, look = [0, 0], mood = 'calm', beat = 0, heatShoulders = 0, chains, back}) => {
+  lids?: number; // paupières 0 ouvertes → 1 fermées
+}> = ({pose: p, x, y, s = 1, flip, costume = {}, look = [0, 0], mood = 'calm', beat = 0, heatShoulders = 0, chains, back, lids = 0}) => {
   const tilt = p.tilt ?? 0;
   const torso = `M${p.shL[0] - 8} ${p.shL[1] - 4} Q${p.neck[0]} ${p.neck[1] + 4} ${p.shR[0] + 8} ${p.shR[1] - 4} L${p.hipR[0] + 16} ${p.hipR[1] + 18} Q${(p.hipL[0] + p.hipR[0]) / 2} ${p.hipL[1] + 34} ${p.hipL[0] - 16} ${p.hipL[1] + 18} Z`;
   const pelvis: P = [(p.hipL[0] + p.hipR[0]) / 2, (p.hipL[1] + p.hipR[1]) / 2];
@@ -221,7 +234,7 @@ export const Toi: React.FC<{
       )}
       {/* tête */}
       <g transform={`translate(${p.head[0]} ${p.head[1]}) rotate(${tilt}) scale(0.92)`}>
-        <Head mood={mood} look={look} back={back} />
+        <Head mood={mood} look={look} back={back} lids={lids} />
       </g>
     </g>
   );
