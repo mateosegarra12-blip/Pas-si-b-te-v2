@@ -39,3 +39,6 @@ soleil qui devient lune après 18 h, objets avec une tête, titres « WELCHE KRA
 `jobs/roulette/<nom>/` contient `voix.mp3` et `story.json` (modèle : `nierenstein`), puis `node scripts/roulette.mjs <nom>`.
 Si `words.json` manque, il est créé par Whisper (`tools/transcribe.py`, demande l'accès à huggingface.co).
 Contrôle rapide : `--still=1,8,20`.
+
+## Mixage (demande : voix toujours devant)
+Voix 19 dB au-dessus du fond en médiane (10 dB au plus serré) ; musique et bruitages baissent quand la voix parle ; volume final −14 LUFS. Ces réglages remplacent les niveaux relevés sur les références. Voix déjà accélérée : `"tempo": 1.0` dans story.json.
