@@ -52,6 +52,25 @@ try:
 except FileNotFoundError:
     pass
 
+# ALIGNEMENT SUR LE SCRIPT : les sous-titres reprennent l'orthographe exacte de script.txt
+# (Whisper se trompe sur les noms, les nombres « 800 .000 », oublie parfois un mot) ; seuls les temps viennent de Whisper.
+import difflib, os as _os
+if _os.path.exists(f'{job}/script.txt'):
+    def _n(x): return re.sub(r'[^a-zäöüßéèàùçâêîôûœ0-9]', '', x.lower())
+    sw = open(f'{job}/script.txt').read().split()
+    sm = difflib.SequenceMatcher(None, [_n(x['w']) for x in words], [_n(x) for x in sw], autojunk=False)
+    al = []
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == 'equal':
+            for k in range(i2 - i1): al.append({'s': words[i1 + k]['s'], 'e': words[i1 + k]['e'], 'w': sw[j1 + k]})
+        elif op in ('replace', 'insert'):
+            t0 = words[i1]['s'] if op == 'replace' else (al[-1]['e'] if al else 0.0)
+            t1 = words[i2 - 1]['e'] if op == 'replace' else (words[i1]['s'] if i1 < len(words) else t0 + 0.3 * (j2 - j1))
+            n = j2 - j1; d = max(t1 - t0, 0.12 * n) / n
+            for k in range(n): al.append({'s': t0 + k * d, 'e': t0 + (k + 1) * d, 'w': sw[j1 + k]})
+    print(f'alignement script : {sum(1 for o in sm.get_opcodes() if o[0] != "equal")} corrections')
+    words = al
+
 def rms(t): i = int(t * SR); return float(np.sqrt(np.mean(a[i:i + 160] ** 2))) if i + 160 < len(a) else 0.0
 def cut_near(t): return float(min(np.arange(max(0, t - 0.15), t + 0.15, 0.01), key=rms))
 

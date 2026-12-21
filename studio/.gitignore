@@ -4,3 +4,4 @@ public/jobs/_moustique/voice.wav
 out/*.mp4
 public/lotto/jobs/*/_v*.wav
 public/lotto/jobs/*/voice.wav
+public/lotto/sfx/levels.json

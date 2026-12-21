@@ -1,0 +1,140 @@
+[
+ {
+  "at": "1971",
+  "s": 13.38,
+  "e": 16.62,
+  "set": "office"
+ },
+ {
+  "at": "Seinen eigenen",
+  "s": 16.62,
+  "e": 19.2,
+  "set": "office"
+ },
+ {
+  "at": "Du willst ein Auto",
+  "s": 19.2,
+  "e": 21.82,
+  "set": "street"
+ },
+ {
+  "at": "Schlechte Nachricht",
+  "s": 21.82,
+  "e": 24.46,
+  "set": "street"
+ },
+ {
+  "at": "Bananen",
+  "s": 24.46,
+  "e": 26.2,
+  "set": "street"
+ },
+ {
+  "at": "1977",
+  "s": 26.2,
+  "e": 30.84,
+  "set": "youthroom"
+ },
+ {
+  "at": "Die Leute nennen",
+  "s": 30.84,
+  "e": 32.98,
+  "set": "youthroom"
+ },
+ {
+  "at": "1978. Die Jugend",
+  "s": 32.98,
+  "e": 36.18,
+  "set": "youthroom"
+ },
+ {
+  "at": "Honecker kauft",
+  "s": 36.18,
+  "e": 38.34,
+  "set": "office"
+ },
+ {
+  "at": "Dein Nachbar",
+  "s": 38.34,
+  "e": 41.12,
+  "set": "facade"
+ },
+ {
+  "at": "1989 hat sie",
+  "s": 41.12,
+  "e": 46.28,
+  "set": "office"
+ },
+ {
+  "at": "Du willst über",
+  "s": 46.28,
+  "e": 48.64,
+  "set": "wall"
+ },
+ {
+  "at": "Und Honecker",
+  "s": 48.64,
+  "e": 53.78,
+  "set": "office"
+ },
+ {
+  "at": "Januar 1989",
+  "s": 53.78,
+  "e": 59.14,
+  "set": "press"
+ },
+ {
+  "at": "Oktober 1989",
+  "s": 59.14,
+  "e": 62.96,
+  "set": "tribune"
+ },
+ {
+  "at": "Zwei Tage später",
+  "s": 62.96,
+  "e": 67.16,
+  "set": "street"
+ },
+ {
+  "at": "18. Oktober",
+  "s": 67.16,
+  "e": 69.68,
+  "set": "tribune"
+ },
+ {
+  "at": "Drei Wochen",
+  "s": 69.68,
+  "e": 71.38,
+  "set": "wall"
+ },
+ {
+  "at": "Honecker flieht",
+  "s": 71.38,
+  "e": 74.76,
+  "set": "street"
+ },
+ {
+  "at": "1992 wird er",
+  "s": 74.76,
+  "e": 78.1,
+  "set": "press"
+ },
+ {
+  "at": "Weil er Krebs",
+  "s": 78.1,
+  "e": 82.12,
+  "set": "night"
+ },
+ {
+  "at": "Er sagte",
+  "s": 82.12,
+  "e": 84.72,
+  "set": "press"
+ },
+ {
+  "at": "Sie stand",
+  "s": 84.72,
+  "e": 88.69,
+  "set": "wall"
+ }
+]

@@ -6,7 +6,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 
 const [name, ...rest] = process.argv.slice(2);
 const opts = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
@@ -50,6 +50,8 @@ for (const sh of story.shots) {
 // bruitages automatiques
 const sfx = [
   {f: 'lotto/sfx/roulette.mp3', t: 0, v: 0.6}, {f: 'lotto/sfx/buzzer.mp3', t: 6.05, v: 0.55},
+  // la roulette ralentit (3,8 → 5 s) : tics de plus en plus espacés, pas de trou de son
+  ...[4.25, 4.5, 4.8, 5.15].map((t) => ({f: 'lotto/sfx/tick_1.wav', t, v: 0.6})),
   {f: 'lotto/sfx/tick_1.wav', t: 7.95, v: 0.6}, {f: 'lotto/sfx/tick_1.wav', t: 8.3, v: 0.6}, {f: 'lotto/sfx/cell.mp3', t: 8.75, v: 0.7},
   {f: 'lotto/sfx/stamp.mp3', t: 8.95, v: 0.8}, {f: 'lotto/sfx/reveal.mp3', t: 9.1, v: 0.75},
 ];
@@ -61,6 +63,25 @@ for (const sh of story.shots) {
   if (sh.counter) sfx.push({f: 'lotto/sfx/tick_1.wav', t: at(sh, sh.counter.at), v: 0.5});
   for (const b of sh.bubbles ?? []) sfx.push({f: 'lotto/sfx/pop_1.wav', t: at(sh, b.at), v: 0.45});
 }
+// MIXAGE : chaque bruitage est réglé d'après son niveau PERÇU (tools/sfx_level.py) comparé à celui de la voix.
+// Pendant que la voix parle : bruitage 10 dB sous la voix (on entend tout, la voix reste devant).
+// Dans les silences (roulette, révélation) : 4 dB sous la voix. Poids par son dans WEIGHT.
+const levelsFile = path.join(root, 'public/lotto/sfx/levels.json');
+const levels = fs.existsSync(levelsFile) ? JSON.parse(fs.readFileSync(levelsFile, 'utf8')) : {};
+const measure = (rel) => {
+  const abs = path.join(root, 'public', rel);
+  const key = `${rel}:${Math.round(fs.statSync(abs).mtimeMs)}`;
+  if (levels[key] === undefined) levels[key] = Number(execFileSync('python3', ['-I', path.join(root, 'tools/sfx_level.py'), abs]).toString().trim());
+  return levels[key];
+};
+const voiceLvl = measure(`${jobRel}/voice.wav`);
+const speaking = (t) => story.words.some((w) => w.e >= t - 0.1 && w.s <= t + 0.5);
+const WEIGHT = {'lotto/sfx/whoosh_1.wav': 0.7};
+for (const x of sfx) {
+  const target = voiceLvl - (speaking(x.t) ? 10 : 4);
+  x.v = +Math.min(1, Math.pow(10, (target - measure(x.f)) / 20) * (WEIGHT[x.f] ?? 1)).toFixed(3);
+}
+fs.writeFileSync(levelsFile, JSON.stringify(levels, null, 1));
 story.sfx = sfx;
 fs.writeFileSync(path.join(job, 'resolved.json'), JSON.stringify(story.shots.map((s) => ({at: s.at, s: +s.s.toFixed(2), e: +s.e.toFixed(2), set: s.set})), null, 1));
 

@@ -315,13 +315,13 @@
    ]
   },
   {
-   "at": "1978",
+   "at": "1978. Die Jugend",
    "set": "youthroom",
    "date": "1978",
    "place": "OST-BERLIN",
    "cal": [
-    "1978",
-    "78"
+    "JAHR",
+    "1978"
    ],
    "actors": [
     {
@@ -357,13 +357,32 @@
      "x": 540,
      "y": 600,
      "rot": -6
-    },
+    }
+   ]
+  },
+  {
+   "at": "Honecker kauft",
+   "set": "office",
+   "date": "1978",
+   "place": "OST-BERLIN",
+   "actors": [
+    {
+     "c": "honecker",
+     "x": 540,
+     "y": 1560,
+     "s": 1.3,
+     "pose": "hold",
+     "mood": "smug",
+     "enter": "pop"
+    }
+   ],
+   "stamps": [
     {
      "text": "800.000 LEVI'S",
      "at": "800",
      "x": 540,
-     "y": 780,
-     "rot": 6,
+     "y": 600,
+     "rot": -6,
      "color": "#E3262E"
     }
    ]
@@ -786,17 +805,9 @@
   },
   {
    "at": "Honecker flieht",
-   "set": "map",
+   "set": "street",
    "date": "1991",
    "place": "MOSKAU",
-   "props": [
-    {
-     "k": "globe",
-     "x": 540,
-     "y": 1300,
-     "s": 1.2
-    }
-   ],
    "stamps": [
     {
      "text": "MOSKAU",
@@ -805,30 +816,28 @@
      "y": 600,
      "rot": -6,
      "color": "#E3262E"
-    }
-   ]
-  },
-  {
-   "at": "Er versteckt",
-   "set": "street",
-   "date": "DEZEMBER 1991",
-   "place": "MOSKAU",
-   "actors": [
-    {
-     "c": "honecker",
-     "x": 540,
-     "y": 1560,
-     "s": 1.3,
-     "mood": "scared"
-    }
-   ],
-   "stamps": [
+    },
     {
      "text": "BOTSCHAFT VON CHILE",
      "at": "Chile",
      "x": 540,
-     "y": 600,
-     "rot": -6
+     "y": 780,
+     "rot": 6
+    }
+   ],
+   "actors": [
+    {
+     "c": "honecker",
+     "x": 200,
+     "y": 1560,
+     "s": 1.2,
+     "pose": "idle",
+     "anim": "walk",
+     "to": [
+      900
+     ],
+     "toDur": 3.4,
+     "mood": "scared"
     }
    ]
   },
@@ -898,24 +907,14 @@
      "y": 600,
      "rot": -6,
      "color": "#E3262E"
-    }
-   ]
-  },
-  {
-   "at": "1994 stirbt",
-   "set": "office",
-   "date": "29. MAI 1994",
-   "place": "SANTIAGO DE CHILE",
-   "cal": [
-    "MAI",
-    "1994"
-   ],
-   "props": [
+    },
     {
-     "k": "frame",
+     "text": "† 1994 CHILE",
+     "at": "stirbt",
      "x": 540,
-     "y": 1200,
-     "s": 1.2
+     "y": 780,
+     "rot": 6,
+     "color": "#E3262E"
     }
    ]
   },

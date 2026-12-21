@@ -47,3 +47,10 @@ Les sous-titres commencent sur le nom, les plans à l'histoire. Recette complèt
 
 ## Musique
 Aucune musique dans le rendu (demande de l'utilisateur) : voix + bruitages seulement. Il ajoute sa musique lui-même.
+
+## Mixage automatique (depuis Honecker)
+- Niveau perçu de chaque son mesuré par `tools/sfx_level.py` (cache `public/lotto/sfx/levels.json`).
+- Bruitage pendant que la voix parle : 10 dB sous la voix. Dans les silences du hook : 4 dB sous la voix.
+- Tics de ralentissement de la roulette (4,25 → 5,15 s) pour ne jamais avoir de trou de son.
+- roulette.mp3 (+14 dB) et cell.mp3 (+9,5 dB) remontés une fois pour toutes (ils étaient trop faibles).
+- Pas de musique (l'utilisateur ajoute la sienne).
