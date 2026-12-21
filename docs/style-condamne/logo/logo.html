@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head>
+<style>
+@font-face{font-family:RC;src:url('../../../studio/node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-900-normal.woff2')}
+body{margin:0;background:#000}
+.v{width:1080px;height:1080px;display:none}
+</style></head><body>
+<!-- tête de TOI réutilisée -->
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glowS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3D9CC"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFC3B3"/></linearGradient>
+ <radialGradient id="bg" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#FF8A3A"/><stop offset=".35" stop-color="#B8402B"/><stop offset=".7" stop-color="#3A1626"/><stop offset="1" stop-color="#0B0508"/></radialGradient>
+ <radialGradient id="torch" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB24A" stop-opacity=".7"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+ <g id="head">
+  <!-- cou + haut du corps radiographié -->
+  <path d="M-190 330 Q-180 190 -70 160 L70 160 Q180 190 190 330 Z" fill="#FF3B2F" filter="url(#glow)"/>
+  <path d="M-182 330 Q-172 196 -68 168 L68 168 Q172 196 182 330 Z" fill="#6E1418"/>
+  <g stroke="#F2EBE2" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85">
+   <path d="M-120 200 L-12 186 M120 200 L12 186"/>
+   <path d="M0 230 Q-90 228 -100 280 M0 230 Q90 228 100 280"/>
+  </g>
+  <rect x="-22" y="96" width="44" height="80" rx="10" fill="#F2EBE2" opacity=".9"/>
+  <path transform="translate(-38 262) scale(1.6)" d="M0 8 C0 -6 -20 -6 -20 8 C-20 18 0 28 0 34 C0 28 20 18 20 8 C20 -6 0 -6 0 8Z" fill="#E0202E" filter="url(#glowS)"/>
+  <!-- tête -->
+  <ellipse cx="0" cy="0" rx="150" ry="172" fill="#FF3B2F" filter="url(#glow)"/>
+  <ellipse cx="0" cy="0" rx="142" ry="164" fill="#3A2220"/>
+  <path d="M-118 -38 Q-114 -164 4 -164 Q122 -164 122 -38 Q126 58 88 96 L80 150 L-72 150 L-84 96 Q-126 54 -118 -38Z" fill="url(#boneGrad)" stroke="#B8AA98" stroke-width="5"/>
+  <ellipse cx="-50" cy="-14" rx="44" ry="52" fill="#2A1612"/>
+  <ellipse cx="50" cy="-14" rx="44" ry="52" fill="#2A1612"/>
+  <ellipse cx="-44" cy="-10" rx="28" ry="28" fill="#fff"/>
+  <ellipse cx="48" cy="-10" rx="28" ry="28" fill="#fff"/>
+  <circle cx="-38" cy="-6" r="12" fill="#000"/>
+  <circle cx="54" cy="-6" r="12" fill="#000"/>
+  <g stroke="#FF3B2F" stroke-width="15" stroke-linecap="round" filter="url(#glowS)"><path d="M-104 -128 L-24 -98"/><path d="M104 -128 L24 -98"/></g>
+  <path d="M0 38 L-19 74 L19 74Z" fill="#2A1612"/>
+  <g fill="#fff" stroke="#9C8E7E" stroke-width="4">
+   <rect x="-62" y="104" width="25" height="40" rx="4"/><rect x="-37" y="104" width="25" height="40" rx="4"/><rect x="-12" y="104" width="25" height="40" rx="4"/><rect x="13" y="104" width="25" height="40" rx="4"/><rect x="38" y="104" width="25" height="40" rx="4"/>
+  </g>
+  <path d="M-130 -108 Q-126 -236 12 -240 Q150 -236 138 -108 Q72 -146 4 -148 Q-66 -146 -130 -108Z" fill="#9E1E22" stroke="#3A0A0C" stroke-width="7"/>
+  <path d="M-80 -200 Q0 -232 80 -200" stroke="#C83A3A" stroke-width="10" fill="none" opacity=".6"/>
+ </g>
+</defs></svg>
+
+<!-- A : photo de profil (tête seule, lisible en petit) -->
+<svg class="v" id="A" viewBox="0 0 1080 1080">
+ <rect width="1080" height="1080" fill="url(#bg)"/>
+ <g fill="#120A0A" opacity=".55"><path d="M0 1080 L0 900 L90 870 L160 900 L160 840 L250 820 L300 860 L300 1080Z"/><path d="M780 1080 L780 880 L860 850 L940 880 L1080 860 L1080 1080Z"/></g>
+ <g stroke="#FF3B2F" stroke-width="12" fill="none" stroke-linecap="round" filter="url(#glowS)" opacity=".9">
+  <path d="M220 470 A130 130 0 0 0 220 610"/><path d="M175 440 A175 175 0 0 0 175 640"/>
+  <path d="M860 470 A130 130 0 0 1 860 610"/><path d="M905 440 A175 175 0 0 1 905 640"/>
+ </g>
+ <use href="#head" transform="translate(540 560) scale(1.55)"/>
+</svg>
+
+<!-- B : logo complet avec le nom -->
+<svg class="v" id="B" viewBox="0 0 1080 1080">
+ <rect width="1080" height="1080" fill="#050303"/>
+ <circle cx="540" cy="470" r="400" fill="url(#bg)"/>
+ <use href="#head" transform="translate(540 450) scale(1.18)"/>
+ <rect x="0" y="790" width="1080" height="290" fill="#050303"/>
+ <text x="540" y="950" text-anchor="middle" font-family="RC,'Roboto Condensed',sans-serif" font-weight="900" font-size="190" letter-spacing="6" fill="#fff">CONDAMN<tspan fill="#FF3B2F" filter="url(#glowS)">É</tspan></text>
+ <text x="540" y="1030" text-anchor="middle" font-family="RC,'Roboto Condensed',sans-serif" font-weight="900" font-size="48" letter-spacing="14" fill="#FF3B2F">L'HISTOIRE QUI FAIT MAL</text>
+</svg>
+<script>const v=new URLSearchParams(location.search).get('v')||'A';document.getElementById(v).style.display='block'</script>
+</body></html>
