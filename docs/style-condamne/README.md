@@ -5,6 +5,12 @@ masque de fer/1669, la « veille »/Naples 1601, île du Diable/1896,
 ordalie du fer rouge/an 1100, galériens/Marseille 1690).
 Transcriptions mot à mot (Whisper, `studio/tools/transcribe.py`) : `references/*.txt` et `references/*.words.json`.
 
+## 0. Nouvel angle (21/12) : « Qu'est-ce que ça fait… ? »
+- La chaîne n'est plus « une leçon d'histoire » : chaque vidéo raconte **le déroulé dans ton corps et ta tête**, étape par étape (heure 24, heure 48…, coup 1, coup 2…).
+- **Hook choc** obligatoire (« Qu'est-ce que ça fait de… ? » + l'image la plus forte), puis on déroule. Le choc est dans le hook ; la suite est tendue mais jamais gore.
+- On part d'une **torture ou d'une situation réelle** (lieu, année en 1 phrase), mais 70 % du texte = ce que tu ressens, physiquement et mentalement. Le contexte historique tient en 2–3 phrases.
+- Fin : un retournement réel en 1–2 phrases.
+
 ## 1. Analyse du style de référence (mesurée)
 
 | Élément | Ce qu'on voit / entend dans les 6 vidéos |
@@ -119,6 +125,7 @@ Hooks (mise à jour du 21/12/2026) : **« Qu'est-ce que ça fait de / d'avoir…
 
 | 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel | → script : `scripts/01-machiavel.txt` (2026-12-20)
 | 2 | Toulouse · 1762 | « Qu'est-ce que ça fait d'avoir les os brisés sur une roue pour un fils que tu n'as pas tué ? » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
+| 3 | Moscou · 1937 | « Qu'est-ce que ça fait d'être empêché de dormir jusqu'à ce que ton cerveau lâche ? » | HEURE 24 → JOUR 7 | Celui qui dirigeait ces nuits avoue à son tour : Iejov | → script : `scripts/03-konveyer.txt` (2026-12-21)
 
 ## 7. Moteur de montage
 
