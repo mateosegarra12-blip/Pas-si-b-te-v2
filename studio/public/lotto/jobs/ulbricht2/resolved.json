@@ -1,0 +1,146 @@
+[
+ {
+  "at": "1950",
+  "s": 13.9,
+  "e": 16.32,
+  "set": "workshop"
+ },
+ {
+  "at": "Ab jetzt bestimmt",
+  "s": 16.32,
+  "e": 19.98,
+  "set": "tribune"
+ },
+ {
+  "at": "Juni 1953",
+  "s": 19.98,
+  "e": 24.48,
+  "set": "construction"
+ },
+ {
+  "at": "Am 17",
+  "s": 24.48,
+  "e": 26.48,
+  "set": "construction"
+ },
+ {
+  "at": "Die Antwort",
+  "s": 26.48,
+  "e": 28.14,
+  "set": "street"
+ },
+ {
+  "at": "Du willst Rock",
+  "s": 28.14,
+  "e": 30.3,
+  "set": "youthroom"
+ },
+ {
+  "at": "Die Partei erfindet",
+  "s": 30.3,
+  "e": 33.36,
+  "set": "youthroom"
+ },
+ {
+  "at": "Westmusik",
+  "s": 33.36,
+  "e": 37.32,
+  "set": "youthroom"
+ },
+ {
+  "at": "Deine Antenne",
+  "s": 37.32,
+  "e": 41.34,
+  "set": "street"
+ },
+ {
+  "at": "Also hauen",
+  "s": 41.34,
+  "e": 43.9,
+  "set": "border"
+ },
+ {
+  "at": "Bis 1961",
+  "s": 43.9,
+  "e": 46.4,
+  "set": "border"
+ },
+ {
+  "at": "15. Juni",
+  "s": 46.4,
+  "e": 50.34,
+  "set": "press"
+ },
+ {
+  "at": "Ulbricht sagt",
+  "s": 50.34,
+  "e": 52.9,
+  "set": "press"
+ },
+ {
+  "at": "2 Monate",
+  "s": 52.9,
+  "e": 57.12,
+  "set": "night"
+ },
+ {
+  "at": "Du wachst",
+  "s": 57.12,
+  "e": 59.98,
+  "set": "night"
+ },
+ {
+  "at": "In der Bernauer",
+  "s": 59.98,
+  "e": 64.14,
+  "set": "facade"
+ },
+ {
+  "at": "Also springen",
+  "s": 64.14,
+  "e": 68.82,
+  "set": "facade"
+ },
+ {
+  "at": "1965",
+  "s": 68.82,
+  "e": 71.56,
+  "set": "youthroom"
+ },
+ {
+  "at": "Mit diesem",
+  "s": 71.56,
+  "e": 74.14,
+  "set": "youthroom"
+ },
+ {
+  "at": "1971",
+  "s": 74.14,
+  "e": 78.4,
+  "set": "office"
+ },
+ {
+  "at": "1973 stirbt",
+  "s": 78.4,
+  "e": 81.76,
+  "set": "office"
+ },
+ {
+  "at": "Mindestens",
+  "s": 81.76,
+  "e": 84.28,
+  "set": "memorial"
+ },
+ {
+  "at": "Der Mann",
+  "s": 84.28,
+  "e": 86.44,
+  "set": "press"
+ },
+ {
+  "at": "hat die berühmteste",
+  "s": 86.44,
+  "e": 90.71,
+  "set": "wall"
+ }
+]

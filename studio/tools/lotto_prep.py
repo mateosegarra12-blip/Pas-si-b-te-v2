@@ -35,6 +35,20 @@ try:
     for x in words:
         k = x['w'].strip('.,!?')
         if k in fix: x['w'] = x['w'].replace(k, fix[k])
+    # corrections sur 2 mots (« Bürger steigt » → « Bürgersteig ») : fusion ou remplacement
+    for k, v in fix.items():
+        if ' ' not in k: continue
+        a1, a2 = k.split(' ', 1)
+        i = 0
+        while i < len(words) - 1:
+            if words[i]['w'].strip('.,!?') == a1 and words[i + 1]['w'].strip('.,!?') == a2:
+                tail = words[i + 1]['w'][len(words[i + 1]['w'].rstrip('.,!?')):]
+                v1 = v.split(' ')
+                if len(v1) == 1:
+                    words[i]['w'] = v + tail; words[i]['e'] = words[i + 1]['e']; del words[i + 1]
+                else:
+                    words[i]['w'] = v1[0]; words[i + 1]['w'] = v1[1] + tail
+            i += 1
 except FileNotFoundError:
     pass
 
@@ -62,6 +76,7 @@ if len(lines) >= 4 and re.search(r'(lieber|plutôt|plutot)', lines[1].lower()):
     pS = max(12.6, pC + (cS - cC) + 0.15)
     segs_out = [(0.0, cB, pA), (cB, cC, pB), (cC, cS, pC), (cS, total, pS)]
     cut_list, cap_start, story_start = [cB, cC, cS], pC, pS
+    bounds = [iB, iC, iS]  # chaque mot va dans le segment de SA ligne du script (les temps Whisper des nombres sont imprécis)
 else:
     # ancien format : « question ? Nom. Falsche Zahl. » puis histoire
     if lines:
@@ -73,11 +88,17 @@ else:
     cB = cut_near(words[iz + 1]['s'])
     segs_out = [(0.0, cA, 0.25), (cA, cB, 9.40), (cB, total, 12.0)]
     cut_list, cap_start, story_start = [cA, cB], 9.40, 12.0
+    bounds = None
 out_words = []
-for x in words:
+for k, x in enumerate(words):
+    if bounds:
+        g = sum(k >= b for b in bounds); s0, s1, p = segs_out[g]
+        ws = min(max(x['s'], s0), s1 - 0.05); we = min(max(x['e'], ws + 0.08), s1)
+        out_words.append({'s': round(ws - s0 + p, 3), 'e': round(we - s0 + p, 3), 'w': x['w']}); continue
     for s0, s1, p in segs_out:
-        if s0 - 0.02 <= x['s'] < s1:
-            out_words.append({'s': round(x['s'] - s0 + p, 3), 'e': round(min(x['e'], s1) - s0 + p, 3), 'w': x['w']}); break
+        # un mot appartient au segment qui contient son milieu (Whisper démarre parfois le mot avant la coupe)
+        if s0 - 0.02 <= (x['s'] + x['e']) / 2 < s1:
+            out_words.append({'s': round(max(x['s'], s0) - s0 + p, 3), 'e': round(min(x['e'], s1) - s0 + p, 3), 'w': x['w']}); break
 s_last, _, p_last = segs_out[-1][0], 0, segs_out[-1][2]
 dur = total - s_last + p_last
 # montage audio 48 kHz
