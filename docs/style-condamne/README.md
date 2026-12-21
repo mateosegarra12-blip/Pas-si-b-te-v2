@@ -116,6 +116,7 @@ Hooks écrits avec la formule des refs : **supplice + cause absurde**.
 *(déplacer ici chaque idée une fois le script écrit)*
 
 | 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel | → script : `scripts/01-machiavel.txt` (2026-12-20)
+| 2 | Toulouse · 1762 | « Les os brisés sur une roue pour un fils que tu n'as pas tué. » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
 
 ## 7. Moteur de montage
 
@@ -128,4 +129,3 @@ Le dossier `studio/jobs/<nom>/` contient `voix.mp3`, `script.txt` et `plan.json`
 - Les scènes (décors, perso, accessoires) sont dans `studio/src/condamne/`.
 - Le cri d'ouverture est ajouté tout seul (un des 6 cris des refs, choisi selon le nom de la vidéo ; `"cri": 3` pour en imposer un, `"cri": false` pour l'enlever). Toute la voix est décalée de 1,75 s.
 - `--until=6` ne rend que les 6 premières secondes (pour vérifier le hook vite).
-| 2 | Toulouse · 1762 | « Les os brisés sur une roue pour un fils que tu n'as pas tué. » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
