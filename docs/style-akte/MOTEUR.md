@@ -68,3 +68,4 @@ La voix ElevenLabs lit souvent plus vite que prévu : une date courte (« 19. Ma
 - Les photos d'une histoire vont dans `jobs/<série>/<nom>/img/` ; la commande les copie toute seule pour le rendu.
 - Dans `story.json` : `{"scene": "photo", "img": "lieu.jpg", "credit": "Foto: …"}` (zoom lent + étalonnage noir/rouge), ou dans un Polaroid : `"items": [{"img": "portrait.jpg", "caption": "…"}]`.
 - Toujours indiquer la source (`credit`). Privilégier : photos libres (Wikimedia Commons), documents officiels, photos publiées par la police pour un avis de recherche, photos fournies par l'utilisateur avec leurs droits.
+- **Visage automatique** : une photo nommée `portrait.jpg` (ou .png/.webp) dans `img/` remplace d'elle-même toutes les silhouettes des Polaroids (les moments où la voix dit le nom). Rien d'autre à écrire.

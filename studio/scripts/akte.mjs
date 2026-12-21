@@ -41,6 +41,10 @@ const story = JSON.parse(fs.readFileSync(storyPath, 'utf8'));
 const imgDir = path.join(job, 'img');
 if (fs.existsSync(imgDir)) { fs.mkdirSync(path.join(pub, 'img'), {recursive: true}); for (const f of fs.readdirSync(imgDir)) fs.copyFileSync(path.join(imgDir, f), path.join(pub, 'img', f)); }
 story.imgBase = `jobs/${series}/${name}/img/`;
+// visage automatique : une photo img/portrait.(jpg|png|webp) remplace toutes les silhouettes des Polaroids (moments où l'on dit le nom)
+const portrait = fs.existsSync(imgDir) ? fs.readdirSync(imgDir).find((f) => /^portrait\.(jpe?g|png|webp)$/i.test(f)) : undefined;
+if (portrait) for (const sh of story.shots) for (const it of (sh.scene === 'photos' ? sh.items ?? [] : [])) if (!it.img && ['sil', 'woman'].includes(it.kind)) it.img = portrait;
+if (portrait) console.log(`visage réel : ${portrait} placé dans les Polaroids`);
 story.name = name; story.country = country; story.audio = `jobs/${series}/${name}/voix.mp3`; story.voiceDur = dur;
 story.words = JSON.parse(fs.readFileSync(path.join(job, 'words.json'), 'utf8'));
 
