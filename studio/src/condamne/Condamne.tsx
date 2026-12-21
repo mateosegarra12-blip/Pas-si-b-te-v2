@@ -38,6 +38,18 @@ const Counter: React.FC<{c: CCount; t: number}> = ({c, t}) => {
   );
 };
 
+// courbe de zoom du hook : [temps, échelle] reliés par des easeOut
+const HOOK_KEYS: [number, number][] = [[0, 1.6], [0.45, 1.0], [0.6, 1.0], [0.9, 1.32], [1.15, 1.14], [1.45, 1.45], [2.1, 1.0]];
+const hookZoom = (t: number, d: number) => {
+  for (let i = 0; i < HOOK_KEYS.length - 1; i++) {
+    const [ta, za] = HOOK_KEYS[i];
+    const [tb, zb] = HOOK_KEYS[i + 1];
+    if (t < tb) return za + (zb - za) * (1 - Math.pow(1 - clamp01((t - ta) / (tb - ta)), 3));
+  }
+  const t0 = HOOK_KEYS[HOOK_KEYS.length - 1][0];
+  return 1 + 0.18 * clamp01((t - t0) / Math.max(0.5, d - t0));
+};
+
 export const Condamne: React.FC<{sb: CSB}> = ({sb}) => {
   const f = useCurrentFrame();
   const t = f / CFPS;
@@ -49,8 +61,11 @@ export const Condamne: React.FC<{sb: CSB}> = ({sb}) => {
   // dynamisme (toutes les vidéos) : mouvement de caméra plus ample, « punch » à chaque coupe,
   // secousse quand un compteur tombe, caméra à l'épaule très légère pour qu'aucune image ne soit figée
   const drift = 1.6;
-  const z = z0 + (z1 - z0) * drift * clamp01(lt / d);
-  const punch = shot.t === 0 ? 0.45 * Math.pow(1 - clamp01(lt / 0.55), 3) : 0.1 * Math.pow(1 - clamp01(lt / 0.3), 2);
+  // hook (1er plan, toutes les vidéos) : pas de flèche ni de rectangle, tout passe par la caméra :
+  // dézoom violent, zooms « coups de poing » pendant le cri, dézoom quand la voix part, puis lente avancée
+  const hook = shot.t === 0;
+  const z = hook ? hookZoom(lt, d) : z0 + (z1 - z0) * drift * clamp01(lt / d);
+  const punch = hook ? 0 : 0.1 * Math.pow(1 - clamp01(lt / 0.3), 2);
   const cap = sb.caps.find((c) => t >= c.t && t < c.end);
   const cnt = sb.counters.find((c) => t >= c.t && t < c.end);
   const cntHit = cnt && t - cnt.t < 0.2 ? 14 * (1 - (t - cnt.t) / 0.2) : 0;

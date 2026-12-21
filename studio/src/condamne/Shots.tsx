@@ -120,7 +120,6 @@ export const SCENES: Record<string, (p: SceneProps) => Out> = {
           <Toi pose={pose} x={540} y={hy} costume={MACHIA} mood="pain" heatShoulders={0.5 + 0.5 * k} beat={(Math.sin(t * 16) + 1) / 2} />
           <Waves x={540} y={hy - 520} t={t} side={-1} />
           <Waves x={540} y={hy - 520} t={t} side={1} />
-          {t > 0.95 && <Arrow x={420} y={hy - 640} ang={30} t={t - 0.95} />}
         </g>
       ),
       zoom: [540, 1000, 1.08, 1.0],

@@ -170,8 +170,6 @@ export const SCENES_CALAS: Record<string, (p: SceneProps) => Out> = {
           <Lying x={180} y={1170} s={0.9} mood="pain" heat={impact ? 1 : 0.6} />
           <Person x={860} y={1780} s={0.9} robe="#141010" hat="hood" armR={bar} armL={bar - 10} hold="hammer" flip />
           <Waves x={760} y={1150} t={t} side={1} s={impact ? 1.4 : 1} />
-          {t > 0.25 && <Arrow x={430} y={880} ang={55} t={t - 0.25} />}
-          {t > 0.5 && <Box x={110} y={1060} w={860} h={220} t={t - 0.5} />}
           {impact && <rect x={-200} y={-200} width={1480} height={2320} fill={K.red} opacity={0.22} />}
         </g>
       ),

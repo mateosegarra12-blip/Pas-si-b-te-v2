@@ -71,10 +71,10 @@ Règle : **on copie la DA des refs**. On ne change que de petits détails pour q
 ## 4. Règles de montage
 
 - **Hook lumineux** : la 1re image est la plus éclairée de l'histoire (feu, torches, coucher de soleil), jamais de noir au début.
-- **Cri d'ouverture des refs à 0 s** (1,75 s, fichiers `studio/public/sfx/cris/cri_1…6.wav`), **sans titre à l'écran** : pendant le cri, l'image seule (coups rapides, flash rouge à chaque impact, flèche à 0,25 s, rectangle à 0,5 s, zoom « coup de poing » 1,45→1). Puis seulement les sous-titres. La voix démarre juste après, au même niveau sonore que le cri.
+- **Cri d'ouverture des refs à 0 s** (1,75 s, fichiers `studio/public/sfx/cris/cri_1…6.wav`), **sans titre à l'écran** : pendant le cri, l'image seule (coups rapides, flash rouge à chaque impact). **Hook = caméra seulement, pas de flèche ni de rectangle** : dézoom violent 1,6→1 (0–0,45 s), zoom « coup de poing » ×1,32 à 0,9 s, ×1,45 à 1,45 s, dézoom quand la voix démarre, puis lente avancée jusqu'à la coupe (automatique dans le moteur). Puis seulement les sous-titres. La voix démarre juste après, au même niveau sonore que le cri.
 - **Dynamisme (toutes les vidéos, automatique)** : petit « punch » de zoom à chaque coupe (sans fondu), mouvements de caméra plus amples, légère caméra à l'épaule (aucune image figée), secousse quand un compteur tombe, sous-titres qui « pop ».
 - **Sous-titres karaoké** : le mot rouge avance mot par mot au rythme exact de la voix (le mot dit grossit un peu) ; sous-titres placés plus bas (haut du texte à 400 px), compteurs juste en dessous (530 px).
-- **Flèche ou rectangle rouge animé entre 1 et 2 s** sur l'objet du supplice (pierre, fer, chaîne).
+- Pas de flèche ni de rectangle rouge dans le hook : le hook se joue en zooms / dézooms (voir plus haut). Les flèches restent possibles plus loin dans la vidéo.
 - **Pas de fondu** : coupes franches ; plans de **2,5–3 s minimum**, image qui bouge pendant le plan.
 - **Ce que dit la voix est à l'écran à l'instant précis** (alignement au mot avec `words.json`).
 - **De l'action dans chaque plan** (bourreau, foule, objets), pas seulement le perso.
