@@ -1,0 +1,209 @@
+{
+ "title": "La roue",
+ "titleRed": 1,
+ "tail": 0.8,
+ "shots": [
+  {
+   "at": 0,
+   "scene": "calHook"
+  },
+  {
+   "at": "toulouse",
+   "scene": "toulouse"
+  },
+  {
+   "at": "et tu es protestant",
+   "scene": "eglise"
+  },
+  {
+   "at": "un soir",
+   "scene": "boutique"
+  },
+  {
+   "at": "il le trouve",
+   "scene": "pendu"
+  },
+  {
+   "at": "mais a l epoque",
+   "scene": "claie"
+  },
+  {
+   "at": "alors pour",
+   "scene": "ment",
+   "marks": {
+    "terre": "terre"
+   }
+  },
+  {
+   "at": "dehors",
+   "scene": "foule",
+   "marks": {
+    "crie": "crie"
+   }
+  },
+  {
+   "at": "on t arrete",
+   "scene": "arrestation"
+  },
+  {
+   "at": "ton fils mort",
+   "scene": "martyr"
+  },
+  {
+   "at": "5 mois",
+   "scene": "proces",
+   "marks": {
+    "huit": "8 juges"
+   }
+  },
+  {
+   "at": "le matin",
+   "scene": "question",
+   "marks": {
+    "etire": "etire",
+    "eau": "remplis",
+    "innocent": "je suis innocent"
+   }
+  },
+  {
+   "at": "puis on t attache",
+   "scene": "croix",
+   "marks": {
+    "barre": "barre",
+    "h1": "un coup",
+    "h2": "deux coups",
+    "h3": "par bras",
+    "h4": "deux par",
+    "h5": "jambes"
+   }
+  },
+  {
+   "at": "on te pose",
+   "scene": "roue"
+  },
+  {
+   "at": "le juge",
+   "scene": "jugeRoue",
+   "marks": {
+    "avoue": "avoue",
+    "meurs": "je meurs"
+   }
+  },
+  {
+   "at": "on t etrangle",
+   "scene": "bucher"
+  },
+  {
+   "at": "mais un homme",
+   "scene": "voltaire",
+   "marks": {
+    "voltaire": "voltaire",
+    "ecrit": "ecrit"
+   }
+  },
+  {
+   "at": "et trois ans",
+   "scene": "innocent",
+   "marks": {
+    "innocent": "declare innocent"
+   }
+  }
+ ],
+ "counters": [
+  {
+   "at": "63",
+   "num": "63",
+   "post": " ANS",
+   "until": "et tu es protestant"
+  },
+  {
+   "at": "5 mois",
+   "num": "5",
+   "post": " MOIS"
+  },
+  {
+   "at": "8 juges",
+   "num": "8",
+   "post": " CONTRE 5"
+  },
+  {
+   "at": "un coup",
+   "pre": "COUP ",
+   "num": "1"
+  },
+  {
+   "at": "deux coups",
+   "pre": "COUP ",
+   "num": "2",
+   "until": "avoue"
+  },
+  {
+   "at": "par bras",
+   "pre": "COUP ",
+   "num": "4"
+  },
+  {
+   "at": "jambes",
+   "pre": "COUP ",
+   "num": "8"
+  },
+  {
+   "at": "deux heures",
+   "num": "2",
+   "post": " HEURES",
+   "until": "avoue"
+  },
+  {
+   "at": "trois ans",
+   "num": "3",
+   "post": " ANS"
+  },
+  {
+   "at": "et trois ans",
+   "num": "3",
+   "post": " ANS"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "toulouse",
+   "file": "whoosh_1.wav",
+   "pre": 0.15
+  },
+  {
+   "at": "crie",
+   "file": "impact_2.wav"
+  },
+  {
+   "at": "on t arrete",
+   "file": "whoosh_2.wav",
+   "pre": 0.15
+  },
+  {
+   "at": "condamne",
+   "file": "impact_1.wav"
+  },
+  {
+   "at": "barre",
+   "file": "whoosh_3.wav",
+   "pre": 0.1
+  },
+  {
+   "at": "avoue",
+   "file": "pop_1.wav"
+  },
+  {
+   "at": "on t etrangle",
+   "file": "whoosh_1.wav",
+   "pre": 0.15
+  },
+  {
+   "at": "voltaire",
+   "file": "sparkle_1.wav"
+  },
+  {
+   "at": "declare innocent",
+   "file": "impact_1.wav"
+  }
+ ]
+}

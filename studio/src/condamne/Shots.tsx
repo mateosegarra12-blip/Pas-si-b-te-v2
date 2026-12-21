@@ -9,12 +9,12 @@ export type SceneProps = {t: number; d: number; m: Record<string, number>};
 type Out = {el: React.ReactNode; zoom?: [number, number, number, number]; shake?: number};
 // zoom = [x, y, échelle début, échelle fin] (caméra lente pendant le plan)
 
-const ph = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
+export const ph = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
 const MACHIA = {torso: '#6E1418', legs: '#2A1412'};
 const PRISON = {torso: '#3A2A22', legs: '#2A1A14'};
 
 // ondes de douleur (arcs rouges)
-const Waves: React.FC<{x: number; y: number; t: number; side?: 1 | -1; s?: number}> = ({x, y, t, side = -1, s = 1}) => (
+export const Waves: React.FC<{x: number; y: number; t: number; side?: 1 | -1; s?: number}> = ({x, y, t, side = -1, s = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${side * s} ${s})`} stroke={K.red} strokeWidth={8} fill="none" strokeLinecap="round" filter="url(#glowS)">
     {[0, 1, 2].map((i) => {
       const k = (t * 1.6 + i / 3) % 1;
@@ -55,7 +55,7 @@ const Pulley: React.FC<{x: number; y: number; t: number; spin?: number}> = ({x, 
   </g>
 );
 
-const Rope: React.FC<{x1: number; y1: number; x2: number; y2: number}> = (p) => (
+export const Rope: React.FC<{x1: number; y1: number; x2: number; y2: number}> = (p) => (
   <g>
     <line {...p} stroke="#5A3E1E" strokeWidth={14} strokeLinecap="round" />
     <line {...p} stroke="#C9A05A" strokeWidth={8} strokeDasharray="14 8" strokeLinecap="round" />
@@ -63,7 +63,7 @@ const Rope: React.FC<{x1: number; y1: number; x2: number; y2: number}> = (p) => 
 );
 
 // parchemin avec lignes d'écriture
-const Parchment: React.FC<{x: number; y: number; w: number; h: number; rot?: number; lines?: number; children?: React.ReactNode; reveal?: number}> = ({x, y, w, h, rot = 0, lines = 0, children, reveal = 1}) => (
+export const Parchment: React.FC<{x: number; y: number; w: number; h: number; rot?: number; lines?: number; children?: React.ReactNode; reveal?: number}> = ({x, y, w, h, rot = 0, lines = 0, children, reveal = 1}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot})`}>
     <rect x={-w / 2 + 10} y={-h / 2 + 14} width={w} height={h} fill="#000" opacity={0.35} filter="url(#blur6)" />
     <path d={`M${-w / 2} ${-h / 2} L${w / 2} ${-h / 2 + 6} L${w / 2 - 4} ${h / 2} L${-w / 2 + 6} ${h / 2 - 4}Z`} fill="url(#paperGrad)" stroke={K.paperDark} strokeWidth={4} />
@@ -75,7 +75,7 @@ const Parchment: React.FC<{x: number; y: number; w: number; h: number; rot?: num
   </g>
 );
 
-const Quill: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => (
+export const Quill: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => (
   <g transform={`translate(${x + Math.sin(t * 9) * 14} ${y + Math.cos(t * 13) * 6}) rotate(-35)`}>
     <path d="M0 0 L10 -40 Q30 -200 70 -260 Q50 -150 22 -36Z" fill="#F4EEE2" stroke="#B8AA98" strokeWidth={3} />
     <line x1={4} y1={-10} x2={50} y2={-220} stroke="#B8AA98" strokeWidth={3} />

@@ -51,6 +51,18 @@ export const POSES: Record<string, Pose> = {
     shL: [-62, -466], shR: [62, -466], elL: [-78, -360], elR: [78, -360], haL: [-14, -292], haR: [14, -292],
     hipL: [-32, -270], hipR: [32, -270], knL: [-36, -138], knR: [36, -138], ftL: [-40, 0], ftR: [40, 0],
   },
+  // bras et jambes écartés (croix de Saint-André)
+  spread: {
+    head: [0, -560], neck: [0, -490], tilt: 6,
+    shL: [-62, -468], shR: [62, -468], elL: [-150, -560], elR: [150, -560], haL: [-230, -650], haR: [230, -650],
+    hipL: [-32, -270], hipR: [32, -270], knL: [-100, -140], knR: [100, -140], ftL: [-170, -10], ftR: [170, -10],
+  },
+  // étiré : bras tendus au-dessus de la tête, jambes droites (chevalet, roue)
+  stretch: {
+    head: [0, -560], neck: [0, -490],
+    shL: [-58, -470], shR: [58, -470], elL: [-62, -600], elR: [62, -600], haL: [-56, -720], haR: [56, -720],
+    hipL: [-30, -270], hipR: [30, -270], knL: [-30, -135], knR: [30, -135], ftL: [-28, 0], ftR: [28, 0],
+  },
   sitFloor: {
     head: [0, -400], neck: [0, -332], tilt: 8,
     shL: [-60, -312], shR: [60, -312], elL: [-92, -210], elR: [92, -210], haL: [-60, -130], haR: [60, -130],

@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {CFPS, CH, CW, Defs, FONT, K, clamp01, pop} from './theme';
-import {SCENES} from './Shots';
+import {SCENES as S1} from './Shots';
+import {SCENES_CALAS} from './ShotsCalas';
+const SCENES = {...S1, ...SCENES_CALAS};
 
 export type CShot = {scene: string; t: number; end: number; m: Record<string, number>};
 export type CCap = {t: number; end: number; words: string[]; red: number[]};

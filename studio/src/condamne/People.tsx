@@ -2,7 +2,7 @@
 import React from 'react';
 import {K} from './theme';
 
-export type Hat = 'none' | 'beret' | 'helmet' | 'judge' | 'hood' | 'tiara' | 'cap';
+export type Hat = 'none' | 'beret' | 'helmet' | 'judge' | 'hood' | 'tiara' | 'cap' | 'wig' | 'whiteHood' | 'bonnet' | 'tricorne';
 
 export const Person: React.FC<{
   x: number; y: number; s?: number; flip?: boolean;
@@ -94,6 +94,21 @@ export const Person: React.FC<{
             <circle cx={20} cy={-6} r={6} fill="#FF3B2F" />
           </g>
         )}
+        {hat === 'wig' && (
+          <g fill="#EDE7DC" stroke="#B8AE9E" strokeWidth={3}>
+            <path d="M-58 10 Q-70 -80 0 -82 Q70 -80 58 10 Q50 -40 0 -46 Q-50 -40 -58 10Z" />
+            {[-1, 1].map((sd) => [0, 1, 2].map((i) => <circle key={`${sd}${i}`} cx={sd * 62} cy={-10 + i * 30} r={18} />))}
+          </g>
+        )}
+        {hat === 'whiteHood' && (
+          <g>
+            <path d="M-62 70 L-50 -40 L0 -190 L50 -40 L62 70Z" fill="#F2EEE6" stroke="#C9C2B4" strokeWidth={4} />
+            <ellipse cx={-18} cy={-6} rx={9} ry={6} fill="#1A1414" />
+            <ellipse cx={20} cy={-6} rx={9} ry={6} fill="#1A1414" />
+          </g>
+        )}
+        {hat === 'bonnet' && <path d="M-60 -10 Q-64 -80 0 -82 Q64 -80 60 -10 Q30 -30 0 -30 Q-30 -30 -60 -10Z" fill="#F4F0E6" stroke="#C9C2B4" strokeWidth={3} />}
+        {hat === 'tricorne' && <path d="M-90 -30 Q0 -120 90 -30 Q50 -50 0 -50 Q-50 -50 -90 -30Z" fill={hatColor} />}
         {hat === 'tiara' && (
           <g>
             <path d="M-40 -40 Q-44 -150 0 -160 Q44 -150 40 -40Z" fill="#F4F0E6" stroke={K.gold} strokeWidth={5} />
