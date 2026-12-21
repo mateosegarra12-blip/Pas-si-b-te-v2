@@ -21,7 +21,8 @@ if (!fs.existsSync(wj) || fs.statSync(wj).mtimeMs < fs.statSync(path.join(job, '
 }
 const W = JSON.parse(fs.readFileSync(wj, 'utf8'));
 story.words = W.words; story.duration = W.duration; story.dir = jobRel; story.storyStart = W.storyStart; story.capStart = W.capStart;
-story.music = story.music ?? 'lotto/sfx/music.mp3';
+// pas de musique : l'utilisateur ajoute la sienne au montage (seulement voix + bruitages)
+story.music = story.music ?? null;
 
 const norm = (s) => s.toLowerCase().replace(/[^a-zäöüßéèàùç0-9]/g, '');
 function findWord(phrase, after = 0) {

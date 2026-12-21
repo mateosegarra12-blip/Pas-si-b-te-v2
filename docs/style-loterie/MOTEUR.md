@@ -44,3 +44,6 @@ Les sous-titres commencent sur le nom, les plans à l'histoire. Recette complèt
 - Sous-titres : commencent à « Du bist komplett geliefert » (le nom est déjà écrit en gros, comme les refs).
 - Sous-titres : hauteur choisie automatiquement pour ne jamais cacher un visage (1360 px par défaut, comme les refs). `capYLock: true` pour forcer une hauteur.
 - Voix : chaque mot est rangé dans le segment de SA ligne du script ; `fix.json` accepte les corrections sur 2 mots (« Bürger steigt » → « Bürgersteig »).
+
+## Musique
+Aucune musique dans le rendu (demande de l'utilisateur) : voix + bruitages seulement. Il ajoute sa musique lui-même.
