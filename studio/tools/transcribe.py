@@ -1,3 +1,4 @@
+import os; os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # téléchargement direct du modèle
 import sys, json, subprocess
 import numpy as np
 from faster_whisper import WhisperModel

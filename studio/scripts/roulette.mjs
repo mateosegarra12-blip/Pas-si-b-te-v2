@@ -5,7 +5,10 @@ import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs'; import path from 'node:path'; import {execFileSync} from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..'), [name, ...rest] = process.argv.slice(2), opt = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const dir = path.join(root, 'jobs/roulette', name), F = (f) => path.join(dir, f), pub = path.join(root, 'public/roulette');
-if (!fs.existsSync(F('words.json'))) execFileSync('python3', ['-I', path.join(root, 'tools/transcribe.py'), F('voix.mp3'), F('words.json'), 'de', 'Das Roulette wählt eine Krankheit.'], {stdio: 'inherit'});
+if (!fs.existsSync(F('words.json'))) { // minutage automatique de la voix, puis texte exact du script
+  const py = (f, ...a) => execFileSync('python3', ['-I', path.join(root, 'tools', f), ...a], {stdio: 'inherit'}), txt = fs.existsSync(F('script.txt')), raw = F(txt ? 'entendu.json' : 'words.json');
+  py('transcribe.py', F('voix.mp3'), raw, 'de', 'Das Roulette wählt eine Krankheit.'); if (txt) { py('align_script.py', raw, F('script.txt'), F('words.json')); fs.rmSync(raw); }
+}
 const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1;
 const W = JSON.parse(fs.readFileSync(F('words.json'), 'utf8')).map((w) => ({w: w.w, s: w.s / sp, e: w.e / sp}));
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}. ]/gu, '').replace(/\.(?!\.\.)/g, (m, i, a) => (a.includes('...') ? m : ''));
