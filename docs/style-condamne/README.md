@@ -24,7 +24,7 @@ Transcriptions mot à mot (Whisper, `studio/tools/transcribe.py`) : `references/
 | Temps | Bloc | Exemple réel (transcription) |
 |---|---|---|
 | 0–1,6 s | Cri / impact, image du supplice déjà en cours | — |
-| 1,6–4 s | **Hook = le supplice en une phrase + sa cause absurde** | « Écrasé sous des pierres parce que tu te tais. » / « Enchaîné à une rame pour un sac de sel. » / « Porter un fer rouge pour prouver ton innocence. » |
+| 1,6–4 s | **Hook = le supplice en une phrase + sa cause absurde** (chez nous : en question, « Qu'est-ce que ça fait de / d'avoir… ? ») | « Écrasé sous des pierres parce que tu te tais. » / « Enchaîné à une rame pour un sac de sel. » / « Porter un fer rouge pour prouver ton innocence. » |
 | 4–6 s | **Lieu, année** | « Salem, Amérique, 1692. » |
 | 6–20 s | **Qui tu es + pourquoi tu es là** | « Tu as 80 ans, tu es fermier. Des jeunes filles crient que tu es un sorcier. » |
 | 20–55 s | **Le supplice étape par étape**, avec un compteur | « Une deuxième pierre. Une troisième. La planche s'enfonce. » / « 12 heures… 24 heures… 36 heures. » |
@@ -82,41 +82,41 @@ Règle : **on copie la DA des refs**. On ne change que de petits détails pour q
 ## 5. Script
 
 - **950–1 100 caractères** → 60–70 s de voix (16 caractères/s mesurés).
-- Ordre : hook « supplice + cause absurde » → « Lieu, année. » → « Tu as X ans, tu es… » → accusation →
+- Ordre : hook « Qu'est-ce que ça fait de / d'avoir + supplice + cause absurde ? » → « Lieu, année. » → « Tu as X ans, tu es… » → accusation →
   étapes avec compteur → chute ironique coupée net.
 - Phrases de 3 à 10 mots, au présent, en « tu ». Un chiffre concret toutes les ~10 s.
 - Chaque fait est revérifié en ligne au moment d'écrire le script ; les légendes sont dites comme des légendes.
 
 ## 6. Les 20 idées
 
-Hooks écrits avec la formule des refs : **supplice + cause absurde**.
+Hooks (mise à jour du 21/12/2026) : **« Qu'est-ce que ça fait de / d'avoir… » + le supplice + sa cause absurde**, en question.
 
 | # | Lieu · année | Hook | Compteur | Chute |
 |---|---|---|---|---|
-| 3 | Paris · 1757 | « Tiré par 4 chevaux pour un coup de canif. » | 1 H → 2 H | Les chevaux n'y arrivent pas : il faut couper tes tendons (Damiens) |
-| 4 | Loches · 1469 | « Enfermé dans une cage où tu ne peux ni te lever ni t'allonger. » | ANNÉE 1 → 11 | Tu en sors vivant et tu reviens en France… comme envoyé du pape (cardinal Balue) |
-| 5 | Paris · 1676 | « Un entonnoir dans la bouche, et on verse. » | PINTE 1 → 16 | La marquise de Brinvilliers avoue tous ses poisons |
-| 6 | Rouen · 1431 | « Brûlée à 19 ans pour avoir porté des habits d'homme. » | 1 AN de procès | 25 ans plus tard, on annule ton procès : Jeanne d'Arc |
-| 7 | Paris · 1756 | « 35 ans de prison pour une fausse bombe. » | ÉVASION 1 → 3 | Tu t'évades avec une échelle faite de tes chemises : Latude |
-| 8 | Loudun · 1634 | « Les jambes broyées parce que des nonnes disent que tu es le diable. » | COIN 1 → 8 | Les « possessions » continuent après ta mort : Urbain Grandier |
-| 9 | Paris · 1314 | « Brûlé vif, tu maudis le roi et le pape. » | MOIS 1 → 8 | Le pape meurt dans le mois, le roi dans l'année : Jacques de Molay |
-| 10 | Orléans · 1905 | « Ta tête tombe… et tu entends encore ton nom. » | SECONDE 1 → 30 | Un médecin t'appelle : tes yeux s'ouvrent (Henri Languille) |
-| 11 | Perse · −401 | « Enfermé entre deux barques pour t'être vanté d'un exploit. » | JOUR 1 → 17 | Le pire supplice de l'Antiquité (scaphisme) |
-| 12 | Angleterre · 1645 | « Jetée dans un étang : si tu flottes, tu es une sorcière. » | SECONDE 1 → 60 | Si tu coules, tu es innocente… et noyée |
-| 13 | Atlantique · 1816 | « 147 sur un radeau parce que les officiers ont gardé les canots. » | JOUR 1 → 13 | 15 survivants : le radeau de la Méduse |
-| 14 | Provence · 1721 | « Abattu si tu franchis un mur de pierre sèche. » | 27 KM | La peste passe quand même |
-| 15 | Strasbourg · 1518 | « Tu danses depuis 3 jours et tu ne peux pas t'arrêter. » | JOUR 1 → 30… 400 DANSEURS | Les médecins ordonnent… de danser plus |
-| 16 | Valachie · 1462 | « Tu es soldat du sultan, et tu entres dans une forêt de pieux. » | 20 000 | Le sultan fait demi-tour : Vlad, le vrai Dracula |
-| 17 | Carcassonne · 1300 | « Muré à vie dans le noir pour avoir caché des hérétiques. » | 1 M² | Le « Mur strict » de l'Inquisition |
-| 18 | Bologne · 1500 | « Une goutte d'eau sur ton front. Puis une autre. » | GOUTTE 1 → 10 000 | Rien ne te touche, et tu deviens fou |
-| 19 | Varennes · 1791 | « Tu t'endors avec des cheveux blonds, tu te réveilles avec des cheveux blancs. » | 1 NUIT | Le « syndrome Marie-Antoinette » existe vraiment |
-| 20 | Athènes · −399 | « Condamné à boire du poison pour avoir posé des questions. » | PIEDS → GENOUX → CŒUR | Tu bois toi-même : tu es Socrate |
+| 3 | Paris · 1757 | « Qu'est-ce que ça fait d'être tiré par 4 chevaux pour un coup de canif ? » | 1 H → 2 H | Les chevaux n'y arrivent pas : il faut couper tes tendons (Damiens) |
+| 4 | Loches · 1469 | « Qu'est-ce que ça fait de vivre 11 ans dans une cage où tu ne peux ni te lever ni t'allonger ? » | ANNÉE 1 → 11 | Tu en sors vivant et tu reviens en France… comme envoyé du pape (cardinal Balue) |
+| 5 | Paris · 1676 | « Qu'est-ce que ça fait d'avoir un entonnoir dans la bouche, pendant qu'on verse ? » | PINTE 1 → 16 | La marquise de Brinvilliers avoue tous ses poisons |
+| 6 | Rouen · 1431 | « Qu'est-ce que ça fait d'être brûlée à 19 ans pour avoir porté des habits d'homme ? » | 1 AN de procès | 25 ans plus tard, on annule ton procès : Jeanne d'Arc |
+| 7 | Paris · 1756 | « Qu'est-ce que ça fait de passer 35 ans en prison pour une fausse bombe ? » | ÉVASION 1 → 3 | Tu t'évades avec une échelle faite de tes chemises : Latude |
+| 8 | Loudun · 1634 | « Qu'est-ce que ça fait d'avoir les jambes broyées parce que des nonnes disent que tu es le diable ? » | COIN 1 → 8 | Les « possessions » continuent après ta mort : Urbain Grandier |
+| 9 | Paris · 1314 | « Qu'est-ce que ça fait de maudire le roi et le pape depuis ton bûcher ? » | MOIS 1 → 8 | Le pape meurt dans le mois, le roi dans l'année : Jacques de Molay |
+| 10 | Orléans · 1905 | « Qu'est-ce que ça fait d'entendre encore ton nom… après que ta tête est tombée ? » | SECONDE 1 → 30 | Un médecin t'appelle : tes yeux s'ouvrent (Henri Languille) |
+| 11 | Perse · −401 | « Qu'est-ce que ça fait d'être enfermé entre deux barques pour t'être vanté d'un exploit ? » | JOUR 1 → 17 | Le pire supplice de l'Antiquité (scaphisme) |
+| 12 | Angleterre · 1645 | « Qu'est-ce que ça fait d'être jetée dans un étang, où flotter veut dire sorcière ? » | SECONDE 1 → 60 | Si tu coules, tu es innocente… et noyée |
+| 13 | Atlantique · 1816 | « Qu'est-ce que ça fait d'être 147 sur un radeau parce que les officiers ont gardé les canots ? » | JOUR 1 → 13 | 15 survivants : le radeau de la Méduse |
+| 14 | Provence · 1721 | « Qu'est-ce que ça fait d'être abattu si tu franchis un mur de pierre sèche ? » | 27 KM | La peste passe quand même |
+| 15 | Strasbourg · 1518 | « Qu'est-ce que ça fait de danser depuis 3 jours sans pouvoir t'arrêter ? » | JOUR 1 → 30… 400 DANSEURS | Les médecins ordonnent… de danser plus |
+| 16 | Valachie · 1462 | « Qu'est-ce que ça fait d'entrer dans une forêt de 20 000 pieux ? » | 20 000 | Le sultan fait demi-tour : Vlad, le vrai Dracula |
+| 17 | Carcassonne · 1300 | « Qu'est-ce que ça fait d'être muré à vie dans le noir pour avoir caché des hérétiques ? » | 1 M² | Le « Mur strict » de l'Inquisition |
+| 18 | Bologne · 1500 | « Qu'est-ce que ça fait de recevoir une goutte d'eau sur le front… puis 10 000 ? » | GOUTTE 1 → 10 000 | Rien ne te touche, et tu deviens fou |
+| 19 | Varennes · 1791 | « Qu'est-ce que ça fait de s'endormir blonde et de se réveiller avec des cheveux blancs ? » | 1 NUIT | Le « syndrome Marie-Antoinette » existe vraiment |
+| 20 | Athènes · −399 | « Qu'est-ce que ça fait d'être condamné à boire du poison pour avoir posé des questions ? » | PIEDS → GENOUX → CŒUR | Tu bois toi-même : tu es Socrate |
 
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
 | 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel | → script : `scripts/01-machiavel.txt` (2026-12-20)
-| 2 | Toulouse · 1762 | « Les os brisés sur une roue pour un fils que tu n'as pas tué. » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
+| 2 | Toulouse · 1762 | « Qu'est-ce que ça fait d'avoir les os brisés sur une roue pour un fils que tu n'as pas tué ? » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
 
 ## 7. Moteur de montage
 
