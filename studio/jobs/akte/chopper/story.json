@@ -249,12 +249,26 @@
    "at": "März",
    "scene": "people",
    "title": "März 1982",
-   "sub": "zur Polizei gebracht",
-   "subAt": "Polizei",
+   "sub": "die Helferin, 16",
+   "subAt": "sechzehn",
    "figures": [
     {
      "kind": "woman",
      "label": "Helferin, 16"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "der Zahnarzt und",
+   "scene": "people",
+   "title": "Zur Polizei gebracht",
+   "sub": "Zahnarzt und Frau",
+   "subAt": "Frau",
+   "figures": [
+    {
+     "kind": "woman",
+     "label": "Helferin"
     },
     {
      "kind": "man",
