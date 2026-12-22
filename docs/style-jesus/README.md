@@ -2,7 +2,7 @@
 
 Relevé sur 7 vidéos (34 à 38 s) : piercing, vote, tatouage, athée, kebab, pire péché, maquillage.
 
-## Structure exacte du script (9 répliques, 480 à 600 caractères)
+## Structure exacte du script des références (9 répliques, 480 à 600 caractères)
 | # | Qui | Rôle | Temps relevé |
 |---|---|---|---|
 | 1 | M | « Jesus, … ? » : la question directe | 0 – 2,8 s |
@@ -16,6 +16,13 @@ Relevé sur 7 vidéos (34 à 38 s) : piercing, vote, tatouage, athée, kebab, pi
 | 9 | J | punchline courte, qui retourne la question | – 36 s |
 
 Les répliques 4, 5 et 6 ne changent jamais : c'est la signature de la série.
+
+## Longueur : 1400 caractères au total (les deux voix réunies, ± 50), environ 1 min
+Même trame que les références, allongée à deux endroits :
+- avant « Die Antwort… » : une question de plus de Jésus et une confidence plus personnelle de Jonas ;
+- après le verset : un vrai échange (objection, comparaison de la vie courante, conseil concret), puis la punchline.
+Modèle : `studio/jobs/jesus/weihnachten/script.txt` (17 répliques). `node scripts/jesus_texte.mjs <nom>` affiche le total.
+À faire au premier montage long : adapter `plan()` (Episode.tsx), qui suppose encore 9 répliques, et boucler la musique (38 s).
 
 ## Image
 - Personnages papier découpé (bord crème, trait brun, bras détachés, gros yeux ronds) dans un décor 3D doré.
