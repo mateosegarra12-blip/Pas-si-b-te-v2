@@ -1,0 +1,16 @@
+{
+  "titel": ["MEIN HUND", "IM HIMMEL?"],
+  "sets": ["park", "altstadt", "kirche"],
+  "pulli": "#e8694a",
+  "app": "Verso",
+  "stelle": "Lukas 12,6",
+  "wichtig": "Und nicht ein einziger von ihnen ist vor Gott vergessen.",
+  "rot": ["Himmel", "Bibel", "Hund", "Gott"],
+  "stimmung": {"2": "traurig", "4": "verlegen"},
+  "extras": [
+    {"typ": "gedanke", "zeile": 0, "wort": "Hund", "bis": 2.6},
+    {"typ": "foto", "zeile": 2, "wort": "letzte", "bis": 3.9, "text": "14 Jahre ♥"},
+    {"typ": "blase", "zeile": 2, "wort": "Das", "bis": 2.2, "text": "„Nur ein Hund.“ 💔"},
+    {"typ": "hundhimmel", "zeile": 8, "wort": "Ich", "bis": 9}
+  ]
+}
