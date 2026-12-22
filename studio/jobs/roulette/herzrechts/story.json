@@ -1,0 +1,739 @@
+{
+ "frage": "WELCHE BESONDERHEIT HEUTE?",
+ "treffer": "HERZ RECHTS",
+ "tempo": 1.0,
+ "bgStart": "blau",
+ "bgEnde": "magenta",
+ "rad": [
+  [
+   "icon_links",
+   "LINKSHÄNDER"
+  ],
+  [
+   "icon_sommersprossen",
+   "SOMMERSPROSSEN"
+  ],
+  [
+   "icon_sechs",
+   "SECHS FINGER"
+  ],
+  [
+   "icon_herzrechts",
+   "HERZ RECHTS"
+  ],
+  [
+   "icon_augen",
+   "ZWEI AUGENFARBEN"
+  ],
+  [
+   "icon_locken",
+   "LOCKEN"
+  ],
+  [
+   "icon_gruebchen",
+   "GRÜBCHEN"
+  ]
+ ],
+ "stop": "bei:",
+ "start": "Nur etwa",
+ "ende": "Und, worauf",
+ "endTag": "SCHREIB'S IN DIE KOMMENTARE",
+ "endTagAb": "nächsten",
+ "endFrage": "WAS KOMMT ALS NÄCHSTES?",
+ "szenen": [
+  {
+   "ab": "Nur etwa",
+   "bg": "sonne",
+   "uhr": [
+    7.4,
+    7.5
+   ],
+   "dinge": [
+    {
+     "el": "menge",
+     "x": 540,
+     "y": 1010,
+     "s": 1,
+     "hotMood": "froh",
+     "herz": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 VON 10.000",
+     "farbe": "red",
+     "ab": "zehntausend",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Und es ist",
+   "bg": "himmel",
+   "uhr": [
+    7.5,
+    7.7
+   ],
+   "dinge": [
+    {
+     "el": "organe",
+     "x": 540,
+     "y": 985,
+     "s": 0.95
+    }
+   ],
+   "tags": [
+    {
+     "text": "NICHT NUR DAS HERZ",
+     "farbe": "red",
+     "ab": "Herz",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "LEBER",
+     "farbe": "orange",
+     "ab": "Leber",
+     "x": 190,
+     "y": 1010
+    },
+    {
+     "text": "MAGEN",
+     "farbe": "yellow",
+     "ab": "Magen",
+     "x": 880,
+     "y": 1040
+    },
+    {
+     "text": "MILZ",
+     "farbe": "violet",
+     "ab": "Milz",
+     "x": 880,
+     "y": 920
+    }
+   ]
+  },
+  {
+   "ab": "alles",
+   "bg": "himmel",
+   "uhr": [
+    7.7,
+    7.75
+   ],
+   "dinge": [
+    {
+     "el": "organe",
+     "x": 540,
+     "y": 985,
+     "s": 0.95,
+     "q": [
+      "liegt",
+      "spiegelverkehrt"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "SPIEGELVERKEHRT",
+     "farbe": "red",
+     "ab": "spiegelverkehrt",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Die Ursache",
+   "bg": "lila",
+   "uhr": [
+    7.75,
+    7.8
+   ],
+   "dinge": [
+    {
+     "el": "embryo",
+     "x": 540,
+     "y": 985,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "IN MAMAS BAUCH",
+     "farbe": "white",
+     "ab": "Bauch",
+     "x": 540,
+     "y": 650
+    }
+   ]
+  },
+  {
+   "ab": "entscheiden",
+   "bg": "rosa",
+   "uhr": [
+    7.8,
+    7.95
+   ],
+   "dinge": [
+    {
+     "el": "haerchen",
+     "x": 540,
+     "y": 985,
+     "s": 1,
+     "q": [
+      "Bei",
+      "andersrum"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "WINZIGE HÄRCHEN",
+     "farbe": "violet",
+     "ab": "winzige",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "ANDERSRUM!",
+     "farbe": "red",
+     "ab": "andersrum",
+     "x": 540,
+     "y": 1370,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Acht Uhr",
+   "bg": "mint",
+   "uhr": [
+    8,
+    8.8
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 880,
+     "s": 1.1,
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "handlinks",
+       "Hand"
+      ],
+      [
+       "normal",
+       "klopft"
+      ]
+     ],
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "nichts"
+      ],
+      [
+       "froh",
+       "klopft"
+      ]
+     ],
+     "herz": [
+      "Herz",
+      "klopft"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "LINKS: NICHTS",
+     "farbe": "white",
+     "ab": "nichts",
+     "x": 880,
+     "y": 1250
+    },
+    {
+     "text": "RECHTS!",
+     "farbe": "red",
+     "ab": "rechts",
+     "x": 190,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "ab": "Zehn Uhr",
+   "bg": "limette",
+   "uhr": [
+    10,
+    11
+   ],
+   "dinge": [
+    {
+     "el": "rennen",
+     "x": 540,
+     "y": 1000,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "GENAUSO SCHNELL",
+     "farbe": "orange",
+     "ab": "genauso",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "NICHT KRANK",
+     "farbe": "green",
+     "ab": "Krank",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dreizehn Uhr",
+   "bg": "himmel",
+   "uhr": [
+    13,
+    13.5
+   ],
+   "dinge": [
+    {
+     "el": "abhoeren",
+     "x": 540,
+     "y": 990,
+     "s": 1,
+     "q": [
+      "hört noch",
+      "mal"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "NICHTS ZU HÖREN?",
+     "farbe": "white",
+     "ab": "runzelt",
+     "x": 540,
+     "y": 640
+    }
+   ]
+  },
+  {
+   "ab": "Dann das",
+   "bg": "lila",
+   "uhr": [
+    13.5,
+    14
+   ],
+   "dinge": [
+    {
+     "el": "roentgen",
+     "x": 400,
+     "y": 985,
+     "s": 1.02,
+     "q": [
+      "hängt",
+      "herum"
+     ],
+     "grow": [
+      "Irrtum",
+      "+.35"
+     ]
+    },
+    {
+     "el": "figur",
+     "x": 850,
+     "y": 1050,
+     "s": 0.68,
+     "look": "arzt",
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "denkt"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "denkt"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "FALSCH HERUM?",
+     "farbe": "white",
+     "ab": "falsch",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "IRRTUM!",
+     "farbe": "red",
+     "ab": "Irrtum",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Sechzehn Uhr",
+   "bg": "koralle",
+   "uhr": [
+    16,
+    16.5
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 880,
+     "s": 1.08,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "Plötzlich"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "bauch",
+       "Bauchschmerzen"
+      ]
+     ]
+    },
+    {
+     "el": "blitz",
+     "x": 760,
+     "y": 1150,
+     "s": 0.9,
+     "ab": "unten"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BAUCHSCHMERZEN",
+     "farbe": "white",
+     "ab": "Bauchschmerzen",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "UNTEN LINKS",
+     "farbe": "red",
+     "ab": "unten",
+     "x": 790,
+     "y": 1290
+    }
+   ]
+  },
+  {
+   "ab": "Achtung",
+   "bg": "pfirsich",
+   "uhr": [
+    16.5,
+    17.4
+   ],
+   "dinge": [
+    {
+     "el": "darm",
+     "x": 540,
+     "y": 985,
+     "s": 0.93,
+     "q": [
+      "Dein",
+      "Blinddarm"
+     ]
+    },
+    {
+     "el": "lupe",
+     "x": 400,
+     "y": 1120,
+     "s": 0.85,
+     "ab": "sucht"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BLINDDARM",
+     "farbe": "red",
+     "ab": "Blinddarm",
+     "x": 820,
+     "y": 1330
+    },
+    {
+     "text": "FALSCHER ORT!",
+     "farbe": "white",
+     "ab": "Ort",
+     "x": 300,
+     "y": 760
+    }
+   ]
+  },
+  {
+   "ab": "Also sag",
+   "bg": "mint",
+   "uhr": [
+    17.4,
+    18
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 290,
+     "y": 920,
+     "s": 0.95,
+     "pose": "zeigen",
+     "mood": "ok",
+     "herz": 0.9
+    },
+    {
+     "el": "figur",
+     "x": 800,
+     "y": 920,
+     "s": 0.95,
+     "look": "arzt",
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "froh",
+       "sofort"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "MEIN HERZ IST RECHTS!",
+     "farbe": "red",
+     "ab": "sag",
+     "x": 450,
+     "y": 650
+    },
+    {
+     "text": "JEDEM ARZT SAGEN",
+     "farbe": "violet",
+     "ab": "Arzt",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Zwanzig Uhr",
+   "bg": "nacht",
+   "uhr": [
+    20,
+    20.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 960,
+     "s": 0.86,
+     "mood": "ok",
+     "herz": 0.9
+    },
+    {
+     "el": "figur",
+     "x": 770,
+     "y": 960,
+     "s": 0.86,
+     "look": "b",
+     "mood": "froh"
+    },
+    {
+     "el": "babyblase",
+     "x": 540,
+     "y": 740,
+     "s": 0.72,
+     "ab": "Kinder"
+    }
+   ],
+   "tags": [
+    {
+     "text": "UNSERE KINDER AUCH?",
+     "farbe": "white",
+     "ab": "Bekommen",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Eher selten",
+   "bg": "lila",
+   "uhr": [
+    20.6,
+    21.4
+   ],
+   "dinge": [
+    {
+     "el": "dna",
+     "x": 340,
+     "y": 980,
+     "s": 1.15
+    },
+    {
+     "el": "dna",
+     "x": 740,
+     "y": 980,
+     "s": 1.15,
+     "ab": "denn",
+     "col": "#FFD43B"
+    }
+   ],
+   "tags": [
+    {
+     "text": "EHER SELTEN",
+     "farbe": "green",
+     "ab": "selten",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "BEIDE ELTERN",
+     "farbe": "red",
+     "ab": "Eltern",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Und das",
+   "bg": "sonne",
+   "uhr": [
+    21.4,
+    22
+   ],
+   "dinge": [
+    {
+     "el": "menge",
+     "x": 540,
+     "y": 1010,
+     "s": 1,
+     "hotMood": "ok",
+     "herz": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "DAS VERRÜCKTESTE",
+     "farbe": "violet",
+     "ab": "Verrückteste",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "SIE WISSEN ES NICHT",
+     "farbe": "red",
+     "ab": "wissen",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Also, leg",
+   "bg": "tuerkis",
+   "uhr": [
+    22,
+    22.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 915,
+     "s": 1.1,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "welcher"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "handlinks",
+       "Hand"
+      ],
+      [
+       "handrechts",
+       "welcher"
+      ],
+      [
+       "handlinks",
+       "Seite"
+      ],
+      [
+       "handrechts",
+       "klopft"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "JETZT DU!",
+     "farbe": "yellow",
+     "ab": "leg",
+     "x": 540,
+     "y": 620,
+     "gross": true
+    },
+    {
+     "text": "RECHTS?",
+     "farbe": "red",
+     "ab": "Auf",
+     "x": 200,
+     "y": 1240
+    },
+    {
+     "text": "LINKS?",
+     "farbe": "blue",
+     "ab": "welcher",
+     "x": 880,
+     "y": 1240
+    }
+   ]
+  }
+ ]
+}

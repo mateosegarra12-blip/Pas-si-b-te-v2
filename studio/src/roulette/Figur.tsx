@@ -2,7 +2,7 @@
 import React from 'react';
 import {INK} from './theme';
 type Mood = 'ok' | 'froh' | 'schmerz' | 'schock' | 'uebel' | 'muede' | 'schlaf' | 'weint';
-export type FigurProps = {t: number; mood?: Mood; pose?: string; look?: string; blush?: boolean; seed?: number; sweat?: boolean; knubbel?: number; sabber?: number; bust?: boolean};
+export type FigurProps = {t: number; mood?: Mood; pose?: string; look?: string; blush?: boolean; seed?: number; sweat?: boolean; knubbel?: number; sabber?: number; herz?: number; bust?: boolean};
 const LOOK: Record<string, {hair: string; top: string; skin: string; coat?: boolean; style: string}> = {
   flo: {hair: '#4A2C6B', top: '#FF9A3C', skin: '#FFD0AE', style: 'wolke'},
   arzt: {hair: '#8E96A8', top: '#FFFFFF', skin: '#F2BE98', coat: true, style: 'glatt'},
@@ -10,11 +10,12 @@ const LOOK: Record<string, {hair: string; top: string; skin: string; coat?: bool
   grau: {hair: '#6E6786', top: '#CFC9E2', skin: '#FFDCC4', style: 'glatt'},
 };
 const ARM: Record<string, [number[], number[]]> = { // [coude+main gauche, coude+main droite]
+  handlinks: [[-190, 300, 44, 226], [128, 250, 122, 330]], handrechts: [[-128, 250, -122, 330], [190, 300, -44, 226]], // vu de face : sa gauche = notre droite
   normal: [[-128, 250, -122, 330], [128, 250, 122, 330]], bauch: [[-150, 250, -42, 285], [150, 250, 42, 300]],
   ruecken: [[-128, 250, -122, 330], [185, 235, 96, 312]], kopf: [[-190, 150, -120, 40], [128, 250, 122, 330]],
   jubel: [[-190, 130, -205, 20], [190, 130, 205, 20]], trinken: [[-128, 250, -122, 330], [180, 220, 92, 108]], zeigen: [[-128, 250, -122, 330], [180, 220, 230, 150]],
 };
-export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', look = 'flo', seed = 0, sweat, bust, knubbel = 0, sabber = 0}) => {
+export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', look = 'flo', seed = 0, sweat, bust, knubbel = 0, sabber = 0, herz = 0}) => {
   const L = LOOK[look] ?? LOOK.flo, T = t + seed * 1.7, S = 9;
   const pain = mood === 'schmerz', shake = pain ? Math.sin(t * 42) * 2.5 : 0;
   const br = Math.sin(T * 2.6) * 4, tilt = Math.sin(T * 1.5) * 2.2 + (mood === 'uebel' ? 5 : 0);
@@ -42,6 +43,7 @@ export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', lo
         <path d="M58 134 Q100 150 100 210 L100 370 Q98 396 70 396 L50 396 Q74 300 58 134 Z" fill={INK} opacity={.1} />
         {L.coat ? <g><path d="M-26 128 L0 230 L26 128 Z" fill="#6CB8F5" stroke={INK} strokeWidth={7} strokeLinejoin="round" /><path d="M0 230 V398" stroke={INK} strokeWidth={7} /><path d="M-58 140 Q-62 236 -20 246 M58 140 Q60 210 44 238" stroke="#555A78" strokeWidth={9} fill="none" /><circle cx={42} cy={250} r={16} fill="#C9CFDD" stroke={INK} strokeWidth={7} /></g>
           : <g><path d="M-62 138 Q0 196 62 138" fill="none" stroke={INK} strokeWidth={8} /><path d="M-18 172 V222 M18 172 V212" stroke="#fff" strokeWidth={8} strokeLinecap="round" /><path d="M-54 330 L-40 292 H40 L54 330" fill="none" stroke={INK} strokeWidth={7} opacity={.55} strokeLinejoin="round" /></g>}
+        {herz > 0 && <g transform={`translate(-46 222) scale(${.62 * herz * (1 + .16 * Math.pow(Math.max(0, Math.sin(t * 7.5)), 3))})`}>{[0, 1].map((i) => { const k = (t * 1.2 + i * .5) % 1; return <circle key={i} r={70 + k * 90} fill="none" stroke="#F0364F" strokeWidth={9} opacity={1 - k} />; })}<path d="M0 74 C-110 0 -92 -84 -40 -80 C-16 -78 -4 -58 0 -44 C4 -58 16 -78 40 -80 C92 -84 110 0 0 74 Z" fill="#F0364F" stroke={INK} strokeWidth={13} strokeLinejoin="round" /></g>}
         {arm(A[0], -1)}{arm(A[1], 1)}
         <g transform={`rotate(${tilt}) translate(0 ${-br * .6})`}>
           {L.style === 'lang' && <path d="M-138 -30 Q-160 130 -118 176 L118 176 Q160 130 138 -30 Z" fill={L.hair} stroke={INK} strokeWidth={S} />}

@@ -22,7 +22,7 @@ J.tStop = find(J.stop) ; J.tStart = find(J.start) - .08; J.tEnde = find(J.ende) 
 let cur = 0; for (const s of J.szenen) { s.t0 = find(s.ab, cur) - .08; cur = s.t0 + .5; }
 J.szenen.forEach((s, i) => { const b = s.t1 = J.szenen[i + 1]?.t0 ?? J.tEnde, a = s.t0; const g = (x) => find(x, a, b);
   if (s.raus) s.raus = g(s.raus);
-  for (const d of s.dinge) { if (d.ab) d.ab = g(d.ab); for (const k of ['q', 'grow', 'riss', 'knubbel', 'sabber', 'schaum']) if (Array.isArray(d[k])) { const x = g(d[k][0]); d[k] = [x, d[k][1].startsWith('+') ? x + Number(d[k][1]) : Math.max(x + .1, g(d[k][1]))]; } for (const k of ['mood', 'pose', 'kipp']) if (Array.isArray(d[k])) d[k] = d[k].map(([v, x]) => x ? [v, g(x)] : [v]); }
+  for (const d of s.dinge) { if (d.ab) d.ab = g(d.ab); for (const k of ['q', 'grow', 'riss', 'knubbel', 'sabber', 'schaum', 'herz']) if (Array.isArray(d[k])) { const x = g(d[k][0]); d[k] = [x, d[k][1].startsWith('+') ? x + Number(d[k][1]) : Math.max(x + .1, g(d[k][1]))]; } for (const k of ['mood', 'pose', 'kipp']) if (Array.isArray(d[k])) d[k] = d[k].map(([v, x]) => x ? [v, g(x)] : [v]); }
   for (const t of s.tags) t.ab = g(t.ab); });
 J.endTagAb = find(J.endTagAb, J.tEnde); J.dauer = W.at(-1).e + .55;
 // Rythme de la roulette relevé sur les vidéos de référence (secondes, vidéo « L'aphte », arrêt visuel à 6,8 s)
