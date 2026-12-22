@@ -1,0 +1,829 @@
+{
+ "frage": "WELCHE KRANKHEIT HEUTE?",
+ "treffer": "TOLLWUT",
+ "tempo": 1.0,
+ "bgStart": "koralle",
+ "bgEnde": "magenta",
+ "rad": [
+  [
+   "icon_migraene",
+   "MIGRÄNE"
+  ],
+  [
+   "icon_kraetze",
+   "KRÄTZE"
+  ],
+  [
+   "icon_niere",
+   "NIERENSTEIN"
+  ],
+  [
+   "icon_tollwut",
+   "TOLLWUT"
+  ],
+  [
+   "icon_zahn",
+   "ZAHNSCHMERZEN"
+  ],
+  [
+   "icon_laeuse",
+   "LÄUSE"
+  ],
+  [
+   "icon_druesen",
+   "DRÜSENFIEBER"
+  ],
+  [
+   "icon_erfrierung",
+   "ERFRIERUNG"
+  ],
+  [
+   "icon_windpocken",
+   "WINDPOCKEN"
+  ]
+ ],
+ "stop": "bei:",
+ "start": "Sobald",
+ "ende": "Und, worauf",
+ "endTag": "SCHREIB'S IN DIE KOMMENTARE",
+ "endTagAb": "nächsten",
+ "endFrage": "WAS KOMMT ALS NÄCHSTES?",
+ "szenen": [
+  {
+   "ab": "Sobald",
+   "bg": "lila",
+   "uhr": [
+    6.6,
+    6.7
+   ],
+   "dinge": [
+    {
+     "el": "schaedel",
+     "x": 540,
+     "y": 980,
+     "s": 1.25
+    },
+    {
+     "el": "virus",
+     "x": 860,
+     "y": 1180,
+     "s": 0.5,
+     "ab": "Symptome"
+    }
+   ],
+   "tags": [
+    {
+     "text": "FAST IMMER TÖDLICH",
+     "farbe": "red",
+     "ab": "fast",
+     "x": 540,
+     "y": 1340,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Weltweit",
+   "bg": "himmel",
+   "uhr": [
+    6.7,
+    6.8
+   ],
+   "dinge": [
+    {
+     "el": "erde",
+     "x": 390,
+     "y": 960,
+     "s": 1.2
+    },
+    {
+     "el": "hund",
+     "x": 800,
+     "y": 1060,
+     "s": 0.95,
+     "ab": "fast",
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "boes",
+       "Hundebiss"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "59.000 TOTE",
+     "farbe": "red",
+     "ab": "neunundfünfzigtausend",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "PRO JAHR",
+     "farbe": "white",
+     "ab": "Menschen",
+     "x": 810,
+     "y": 790
+    },
+    {
+     "text": "HUNDEBISS",
+     "farbe": "orange",
+     "ab": "Hundebiss",
+     "x": 760,
+     "y": 1370
+    }
+   ]
+  },
+  {
+   "ab": "Vor acht",
+   "bg": "sonne",
+   "uhr": [
+    6.8,
+    6.86
+   ],
+   "dinge": [
+    {
+     "el": "strand",
+     "x": 540,
+     "y": 1080,
+     "s": 1
+    },
+    {
+     "el": "figur",
+     "x": 430,
+     "y": 920,
+     "s": 0.85,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schmerz",
+       "beißt"
+      ]
+     ],
+     "pose": [
+      [
+       "jubel"
+      ],
+      [
+       "normal",
+       "beißt"
+      ]
+     ]
+    },
+    {
+     "el": "hund",
+     "x": 780,
+     "y": 1120,
+     "s": 0.9,
+     "ab": "Straßenhund",
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "boes",
+       "beißt"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "VOR 8 WOCHEN",
+     "farbe": "white",
+     "ab": "acht",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "BISS!",
+     "farbe": "red",
+     "ab": "beißt",
+     "x": 760,
+     "y": 820,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Nur ein",
+   "bg": "pfirsich",
+   "uhr": [
+    6.86,
+    6.9
+   ],
+   "dinge": [
+    {
+     "el": "arm",
+     "x": 560,
+     "y": 990,
+     "s": 1.15
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUR EIN KRATZER?",
+     "farbe": "white",
+     "ab": "Kratzer",
+     "x": 540,
+     "y": 690
+    },
+    {
+     "text": "IRRTUM!",
+     "farbe": "red",
+     "ab": "Irrtum",
+     "x": 540,
+     "y": 1330,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Seitdem",
+   "bg": "limette",
+   "uhr": [
+    6.9,
+    6.95
+   ],
+   "dinge": [
+    {
+     "el": "nerven",
+     "x": 540,
+     "y": 985,
+     "s": 0.93,
+     "q": [
+      "wandert",
+      "Gehirn"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "DURCH DIE NERVEN",
+     "farbe": "white",
+     "ab": "Nerven",
+     "x": 790,
+     "y": 1330
+    },
+    {
+     "text": "INS GEHIRN",
+     "farbe": "red",
+     "ab": "Gehirn",
+     "x": 840,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "ab": "Was sonst",
+   "bg": "rosa",
+   "uhr": [
+    6.95,
+    6.99
+   ],
+   "dinge": [
+    {
+     "el": "kalender",
+     "x": 310,
+     "y": 960,
+     "s": 1.3,
+     "text": "3-10",
+     "sub": "TAGE"
+    },
+    {
+     "el": "stoppuhr",
+     "x": 770,
+     "y": 980,
+     "s": 1,
+     "ab": "erlebst"
+    }
+   ],
+   "tags": [
+    {
+     "text": "IM ZEITRAFFER",
+     "farbe": "violet",
+     "ab": "heute",
+     "x": 540,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Sieben Uhr",
+   "bg": "mint",
+   "uhr": [
+    7,
+    8
+   ],
+   "dinge": [
+    {
+     "el": "arm",
+     "x": 560,
+     "y": 1010,
+     "s": 1.15,
+     "heil": true,
+     "q": [
+      "Wunde",
+      "kribbelt"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "KRIBBELT",
+     "farbe": "red",
+     "ab": "kribbelt",
+     "x": 540,
+     "y": 670
+    },
+    {
+     "text": "LÄNGST VERHEILT?",
+     "farbe": "white",
+     "ab": "längst",
+     "x": 540,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Zehn Uhr",
+   "bg": "pfirsich",
+   "uhr": [
+    10,
+    11
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 390,
+     "y": 900,
+     "s": 1.02,
+     "mood": "muede",
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "Kopfschmerzen"
+      ]
+     ],
+     "sweat": true
+    },
+    {
+     "el": "thermometer",
+     "x": 790,
+     "y": 1050,
+     "s": 1,
+     "ab": "Fieber",
+     "q": [
+      "Fieber",
+      "Kopfschmerzen"
+     ]
+    },
+    {
+     "el": "blitz",
+     "x": 570,
+     "y": 790,
+     "s": 0.8,
+     "ab": "Kopfschmerzen"
+    }
+   ],
+   "tags": [
+    {
+     "text": "FIEBER",
+     "farbe": "red",
+     "ab": "Fieber",
+     "x": 800,
+     "y": 690
+    },
+    {
+     "text": "NUR EINE GRIPPE?",
+     "farbe": "white",
+     "ab": "Grippe",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Dreizehn Uhr",
+   "bg": "sonne",
+   "uhr": [
+    13,
+    13.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.05,
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "trinken",
+       "Durst"
+      ]
+     ],
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "verkrampft"
+      ]
+     ]
+    },
+    {
+     "el": "glas",
+     "x": 525,
+     "y": 1000,
+     "s": 0.55,
+     "ab": "Durst"
+    },
+    {
+     "el": "rachen",
+     "x": 800,
+     "y": 1010,
+     "s": 0.72,
+     "ab": "verkrampft"
+    }
+   ],
+   "tags": [
+    {
+     "text": "DURST",
+     "farbe": "blue",
+     "ab": "Durst",
+     "x": 790,
+     "y": 720
+    },
+    {
+     "text": "HALS VERKRAMPFT",
+     "farbe": "red",
+     "ab": "Hals",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Bald reicht",
+   "bg": "tuerkis",
+   "uhr": [
+    13.7,
+    14.6
+   ],
+   "dinge": [
+    {
+     "el": "glas",
+     "x": 780,
+     "y": 960,
+     "s": 1.75
+    },
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 930,
+     "s": 0.95,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "Anblick"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "Panik"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUR DER ANBLICK",
+     "farbe": "white",
+     "ab": "Anblick",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "PANIK!",
+     "farbe": "red",
+     "ab": "Panik",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Sechzehn Uhr",
+   "bg": "limette",
+   "uhr": [
+    16,
+    17
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schmerz",
+       "löst"
+      ],
+      [
+       "uebel",
+       "Speichel"
+      ]
+     ],
+     "sabber": [
+      "läuft",
+      "Mund"
+     ]
+    },
+    {
+     "el": "wind",
+     "x": 790,
+     "y": 930,
+     "s": 1,
+     "ab": "Luftzug"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LUFTZUG",
+     "farbe": "white",
+     "ab": "Luftzug",
+     "x": 790,
+     "y": 690
+    },
+    {
+     "text": "KRÄMPFE",
+     "farbe": "red",
+     "ab": "Krämpfe",
+     "x": 790,
+     "y": 1200
+    },
+    {
+     "text": "SPEICHEL LÄUFT",
+     "farbe": "blue",
+     "ab": "Speichel",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Achtzehn Uhr",
+   "bg": "himmel",
+   "uhr": [
+    18,
+    18.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 830,
+     "y": 980,
+     "s": 0.86,
+     "mood": [
+      [
+       "uebel"
+      ],
+      [
+       "schock",
+       "fällt"
+      ]
+     ],
+     "sabber": 0.7
+    },
+    {
+     "el": "figur",
+     "x": 270,
+     "y": 930,
+     "s": 0.95,
+     "look": "arzt",
+     "pose": "zeigen"
+    },
+    {
+     "el": "gedanke",
+     "x": 560,
+     "y": 800,
+     "s": 0.78,
+     "ab": "Hund"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GEBISSEN?",
+     "farbe": "white",
+     "ab": "gebissen",
+     "x": 330,
+     "y": 650
+    },
+    {
+     "text": "DER HUND!",
+     "farbe": "red",
+     "ab": "Hund",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Zwanzig Uhr",
+   "bg": "nacht",
+   "uhr": [
+    20,
+    20.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 900,
+     "s": 1.05,
+     "mood": "schock",
+     "pose": "kopf",
+     "sabber": 0.7
+    },
+    {
+     "el": "geister",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "ab": "Dinge"
+    }
+   ],
+   "tags": [
+    {
+     "text": "HALLUZINATIONEN",
+     "farbe": "violet",
+     "ab": "nicht",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Das Virus ist",
+   "bg": "magenta",
+   "uhr": [
+    20.6,
+    21.4
+   ],
+   "dinge": [
+    {
+     "el": "gehirn",
+     "x": 540,
+     "y": 980,
+     "s": 1.25
+    }
+   ],
+   "tags": [
+    {
+     "text": "IM GEHIRN",
+     "farbe": "white",
+     "ab": "Gehirn",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "KAUM NOCH RETTUNG",
+     "farbe": "red",
+     "ab": "retten",
+     "x": 540,
+     "y": 1370,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Die gute",
+   "bg": "mint",
+   "uhr": [
+    21.4,
+    22.1
+   ],
+   "dinge": [
+    {
+     "el": "spritze",
+     "x": 360,
+     "y": 950,
+     "s": 1.1,
+     "q": [
+      "direkt",
+      "Biss"
+     ]
+    },
+    {
+     "el": "schild",
+     "x": 760,
+     "y": 960,
+     "s": 1.15,
+     "ab": "verhindert"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GUTE NACHRICHT",
+     "farbe": "green",
+     "ab": "gute",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "IMPFUNG!",
+     "farbe": "violet",
+     "ab": "Impfung",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Also",
+   "bg": "himmel",
+   "uhr": [
+    22.1,
+    22.6
+   ],
+   "dinge": [
+    {
+     "el": "arm",
+     "x": 520,
+     "y": 940,
+     "s": 1.05,
+     "schaum": [
+      "sofort",
+      "waschen"
+     ]
+    },
+    {
+     "el": "seife",
+     "x": 560,
+     "y": 840,
+     "s": 0.8,
+     "ab": "Seife"
+    },
+    {
+     "el": "figur",
+     "x": 820,
+     "y": 1090,
+     "s": 0.62,
+     "look": "arzt",
+     "ab": "ab",
+     "mood": "froh"
+    }
+   ],
+   "tags": [
+    {
+     "text": "SOFORT MIT SEIFE",
+     "farbe": "blue",
+     "ab": "sofort",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "AB ZUM ARZT",
+     "farbe": "red",
+     "ab": "Arzt",
+     "x": 420,
+     "y": 1240
+    },
+    {
+     "text": "AUCH BEI EINEM KRATZER",
+     "farbe": "white",
+     "ab": "Auch",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  }
+ ]
+}

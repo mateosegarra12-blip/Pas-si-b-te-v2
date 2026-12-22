@@ -2,7 +2,7 @@
 import React from 'react';
 import {INK} from './theme';
 type Mood = 'ok' | 'froh' | 'schmerz' | 'schock' | 'uebel' | 'muede' | 'schlaf' | 'weint';
-export type FigurProps = {t: number; mood?: Mood; pose?: string; look?: string; blush?: boolean; seed?: number; sweat?: boolean; knubbel?: number; bust?: boolean};
+export type FigurProps = {t: number; mood?: Mood; pose?: string; look?: string; blush?: boolean; seed?: number; sweat?: boolean; knubbel?: number; sabber?: number; bust?: boolean};
 const LOOK: Record<string, {hair: string; top: string; skin: string; coat?: boolean; style: string}> = {
   flo: {hair: '#4A2C6B', top: '#FF9A3C', skin: '#FFD0AE', style: 'wolke'},
   arzt: {hair: '#8E96A8', top: '#FFFFFF', skin: '#F2BE98', coat: true, style: 'glatt'},
@@ -14,7 +14,7 @@ const ARM: Record<string, [number[], number[]]> = { // [coude+main gauche, coude
   ruecken: [[-128, 250, -122, 330], [185, 235, 96, 312]], kopf: [[-190, 150, -120, 40], [128, 250, 122, 330]],
   jubel: [[-190, 130, -205, 20], [190, 130, 205, 20]], trinken: [[-128, 250, -122, 330], [180, 220, 92, 108]], zeigen: [[-128, 250, -122, 330], [180, 220, 230, 150]],
 };
-export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', look = 'flo', seed = 0, sweat, bust, knubbel = 0}) => {
+export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', look = 'flo', seed = 0, sweat, bust, knubbel = 0, sabber = 0}) => {
   const L = LOOK[look] ?? LOOK.flo, T = t + seed * 1.7, S = 9;
   const pain = mood === 'schmerz', shake = pain ? Math.sin(t * 42) * 2.5 : 0;
   const br = Math.sin(T * 2.6) * 4, tilt = Math.sin(T * 1.5) * 2.2 + (mood === 'uebel' ? 5 : 0);
@@ -55,6 +55,7 @@ export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', lo
           {(pain || mood === 'weint' || mood === 'uebel') && <path d="M-74 -52 L-34 -40 M74 -52 L34 -40" stroke={INK} strokeWidth={S} strokeLinecap="round" />}
           {look === 'arzt' && <g fill="none" stroke={INK} strokeWidth={7}><circle cx={-50} cy={-4} r={42} /><circle cx={50} cy={-4} r={42} /><path d="M-8 -6 H8" /></g>}
           <g fill="none" stroke={INK} strokeWidth={S} strokeLinecap="round" strokeLinejoin="round">{mouth}</g>
+          {sabber > 0 && <g fill="#7CCBFF" stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d={`M2 62 Q${-2} ${90 + 40 * sabber} 2 ${92 + (62 + 8 * Math.sin(t * 5)) * sabber} Q17 ${116 + (62 + 8 * Math.sin(t * 5)) * sabber} 32 ${92 + (62 + 8 * Math.sin(t * 5)) * sabber} Q36 ${90 + 40 * sabber} 32 60 Z`} /><path d={`M17 ${170 + ((t * 150) % 130)} q14 20 0 28 q-14 -8 0 -28 Z`} opacity={sabber > .6 ? 1 : 0} /></g>}
           {knubbel > 0 && [-92, 92].map((x) => <g key={x} transform={`translate(${x} 112) scale(${knubbel * (1 + .08 * Math.sin(t * 7))})`}><circle r={36} fill="#FF8C96" stroke={INK} strokeWidth={S} /><circle cx={-10} cy={-10} r={8} fill="#fff" opacity={.6} /></g>)}
           {(sweat || pain) && [0, 1].map((k) => { const q = (t * 1.1 + k * .5) % 1; return <path key={k} transform={`translate(${k ? 150 : -150} ${-60 + q * 90})`} opacity={1 - q} d="M0 -24 Q18 2 0 14 Q-18 2 0 -24 Z" fill="#6CC5FF" stroke={INK} strokeWidth={5} />; })}
         </g>
