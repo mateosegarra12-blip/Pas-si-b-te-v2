@@ -22,6 +22,23 @@ Règle : dès qu'un thème est choisi, il passe dans « Déjà utilisées ». Ch
 19. **Farbenblindheit** — le feu rouge, le steak, le maillot : une journée sans rouge ni vert
 20. **Eingewachsener Zehennagel** — un millimètre d'ongle, chaque pas une torture
 
+## Sous-concept : particularités du corps (« Besonderheit des Körpers »)
+Vient de la référence « cheveux roux ». Mêmes roulette, journée et question finale, mais ton plus positif : alternance avantage / inconvénient, idées reçues, génétique (« et tes enfants ? »).
+Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst sie vierundzwanzig Stunden lang. A, B, C... und es stoppt bei: X. » Titre à l'écran : WELCHE BESONDERHEIT HEUTE?
+
+- P1. **Linkshänder** — ciseaux, encre qui bave, poignées : tout est pensé pour les autres
+- P2. **Zwei verschiedene Augenfarben** (Heterochromie) — tout le monde te fixe
+- P3. **Überbeweglichkeit** — tes doigts se plient à l'envers, puis ça fait mal
+- P4. **Sommersprossen** — elles apparaissent au soleil, une par une
+- P5. **Locken** — la pluie, le peigne, la bataille du matin
+- P6. **Grübchen** — d'où viennent les fossettes
+- P7. **Sehr groß** — portes, lits, avions
+- P8. **Sehr klein** — étagères, concerts, on te croit plus jeune
+- P9. **Synästhesie** — les lettres ont une couleur, les sons aussi
+- P10. **Albinismus** — peau, cheveux, et surtout les yeux
+- P11. **Sechs Finger** (Polydaktylie) — gants, clavier, piano
+- P12. **Herz auf der rechten Seite** (Situs inversus) — le médecin cherche ton cœur du mauvais côté
+
 ## Déjà utilisées
 - Nierenstein (épisode 01, pilote)
 - Pfeiffersches Drüsenfieber (épisode 02)
