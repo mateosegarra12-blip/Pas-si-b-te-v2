@@ -22,7 +22,10 @@ Même trame que les références, allongée à deux endroits :
 - avant « Die Antwort… » : une question de plus de Jésus et une confidence plus personnelle de Jonas ;
 - après le verset : un vrai échange (objection, comparaison de la vie courante, conseil concret), puis la punchline.
 Modèle : `studio/jobs/jesus/weihnachten/script.txt` (17 répliques). `node scripts/jesus_texte.mjs <nom>` affiche le total.
-À faire au premier montage long : adapter `plan()` (Episode.tsx), qui suppose encore 9 répliques, et boucler la musique (38 s).
+Champs de `story.json` pour ce format : `wechsel` (répliques où le décor change, une de moins que `sets`), `schnee` (décors où il neige),
+`muetze` (bonnet), `tempo` (`{"m":1,"j":1.05}` ; mettre 1 si l'utilisateur a déjà accéléré son MP3), `extras` avec `x`, `y`, `s`,
+et `bleibt: true` pour qu'un objet reste pendant la réplique suivante. Objets prêts : kalender, kollege, baum, geschenk, gans, torte, anruf, herz (`src/jesus/Items.tsx`).
+Décors prêts : park, altstadt, altstadt_winter, kirche, weihnachtsmarkt, wohnzimmer, stall. Musique : `sfx/musik_lang.mp3`, la même, bouclée sur 2 min.
 
 ## Image
 - Personnages papier découpé (bord crème, trait brun, bras détachés, gros yeux ronds) dans un décor 3D doré.

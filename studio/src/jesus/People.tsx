@@ -58,12 +58,12 @@ const Mouth: React.FC<{talk: number; mood: Mood; y: number}> = ({talk, mood, y})
     <g clipPath={`url(#m${Math.round(y)})`}><ellipse cx={0} cy={y + h * .8} rx={w * .7} ry={h * .42} fill="#f0555c" />{talk > .45 && !sad ? <rect x={-w} y={y - h * .5} width={2 * w} height={h * .22} fill="#fff7ea" /> : null}</g></g>;
 };
 
-type Body = Face & {armL: number; armR: number; tilt: number; bob: number; c?: string};
+type Body = Face & {armL: number; armR: number; tilt: number; bob: number; c?: string; muetze?: boolean; kollege?: number};
 const BODY = 'M-112,330 Q-124,120 -106,56 Q-84,0 0,0 Q84,0 106,56 Q124,120 112,330 Z';
 
 /** Jonas : notre personnage — houppette blond cuivré, taches de rousseur, pull à capuche, petit poisson cousu */
 export const Jonas: React.FC<Body> = (p) => {
-  const skin = '#f3b98b', c = p.c ?? '#e8694a';
+  const k = p.kollege ?? 0, skin = ['#f3b98b', '#d99a6c', '#f6c9a4', '#efb28a', '#f3c7a6'][k], c = p.c ?? ['#e8694a', '#4d9a6a', '#d9a13a', '#3d6fa8', '#8d6aa8'][k], hc = ['#dd8f3a', '#3a2a22', '#a8542a', '#4a3326', '#e6e2da'][k];
   return <g>
     {[-46, 46].map((x) => <g key={x} transform={`translate(${x},-150)`}><P d="M-36,-10 L36,-10 L33,112 L-33,112 Z" c="#3f6487" t="tissu" /><P d="M-38,112 Q-40,146 -30,148 L46,148 Q50,126 22,116 L18,108 L-34,108 Z" c="#fff3dd" rim={12}><path d="M-34,138 L46,138" stroke="#e0a53c" strokeWidth={6} /></P></g>)}
     <g transform={`translate(0,${-476 + p.bob * .4})`}>
@@ -71,7 +71,7 @@ export const Jonas: React.FC<Body> = (p) => {
       <P d={BODY} c={c} t="tissu">
         <path d="M-113,306 L113,306" stroke="rgba(90,30,15,.35)" strokeWidth={14} /><path d="M-62,190 L62,190 L82,282 L-82,282 Z" fill="rgba(90,30,15,.16)" stroke={INK} strokeOpacity={.7} strokeWidth={4} strokeDasharray="11 7" />
         <path d="M-60,60 Q-70,130 -66,170 M70,80 Q76,140 72,180" fill="none" stroke="#fff" strokeOpacity={.25} strokeWidth={4} />
-        <g transform="translate(58,112)"><path d="M-30,0 Q-6,-22 20,0 L34,-12 M-30,0 Q-6,22 20,0 L34,12" fill="none" stroke="#ffdf8a" strokeWidth={6} strokeLinecap="round" /></g>
+        <g display={k ? "none" : undefined} transform="translate(58,112)"><path d="M-30,0 Q-6,-22 20,0 L34,-12 M-30,0 Q-6,22 20,0 L34,12" fill="none" stroke="#ffdf8a" strokeWidth={6} strokeLinecap="round" /></g>
         <path d="M-22,22 L-26,84 M22,22 L26,84" stroke="#fff3dd" strokeWidth={6} strokeLinecap="round" />
       </P>
       <P d="M-84,20 Q-60,-22 0,-22 Q60,-22 84,20 Q40,48 0,48 Q-40,48 -84,20Z" c={c} t="tissu" rim={0} />
@@ -82,8 +82,9 @@ export const Jonas: React.FC<Body> = (p) => {
         <circle cx={-78} cy={42} r={27} fill="#f0714f" opacity={p.mood === 'verlegen' ? .5 : .24} /><circle cx={78} cy={42} r={27} fill="#f0714f" opacity={p.mood === 'verlegen' ? .5 : .24} />
         {[[-88, 30], [-70, 40], [-80, 52], [88, 30], [70, 40], [80, 52]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.4} fill="#a85a30" opacity={.75} />)}
       </P>
-      <P d="M-134,-14 Q-146,-96 -98,-128 Q-110,-150 -84,-150 Q-62,-184 -22,-172 Q8,-206 44,-184 Q78,-196 92,-160 Q128,-150 122,-112 Q146,-70 134,-14 Q124,-58 100,-82 Q74,-66 52,-90 Q22,-66 -8,-92 Q-36,-64 -62,-88 Q-112,-70 -134,-14Z" c="#dd8f3a" t="haar"><path d="M-60,-140 Q-40,-120 -44,-98 M0,-168 Q18,-130 6,-100 M60,-160 Q76,-126 66,-94" fill="none" stroke="#a65f1e" strokeOpacity={.7} strokeWidth={4.5} /></P>
-      <Eyes {...p} /><Brows mood={p.mood} talk={p.talk} c="#8a4a18" /><path d="M-7,30 Q0,37 8,30" stroke="#b86a3c" strokeWidth={5} fill="none" strokeLinecap="round" /><Mouth talk={p.talk} mood={p.mood} y={72} />
+      <P d="M-134,-14 Q-146,-96 -98,-128 Q-110,-150 -84,-150 Q-62,-184 -22,-172 Q8,-206 44,-184 Q78,-196 92,-160 Q128,-150 122,-112 Q146,-70 134,-14 Q124,-58 100,-82 Q74,-66 52,-90 Q22,-66 -8,-92 Q-36,-64 -62,-88 Q-112,-70 -134,-14Z" c={hc} t="haar"><path d="M-60,-140 Q-40,-120 -44,-98 M0,-168 Q18,-130 6,-100 M60,-160 Q76,-126 66,-94" fill="none" stroke={k ? "#2a1710" : "#a65f1e"} strokeOpacity={k ? .3 : .7} strokeWidth={4.5} /></P>
+      <Eyes {...p} /><Brows mood={p.mood} talk={p.talk} c={k === 4 ? "#b9b3a8" : k ? "#2f1f18" : "#8a4a18"} />{k === 3 || k === 4 ? <g fill="none" stroke="#22252f" strokeWidth={7}><circle cx={-42} cy={-14} r={46} /><circle cx={42} cy={-14} r={46} /></g> : null}{k === 3 ? <path d="M-46,56 Q-22,36 0,48 Q22,36 46,56 Q22,62 0,56 Q-22,62 -46,56Z" fill="#4a3326" /> : null}<path d="M-7,30 Q0,37 8,30" stroke="#b86a3c" strokeWidth={5} fill="none" strokeLinecap="round" /><Mouth talk={p.talk} mood={p.mood} y={k === 3 ? 82 : 72} />
+      {p.muetze ? <g><P d={`M-122,-96 Q-104,-220 ${20 + p.tilt},-236 Q120,-232 ${166 + p.tilt * 2},-118 Q120,-170 100,-150 Q122,-120 122,-96Z`} c="#d8362f" t="tissu"><path d="M-60,-130 Q-40,-196 10,-212" fill="none" stroke="#fff" strokeOpacity={.3} strokeWidth={6} /></P><P d="M-132,-128 Q0,-172 132,-128 Q150,-108 134,-84 Q0,-126 -134,-84 Q-150,-108 -132,-128Z" c="#fffaf2" /><g transform={`translate(${168 + p.tilt * 2.5},${-104 + Math.abs(p.tilt)})`}><P d={circ(0, 0, 27)} c="#fffaf2" /></g></g> : null}
     </g>
   </g>;
 };

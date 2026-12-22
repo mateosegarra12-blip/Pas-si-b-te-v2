@@ -176,6 +176,7 @@ def park():
         ball(x, y, R.uniform(.16, .3), R.uniform(.07, .12), mat(R.choice(['#ff8a6b', '#ffd15c', '#fff3df', '#5fc3c4'])))
     bird(-2.4, 2.4); bird(2.8, 3.3)
 
+SNOW = lambda: mat('#fffaf4', bump=.5)
 def fachwerk(side, y, w, h, col):
     "maison à colombages, façade tournée vers la rue (x = side*3.4)"
     x = side*3.4; b = mat('#6e3f2a'); th = 2.4
@@ -183,7 +184,7 @@ def fachwerk(side, y, w, h, col):
     f = x-side*.03
     poly([(0, h), (w, h), (w/2, h+w*.62)], y, side*.3, mat(col), .02, 'yz', x)
     L = math.hypot(w/2, w*.62); a = math.degrees(math.atan2(w*.62, w/2))
-    for s in (-1, 1): box(x+side*1.0, y+w/2+s*w*.26, h+w*.31-.1, th+.7, L+.35, .16, mat(R.choice(['#c9553a', '#b9482f', '#2f8f8a'])), .04, (-s*a, 0, 0))
+    for s in (-1, 1): box(x+side*1.0, y+w/2+s*w*.26, h+w*.31-.1, th+.7, L+.35, .16, mat(R.choice(['#c9553a', '#b9482f', '#2f8f8a'])), .04, (-s*a, 0, 0)); (WINTER and box(x+side*1.0, y+w/2+s*w*.24, h+w*.31+.07, th+.62, L*.94, .16, SNOW(), .07, (-s*a, 0, 0)))
     fl = int(h//2.3)
     for i in range(fl+1): box(f, y+w/2, min(h-.2, i*2.3+(.0 if i else 0)), .12, w, .2, b, .02)
     for k in range(4): box(f, y+.1+k*(w-.2)/3, 0, .12, .18, h, b, .02)
@@ -197,9 +198,11 @@ def fachwerk(side, y, w, h, col):
             box(f-side*.2, yy, z-.32, .3, w/3, .22, mat('#a85a34'))
             for q in range(5): ball(f-side*.22, yy+(q-2)*w/17, z-.05, .12, mat(R.choice(['#ff6f5e', '#ffd15c', '#ff9fb0'])))
     return y+w
+WINTER = name == 'altstadt_winter'
 def altstadt():
-    sky('#55b9c4', '#ffd38c', 1.0); sun(3.6, '#ffc67a', (48, 0, 28)); 
-    m = wallmap(mat('#d9a878', 'brick', '#b98360', 1.5), 'xy'); floor(m)
+    sky('#5fa9cf' if WINTER else '#55b9c4', '#ffd9a8' if WINTER else '#ffd38c', 1.0); sun(3.6, '#ffc67a', (48, 0, 28)); 
+    m = mat('#f3eee6', bump=.7) if WINTER else wallmap(mat('#d9a878', 'brick', '#b98360', 1.5), 'xy'); floor(m)
+    if WINTER: box(0, 14, -.02, 3.2, 40, .05, wallmap(mat('#d9b08c', 'brick', '#bd9070', 1.4), 'xy'), .02)
     group('ciel'); cl = mat('#fff1dc', emit=.35); cloud(-3, 40, 18, 1.8, cl); cloud(3.5, 42, 23, 2.2, cl); cloud(0, 44, 29, 1.6, cl)
     C = ['#f7e3b8', '#f0b98d', '#e9d08a', '#8fc4b4', '#f3a98a', '#fbead0']
     for s, n in ((-1, 'g'), (1, 'd')):
@@ -217,7 +220,10 @@ def altstadt():
         for i in range(13):
             x = -3.3+i*.55; zz = z-1.0*(1-((i-6)/6)**2); poly([(x-.2, zz), (x+.2, zz), (x, zz-.5)], yy, .03, mat(['#d8523f', '#ffd15c', '#2f8f8a'][i % 3]), 0)
     group('devant')
-    for s in (-1, 1): cyl(s*2.5, 2.4, 0, .42, .6, mat('#b5603a'), r2=.52); [ball(s*2.5+R.uniform(-.3, .3), 2.4+R.uniform(-.2, .2), .85+R.uniform(0, .3), .3, mat('#5e9a50'), lump=.12) for _ in range(5)]; [ball(s*2.5+R.uniform(-.4, .4), 2.1, .9+R.uniform(0, .45), .1, mat('#ff8a6b')) for _ in range(6)]
+    if WINTER:
+        for s in (-1, 1): tanne(s*2.75, 3.4, 2.6, .8)
+    else:
+     for s in (-1, 1): cyl(s*2.5, 2.4, 0, .42, .6, mat('#b5603a'), r2=.52); [ball(s*2.5+R.uniform(-.3, .3), 2.4+R.uniform(-.2, .2), .85+R.uniform(0, .3), .3, mat('#5e9a50'), lump=.12) for _ in range(5)]; [ball(s*2.5+R.uniform(-.4, .4), 2.1, .9+R.uniform(0, .45), .1, mat('#ff8a6b')) for _ in range(6)]
     bird(-1.6, 3.6); bird(1.9, 5)
 
 def kirche():
@@ -258,7 +264,113 @@ def kirche():
         cyl(s*2.35, 2.2, 0, .32, .12, g); cyl(s*2.35, 2.2, .1, .06, 1.7, g); cyl(s*2.35, 2.2, 1.75, .3, .1, g)
         for k in (-.17, 0, .17): cyl(s*2.35+k, 2.2, 1.85, .06, .4+.15*(k == 0), st); ball(s*2.35+k, 2.2, 2.4+.15*(k == 0), .07, mat('#ffb84d', emit=14), (1, 1, 1.8))
 
-{'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
+def tanne(x, y, h, w, deko=True):
+    "sapin de Noël : étages, neige, boules, guirlande lumineuse et étoile"
+    cyl(x, y, 0, .28*w, .9, mat('#7a4a2c'))
+    n = 5
+    for i in range(n):
+        z = .7+i*(h-1)/n; r = w*(1-i/n*.78); cyl(x, y, z, r, (h-1)/n*1.75, mat(['#2f7a55', '#378a5c'][i % 2]), r2=r*.12, v=18)
+        if deko:
+            m = (11 if w > 1 else 7)-i
+            for k in range(m):
+                a = k/m*2*math.pi+i*.7
+                if math.sin(a) > .35: continue
+                ball(x+r*.97*math.cos(a), y+r*.97*math.sin(a), z+.06, .15*min(1, w*.8), mat(['#e2473c', '#f6c14a', '#fff3dd', '#2aa39c'][(k+i) % 4], rough=.3)); 
+                ball(x+r*.74*math.cos(a+.3), y+r*.74*math.sin(a+.3), z+.5, .075, mat('#ffe08a', emit=9))
+    if deko: stern(x, y, h+.62*min(1, w), .55*min(1, w*.8))
+def stern(x, y, z, r, e=3.5):
+    p = [(x+(r if k % 2 == 0 else r*.45)*math.cos(math.pi/2+k*math.pi/5), z+(r if k % 2 == 0 else r*.45)*math.sin(math.pi/2+k*math.pi/5)) for k in range(10)]; poly(p, y-.08, .16, mat('#ffcf4a', emit=e), .02)
+def geschenk(x, y, s, c, b, z=0):
+    box(x, y, z, s, s*.9, s*.8, mat(c), .05); box(x, y, z-.0, s*.2, s*.93, s*.83, mat(b), .02); box(x, y, z, s*1.03, s*.2, s*.83, mat(b), .02)
+    for k in (-1, 1): torus(x+k*s*.17, y, z+s*.95, s*.17, s*.055, mat(b), (90, 0, k*20))
+def kette(x0, x1, y, z, n=15, sag=.9):
+    for i in range(n+1):
+        t = i/n; ball(x0+(x1-x0)*t, y, z-sag*4*t*(1-t), .1, mat(['#ffdf8a', '#ff8a5e', '#8ff0dc'][i % 3], emit=8))
+def bude(side, y, c, n):
+    x = side*3.7; w = mat('#a8683a'); d = mat('#7d4727')
+    box(x, y, 0, 2.5, 2.6, 1.3, w); box(x, y, 1.3, 2.8, 2.9, .14, d)
+    for sx in (-1, 1):
+        for sy in (-1, 1): box(x+sx*1.15, y+sy*1.2, 1.3, .16, .16, 2.1, d)
+    box(x+side*.9, y, 1.4, .1, 2.5, 2.0, mat('#ffd694', emit=.9))
+    for k in range(8):
+        cc = mat(c if k % 2 else '#fff3dd'); box(x-side*.1, y-1.4+k*.4+.0, 3.45, 3.3, .4, .13, cc, .02, (0, side*16, 0)); cyl(x-side*1.68, y-1.4+k*.4, 2.78, .2, .1, cc, rot=(0, 90, 0))
+    box(x+side*.05, y, 3.62, 3.1, 3.15, .16, SNOW(), .07, (0, side*16, 0))
+    for k in range(5):
+        yy = y-1.0+k*.5
+        if n % 3 == 0: ball(x-side*1.2, yy, 2.45, .24, mat(['#8a4a26', '#c4703a'][k % 2]), (.35, 1, 1.05)); ball(x-side*1.3, yy, 2.45, .07, mat('#fff3dd'))
+        elif n % 3 == 1: cyl(x-side*.85, yy, 1.44, .15, .34, mat(['#e2473c', '#2aa39c'][k % 2])); torus(x-side*.85, yy-.18, 1.62, .1, .03, mat('#fff3dd'), (0, 90, 0))
+        else: ball(x-side*.85, yy, 1.68, .22, mat(['#e2473c', '#f6c14a', '#2aa39c'][k % 3], rough=.25))
+        ball(x-side*1.72, yy, 2.68, .075, mat('#ffe08a', emit=10))
+def weihnachtsmarkt():
+    sky('#4f9bd0', '#ffd49a', 1.15); sun(3.6, '#ffd6a0', (50, 0, 30)); area(0, 1, 8, 560, '#ffc680', 6, (0, 0, 0))
+    floor(SNOW()); box(0, 12, -.02, 3.9, 44, .05, wallmap(mat('#dcb48e', 'brick', '#bf9270', 1.3), 'xy'), .02)
+    group('ciel'); cl = mat('#ffeadb', emit=.35); cloud(-4, 34, 17, 1.8, cl); cloud(4.6, 36, 21, 2.1, cl); cloud(-.5, 38, 26, 1.6, cl)
+    group('maisons')
+    for i, x in enumerate((-8.4, -5, 5, 8.4)):
+        h = [7, 6, 6.4, 7.4][i]; box(x, 26, 0, 3.3, 3, h, mat(['#f3b98f', '#f7e3b8', '#9cc9bb', '#f0a98a'][i])); poly([(x-1.8, h), (x+1.8, h), (x, h+2.4)], 24.4, 3.2, mat('#b9482f')); poly([(x-1.4, h+.75), (x+1.4, h+.75), (x, h+2.6)], 24.3, 3.3, SNOW(), .08)
+        for a in (-.8, .8):
+            for z in (1.6, 3.9): box(x+a, 24.45, z, .75, .1, 1.1, mat('#ffd27a', emit=1.6)); box(x+a, 24.38, z+.5, .8, .06, .07, mat('#6e3f2a'))
+    group('sapin'); tanne(0, 12.5, 9.2, 2.55)
+    for i, (x, y, s, c, b) in enumerate(((-1.5, 10.2, .8, '#e2473c', '#f6c14a'), (1.5, 10, .95, '#2aa39c', '#fff3dd'), (.65, 9.5, .6, '#f6c14a', '#e2473c'), (-.6, 9.6, .65, '#fff3dd', '#2aa39c'))): geschenk(x, y, s, c, b)
+    for s, n in ((-1, 'g'), (1, 'd')):
+        for i, y in enumerate((3.4, 7.4, 11.4)): group(f'bude_{n}{i}'); bude(s, y, ['#d8523f', '#2a9a8e', '#e0a030'][(i+(s > 0)) % 3], i+(s > 0))
+    group('lichter'); kette(-3.6, 3.6, 3.0, 8.0); kette(-3.8, 3.8, 7.5, 8.8); kette(-3.9, 3.9, 11, 10.8)
+    group('lampes'); lamp(-2.2, 9.5, 4.3); lamp(2.2, 9.5, 4.3)
+    group('schneemann')
+    for z, r in ((.42, .5), (1.1, .37), (1.62, .26)): ball(2.35, 1.9, z, r, SNOW())
+    cyl(2.35, 1.6, 1.6, .05, .28, mat('#f08a3c'), r2=0, rot=(90, 0, 0)); [ball(2.35+k*.09, 1.66, 1.7, .035, mat('#22181a')) for k in (-1, 1)]; cyl(2.35, 1.9, 1.83, .3, .05, mat('#22252f')); cyl(2.35, 1.9, 1.85, .19, .32, mat('#22252f')); torus(2.35, 1.9, 1.38, .27, .075, mat('#e2473c'), (0, 0, 0))
+def wohnzimmer():
+    sky('#ffe3bd', '#ffd9a0', .75); area(0, 0, 10, 520, '#ffdcaa', 7, (0, 0, 0)); area(-1, -5, 7, 260, '#ffd29a', 5, (55, 0, -10))
+    floor(wallmap(mat('#c98a56', 'brick', '#b57645', .62), 'xy'))
+    group('mur'); box(0, 11, 0, 16, .4, 20, mat('#2f8f8a')); [box(x*.9, 10.78, 2.6, .34, .04, 18, mat('#38a099'), 0) for x in range(-8, 9)]; box(0, 10.7, 0, 16, .2, 2.5, mat('#fff0d8')); box(0, 10.62, 2.5, 16, .32, .16, mat('#fff7e8'))
+    for x in range(-6, 7): box(x*1.25, 10.56, .45, .95, .06, 1.65, mat('#fbe5c4'), .03)
+    group('cheminee'); br = wallmap(mat('#c9603f', 'brick', '#b04e33', 1.1), 'xz'); w = mat('#fff3df')
+    box(-1.35, 9.9, 0, .8, 1.5, 3.2, br); box(1.35, 9.9, 0, .8, 1.5, 3.2, br); box(0, 9.9, 2.5, 3.5, 1.5, .75, br); box(0, 10.4, 0, 2, .4, 2.6, mat('#3a2320')); box(0, 9.8, 3.25, 4.2, 1.8, .24, w); box(0, 10.2, 3.45, 2.7, 1, 12, br)
+    for i in range(3): cyl(-.6+i*.35, 9.9, .15+(i % 2)*.16, .13, 1.1, mat('#7a4527'), rot=(0, 90, 0)).location.x = 0
+    for i, (x, h) in enumerate(((-.42, .8), (0, 1.25), (.4, .85), (.18, .6))): ball(x, 9.8, .55+h*.35, .27, mat(['#ff8a2e', '#ffb938', '#ff7a28', '#ffe07a'][i], emit=6), (.85, .5, h*1.5))
+    for i, c in enumerate(('#e2473c', '#f6c14a', '#2aa39c')): x = -1.25+i*1.25; box(x, 8.86, 2.3, .4, .16, .85, mat(c), .08); box(x+.14, 8.86, 2.1, .62, .17, .36, mat(c), .1); box(x, 8.84, 3.0, .48, .2, .2, w, .06)
+    for x in (-1.7, -1.35, 1.35, 1.7): cyl(x, 9.5, 3.49, .09, .5+.15*(abs(x) < 1.5), w); ball(x, 9.5, 4.12+.15*(abs(x) < 1.5), .08, mat('#ffb84d', emit=14), (1, 1, 1.8))
+    torus(0, 9.6, 5.6, .85, .2, mat('#2f7a55')); [ball(.85*math.cos(k*.7), 9.42, 5.6+.85*math.sin(k*.7), .12, mat(['#e2473c', '#f6c14a'][k % 2])) for k in range(9)]
+    group('fenetre')
+    x = -3.6; box(x, 10.7, 3.4, 2.5, .2, 3.8, w); box(x, 10.6, 3.6, 2.1, .1, 3.4, mat('#a9d6ee', emit=.9)); box(x, 10.5, 3.6, .1, .1, 3.4, w); box(x, 10.5, 5.2, 2.1, .1, .1, w); ball(x-.4, 10.55, 3.6, .75, SNOW(), (1.3, .1, .5)); ball(x+.5, 10.55, 3.6, .6, SNOW(), (1.3, .1, .4))
+    for s in (-1, 1): [box(x+s*1.3+k*.16, 10.35, 2.9, .17, .2, 4.8, mat('#d8523f'), .07) for k in range(-1, 2)]
+    group('sapin'); tanne(3.0, 7.6, 6.6, 1.65)
+    group('cadeaux')
+    for x, y, s, c, b in ((2.0, 5.6, .85, '#e2473c', '#f6c14a'), (3.1, 5.2, 1.0, '#f6c14a', '#e2473c'), (4.0, 5.6, .8, '#fff3dd', '#2aa39c'), (2.6, 4.7, .55, '#2aa39c', '#fff3dd')): geschenk(x, y, s, c, b)
+    group('fauteuil'); a = mat('#e0913a'); box(-3.3, 6.4, .3, 2.0, 1.7, .8, a, .2); box(-3.3, 7.1, .9, 2.0, .5, 1.9, a, .22); [box(-3.3+k*.95, 6.3, .3, .4, 1.7, 1.35, a, .18) for k in (-1, 1)]; box(-3.2, 6.7, 1.1, .85, .3, .8, mat('#fff3dd'), .14, (-12, 0, 8)); [cyl(-3.3+k*.8, 5.8, 0, .09, .32, mat('#6e3f2a')) for k in (-1, 1)]
+    group('tapis'); cyl(0, 3.6, 0, 2.9, .05, mat('#d8523f'), v=48); cyl(0, 3.6, .02, 2.55, .05, mat('#fff0d8'), v=48); cyl(0, 3.6, .04, 2.1, .05, mat('#2f8f8a'), v=48)
+    group('lichter'); kette(-5, 5, 9.4, 9.6, 17, 1.0)
+def stall():
+    sky('#33589c', '#ffc487', 1.0); sun(2.2, '#ffd3a0', (50, 0, -25)); area(0, 5, 6.5, 380, '#ffcf80', 3, (0, 0, 0)); area(0, -5, 7, 200, '#ffd8a8', 6, (50, 0, 0))
+    floor(mat('#d9b27a', bump=.8)); w = mat('#8f5a34'); d = mat('#6b3f24'); hay = mat('#f0c55e', bump=.9)
+    group('collines')
+    for x, y, r_, k in ((-9, 30, 7, '#c99a66'), (8, 32, 8, '#b98a5c'), (0, 34, 7, '#d6ab74')): ball(x, y, -2.4, r_, mat(k), (1.3, .5, .7))
+    for i, (x, h) in enumerate(((-6.5, 1.5), (-5.2, 2.1), (-4.2, 1.3), (4.4, 1.7), (5.5, 2.3), (6.8, 1.5))): box(x, 24, 1.0, 1.2, 1, h+1.2, mat(['#f3dcb0', '#e8c794'][i % 2])); box(x, 23.45, 1.9, .3, .06, .5, mat('#ffcf6e', emit=2.5)); (i % 2 and ball(x, 24, h+2.2, .6, mat('#e8c794')))
+    group('etoile'); stern(0, 20, 9.75, 1.0, 5); poly([(-.22, 9.0), (.22, 9.0), (.04, 6.6), (-.04, 6.6)], 20.1, .06, mat('#ffe9a8', emit=2), 0)
+    for i in range(26): ball(R.uniform(-8, 8), 34, R.uniform(13, 27), R.uniform(.05, .13), mat('#fff3c4', emit=9))
+    group('fond')
+    for i in range(-7, 8): box(i*.62, 10, 0, .58, .16, 5.4-abs(i)*.0, w if i % 2 else mat('#9c6540'), .03)
+    group('poteaux')
+    for s in (-1, 1): box(s*4.1, 4.4, 0, .5, .5, 6, d); box(s*4.1, 9.7, 0, .45, .45, 6, d); box(s*3.35, 4.4, 4.7, .28, .3, 1.9, d, .05, (0, s*40, 0))
+    box(0, 4.4, 5.9, 9.4, .5, .5, d)
+    group('toit')
+    for s in (-1, 1):
+        for k in range(7): box(s*2.7, 3.9+k*.95, 7.55+(k % 2)*.05, 6.6, .98, .2, w if k % 2 else mat('#a56d45'), .04, (0, s*31, 0))
+        for k in range(10): ball(s*(.6+k*.5), 3.5, 9.0-k*.3, .34, hay, (1.1, .7, .55), lump=.12)
+    group('creche'); z = .75
+    for s in (-1, 1): box(s*.75, 6, 0, .14, .14, 1.5, d, .02, (0, s*28, 0)); box(-s*.75, 6.7, 0, .14, .14, 1.5, d, .02, (0, -s*28, 0))
+    for s in (-1, 1): box(0, 6.35+s*.42, .8, 2.1, .1, .62, w, .03, (s*-22, 0, 0))
+    ball(0, 6.35, 1.3, .8, hay, (1.25, .62, .38), lump=.2); ball(0, 6.1, 1.52, .32, mat('#fff8ec'), (1.7, .8, .75)); ball(-.5, 6.02, 1.68, .24, mat('#f0b98a')); torus(-.5, 6.1, 1.7, .4, .045, mat('#ffd24a', emit=4))
+    group('foin')
+    for x, y, s in ((-3.1, 6, 1.0), (3.2, 6.4, 1.1), (3.0, 4.9, .7)): box(x, y, 0, 1.5*s, 1.1*s, .9*s, hay, .1); [box(x+k*.4*s, y, 0, .07, 1.13*s, .92*s, d, .01) for k in (-1, 1)]
+    for i in range(60): box(R.uniform(-3.6, 3.6), R.uniform(1, 6), .01, .34, .035, .025, hay, 0, (0, 0, R.uniform(0, 180)))
+    group('moutons')
+    for x, y, s in ((-2.35, 3.6, 1), (2.45, 3.2, .85)):
+        ball(x, y, .72*s, .52*s, mat('#fff8ec'), (1.3, .9, 1), lump=.18*s); ball(x-math.copysign(.62, x)*s*1.0, y-.15, .92*s, .25*s, mat('#4a3430'), (1, .9, 1.15)); [ball(x-math.copysign(.62, x)*s+k*.09*s, y-.37*s, 1.0*s, .05*s, mat('#ffffff', emit=.5)) for k in (-1, 1)]; [cyl(x+a*.35*s, y+b*.2, 0, .07*s, .4*s, mat('#4a3430')) for a in (-1, 1) for b in (-1, 1)]
+    group('lanternes')
+    for s in (-1, 1): cyl(s*2.6, 4.3, 4.6, .03, 1.3, d); cyl(s*2.6, 4.3, 4.0, .22, .55, mat('#ffdf9a', emit=6), v=6); cyl(s*2.6, 4.3, 4.55, .3, .2, mat('#2b3140'), r2=.05, v=6)
+
+{'weihnachtsmarkt': weihnachtsmarkt, 'altstadt_winter': altstadt, 'wohnzimmer': wohnzimmer, 'stall': stall, 'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
 
 # ---------- caméra et rendu ----------
 OVER = 1.1
@@ -282,13 +394,13 @@ shot('full.jpg', 24 if DRAFT else 56)
 if not DRAFT:
     base = [o for o in sc.objects if o.type in ('MESH', 'FONT') and o not in allo]
     for o in allo: o.hide_render = True
-    sc.render.resolution_percentage = 50
+    sc.render.resolution_percentage = 45
     shot('base.jpg', 24)
     for o in base: o.hide_render = True
     meta = []
     for i, (g, obs) in enumerate(GROUPS.items()):
         for o in obs: o.hide_render = False
-        shot(f'o{i}.png', 12, True); meta.append(g)
+        shot(f'o{i}.png', 8, True); meta.append(g)
         for o in obs: o.hide_render = True
     json.dump(meta, open(os.path.join(d, 'pieces.json'), 'w'))
 print('ok', name)

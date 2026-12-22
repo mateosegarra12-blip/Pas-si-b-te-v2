@@ -8,6 +8,7 @@ JOB, PUB = sys.argv[1:3]; SR = 44100
 os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 SPEED = float(os.environ.get('TEMPO', '1.1'))   # débit des références
 GAP_LINE, GAP_MAX = .13, .24                      # silence entre répliques / maximum dans une réplique
+TEMPO = json.load(open(f'{JOB}/story.json')).get('tempo', {}) if os.path.exists(f'{JOB}/story.json') else {}
 def load(p, sr=SR, tempo=1.0):
     a = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(sr), '-af', f'atempo={tempo}', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(a, np.float32).copy()
@@ -52,8 +53,9 @@ if os.path.exists(f'{JOB}/voix_m.mp3'):
 else: src = [('voix.mp3', list(range(len(lines))))]
 seg = {}
 for f, ids in src:
-    x = load(f'{JOB}/{f}', tempo=SPEED); x /= np.sqrt((x[np.abs(x) > .02]**2).mean())/.16   # même volume pour les deux voix
-    A = align(load(f'{JOB}/{f}', 16000, SPEED), [lines[i] for i in ids]); E = env(x); thr = np.percentile(E, 90)*.05
+    SPEED_F = TEMPO.get(f[5:6], SPEED)
+    x = load(f'{JOB}/{f}', tempo=SPEED_F); x /= np.sqrt((x[np.abs(x) > .02]**2).mean())/.16   # même volume pour les deux voix
+    A = align(load(f'{JOB}/{f}', 16000, SPEED_F), [lines[i] for i in ids]); E = env(x); thr = np.percentile(E, 90)*.05
     st = [min(a[2] for a in A if a[0] == k) for k in range(len(ids))]
     for k, i in enumerate(ids):
         ws = [a for a in A if a[0] == k]; a, b = cut(x, E, ws[0][2], ws[-1][3], thr)

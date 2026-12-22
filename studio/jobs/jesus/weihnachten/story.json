@@ -1,0 +1,29 @@
+{
+  "titel": ["24. DEZEMBER", "ALLES LÜGE?"],
+  "sets": ["weihnachtsmarkt", "altstadt_winter", "kirche", "wohnzimmer", "stall"],
+  "wechsel": [5, 7, 12, 15],
+  "schnee": ["weihnachtsmarkt", "altstadt_winter"],
+  "tempo": {"m": 1.0, "j": 1.05},
+  "muetze": true,
+  "pulli": "#2f8a5c",
+  "app": "Verso",
+  "stelle": "Lukas 2,11",
+  "datum": "Donnerstag, 24. Dezember",
+  "wichtig": "euch ist heute ein Retter geboren,",
+  "rot": ["Dezember", "Bibel", "Lüge", "Datum", "Weihnachten", "Weihnachtsfeier", "Geburtstag", "allein"],
+  "stimmung": {"2": "traurig", "3": "traurig", "4": "traurig", "6": "verlegen", "11": "staunen", "13": "froh", "14": "froh", "15": "froh"},
+  "extras": [
+    {"typ": "kollege", "zeile": 2, "wort": "Kollege", "bis": 5.6, "text": "KEIN DATUM!", "y": 340, "s": 1.12},
+    {"typ": "kollege", "zeile": 2, "wort": "Lüge", "bis": 3.6, "text": "HAHAHA!", "y": 340, "s": 1.12},
+    {"typ": "baum", "zeile": 4, "wort": "Baum", "bis": 3.6, "x": 210, "y": 370, "s": 0.95},
+    {"typ": "geschenk", "zeile": 4, "wort": "Geschenke", "bis": 3.0, "x": 540, "y": 370, "s": 0.95},
+    {"typ": "gans", "zeile": 4, "wort": "Gans", "bis": 2.4, "x": 860, "y": 370, "s": 0.85},
+    {"typ": "kalender", "zeile": 9, "wort": "da", "bis": 4.4, "bleibt": true, "text": "DEZEMBER|?", "y": 370},
+    {"typ": "torte", "zeile": 12, "wort": "Geburtstag", "bis": 3.4, "text": "MAMA", "y": 370, "s": 1.15},
+    {"typ": "herz", "zeile": 13, "wort": "natürlich", "bis": 1.6, "y": 390, "s": 0.95},
+    {"typ": "blase", "zeile": 14, "wort": "Frohe", "bis": 1.5, "text": "Frohe Weihnachten! 🎄", "y": 420},
+    {"typ": "anruf", "zeile": 14, "wort": "ruf", "bis": 4, "y": 350, "s": 1.15},
+    {"typ": "geschenk", "zeile": 15, "wort": "wünschst", "bis": 3, "y": 390, "s": 1.05},
+    {"typ": "kalender", "zeile": 16, "wort": "nächstes", "bis": 4, "text": "DEZEMBER|2027", "y": 370}
+  ]
+}

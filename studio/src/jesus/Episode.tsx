@@ -3,6 +3,7 @@ import '@fontsource/poppins/800.css'; import '@fontsource/poppins/900.css'; impo
 import '@fontsource/lora/600.css'; import '@fontsource/lora/700.css';
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {Item, ITEMS} from './Items';
 import {Defs, HaloDefs, Hund, Jesus, Jonas, talkOf} from './People';
 import {back, clamp, ease, Ep, Extra, lerp, Mood, out, rnd} from './types';
 
@@ -15,25 +16,26 @@ type Key = {t: number; c: Cam; d: number}; // à t, glisse vers c en d secondes 
 const PX = 262;
 const TWO = (z = 1): Cam => ({x: 0, z, y: 0}), ONE = (who: string, z = 1.6): Cam => ({x: who === 'J' ? PX : -PX, z, y: 0});
 export function plan(ep: Ep) {
-  const L = ep.lines, vi = L.findIndex((l) => l.who === 'V'), a1 = 3, a2 = vi - 1; // réplique « La réponse… » et « Alors je te la montre… »
+  const L = ep.lines, vi = L.findIndex((l) => l.who === 'V'), a2 = vi - 1, sw = ep.story.wechsel ?? [vi - 3, a2]; // répliques où le décor change (défaut : « Die Antwort… » et « Dann zeige… »)
   const cam: Key[] = []; const push = (t: number, c: Cam, d: number) => cam.push({t, c, d});
-  const tr = [L[a1].start - .12, L[a2].start - .12];
+  const tr = sw.map((i) => L[i].start - .12);
   push(0, {x: -PX * .72, z: 1.42, y: 0}, 0); push(.02, TWO(1.0), 1.15); push(1.2, TWO(1.12), L[0].end - 1.2);
   for (let i = 1; i < L.length; i++) {
     const l = L[i], n = l.end - l.start, w = l.who;
-    if (i === a1 || i === a2) { // changement de décor : recul, le décor s'effondre et se reconstruit, puis gros plan
-      push(l.start - .16, TWO(.86), .3); push(l.start + .2, TWO(.9), .75); push(l.start + 1.0, ONE('J', 1.55), .42);
+    if (sw.includes(i)) { // changement de décor : recul, le décor s'effondre et se reconstruit, puis gros plan
+      push(l.start - .16, TWO(.86), .3); push(l.start + .2, TWO(.92), .75); if (n < 2) { push(l.start + .95, TWO(1.0), n); continue; } push(l.start + 1.0, ONE(w, 1.55), .42);
       const e = i === a2 ? l.words[l.words.length - 2].s : l.end; const m = l.start + 1.42 + (e - l.start - 1.42) * .5;
-      push(l.start + 1.42, ONE('J', 1.72), m - l.start - 1.42); push(m, ONE('J', 1.86), e - m);
+      push(l.start + 1.42, ONE(w, 1.72), m - l.start - 1.42); push(m, ONE(w, 1.84), e - m);
     } else if (w === 'V') push(l.words[0].s - .3, {x: -PX * .12, z: 1.06, y: 0}, .3);
     else if (i === vi + 1) { push(l.start - .05, ONE('M', 1.5), .42); push(l.start + .4, ONE('M', 1.8), n); }
     else if (w === 'M' && n > 3 && i !== vi - 2) { // confidence : plan à deux, puis gros plan, relance au milieu
       push(l.start - .1, TWO(1.04), .3); push(l.start + .85, ONE('M', 1.5), .4); const m = l.start + n * .56;
       push(l.start + 1.25, ONE('M', 1.66), m - l.start - 1.25); push(m, ONE('M', 1.78), .3); push(m + .3, ONE('M', 1.88), l.end - m - .3);
-    } else if (i === L.length - 1) { push(l.start - .1, {x: PX * .5, z: 1.3, y: 0}, .38); push(l.start + .3, {x: PX * .56, z: 1.46, y: 0}, ep.duration - l.start - .3); }
+    } else if (i === L.length - 1) { const h = (ep.story.extras ?? []).some((e) => e.typ === 'hundhimmel'); push(l.start - .1, h ? {x: PX * .5, z: 1.3, y: 0} : ONE(w, 1.45), .38); push(l.start + .3, h ? {x: PX * .56, z: 1.46, y: 0} : ONE(w, 1.78), ep.duration - l.start - .3); }
+    else if (n < 1.75 && i > vi) { push(l.start - .1, TWO(1.06), .3); push(l.start + .2, {x: PX * (w === 'J' ? .3 : -.3), z: 1.24, y: 0}, n); }
     else { push(l.start - .1, ONE(w, 1.5), .32); push(l.start + .22, ONE(w, i === vi - 2 ? 1.72 : 1.7), Math.max(.4, n - .3)); }
   }
-  return {cam, tr, vi, a1, a2};
+  return {cam, tr, vi, a2};
 }
 function camAt(keys: Key[], t: number): Cam & {v: number} {
   const at = (q: number) => { let c = keys[0].c; for (const k of keys) { if (q < k.t) break; const p = k.d ? (k.d < .6 ? out((q - k.t) / k.d) : k.d < 1.3 ? ease((q - k.t) / k.d) : clamp((q - k.t) / k.d)) : 1; c = {x: lerp(c.x, k.c.x, p), z: lerp(c.z, k.c.z, p), y: lerp(c.y, k.c.y, p)}; } return c; };
@@ -136,16 +138,19 @@ export const JesusEpisode: React.FC<{ep: Ep}> = ({ep}) => {
   const f = useCurrentFrame(), t = f / 30; const {cam, tr, vi, a2} = React.useMemo(() => plan(ep), [ep]); const c = camAt(cam, t), L = ep.lines;
   const li = Math.max(0, L.findIndex((l, i) => t < (L[i + 1]?.start ?? 1e9) - .06)), l = L[li]; const talk = t < l.end + .05 ? talkOf(ep.amp[f] ?? 0) : 0, sm = talkOf(((ep.amp[f - 1] ?? 0) + (ep.amp[f] ?? 0) + (ep.amp[f + 1] ?? 0)) / 3);
   const mTalk = l.who === 'M', jTalk = l.who === 'J'; const last = L.length - 1;
-  const mood: Mood = mTalk ? (ep.story.stimmung?.[li] ?? (li === vi + 1 ? 'staunen' : 'normal')) : li === last ? 'froh' : li === 1 ? (ep.story.stimmung?.[2] === 'traurig' ? 'traurig' : 'normal') : 'normal';
-  const jm: Mood = li === last || li === a2 ? 'froh' : (li === 2 && ep.story.stimmung?.[2] === 'traurig') || (li === 1 && ep.story.stimmung?.[2] === 'traurig') ? 'traurig' : 'normal';
+  const M = ep.story.stimmung ?? {}; // humeur de la réplique ; celui qui écoute compatit
+  const sad = M[li] === 'traurig' || (li + 1 < L.length && l.who === 'J' && M[li + 1] === 'traurig' && li < 3);
+  const mood: Mood = mTalk ? (M[li] ?? (li === vi + 1 ? 'staunen' : 'normal')) : li === last ? 'froh' : sad ? 'traurig' : 'normal';
+  const jm: Mood = sad ? 'traurig' : jTalk && M[li] ? M[li] : li === last || li === a2 ? 'froh' : 'normal';
   const u = tr.map((x) => t - x).find((x) => x > 0 && x < 1) ?? -1, hop = u > 0 ? -Math.sin(clamp(u / .5) * Math.PI) * 55 : 0; // les persos sautent quand le décor change
   // gestes : bras qui ponctue chaque mot fort
   const gest = (on: boolean, s: number) => (on ? Math.sin(t * 4.3 + s) * 11 + sm * 16 : Math.sin(t * 1.7 + s) * 3);
   const wt = (e: Extra) => { const ws = L[e.zeile].words.filter((w) => norm(w.w) === norm(e.wort)); return (ws[(e.n ?? 1) - 1] ?? L[e.zeile].words[0]).s - .06; };
-  const EX = (ep.story.extras ?? []).map((e) => { const s = wt(e), q = e.typ === 'hundhimmel' ? 0 : clamp((t - Math.min(s + e.bis, (L[e.zeile + 1]?.start ?? 1e9) - .3)) / .22); return {...e, s, p: t < s ? 0 : back((t - s) / .34, 2) * (1 - q)}; }).filter((e) => e.p > 0);
-  const vb = vi - 2, bs = L[vb].words[1]?.s ?? L[vb].start, be = tr[1] - .05, bp = t < bs || t > be ? 0 : back((t - bs) / .4, 1.5) * (1 - clamp((t - be + .2) / .2));
+  const EX = (ep.story.extras ?? []).map((e) => { const s = wt(e), q = e.typ === 'hundhimmel' ? 0 : clamp((t - Math.min(s + e.bis, e.bleibt ? 1e9 : (L[e.zeile + 1]?.start ?? 1e9) - .3)) / .22); return {...e, s0: s, p: t < s ? 0 : back((t - s) / .34, 2) * (1 - q)}; }).filter((e) => e.p > 0);
+  const vb = vi - 2, bs = L[vb].words[1]?.s ?? L[vb].start, be = L[a2].start - .17, bp = t < bs || t > be ? 0 : back((t - bs) / .4, 1.5) * (1 - clamp((t - be + .2) / .2));
   const zw = L[vb].words.find((w) => /zeit/i.test(w.w))?.s ?? L[vb].end - .8, zp = t < zw - .1 || t > be ? 0 : back((t - zw + .1) / .36, 1.4) * (1 - clamp((t - be + .2) / .2));
   const app = L[a2].words.find((w) => norm(w.w) === norm(ep.story.app))?.s ?? L[a2].start + 4, lw = L[a2].words, inT = lw[lw.length - 2].s - .12, outT = L[vi].end + .1; const ap = t < app - .05 || t > inT + .1 ? 0 : back((t - app + .05) / .34, 1.9) * (1 - clamp((t - inT + .08) / .18));
+  const snow = (ep.story.schnee ?? []).includes(ep.story.sets[tr.filter((x) => t >= x + .45).length]);
   const CY = 735; // point fixe du zoom sur les personnages
   const world = `translate(${W / 2},${CY}) scale(${c.z}) translate(${-c.x},${-CY})`;
   const feet = .775 * H, S = .98; const headM = feet - 760;
@@ -164,24 +169,26 @@ export const JesusEpisode: React.FC<{ep: Ep}> = ({ep}) => {
         {bp ? <circle cx={-PX} cy={headM - 230} r={480} fill="url(#glow)" opacity={bp * .95} /> : null}
         {[-PX, PX].filter((x) => x > 0 || t < inT + .2 || t > outT).map((x) => <ellipse key={x} cx={W / 2 + x - W / 2} cy={feet - 8} rx={170 + hop * .8} ry={26} fill="#3a1608" opacity={.36} />)}
         <g transform={`translate(${PX},${feet + hop}) scale(${S * (1 - Math.min(0, hop) * -.0003)},${S * (1 + Math.sin(t * 2.2 + 1) * .006)})`}><Jesus t={t} seed={2} talk={jTalk ? talk : 0} mood={jm} lookX={jTalk && li !== a2 ? -.55 : li === a2 ? -.35 : -.8} lookY={hh ? -.55 : .1} armL={jTalk ? 62 + gest(true, 0) : 16 + gest(false, 0)} armR={(jTalk ? -14 : -9) - gest(jTalk, 2) * .5 - (hh ? 26 : 0)} tilt={Math.sin(t * 1.9) * 2.2 + (jTalk ? sm * -3 : 0) - (hh ? 4 : 0)} bob={Math.sin(t * 2.3 + 1) * 4 - (jTalk ? sm * 9 : 0)} /></g>
-        <g display={t > inT + .2 && t < outT ? 'none' : undefined} transform={`translate(${-PX},${feet + hop}) scale(${S},${S * (1 + Math.sin(t * 2.4) * .006)})`}><Jonas c={ep.story.pulli} t={t} seed={1} talk={mTalk ? talk : 0} mood={mood} lookX={bp ? .15 : zp ? .7 : mTalk ? .55 : .85} lookY={hh ? -.6 : bp && !zp ? -.75 : mood === 'traurig' ? .45 : 0} armL={(mTalk ? 15 : 9) + gest(mTalk, 3) * .5} armR={mTalk ? -58 - gest(true, 0) : -14 - gest(false, 1)} tilt={Math.sin(t * 2.1 + 2) * 2.4 + (mTalk ? sm * 3 : 0) + (mood === 'traurig' ? 4 : 0)} bob={Math.sin(t * 2.4) * 4 - (mTalk ? sm * 9 : 0)} /></g>
+        <g display={t > inT + .2 && t < outT ? 'none' : undefined} transform={`translate(${-PX},${feet + hop}) scale(${S},${S * (1 + Math.sin(t * 2.4) * .006)})`}><Jonas c={ep.story.pulli} t={t} seed={1} talk={mTalk ? talk : 0} mood={mood} lookX={bp ? .15 : zp ? .7 : mTalk ? .55 : .85} muetze={ep.story.muetze} lookY={hh ? -.6 : bp && !zp ? -.75 : mood === 'traurig' ? .45 : 0} armL={(mTalk ? 15 : 9) + gest(mTalk, 3) * .5} armR={mTalk ? -58 - gest(true, 0) : -14 - gest(false, 1)} tilt={Math.sin(t * 2.1 + 2) * 2.4 + (mTalk ? sm * 3 : 0) + (mood === 'traurig' ? 4 : 0)} bob={Math.sin(t * 2.4) * 4 - (mTalk ? sm * 9 : 0)} /></g>
         {/* objets dont on parle */}
-        {g ? <g transform={`translate(0,${feet - 215 - 70 * ease((t - g.s) / 1.6) + Math.sin(t * 3.2) * 12}) scale(${g.p * .66})`}><circle cy={-190} r={330} fill="url(#glow)" opacity={.9} /><Hund t={t} ange /></g> : null}
-        {hh ? <g transform={`translate(35,${lerp(feet - 1250, feet - 800, out((t - hh.s) / .9)) + Math.sin(t * 3.2) * 13}) scale(${hh.p * .84})`}><circle cy={-190} r={330} fill="url(#glow)" opacity={.8} /><Hund t={t} ange /></g> : null}
+        {g ? <g transform={`translate(0,${feet - 215 - 70 * ease((t - g.s0) / 1.6) + Math.sin(t * 3.2) * 12}) scale(${g.p * .66})`}><circle cy={-190} r={330} fill="url(#glow)" opacity={.9} /><Hund t={t} ange /></g> : null}
+        {hh ? <g transform={`translate(35,${lerp(feet - 1250, feet - 800, out((t - hh.s0) / .9)) + Math.sin(t * 3.2) * 13}) scale(${hh.p * .84})`}><circle cy={-190} r={330} fill="url(#glow)" opacity={.8} /><Hund t={t} ange /></g> : null}
       </g>
         {fo ? <g transform={`translate(540,365) rotate(${-6 + Math.sin(t * 2.2) * 3}) scale(${fo.p * 1.12})`}><rect x={-190} y={-225} width={380} height={440} rx={14} fill="#fffaf0" stroke="#6b3218" strokeWidth={7} /><rect x={-160} y={-195} width={320} height={310} fill="#7cc7c0" stroke="#6b3218" strokeWidth={5} /><path d="M-157,60 Q-60,20 157,64 L157,112 L-157,112Z" fill="#8fae4a" /><g transform="translate(0,108) scale(.68)"><Hund t={t} /></g><text x={0} y={180} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={48} fill="#c8432f">{fo.text}</text></g> : null}
+        {EX.filter((e) => ITEMS.includes(e.typ)).map((e, i) => <g key={i} transform={`translate(${e.x ?? 540},${(e.y ?? 365) + Math.sin(t * 2.4 + i) * 9}) rotate(${Math.sin(t * 2 + i * 2) * 2.4}) scale(${e.p * (e.s ?? 1.1)})`}><Item typ={e.typ} text={e.text} t={t} u={t - e.s0} amp={talk} /></g>)}
         {bp ? <g transform={`translate(545,365)`}><Bibel t={t} p={bp * 1.25} /></g> : null}
         {zp ? <g transform={`translate(${905 + (1 - zp) * 420},770) scale(1.02)`}><Wecker t={t} /></g> : null}
-      {/* poussière dorée */}
+      {/* neige (dehors) ou poussière dorée */}
+      {snow ? Array.from({length: 70}, (_, i) => { const v = .07 + rnd(i + 9) * .1, y = (rnd(i) + t * v) % 1.06, x = rnd(i + 50) + Math.sin(t * .8 + i) * .025; return <circle key={'s' + i} cx={x * W} cy={y * H - 40} r={3 + rnd(i + 3) * 7} fill="#fff" opacity={.5 + .4 * rnd(i + 7)} />; }) : null}
       {Array.from({length: 26}, (_, i) => { const y = ((rnd(i) * 1.2 - t * (.015 + rnd(i + 9) * .03)) % 1.2 + 1.2) % 1.2, x = rnd(i + 50) + Math.sin(t * .7 + i) * .02; return <circle key={i} cx={x * W} cy={y * H} r={2.5 + rnd(i + 3) * 4.5} fill="#fff1b8" opacity={.25 + .5 * Math.abs(Math.sin(t * 1.3 + i))} />; })}
     </svg>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 78% 68% at 50% 47%,rgba(0,0,0,0) 58%,rgba(70,22,6,.5) 100%)'}} />
-    {bl ? <div style={{position: 'absolute', top: 500, left: 0, right: 0, textAlign: 'center'}}><Bubble text={bl.text ?? ''} t={t} p={bl.p} /></div> : null}
+    {bl ? <div style={{position: 'absolute', top: bl.y ?? 500, left: 0, right: 0, textAlign: 'center'}}><Bubble text={bl.text ?? ''} t={t} p={bl.p} /></div> : null}
     {ap ? <div style={{position: 'absolute', top: 330, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><div style={{display: 'flex', alignItems: 'center', gap: 26, background: '#fffdf9', borderRadius: 34, padding: '24px 48px 24px 28px', transform: `scale(${ap}) rotate(${Math.sin(t * 2) * .8}deg)`, boxShadow: '0 16px 40px rgba(60,20,0,.4)', fontFamily: F}}><AppIcon s={118} /><div><div style={{fontWeight: 800, fontSize: 56, color: '#1b1c28', lineHeight: 1.1}}>{ep.story.app}</div><div style={{fontWeight: 600, fontSize: 31, color: '#7b7a86'}}>Bibelverse · App</div></div></div></div> : null}
     <Phone ep={ep} t={t} vi={vi} inT={inT} outT={outT} />
     <Title ep={ep} t={t} /><Captions ep={ep} t={t} vi={vi} />
     <Audio src={staticFile(`jesus/jobs/${ep.name}/voix.wav`)} />
-    <Audio src={staticFile('jesus/sfx/musik.mp3')} volume={(fr) => (ep.story.musik ?? .4) * clamp((ep.duration * 30 - fr) / 14)} />
+    <Audio src={staticFile('jesus/sfx/musik_lang.mp3')} volume={(fr) => (ep.story.musik ?? .4) * clamp((ep.duration * 30 - fr) / 14)} />
     {([[.03, 'whoosh_2', .22], [.75, 'pop_1', .3], [Math.min(1.35, L[0].end - .6), 'pop_2', .34], ...tr.flatMap((x) => [[x, 'whoosh_1', .34], [x + .62, 'thud_1', .3]]), [bs, 'sparkle_1', .22], [zw - .1, 'tick_1', .4], [app - .05, 'pop_3', .34], [inT, 'whoosh_3', .3], [outT, 'whoosh_2', .24],
       ...(ep.story.extras ?? []).map((e) => [wt(e), e.typ === 'hundhimmel' ? 'sparkle_1' : 'pop_1', .3])] as [number, string, number][]).map(([s, n, v], i) => <Sequence key={i} from={Math.max(0, Math.round(s * 30))} durationInFrames={60}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>)}
   </AbsoluteFill>;

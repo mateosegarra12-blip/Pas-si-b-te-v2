@@ -1,9 +1,9 @@
 export type Word = {w: string; s: number; e: number};
 export type Line = {who: 'M' | 'J' | 'V'; start: number; end: number; words: Word[]};
-export type Extra = {typ: string; zeile: number; wort: string; n?: number; bis: number; text?: string};
+export type Extra = {typ: string; zeile: number; wort: string; n?: number; bis: number; bleibt?: boolean; text?: string; x?: number; y?: number; s?: number};
 export type Story = {
   titel: [string, string]; sets: string[]; pulli: string; app: string; stelle: string; wichtig: string;
-  rot: string[]; stimmung?: Record<string, Mood>; extras?: Extra[]; datum?: string; musik?: number;
+  rot: string[]; stimmung?: Record<string, Mood>; extras?: Extra[]; wechsel?: number[]; muetze?: boolean; schnee?: string[]; datum?: string; musik?: number;
 };
 export type Mood = 'normal' | 'traurig' | 'verlegen' | 'froh' | 'staunen';
 export type Ep = {name: string; duration: number; lines: Line[]; amp: number[]; story: Story; pieces: Record<string, string[]>};
