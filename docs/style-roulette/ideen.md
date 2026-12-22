@@ -37,10 +37,10 @@ Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst
 - P9. **Synästhesie** — les lettres ont une couleur, les sons aussi
 - P10. **Albinismus** — peau, cheveux, et surtout les yeux
 - P11. **Sechs Finger** (Polydaktylie) — gants, clavier, piano
-- P12. **Herz auf der rechten Seite** (Situs inversus) — le médecin cherche ton cœur du mauvais côté
 
 ## Déjà utilisées
 - Nierenstein (épisode 01, pilote)
 - Pfeiffersches Drüsenfieber (épisode 02)
 - Tollwut (épisode 03, thème « plus hard »)
+- Herz auf der rechten Seite / Situs inversus (épisode 04, 1re particularité)
 - Dans tes vidéos françaises de référence : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil
