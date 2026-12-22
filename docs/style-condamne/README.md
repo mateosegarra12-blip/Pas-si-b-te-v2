@@ -128,6 +128,7 @@ Hooks (mise à jour du 21/12/2026) : **« Qu'est-ce que ça fait de / d'avoir…
 | 2 | Toulouse · 1762 | « Qu'est-ce que ça fait d'avoir les os brisés sur une roue pour un fils que tu n'as pas tué ? » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
 | 3 | Moscou · 1937 | « Qu'est-ce que ça fait d'être empêché de dormir jusqu'à ce que ton cerveau lâche ? » | HEURE 24 → JOUR 7 | Celui qui dirigeait ces nuits avoue à son tour : Iejov | → script : `scripts/03-konveyer.txt` (2026-12-21)
 | 4 | Paris · 1721 | « Qu'est-ce que ça fait d'avoir les jambes écrasées entre des planches, coin après coin ? » | COIN 1 → 8 | Il ne dit rien sous la torture… puis donne des dizaines de noms quand personne ne vient le sauver : Cartouche | → script : `scripts/04-brodequins.txt` (2026-12-22)
+| 5 | Édimbourg · 1684 | « Qu'est-ce que ça fait d'avoir les pouces écrasés dans un étau de fer, tour de vis après tour de vis ? » | TOUR 1 → 5 | Le roi essaie les poucettes et dit qu'il aurait tout avoué : William Carstares | → script : `scripts/05-poucettes.txt` (2026-12-22)
 
 ## 7. Moteur de montage
 
