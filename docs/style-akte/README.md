@@ -55,7 +55,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 13 | HH · Hamburg | **Fritz Honka**, 1975 | Un incendie dans un immeuble de St. Pauli ; les pompiers ouvrent le grenier… |
 | 15 | M · München (BY) | **Oktoberfest-Attentat**, 1980 | Une bombe à l'entrée de la fête de la bière : 13 morts. Un seul auteur ? L'enquête est rouverte en 2014. |
 | 16 | RA · Rastatt (BW) | **Harry Wörz**, 1997 | Condamné pour une agression qu'il n'a pas commise, il se bat 13 ans pour être acquitté. Le vrai coupable ? Jamais trouvé. |
-| 17 | R · Regensburg (BY) | **Le fantôme « Chopper »**, 1981–82 | Une voix sortie des lavabos et des téléphones insulte les patients d'un dentiste près de Ratisbonne. La police, la poste, la télé s'en mêlent. *(bizarre)* |
 | 18 | HX · Höxter (NW) | **La maison de l'horreur de Höxter**, 2016 | Des petites annonces de rencontre, une ferme isolée, un couple. (traitement très sobre) |
 | 19 | PA · Passau (BY) | **Les morts de l'arbalète**, 2019 | Trois corps dans une chambre de pension, tués par des carreaux d'arbalète ; deux autres corps retrouvés à 600 km. *(bizarre ; traitement très sobre, sans détails)* |
 | 20 | B · Berlin | **Dagobert**, 1988–1994 | Le maître-chanteur des grands magasins qui échappait à la police avec des wagonnets de train miniature. *(épisode « respiration », moins sombre)* |
@@ -63,6 +62,7 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| 17 | R · Regensburg (BY) | **Le fantôme « Chopper »**, 1981–82 | Une voix sortie des lavabos, des crachoirs et du téléphone insulte les patients d'un dentiste de Neutraubling. Police et Poste ne trouvent rien… jusqu'à un détail. *(bizarre ; assistante mineure : jamais nommée)* | → script : `scripts/11-chopper.txt` (2026-12-22)
 | 22 | HEI · Dithmarschen (SH) | **Lars Mittank**, 2014 | Un jeune de Marne s'enfuit en courant de l'aéroport de Varna (Bulgarie), filmé par une caméra, et disparaît. Jamais retrouvé. | → script : `scripts/10-lars-mittank.txt` (2026-12-21)
 | 14 | ND · Neuburg-Schrobenhausen (BY) | **Bauer Rupp**, 2001 | Sa famille avoue l'avoir tué. En 2009, on sort sa Mercedes du Danube — lui dedans, intact. Les aveux étaient faux. *(ND déjà vu au #1 : « ce Landkreis a deux affaires »)* | → script : `scripts/09-bauer-rupp.txt` (2026-12-21)
 | 11 | M · München (BY) | **Sonja Engelbrecht**, 1995 | Une jeune femme disparaît après une soirée à Munich ; 25 ans plus tard, un os est retrouvé dans une forêt près de Kipfenberg (Bavière). Le mystère reste entier. | → script : `scripts/08-sonja-engelbrecht.txt` (2026-12-20)

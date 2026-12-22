@@ -1,0 +1,352 @@
+{
+ "kreis": {
+  "name": "Regensburg",
+  "type": "Kreis",
+  "plate": "R",
+  "label": "R · SOMMER 1981",
+  "city": "Neutraubling"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "Sommer 1981",
+   "scene": "mapzoom",
+   "title": "R · Sommer 1981"
+  },
+  {
+   "at": "Eine ganz normale",
+   "scene": "place",
+   "set": "dentist",
+   "title": "Eine Zahnarztpraxis",
+   "sub": "ganz normal",
+   "subAt": "normale",
+   "figures": [
+    {
+     "kind": "woman",
+     "x": 820
+    }
+   ]
+  },
+  {
+   "at": "Dann klingelt",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Das Telefon klingelt"
+  },
+  {
+   "at": "Am anderen Ende",
+   "scene": "word",
+   "text": "EINE STIMME",
+   "size": 150,
+   "title": "Am anderen Ende"
+  },
+  {
+   "at": "Sie nennt sich",
+   "scene": "word",
+   "text": "CHOPPER",
+   "size": 190,
+   "title": "Sie nennt sich"
+  },
+  {
+   "at": "Sie flucht",
+   "scene": "doc",
+   "head": "ANRUF · PROTOKOLL",
+   "text": "flucht. beleidigt. lacht.",
+   "hl": [
+    "lacht"
+   ],
+   "title": "Die Anrufe"
+  },
+  {
+   "at": "Bald kommt",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Nicht mehr nur",
+   "sub": "aus dem Telefon",
+   "subAt": "Telefon",
+   "zoom": 1.15
+  },
+  {
+   "at": "Sie kommt aus dem Waschbecken",
+   "scene": "place",
+   "set": "bathroom",
+   "voice": true,
+   "title": "Aus dem Waschbecken",
+   "sub": "aus der Toilette",
+   "subAt": "Toilette"
+  },
+  {
+   "at": "Aus dem Spucknapf",
+   "scene": "place",
+   "set": "dentist",
+   "voice": true,
+   "title": "Aus dem Spucknapf"
+  },
+  {
+   "at": "Patienten liegen",
+   "scene": "place",
+   "set": "dentist",
+   "title": "Mit offenem Mund",
+   "zoom": 1.2
+  },
+  {
+   "at": "Und aus dem Nichts",
+   "scene": "place",
+   "set": "dentist",
+   "voice": true,
+   "title": "„Mach's Maul auf“",
+   "zoom": 1.15
+  },
+  {
+   "at": "Manchmal bis zu",
+   "scene": "number",
+   "to": 90,
+   "suffix": "×",
+   "color": "red",
+   "size": 260,
+   "title": "Bis zu",
+   "sub": "am Tag",
+   "subAt": "Tag"
+  },
+  {
+   "at": "Die Bundespost",
+   "scene": "files",
+   "title": "Die Bundespost",
+   "sub": "prüft die Leitungen",
+   "subAt": "Leitungen",
+   "items": [
+    {
+     "head": "LEITUNG 1",
+     "lines": [
+      "ohne Befund"
+     ]
+    },
+    {
+     "head": "LEITUNG 2",
+     "lines": [
+      "ohne Befund"
+     ]
+    },
+    {
+     "head": "FANGSCHALTUNG",
+     "lines": [
+      "…"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Die Polizei hört",
+   "scene": "evidence",
+   "prop": "cassette",
+   "bag": false,
+   "title": "Die Polizei hört mit",
+   "stamp": {
+    "text": "Nichts",
+    "at": "nichts",
+    "y": 1350
+   }
+  },
+  {
+   "at": "Ganz Deutschland",
+   "scene": "news",
+   "paper": "DIE ZEITUNG",
+   "date": "1982",
+   "headline": "Der Geist von Neutraubling",
+   "kicker": "Wer ist Chopper?",
+   "silKind": "man",
+   "title": "Ganz Deutschland"
+  },
+  {
+   "at": "Reporter und",
+   "scene": "place",
+   "set": "town",
+   "windows": 0.6,
+   "title": "Reporter",
+   "sub": "und Schaulustige",
+   "subAt": "Schaulustige",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 200
+    },
+    {
+     "kind": "woman",
+     "x": 360
+    },
+    {
+     "kind": "man",
+     "x": 520
+    },
+    {
+     "kind": "man",
+     "x": 680
+    },
+    {
+     "kind": "woman",
+     "x": 840
+    }
+   ]
+  },
+  {
+   "at": "Dann übernimmt",
+   "scene": "evidence",
+   "prop": "police",
+   "bag": false,
+   "title": "Kripo Regensburg",
+   "sub": "Sonderkommission",
+   "subAt": "Sonderkommission"
+  },
+  {
+   "at": "Und einem Beamten",
+   "scene": "people",
+   "title": "Einem Beamten",
+   "sub": "fällt etwas auf",
+   "subAt": "auf",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Kripo"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Immer wenn Chopper",
+   "scene": "place",
+   "set": "dentist",
+   "voice": true,
+   "title": "Immer wenn Chopper spricht",
+   "figures": [
+    {
+     "kind": "woman",
+     "x": 860,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "at": "steht die junge",
+   "scene": "place",
+   "set": "dentist",
+   "title": "Die Helferin",
+   "sub": "mit dem Rücken zum Raum",
+   "subAt": "Rücken",
+   "zoom": 1.2,
+   "figures": [
+    {
+     "kind": "woman",
+     "x": 860,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "at": "März",
+   "scene": "people",
+   "title": "März 1982",
+   "sub": "zur Polizei gebracht",
+   "subAt": "Polizei",
+   "figures": [
+    {
+     "kind": "woman",
+     "label": "Helferin, 16"
+    },
+    {
+     "kind": "man",
+     "label": "Zahnarzt"
+    },
+    {
+     "kind": "woman",
+     "label": "seine Frau"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Sie gestehen",
+   "scene": "doc",
+   "head": "VERNEHMUNG · 1982",
+   "text": "Alles war erfunden.",
+   "hl": [
+    "erfunden"
+   ],
+   "title": "Sie gestehen",
+   "stamp": {
+    "text": "Erfunden",
+    "at": "erfunden",
+    "y": 1300
+   }
+  },
+  {
+   "at": "Die Stimme?",
+   "scene": "place",
+   "set": "bathroom",
+   "voice": true,
+   "title": "Die Stimme?",
+   "sub": "Stimmtraining",
+   "subAt": "Stimmtraining"
+  },
+  {
+   "at": "Und ein gekachelter",
+   "scene": "place",
+   "set": "dentist",
+   "title": "Gekachelter Raum",
+   "sub": "verzerrt jeden Ton",
+   "subAt": "verzerrt",
+   "zoom": 1.15
+  },
+  {
+   "at": "Die Praxis schließt",
+   "scene": "place",
+   "set": "dentist",
+   "title": "Die Praxis schließt",
+   "stamp": {
+    "text": "Geldstrafe",
+    "at": "Geldstrafe",
+    "y": 1450
+   }
+  },
+  {
+   "at": "Aber bis heute",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "16 Jahre alt"
+    }
+   ],
+   "title": "Ein Mädchen",
+   "sub": "monatelang",
+   "subAt": "monatelang"
+  },
+  {
+   "at": "die Polizei und",
+   "scene": "split",
+   "left": "POLIZEI",
+   "right": "POST",
+   "rightAt": "Post",
+   "title": "Getäuscht?"
+  },
+  {
+   "at": "Und du?",
+   "scene": "place",
+   "set": "dentist",
+   "voice": true,
+   "title": "Und du?",
+   "sub": "Hättest du sie erkannt?",
+   "subAt": "erkannt"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}
