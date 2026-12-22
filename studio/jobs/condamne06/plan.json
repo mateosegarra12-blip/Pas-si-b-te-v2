@@ -1,0 +1,42 @@
+{
+ "title": "Les hommes cagoulés",
+ "tail": 0.6,
+ "shots": [
+  {"at": 0, "scene": "cHook"},
+  {"at": "irlande", "scene": "irlande"},
+  {"at": "l armee t arrete", "scene": "arrestation6", "marks": {"liste": "liste"}},
+  {"at": "on te met un sac", "scene": "sac", "marks": {"sac": "sac", "rien": "rien pendant"}},
+  {"at": "on te place", "scene": "mur", "marks": {"doigts": "doigts", "bouges": "bouges"}},
+  {"at": "et puis le bruit", "scene": "bruit", "marks": {"radio": "radio"}},
+  {"at": "heure 6", "scene": "c6", "marks": {"secondes": "secondes"}},
+  {"at": "heure 12", "scene": "c12", "marks": {"ecroules": "ecroules", "releve": "releve", "boire": "boire"}},
+  {"at": "heure 24", "scene": "c24", "marks": {"toi": "de toi"}},
+  {"at": "heure 48", "scene": "c48", "marks": {"visages": "visages", "yeux": "yeux"}},
+  {"at": "jour 4", "scene": "j4", "marks": {"parles": "parles"}},
+  {"at": "jour 7", "scene": "j7c", "marks": {"lumiere": "lumiere", "kilos": "kilos"}},
+  {"at": "dans l armee", "scene": "cinq", "marks": {"techniques": "techniques"}},
+  {"at": "7 ans plus", "scene": "cour", "marks": {"inhumain": "inhumain", "torture": "torture"}}
+ ],
+ "counters": [
+  {"at": "1971", "num": "1971", "until": "l armee"},
+  {"at": "7 jours", "num": "7", "post": " JOURS"},
+  {"at": "heure 6", "pre": "HEURE ", "num": "6"},
+  {"at": "heure 12", "pre": "HEURE ", "num": "12"},
+  {"at": "heure 24", "pre": "HEURE ", "num": "24"},
+  {"at": "heure 48", "pre": "HEURE ", "num": "48"},
+  {"at": "jour 4", "pre": "JOUR ", "num": "4"},
+  {"at": "jour 7", "pre": "JOUR ", "num": "7"},
+  {"at": "14", "num": "14", "post": " HOMMES"},
+  {"at": "7 ans plus", "num": "7", "post": " ANS PLUS TARD", "size": 120}
+ ],
+ "sfx": [
+  {"at": "irlande", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "l armee t arrete", "file": "impact_2.wav"},
+  {"at": "sac", "file": "whoosh_3.wav", "pre": 0.1},
+  {"at": "bouges", "file": "impact_1.wav"},
+  {"at": "ecroules", "file": "impact_2.wav"},
+  {"at": "lumiere", "file": "sparkle_1.wav"},
+  {"at": "inhumain", "file": "impact_1.wav"},
+  {"at": "torture", "file": "impact_2.wav"}
+ ]
+}

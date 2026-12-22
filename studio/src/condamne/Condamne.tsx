@@ -5,7 +5,8 @@ import {SCENES as S1} from './Shots';
 import {SCENES_CALAS} from './ShotsCalas';
 import {SCENES_KONV} from './ShotsKonveyer';
 import {SCENES_BROD} from './ShotsBrodequins';
-const SCENES = {...S1, ...SCENES_CALAS, ...SCENES_KONV, ...SCENES_BROD};
+import {SCENES_CAG} from './ShotsCagoules';
+const SCENES = {...S1, ...SCENES_CALAS, ...SCENES_KONV, ...SCENES_BROD, ...SCENES_CAG};
 
 export type CShot = {scene: string; t: number; end: number; m: Record<string, number>; hook?: boolean};
 export type CCap = {t: number; end: number; words: string[]; red: number[]; wt?: number[]};
@@ -18,7 +19,7 @@ const Caption: React.FC<{c: CCap; t: number}> = ({c, t}) => {
   // le rouge avance mot par mot, au rythme de la voix (karaoké) ; le mot dit grossit un peu
   const cur = c.wt && c.wt.length === c.words.length ? c.wt.reduce((acc, w, i) => (t >= w - 0.03 ? i : acc), 0) : -1;
   return (
-    <div style={{position: 'absolute', top: 400, left: 60, right: 60, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 74, lineHeight: 1.05, letterSpacing: 1, color: '#fff', textTransform: 'uppercase', textShadow: '0 4px 14px rgba(0,0,0,.9)', transform: `scale(${0.7 + 0.3 * k})`}}>
+    <div style={{position: 'absolute', top: 400, left: 60, right: 60, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 74, lineHeight: 1.05, letterSpacing: 1, color: '#fff', textTransform: 'uppercase', textShadow: '0 4px 14px rgba(0,0,0,.9)', WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', transform: `scale(${0.7 + 0.3 * k})`}}>
       {c.words.map((w, i) => (
         <React.Fragment key={i}>
           <span style={{color: (cur >= 0 ? i === cur : c.red.includes(i)) ? K.red : '#fff', display: 'inline-block', margin: '0 5px', transform: `scale(${cur === i ? 1.08 : 1})`}}>{w}</span>
@@ -32,7 +33,7 @@ const Caption: React.FC<{c: CCap; t: number}> = ({c, t}) => {
 const Counter: React.FC<{c: CCount; t: number}> = ({c, t}) => {
   const k = pop((t - c.t) / 0.45);
   return (
-    <div style={{position: 'absolute', top: c.y ?? 530, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: c.size ?? 170, color: '#F4EEE8', textShadow: '0 6px 30px rgba(0,0,0,.85)', transform: `scale(${k})`}}>
+    <div style={{position: 'absolute', top: c.y ?? 530, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: c.size ?? 170, color: '#F4EEE8', textShadow: '0 6px 30px rgba(0,0,0,.85)', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', transform: `scale(${k})`}}>
       {c.pre}
       <span style={{color: K.red, textShadow: `0 0 30px ${K.red}88, 0 6px 30px rgba(0,0,0,.85)`}}>{c.num}</span>
       {c.post}
