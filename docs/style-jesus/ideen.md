@@ -1,8 +1,7 @@
-# 20 idées — série Jesus (allemand)
+# Idées restantes — série Jesus (allemand)
 
 | # | Question (accroche) | Verset | Punchline | 1er décor |
 |---|---|---|---|---|
-| 1 | Jesus, hast du wirklich am 24. Dezember Geburtstag? | Lukas 2,11 | Das Datum hat keiner aufgeschrieben. Aber dass ich für dich gekommen bin, schon. | Weihnachtsmarkt |
 | 2 | Jesus, darf ein Christ Alkohol trinken? | Epheser 5,18 | Du fragst nach dem Glas. Ich frage, wer wen in der Hand hält. | Biergarten |
 | 3 | Jesus, darf ein Christ Lotto spielen? | Sprüche 28,20 | Du hoffst auf sechs Zahlen. Ich kenne jedes deiner Haare. | Lotto-Kiosk |
 | 4 | Jesus, darf ein Christ sein Horoskop lesen? | 3. Mose 19,31 | Frag nicht die Sterne. Frag den, der sie gemacht hat. | Sternwarte |
@@ -27,3 +26,4 @@ Les références des 20 versets ont été contrôlées dans le texte Schlachter 
 
 ## Déjà utilisées
 - Jesus, kommt mein Hund auch in den Himmel? (Lukas 12,6) — épisode 01 `hund`
+- Jesus, hast du wirklich am 24. Dezember Geburtstag? (Lukas 2,11) — épisode 02 `weihnachten`, 1er décor : Weihnachtsmarkt

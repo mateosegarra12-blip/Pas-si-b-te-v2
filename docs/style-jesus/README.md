@@ -31,7 +31,8 @@ et un élément qui illustre le sujet (ici le chien Bello).
 
 ## Produire un épisode
 1. `jobs/jesus/<nom>/script.txt` (lignes `M:`, `J:`, `V:`) et `story.json` (titre, décors, verset, mots rouges, objets).
-2. La voix : `voix.mp3` (tout d'un bloc) ou `voix_m.mp3` + `voix_j.mp3`.
+2. **Toujours deux voix séparées** : `node scripts/jesus_texte.mjs <nom>` donne le texte de Jonas (questions + verset) et celui de Jésus ;
+   l'utilisateur envoie les 2 MP3, rangés en `voix_m.mp3` (Jonas) et `voix_j.mp3` (Jésus), identifiés en les écoutant.
 3. `node scripts/jesus.mjs <nom>` → `out/jesus_<nom>.mp4`. Silences, minutage, plans, gestes et bouches sont automatiques.
 
 Décors : `tools/jesus_sets.py` (`park`, `altstadt`, `kirche`) ; un nouveau décor n'est calculé qu'une fois.
