@@ -58,7 +58,7 @@ const Mouth: React.FC<{talk: number; mood: Mood; y: number}> = ({talk, mood, y})
     <g clipPath={`url(#m${Math.round(y)})`}><ellipse cx={0} cy={y + h * .8} rx={w * .7} ry={h * .42} fill="#f0555c" />{talk > .45 && !sad ? <rect x={-w} y={y - h * .5} width={2 * w} height={h * .22} fill="#fff7ea" /> : null}</g></g>;
 };
 
-type Body = Face & {armL: number; armR: number; tilt: number; bob: number; c?: string; muetze?: boolean; kollege?: number};
+type Body = Face & {armL: number; armR: number; tilt: number; bob: number; c?: string; muetze?: boolean; ohneHalo?: boolean; nurKopf?: boolean; kollege?: number};
 const BODY = 'M-112,330 Q-124,120 -106,56 Q-84,0 0,0 Q84,0 106,56 Q124,120 112,330 Z';
 
 /** Jonas : notre personnage — houppette blond cuivré, taches de rousseur, pull à capuche, petit poisson cousu */
@@ -93,6 +93,7 @@ export const Jonas: React.FC<Body> = (p) => {
 export const Jesus: React.FC<Body> = (p) => {
   const skin = '#f0b27d', c = '#fbf0dc', hair = '#7d4524';
   return <g>
+    <g display={p.nurKopf ? 'none' : undefined}>
     {[-44, 44].map((x) => <g key={x} transform={`translate(${x},-62)`}><P d="M-17,-10 L17,-10 L17,34 L-17,34Z" c={skin} /><P d={circ(4, 44, 36, 17)} c="#9a5a30" rim={12} /></g>)}
     <g transform={`translate(0,${-476 + p.bob * .4})`}>
       <Arm x={-138} y={66} rot={p.armL} c={c} skin={skin} cuff="#e3b04a" /><Arm x={138} y={66} rot={p.armR} c={c} skin={skin} cuff="#e3b04a" />
@@ -101,9 +102,9 @@ export const Jesus: React.FC<Body> = (p) => {
       </P>
       <clipPath id="robe"><path d="M-128,408 Q-122,120 -106,56 Q-84,0 0,0 Q84,0 106,56 Q122,120 128,408 Z" /></clipPath>
       <g clipPath="url(#robe)"><path d="M-104,0 L-36,-20 L142,330 L112,410 Z" fill="#17918f" stroke={INK} strokeWidth={5} /><path d="M-90,8 L118,392 M-48,-10 L134,330" stroke="#f2c75c" strokeWidth={6} /><path d="M-104,0 L-36,-20 L142,330 L112,410 Z" fill="url(#tissu)" /></g>
-    </g>
+    </g></g>
     <g transform={`translate(0,${-606 + p.bob}) rotate(${p.tilt},0,110)`}>
-      <g transform={`rotate(${p.t * 9})`}><circle r={214} fill="url(#halo)" /><circle r={184} fill="none" stroke="#ffd566" strokeWidth={13} opacity={1} />{Array.from({length: 16}, (_, i) => <path key={i} d="M0,-196 L0,-214" stroke="#ffe08a" strokeWidth={7} strokeLinecap="round" transform={`rotate(${i * 22.5})`} opacity={.55 + .45 * Math.sin(p.t * 3 + i)} />)}</g>
+      <g display={p.ohneHalo ? 'none' : undefined} transform={`rotate(${p.t * 9})`}><circle r={214} fill="url(#halo)" /><circle r={184} fill="none" stroke="#ffd566" strokeWidth={13} opacity={1} />{Array.from({length: 16}, (_, i) => <path key={i} d="M0,-196 L0,-214" stroke="#ffe08a" strokeWidth={7} strokeLinecap="round" transform={`rotate(${i * 22.5})`} opacity={.55 + .45 * Math.sin(p.t * 3 + i)} />)}</g>
       <P d="M0,-160 Q104,-160 134,-66 Q150,10 148,90 Q152,150 134,172 Q104,186 84,164 L-84,164 Q-104,186 -134,172 Q-152,150 -148,90 Q-150,10 -134,-66 Q-104,-160 0,-160Z" c={hair} t="haar"><path d="M-120,20 Q-128,100 -112,160 M120,20 Q128,100 112,160 M-134,60 Q-136,110 -128,150 M134,60 Q136,110 128,150" fill="none" stroke="#4e2712" strokeOpacity={.6} strokeWidth={5} /></P>
       <P d="M0,-116 Q92,-104 104,-10 Q106,70 60,112 Q0,142 -60,112 Q-106,70 -104,-10 Q-92,-104 0,-116Z" c={skin} rim={0}><circle cx={-72} cy={36} r={22} fill="#f0714f" opacity={.22} /><circle cx={72} cy={36} r={22} fill="#f0714f" opacity={.22} /></P>
       <P d="M-105,14 Q-86,52 -44,48 Q-20,38 0,46 Q20,38 44,48 Q86,52 105,14 Q112,92 74,140 Q40,186 0,196 Q-40,186 -74,140 Q-112,92 -105,14Z" c={hair} t="haar" rim={0}><path d="M-60,90 Q-46,140 -20,168 M60,90 Q46,140 20,168 M0,120 L0,176" fill="none" stroke="#4e2712" strokeOpacity={.6} strokeWidth={4.5} /></P>

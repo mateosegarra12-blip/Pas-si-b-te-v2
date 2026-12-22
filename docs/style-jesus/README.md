@@ -47,3 +47,6 @@ et un élément qui illustre le sujet (ici le chien Bello).
 
 Décors : `tools/jesus_sets.py` (`park`, `altstadt`, `kirche`) ; un nouveau décor n'est calculé qu'une fois.
 Versets : Schlachter 1951, à vérifier mot à mot avant chaque script (« daß » → « dass »).
+
+## Logo
+`node scripts/jesus_logo.mjs` (3 versions dans `logo/`, dessin : `studio/src/jesus/Logo.tsx`).
