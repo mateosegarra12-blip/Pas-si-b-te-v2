@@ -126,6 +126,7 @@ Hooks (mise à jour du 21/12/2026) : **« Qu'est-ce que ça fait de / d'avoir…
 | 1 | Florence · 1513 | « Suspendu par les bras pour un nom sur une liste. » | CHUTE 1 → 6 | Tu sors et tu écris *Le Prince* : tu es Machiavel | → script : `scripts/01-machiavel.txt` (2026-12-20)
 | 2 | Toulouse · 1762 | « Qu'est-ce que ça fait d'avoir les os brisés sur une roue pour un fils que tu n'as pas tué ? » | COUP 1 → 11 | 3 ans après ta mort, on te déclare innocent : Jean Calas | → script : `scripts/02-calas.txt` (2026-12-21)
 | 3 | Moscou · 1937 | « Qu'est-ce que ça fait d'être empêché de dormir jusqu'à ce que ton cerveau lâche ? » | HEURE 24 → JOUR 7 | Celui qui dirigeait ces nuits avoue à son tour : Iejov | → script : `scripts/03-konveyer.txt` (2026-12-21)
+| 4 | Paris · 1721 | « Qu'est-ce que ça fait d'avoir les jambes écrasées entre des planches, coin après coin ? » | COIN 1 → 8 | Il ne dit rien sous la torture… puis donne des dizaines de noms quand personne ne vient le sauver : Cartouche | → script : `scripts/04-brodequins.txt` (2026-12-22)
 
 ## 7. Moteur de montage
 
