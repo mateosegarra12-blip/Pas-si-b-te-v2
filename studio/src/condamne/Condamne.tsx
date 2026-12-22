@@ -4,9 +4,10 @@ import {CFPS, CH, CW, Defs, FONT, K, clamp01, pop} from './theme';
 import {SCENES as S1} from './Shots';
 import {SCENES_CALAS} from './ShotsCalas';
 import {SCENES_KONV} from './ShotsKonveyer';
-const SCENES = {...S1, ...SCENES_CALAS, ...SCENES_KONV};
+import {SCENES_BROD} from './ShotsBrodequins';
+const SCENES = {...S1, ...SCENES_CALAS, ...SCENES_KONV, ...SCENES_BROD};
 
-export type CShot = {scene: string; t: number; end: number; m: Record<string, number>};
+export type CShot = {scene: string; t: number; end: number; m: Record<string, number>; hook?: boolean};
 export type CCap = {t: number; end: number; words: string[]; red: number[]; wt?: number[]};
 export type CCount = {t: number; end: number; pre: string; num: string; post: string; y?: number; size?: number};
 export type CSfx = {t: number; file: string; vol?: number};
@@ -64,7 +65,7 @@ export const Condamne: React.FC<{sb: CSB}> = ({sb}) => {
   const drift = 1.6;
   // hook (1er plan, toutes les vidéos) : pas de flèche ni de rectangle, tout passe par la caméra :
   // dézoom violent, zooms « coups de poing » pendant le cri, dézoom quand la voix part, puis lente avancée
-  const hook = shot.t === 0;
+  const hook = shot.t === 0 || !!shot.hook;
   const z = hook ? hookZoom(lt, d) : z0 + (z1 - z0) * drift * clamp01(lt / d);
   const punch = hook ? 0 : 0.1 * Math.pow(1 - clamp01(lt / 0.3), 2);
   const cap = sb.caps.find((c) => t >= c.t && t < c.end);

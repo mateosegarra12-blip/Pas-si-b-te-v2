@@ -1,0 +1,49 @@
+{
+ "title": "Les brodequins",
+ "tail": 0.6,
+ "shots": [
+  {"at": 0, "scene": "bHook"},
+  {"at": "paris", "scene": "paris"},
+  {"at": "tu es cartouche", "scene": "cartouche"},
+  {"at": "on t a enfin", "scene": "attrape", "marks": {"noms": "les noms"}},
+  {"at": "on t assoit", "scene": "pose", "marks": {"place": "place", "serrees": "serrees", "brodequins": "brodequins"}},
+  {"at": "le bourreau", "scene": "bourreau", "marks": {"enfonce": "enfoncent"}},
+  {"at": "premier coin", "scene": "coin1", "marks": {"machoire": "machoire"}},
+  {"at": "deuxieme coin", "scene": "coin2", "marks": {"violets": "violets", "plus": "laissant plus"}},
+  {"at": "troisieme coin", "scene": "coin3", "marks": {"grincer": "grincer"}},
+  {"at": "quatrieme coin", "scene": "coin4", "marks": {"medecin": "medecin"}},
+  {"at": "on te demande", "scene": "noms", "marks": {"tais": "tais"}},
+  {"at": "cinquieme coin", "scene": "coins58", "marks": {"six": "sixieme", "genoux": "craquent", "huit": "huit", "rien": "dis rien"}},
+  {"at": "tu tiens", "scene": "serment", "marks": {"viendront": "viendront"}},
+  {"at": "le 28", "scene": "greve", "marks": {"cherches": "cherches", "personne": "personne"}},
+  {"at": "alors tu demandes", "scene": "aveux", "marks": {"noms": "des noms"}}
+ ],
+ "counters": [
+  {"at": "1721", "num": "1721", "until": "tu es cartouche"},
+  {"at": "premier coin", "pre": "COIN ", "num": "1"},
+  {"at": "deuxieme coin", "pre": "COIN ", "num": "2"},
+  {"at": "troisieme coin", "pre": "COIN ", "num": "3"},
+  {"at": "quatrieme coin", "pre": "COIN ", "num": "4"},
+  {"at": "cinquieme coin", "pre": "COIN ", "num": "5"},
+  {"at": "sixieme", "pre": "COIN ", "num": "6"},
+  {"at": "huit coins", "pre": "COIN ", "num": "8"},
+  {"at": "le 28", "num": "28", "post": " NOVEMBRE", "size": 120}
+ ],
+ "sfx": [
+  {"at": "paris", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "attrape", "file": "impact_2.wav"},
+  {"at": "brodequins", "file": "impact_1.wav"},
+  {"at": "enfoncent", "file": "impact_1.wav"},
+  {"at": "premier coin", "file": "impact_2.wav"},
+  {"at": "deuxieme coin", "file": "impact_2.wav"},
+  {"at": "troisieme coin", "file": "impact_2.wav"},
+  {"at": "grincer", "file": "impact_1.wav"},
+  {"at": "quatrieme coin", "file": "impact_2.wav"},
+  {"at": "cinquieme coin", "file": "impact_2.wav"},
+  {"at": "sixieme", "file": "impact_2.wav"},
+  {"at": "craquent", "file": "impact_1.wav"},
+  {"at": "huit coins", "file": "impact_2.wav"},
+  {"at": "tu tiens", "file": "whoosh_2.wav", "pre": 0.15},
+  {"at": "personne", "file": "thud_1.wav"}
+ ]
+}
