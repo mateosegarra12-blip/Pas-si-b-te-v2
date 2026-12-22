@@ -42,4 +42,5 @@ Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst
 ## Déjà utilisées
 - Nierenstein (épisode 01, pilote)
 - Pfeiffersches Drüsenfieber (épisode 02)
+- Tollwut (épisode 03, thème « plus hard »)
 - Dans tes vidéos françaises de référence : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil
