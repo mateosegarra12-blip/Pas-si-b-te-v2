@@ -44,4 +44,5 @@ Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst
 - Tollwut (épisode 03, thème « plus hard »)
 - Herz auf der rechten Seite / Situs inversus (épisode 04, 1re particularité)
 - Tetanus (épisode 05)
+- Meningitis / Hirnhautentzündung (épisode 06)
 - Dans tes vidéos françaises de référence : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil
