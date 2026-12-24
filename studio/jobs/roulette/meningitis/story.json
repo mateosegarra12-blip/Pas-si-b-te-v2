@@ -1,0 +1,840 @@
+{
+ "frage": "WELCHE KRANKHEIT HEUTE?",
+ "treffer": "MENINGITIS",
+ "tempo": 1.0,
+ "bgStart": "lila",
+ "bgEnde": "tuerkis",
+ "rad": [
+  [
+   "icon_migraene",
+   "MIGRÄNE"
+  ],
+  [
+   "icon_kraetze",
+   "KRÄTZE"
+  ],
+  [
+   "icon_tetanus",
+   "TETANUS"
+  ],
+  [
+   "icon_meningitis",
+   "MENINGITIS"
+  ],
+  [
+   "icon_grippe",
+   "GRIPPE"
+  ],
+  [
+   "icon_zahn",
+   "ZAHNSCHMERZEN"
+  ],
+  [
+   "icon_erfrierung",
+   "ERFRIERUNG"
+  ],
+  [
+   "icon_laeuse",
+   "LÄUSE"
+  ],
+  [
+   "icon_windpocken",
+   "WINDPOCKEN"
+  ]
+ ],
+ "stop": "bei:",
+ "start": "Auch bekannt",
+ "ende": "Und, worauf",
+ "endTag": "SCHREIB'S IN DIE KOMMENTARE",
+ "endTagAb": "nächsten",
+ "endFrage": "WAS KOMMT ALS NÄCHSTES?",
+ "szenen": [
+  {
+   "ab": "Auch bekannt",
+   "bg": "himmel",
+   "uhr": [
+    7.5,
+    7.6
+   ],
+   "dinge": [
+    {
+     "el": "hirnhaut",
+     "x": 540,
+     "y": 990,
+     "s": 1.1
+    }
+   ],
+   "tags": [
+    {
+     "text": "HIRNHAUTENTZÜNDUNG",
+     "farbe": "red",
+     "ab": "Hirnhautentzündung",
+     "x": 540,
+     "y": 1370,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Schuld",
+   "bg": "limette",
+   "uhr": [
+    7.6,
+    7.65
+   ],
+   "dinge": [
+    {
+     "el": "kokken",
+     "x": 540,
+     "y": 985,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "MENINGOKOKKEN",
+     "farbe": "violet",
+     "ab": "Meningokokken",
+     "x": 540,
+     "y": 1380,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Etwa jeder",
+   "bg": "sonne",
+   "uhr": [
+    7.65,
+    7.7
+   ],
+   "dinge": [
+    {
+     "el": "menge",
+     "x": 540,
+     "y": 1180,
+     "s": 1.25,
+     "n": 5,
+     "hot": 2,
+     "hotMood": "froh"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 VON 10",
+     "farbe": "red",
+     "ab": "zehnte",
+     "x": 540,
+     "y": 680,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "in Nase",
+   "bg": "rosa",
+   "uhr": [
+    7.7,
+    7.75
+   ],
+   "dinge": [
+    {
+     "el": "nase",
+     "x": 540,
+     "y": 1010,
+     "s": 0.98
+    }
+   ],
+   "tags": [
+    {
+     "text": "NASE",
+     "farbe": "orange",
+     "ab": "Nase",
+     "x": 840,
+     "y": 840
+    },
+    {
+     "text": "RACHEN",
+     "farbe": "orange",
+     "ab": "Rachen",
+     "x": 790,
+     "y": 1260
+    },
+    {
+     "text": "MERKT NICHTS",
+     "farbe": "white",
+     "ab": "merken",
+     "x": 540,
+     "y": 1400
+    }
+   ]
+  },
+  {
+   "ab": "Ein Kuss",
+   "bg": "mint",
+   "uhr": [
+    7.75,
+    7.8
+   ],
+   "dinge": [
+    {
+     "el": "kuss",
+     "x": 290,
+     "y": 900,
+     "s": 0.82
+    },
+    {
+     "el": "husten",
+     "x": 790,
+     "y": 900,
+     "s": 0.82,
+     "ab": "oder"
+    }
+   ],
+   "tags": [
+    {
+     "text": "KUSS",
+     "farbe": "red",
+     "ab": "Kuss",
+     "x": 280,
+     "y": 1360
+    },
+    {
+     "text": "HUSTEN",
+     "farbe": "blue",
+     "ab": "Husten",
+     "x": 790,
+     "y": 1360
+    }
+   ]
+  },
+  {
+   "ab": "Vor vier",
+   "bg": "nacht",
+   "uhr": [
+    7.8,
+    7.95
+   ],
+   "dinge": [
+    {
+     "el": "party",
+     "x": 540,
+     "y": 930,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "VOR 4 TAGEN",
+     "farbe": "white",
+     "ab": "vier",
+     "x": 250,
+     "y": 640
+    },
+    {
+     "text": "PARTY",
+     "farbe": "yellow",
+     "ab": "Party",
+     "x": 850,
+     "y": 640
+    }
+   ]
+  },
+  {
+   "ab": "Acht Uhr",
+   "bg": "pfirsich",
+   "uhr": [
+    8,
+    9
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 390,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schmerz",
+       "Kopfschmerzen"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "Kopfschmerzen"
+      ]
+     ]
+    },
+    {
+     "el": "thermometer",
+     "x": 800,
+     "y": 1010,
+     "s": 0.95,
+     "q": [
+      "Fieber",
+      "Kopfschmerzen"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "FIEBER",
+     "farbe": "red",
+     "ab": "Fieber",
+     "x": 800,
+     "y": 740
+    },
+    {
+     "text": "KOPFWEH",
+     "farbe": "orange",
+     "ab": "Kopfschmerzen",
+     "x": 200,
+     "y": 760
+    },
+    {
+     "text": "MÜDE BEINE",
+     "farbe": "blue",
+     "ab": "müde",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Nur eine",
+   "bg": "himmel",
+   "uhr": [
+    9,
+    9.8
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schock",
+       "Irrtum"
+      ]
+     ],
+     "bust": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUR EINE GRIPPE?",
+     "farbe": "white",
+     "ab": "Grippe",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "IRRTUM!",
+     "farbe": "red",
+     "ab": "Irrtum",
+     "x": 540,
+     "y": 1380,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Zwölf Uhr",
+   "bg": "sonne",
+   "uhr": [
+    12,
+    13
+   ],
+   "dinge": [
+    {
+     "el": "vorhang",
+     "x": 730,
+     "y": 960,
+     "s": 1,
+     "q": [
+      "ziehst",
+      "zu"
+     ]
+    },
+    {
+     "el": "figur",
+     "x": 250,
+     "y": 900,
+     "s": 0.98,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schmerz",
+       "brennt"
+      ],
+      [
+       "muede",
+       "Vorhänge"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "Licht"
+      ],
+      [
+       "zeigen",
+       "ziehst"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ZU HELL!",
+     "farbe": "red",
+     "ab": "brennt",
+     "x": 250,
+     "y": 680
+    },
+    {
+     "text": "VORHANG ZU",
+     "farbe": "violet",
+     "ab": "Vorhänge",
+     "x": 730,
+     "y": 1360
+    }
+   ]
+  },
+  {
+   "ab": "Fünfzehn Uhr",
+   "bg": "mint",
+   "uhr": [
+    15,
+    15.7
+   ],
+   "dinge": [
+    {
+     "el": "nacken",
+     "x": 520,
+     "y": 990,
+     "s": 1.6,
+     "q": [
+      "Es",
+      "geht"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "KINN AUF DIE BRUST",
+     "farbe": "white",
+     "ab": "Kinn",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "NACKEN STEIF!",
+     "farbe": "red",
+     "ab": "Nacken",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Siebzehn Uhr",
+   "bg": "pfirsich",
+   "uhr": [
+    17,
+    17.02
+   ],
+   "dinge": [
+    {
+     "el": "bein",
+     "x": 560,
+     "y": 1000,
+     "s": 1.05,
+     "q": [
+      "Dunkle",
+      "Bein"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "DUNKLE FLECKEN",
+     "farbe": "red",
+     "ab": "Flecken",
+     "x": 540,
+     "y": 680,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Deine Freundin",
+   "bg": "himmel",
+   "uhr": [
+    17.02,
+    17.05
+   ],
+   "dinge": [
+    {
+     "el": "bein",
+     "x": 560,
+     "y": 1130,
+     "s": 1.1,
+     "q": 1,
+     "riss": [
+      "drückt",
+      "darauf"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "GLASTEST",
+     "farbe": "blue",
+     "ab": "Glas",
+     "x": 250,
+     "y": 680,
+     "gross": true
+    },
+    {
+     "text": "SIE BLEIBEN!",
+     "farbe": "red",
+     "ab": "bleiben",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Alarm",
+   "bg": "koralle",
+   "uhr": [
+    17.05,
+    17.08
+   ],
+   "dinge": [
+    {
+     "el": "hautblut",
+     "x": 540,
+     "y": 1000,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "ALARM!",
+     "farbe": "yellow",
+     "ab": "Alarm",
+     "x": 540,
+     "y": 660,
+     "gross": true
+    },
+    {
+     "text": "BLUT UNTER DER HAUT",
+     "farbe": "red",
+     "ab": "Blut",
+     "x": 540,
+     "y": 1360
+    }
+   ]
+  },
+  {
+   "ab": "Siebzehn Uhr fünf",
+   "bg": "rosa",
+   "uhr": [
+    17.083,
+    17.15
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 290,
+     "y": 900,
+     "s": 1.02,
+     "look": "b",
+     "mood": "schock"
+    },
+    {
+     "el": "handy",
+     "x": 760,
+     "y": 990,
+     "s": 1,
+     "q": [
+      "ruft",
+      "Zwei"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "NOTRUF 112",
+     "farbe": "red",
+     "ab": "Zwei",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Jetzt",
+   "bg": "blau",
+   "uhr": [
+    17.2,
+    17.9
+   ],
+   "dinge": [
+    {
+     "el": "rettung",
+     "x": 540,
+     "y": 1010,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "JEDE MINUTE ZÄHLT",
+     "farbe": "red",
+     "ab": "jede",
+     "x": 540,
+     "y": 660,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Achtzehn Uhr",
+   "bg": "tuerkis",
+   "uhr": [
+    18,
+    18.5
+   ],
+   "dinge": [
+    {
+     "el": "infusion",
+     "x": 520,
+     "y": 1030,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "KRANKENHAUS",
+     "farbe": "white",
+     "ab": "Krankenhaus",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "ANTIBIOTIKA",
+     "farbe": "green",
+     "ab": "Antibiotika",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Etwa jeder",
+   "bg": "lila",
+   "uhr": [
+    18.5,
+    19
+   ],
+   "dinge": [
+    {
+     "el": "sterben",
+     "x": 540,
+     "y": 1010,
+     "s": 1,
+     "tote": 1,
+     "q": [
+      "Zehnte",
+      "trotzdem"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 VON 10 STIRBT",
+     "farbe": "red",
+     "ab": "Zehnte",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Andere",
+   "bg": "sonne",
+   "uhr": [
+    19,
+    20
+   ],
+   "dinge": [
+    {
+     "el": "ohr",
+     "x": 310,
+     "y": 980,
+     "s": 1.1
+    },
+    {
+     "el": "prothese",
+     "x": 780,
+     "y": 980,
+     "s": 1,
+     "ab": "oder"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GEHÖR",
+     "farbe": "orange",
+     "ab": "Gehör",
+     "x": 310,
+     "y": 1300
+    },
+    {
+     "text": "EIN BEIN",
+     "farbe": "red",
+     "ab": "Bein",
+     "x": 780,
+     "y": 1300
+    }
+   ]
+  },
+  {
+   "ab": "Du hattest",
+   "bg": "mint",
+   "uhr": [
+    20,
+    21.5
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 340,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "froh",
+       "Glück"
+      ]
+     ]
+    },
+    {
+     "el": "figur",
+     "x": 740,
+     "y": 900,
+     "s": 1,
+     "look": "b",
+     "mood": "froh"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GLÜCK GEHABT!",
+     "farbe": "green",
+     "ab": "Glück",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    },
+    {
+     "text": "NICHT GEWARTET",
+     "farbe": "violet",
+     "ab": "nicht",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Also merk",
+   "bg": "magenta",
+   "uhr": [
+    21.5,
+    22.5
+   ],
+   "dinge": [
+    {
+     "el": "thermometer",
+     "x": 170,
+     "y": 990,
+     "s": 0.9,
+     "q": [
+      "Fieber",
+      "+.4"
+     ]
+    },
+    {
+     "el": "nacken",
+     "x": 465,
+     "y": 980,
+     "s": 0.95,
+     "q": [
+      "steifer",
+      "Nacken"
+     ]
+    },
+    {
+     "el": "handy",
+     "x": 935,
+     "y": 990,
+     "s": 0.62,
+     "ab": "Sofort",
+     "q": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "FIEBER",
+     "farbe": "orange",
+     "ab": "Fieber",
+     "x": 175,
+     "y": 1260
+    },
+    {
+     "text": "STEIFER NACKEN",
+     "farbe": "orange",
+     "ab": "steifer",
+     "x": 475,
+     "y": 740
+    },
+    {
+     "text": "SOFORT HILFE!",
+     "farbe": "red",
+     "ab": "Sofort",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  }
+ ]
+}
