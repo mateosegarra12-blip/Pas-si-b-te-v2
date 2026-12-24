@@ -42,7 +42,7 @@ const Uhr: React.FC<{h: number; h0: number; t: number}> = ({h, h0, t}) => { cons
 const Szene: React.FC<{sz: any; t: number}> = ({sz, t}) => { const u = t - sz.t0, D = sz.t1 - sz.t0;
   const zoom = 1 + .05 * u / D, out = sz.raus !== undefined ? Math.max(0, t - sz.raus - .15) : 0;
   return <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '540px 980px'}}><svg width={1080} height={1920}>{sz.dinge.map((d: any, i: number) => { const at = d.ab ?? sz.t0 - .06 + i * .1, k = pop(t, at); if (!k) return null; const El = DINGE[d.el];
-      const p: any = {...d}; for (const key of ['q', 'grow', 'riss', 'knubbel', 'sabber', 'schaum', 'herz']) if (Array.isArray(d[key])) p[key] = interpolate(t, d[key], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
+      const p: any = {...d}; for (const key of ['q', 'grow', 'riss', 'knubbel', 'sabber', 'schaum', 'herz', 'zitter']) if (Array.isArray(d[key])) p[key] = interpolate(t, d[key], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
       p.mood = step(d.mood, t, 'ok'); p.pose = step(d.pose, t, 'normal'); let rot = 0; if (d.kipp) { rot = d.kipp[0][0]; for (const [v, a] of d.kipp) if (a !== undefined && t >= a) rot += (v - rot) * Math.min(1, pop(t, a)); }
       delete p.x; delete p.y; delete p.s; const fall = out ? Math.pow(Math.max(0, out - i * .1), 2) * 2600 : 0;
       return <g key={i} transform={`translate(${d.x} ${d.y + fall + Math.sin(t * 1.9 + i * 2) * 7}) rotate(${rot}) scale(${(d.s ?? 1) * k})`}><El {...p} t={t} /></g>; })}</svg>

@@ -1,0 +1,918 @@
+{
+ "frage": "WELCHE KRANKHEIT HEUTE?",
+ "treffer": "TETANUS",
+ "tempo": 1.0,
+ "bgStart": "tuerkis",
+ "bgEnde": "magenta",
+ "rad": [
+  [
+   "icon_laeuse",
+   "LÄUSE"
+  ],
+  [
+   "icon_windpocken",
+   "WINDPOCKEN"
+  ],
+  [
+   "icon_erfrierung",
+   "ERFRIERUNG"
+  ],
+  [
+   "icon_tetanus",
+   "TETANUS"
+  ],
+  [
+   "icon_migraene",
+   "MIGRÄNE"
+  ],
+  [
+   "icon_zahn",
+   "ZAHNSCHMERZEN"
+  ],
+  [
+   "icon_kraetze",
+   "KRÄTZE"
+  ],
+  [
+   "icon_druesen",
+   "DRÜSENFIEBER"
+  ],
+  [
+   "icon_grippe",
+   "GRIPPE"
+  ]
+ ],
+ "stop": "bei:",
+ "start": "Auch bekannt",
+ "ende": "Und, worauf",
+ "endTag": "SCHREIB'S IN DIE KOMMENTARE",
+ "endTagAb": "nächsten",
+ "endFrage": "WAS KOMMT ALS NÄCHSTES?",
+ "szenen": [
+  {
+   "ab": "Auch bekannt",
+   "bg": "lila",
+   "uhr": [
+    6.5,
+    6.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 890,
+     "s": 1.08,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "grinsen",
+       "Wundstarrkrampf"
+      ]
+     ],
+     "zitter": [
+      "als",
+      "Wundstarrkrampf"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "WUNDSTARRKRAMPF",
+     "farbe": "red",
+     "ab": "Wundstarrkrampf",
+     "x": 540,
+     "y": 1380,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Selbst",
+   "bg": "himmel",
+   "uhr": [
+    6.6,
+    6.7
+   ],
+   "dinge": [
+    {
+     "el": "sterben",
+     "x": 540,
+     "y": 1010,
+     "s": 1,
+     "q": [
+      "zehn",
+      "Prozent"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "10-20 % STERBEN",
+     "farbe": "red",
+     "ab": "zwanzig",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vor einer",
+   "bg": "sonne",
+   "uhr": [
+    6.7,
+    6.8
+   ],
+   "dinge": [
+    {
+     "el": "tritt",
+     "x": 540,
+     "y": 1080,
+     "s": 1,
+     "q": [
+      "trittst",
+      "Nagel"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "VOR 1 WOCHE",
+     "farbe": "white",
+     "ab": "Woche",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "AUTSCH!",
+     "farbe": "red",
+     "ab": "Nagel",
+     "x": 790,
+     "y": 860,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Der Rost",
+   "bg": "pfirsich",
+   "uhr": [
+    6.8,
+    6.85
+   ],
+   "dinge": [
+    {
+     "el": "nagel",
+     "x": 770,
+     "y": 980,
+     "s": 1.1
+    },
+    {
+     "el": "figur",
+     "x": 350,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "Irrtum"
+      ]
+     ],
+     "pose": [
+      [
+       "kopf"
+      ],
+      [
+       "normal",
+       "Irrtum"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ROST SCHULD?",
+     "farbe": "white",
+     "ab": "schuld",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "IRRTUM!",
+     "farbe": "red",
+     "ab": "Irrtum",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Es sind",
+   "bg": "limette",
+   "uhr": [
+    6.85,
+    6.9
+   ],
+   "dinge": [
+    {
+     "el": "bakterien",
+     "x": 540,
+     "y": 985,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "BAKTERIEN",
+     "farbe": "violet",
+     "ab": "Bakterien",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "AUS DER ERDE",
+     "farbe": "orange",
+     "ab": "Erde",
+     "x": 540,
+     "y": 1360
+    }
+   ]
+  },
+  {
+   "ab": "In der Wunde",
+   "bg": "rosa",
+   "uhr": [
+    6.9,
+    6.95
+   ],
+   "dinge": [
+    {
+     "el": "gift",
+     "x": 540,
+     "y": 985,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "NERVENGIFT",
+     "farbe": "red",
+     "ab": "Nervengift",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Was sonst",
+   "bg": "himmel",
+   "uhr": [
+    6.95,
+    6.99
+   ],
+   "dinge": [
+    {
+     "el": "kalender",
+     "x": 310,
+     "y": 960,
+     "s": 1.3,
+     "text": "1-2-3",
+     "sub": "TAGE"
+    },
+    {
+     "el": "stoppuhr",
+     "x": 770,
+     "y": 980,
+     "s": 1,
+     "ab": "erlebst"
+    }
+   ],
+   "tags": [
+    {
+     "text": "IM ZEITRAFFER",
+     "farbe": "violet",
+     "ab": "heute",
+     "x": 540,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Sieben Uhr",
+   "bg": "sonne",
+   "uhr": [
+    7,
+    7.9
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schmerz",
+       "klemmt"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "trinken",
+       "Brötchen"
+      ]
+     ]
+    },
+    {
+     "el": "broetchen",
+     "x": 530,
+     "y": 1010,
+     "s": 0.62,
+     "ab": "Brötchen"
+    },
+    {
+     "el": "schloss",
+     "x": 810,
+     "y": 960,
+     "s": 1.25,
+     "ab": "klemmt"
+    }
+   ],
+   "tags": [
+    {
+     "text": "KIEFER KLEMMT",
+     "farbe": "red",
+     "ab": "klemmt",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Zehn Uhr",
+   "bg": "mint",
+   "uhr": [
+    10,
+    10.4
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "nicht"
+      ]
+     ],
+     "bust": true
+    },
+    {
+     "el": "schloss",
+     "x": 540,
+     "y": 1150,
+     "s": 0.95,
+     "ab": "nicht"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GEHT NICHT AUF",
+     "farbe": "red",
+     "ab": "auf",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Dein Gesicht",
+   "bg": "pfirsich",
+   "uhr": [
+    10.4,
+    11
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "mood": [
+      [
+       "schmerz"
+      ],
+      [
+       "grinsen",
+       "verzieht"
+      ]
+     ],
+     "bust": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "EIN GRINSEN?",
+     "farbe": "white",
+     "ab": "Grinsen",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "KEIN LACHEN!",
+     "farbe": "red",
+     "ab": "lachst",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Dreizehn Uhr",
+   "bg": "himmel",
+   "uhr": [
+    13,
+    14
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "grinsen",
+       "steif"
+      ]
+     ],
+     "zitter": [
+      "Nacken",
+      "Brett"
+     ]
+    },
+    {
+     "el": "brett",
+     "x": 800,
+     "y": 1000,
+     "s": 1,
+     "ab": "Hart"
+    }
+   ],
+   "tags": [
+    {
+     "text": "NACKEN",
+     "farbe": "orange",
+     "ab": "Nacken",
+     "x": 170,
+     "y": 985
+    },
+    {
+     "text": "BAUCH",
+     "farbe": "orange",
+     "ab": "Bauch",
+     "x": 170,
+     "y": 1140
+    },
+    {
+     "text": "HART WIE EIN BRETT",
+     "farbe": "red",
+     "ab": "Brett",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Sechzehn Uhr",
+   "bg": "limette",
+   "uhr": [
+    16,
+    16.5
+   ],
+   "dinge": [
+    {
+     "el": "tuer",
+     "x": 280,
+     "y": 985,
+     "s": 1.02,
+     "q": [
+      "Tür",
+      "knallt"
+     ]
+    },
+    {
+     "el": "figur",
+     "x": 770,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schock",
+       "knallt"
+      ],
+      [
+       "grinsen",
+       "Körper"
+      ]
+     ],
+     "zitter": [
+      "dein",
+      "verkrampft"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "KNALL!",
+     "farbe": "yellow",
+     "ab": "knallt",
+     "x": 330,
+     "y": 650,
+     "gross": true
+    },
+    {
+     "text": "KRAMPF!",
+     "farbe": "red",
+     "ab": "verkrampft",
+     "x": 740,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Licht",
+   "bg": "koralle",
+   "uhr": [
+    16.5,
+    17
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1000,
+     "s": 0.86,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "grinsen",
+       "Alles"
+      ]
+     ],
+     "zitter": [
+      "löst",
+      "Krampf"
+     ]
+    },
+    {
+     "el": "birne",
+     "x": 200,
+     "y": 800,
+     "s": 1
+    },
+    {
+     "el": "lautsprecher",
+     "x": 860,
+     "y": 800,
+     "s": 1,
+     "ab": "Lärm"
+    },
+    {
+     "el": "finger",
+     "x": 860,
+     "y": 1160,
+     "s": 0.92,
+     "ab": "Berührung"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LICHT",
+     "farbe": "yellow",
+     "ab": "Licht",
+     "x": 200,
+     "y": 1010
+    },
+    {
+     "text": "LÄRM",
+     "farbe": "blue",
+     "ab": "Lärm",
+     "x": 870,
+     "y": 960
+    },
+    {
+     "text": "BERÜHRUNG",
+     "farbe": "mint",
+     "ab": "Berührung",
+     "x": 850,
+     "y": 1310
+    }
+   ]
+  },
+  {
+   "ab": "Achtzehn Uhr",
+   "bg": "tuerkis",
+   "uhr": [
+    18,
+    18.6
+   ],
+   "dinge": [
+    {
+     "el": "bogen",
+     "x": 540,
+     "y": 1030,
+     "s": 1,
+     "q": [
+      "biegt",
+      "Bogen"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "WIE EIN BOGEN",
+     "farbe": "red",
+     "ab": "Bogen",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Und das",
+   "bg": "magenta",
+   "uhr": [
+    18.6,
+    19
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "mood": "grinsen",
+     "zitter": 0.6,
+     "bust": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "DAS SCHLIMMSTE",
+     "farbe": "white",
+     "ab": "Schlimmste",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "HELLWACH!",
+     "farbe": "yellow",
+     "ab": "hellwach",
+     "x": 540,
+     "y": 1380,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Zwanzig Uhr",
+   "bg": "nacht",
+   "uhr": [
+    20,
+    20.6
+   ],
+   "dinge": [
+    {
+     "el": "intensiv",
+     "x": 520,
+     "y": 1030,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "INTENSIVSTATION",
+     "farbe": "red",
+     "ab": "Intensivstation",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "DUNKEL",
+     "farbe": "violet",
+     "ab": "dunkler",
+     "x": 300,
+     "y": 1330
+    },
+    {
+     "text": "STILL",
+     "farbe": "blue",
+     "ab": "stiller",
+     "x": 760,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Eine Maschine",
+   "bg": "blau",
+   "uhr": [
+    20.6,
+    21
+   ],
+   "dinge": [
+    {
+     "el": "beatmung",
+     "x": 540,
+     "y": 985,
+     "s": 1.12
+    }
+   ],
+   "tags": [
+    {
+     "text": "SIE ATMET FÜR DICH",
+     "farbe": "white",
+     "ab": "atmet",
+     "x": 540,
+     "y": 1400
+    }
+   ]
+  },
+  {
+   "ab": "Die gute",
+   "bg": "mint",
+   "uhr": [
+    21,
+    21.5
+   ],
+   "dinge": [
+    {
+     "el": "spritze",
+     "x": 360,
+     "y": 950,
+     "s": 1.1,
+     "q": [
+      "Eine",
+      "Impfung"
+     ]
+    },
+    {
+     "el": "schild",
+     "x": 760,
+     "y": 960,
+     "s": 1.15,
+     "ab": "schützt"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GUTE NACHRICHT",
+     "farbe": "green",
+     "ab": "gute",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "IMPFUNG!",
+     "farbe": "violet",
+     "ab": "Impfung",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Aber nur",
+   "bg": "sonne",
+   "uhr": [
+    21.5,
+    22
+   ],
+   "dinge": [
+    {
+     "el": "kalender",
+     "x": 540,
+     "y": 990,
+     "s": 1.75,
+     "text": "10",
+     "sub": "JAHRE"
+    },
+    {
+     "el": "spritze",
+     "x": 880,
+     "y": 1100,
+     "s": 0.62,
+     "ab": "auffrischst"
+    }
+   ],
+   "tags": [
+    {
+     "text": "ALLE 10 JAHRE",
+     "farbe": "orange",
+     "ab": "zehn",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "AUFFRISCHEN!",
+     "farbe": "red",
+     "ab": "auffrischst",
+     "x": 540,
+     "y": 1370,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Also",
+   "bg": "himmel",
+   "uhr": [
+    22,
+    22.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 290,
+     "y": 910,
+     "s": 0.96,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "letzte"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "wann"
+      ]
+     ]
+    },
+    {
+     "el": "impfpass",
+     "x": 760,
+     "y": 980,
+     "s": 0.92,
+     "q": [
+      "letzte",
+      "Schau"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "WANN WAR DEINE LETZTE?",
+     "farbe": "white",
+     "ab": "letzte",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "SCHAU NACH!",
+     "farbe": "red",
+     "ab": "Impfpass",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  }
+ ]
+}
