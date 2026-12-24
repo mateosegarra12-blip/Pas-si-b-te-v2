@@ -69,3 +69,17 @@ La voix ElevenLabs lit souvent plus vite que prévu : une date courte (« 19. Ma
 - Dans `story.json` : `{"scene": "photo", "img": "lieu.jpg", "credit": "Foto: …"}` (zoom lent + étalonnage noir/rouge), ou dans un Polaroid : `"items": [{"img": "portrait.jpg", "caption": "…"}]`.
 - Toujours indiquer la source (`credit`). Privilégier : photos libres (Wikimedia Commons), documents officiels, photos publiées par la police pour un avis de recherche, photos fournies par l'utilisateur avec leurs droits.
 - **Visage automatique** : une photo nommée `portrait.jpg` (ou .png/.webp) dans `img/` remplace d'elle-même toutes les silhouettes des Polaroids (les moments où la voix dit le nom). Rien d'autre à écrire.
+
+## Début de vidéo différent à chaque vidéo (24/12/2026)
+
+TikTok pénalise les vidéos qui commencent toutes pareil. Le tirage au sort reste **toujours sur la carte**, mais il est animé d'une façon différente à chaque nouvelle vidéo, automatiquement (rotation enregistrée dans `jobs/<série>/_intros.json`, une vidéo déjà montée garde la sienne) :
+
+| variante | ce qu'on voit |
+|---|---|
+| `roulette` | les Landkreise clignotent au hasard puis s'arrêtent (version d'origine) |
+| `scan` | un rectangle rouge + viseur saute de Landkreis en Landkreis et se verrouille |
+| `pins` | des punaises rouges tombent sur la carte, une seule reste |
+| `loupe` | une loupe glisse sur la carte et grossit chaque Landkreis tiré |
+| `whip` | la caméra file, zoomée, de région en région, puis recule sur le bon |
+
+Forcer un choix : `"intro": "loupe"` dans story.json, ou `--intro=loupe` dans la commande.

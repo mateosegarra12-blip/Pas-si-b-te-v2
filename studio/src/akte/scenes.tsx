@@ -4,7 +4,7 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {C, F} from './theme';
 import {clamp, eInOut, eOut, lerp, noise1, prog, rnd, spring} from './lib';
 import {Cone} from './bg';
-import {GermanyMap, KREISE, findKreis, fullView, geo, kreisView, lotteryState, mixView} from './map';
+import {GermanyMap, KREISE, findKreis, fullView, geo, kreisView, lotteryState, mixView, type MapView} from './map';
 import {Lines, Paper, Polaroid, Prop, Silhouette, StampMark, Typed} from './props';
 import {SetSvg} from './sets';
 import {Theo} from './theo';
@@ -25,9 +25,45 @@ export const Plate: React.FC<{code: string; s?: number}> = ({code, s = 1}) => (
   </div>
 );
 
-const scenes: Record<string, React.FC<{c: Ctx}>> = {
-  // ---------- 0. Tirage au sort (avant la voix) ----------
-  lottery: ({c}) => {
+// ---------- Débuts de vidéo (variantes) ----------
+const settleOf = (c: Ctx) => (c.story as any).tm.settle as number;
+const Arrow: React.FC<{x: number; y: number; p: number; t: number; rot?: number}> = ({x, y, p, t, rot = 45}) => (
+  <g transform={`translate(${x + 160 * (1 - eOut(p)) + Math.sin(t * 9) * 8},${y}) rotate(${rot})`} opacity={p}>
+    <path d="M0 0 L36 -26 L36 -12 L120 -12 L120 12 L36 12 L36 26Z" fill={C.red} stroke="#fff" strokeWidth={4} />
+  </g>
+);
+// rectangle rouge qui se dessine (périmètre animé)
+const DrawRect: React.FC<{x: number; y: number; w: number; h: number; p: number; sw?: number}> = ({x, y, w, h, p, sw = 8}) => {
+  const per = 2 * (w + h);
+  return <rect x={x} y={y} width={w} height={h} fill="none" stroke={C.red} strokeWidth={sw} strokeDasharray={per} strokeDashoffset={per * (1 - clamp(p))} style={{filter: `drop-shadow(0 0 14px ${C.red})`}} />;
+};
+
+// position lissée du Landkreis « en cours » du tirage (pour faire glisser loupe / caméra sans à-coups)
+const smoothPick = (lt: number, i: number, seed: number, end: number, v: MapView) => {
+  let mx = 0, my = 0, n = 0;
+  for (const d of [0, 0.04, 0.08, 0.12, 0.16]) {
+    const st = lotteryState(Math.max(0, lt - d), i, seed, end);
+    const cur = st.settled ? [String(i), 1] : Object.entries(st.lit).sort((a, b) => b[1] - a[1])[0];
+    const k = cur ? +cur[0] : i;
+    mx += KREISE[k].x; my += KREISE[k].y; n++;
+  }
+  mx /= n; my /= n;
+  return {mx, my, x: 540 + (mx - v.cx) * v.scale, y: 930 + (my - v.cy) * v.scale};
+};
+// anneau + flèche rouge sur le Landkreis choisi (fin de tirage)
+const Lock: React.FC<{c: Ctx; i: number; t0: number; ringless?: boolean}> = ({c, i, t0, ringless}) => {
+  const ring = prog(c.lt, t0 + 0.02, 0.3);
+  if (ring <= 0) return null;
+  const v = fullView(900);
+  const X = 540 + (KREISE[i].x - v.cx) * v.scale, Y = 930 + (KREISE[i].y - v.cy) * v.scale;
+  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+    {!ringless && <circle cx={X} cy={Y} r={lerp(140, 52, eOut(ring))} fill="none" stroke="#fff" strokeWidth={5} opacity={0.4 + 0.6 * ring} />}
+    <Arrow x={X + 70} y={Y + 70} p={ring} t={c.lt} />
+  </svg>;
+};
+
+const intros: Record<string, React.FC<{c: Ctx}>> = {
+  roulette: ({c}) => {
     const i = kIndex(c.story);
     const st = lotteryState(c.lt, i, 7, (c.story as any).tm.settle);
     const ring = prog(c.lt, st.tSettle + 0.02, 0.3);
@@ -44,6 +80,94 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
         </g>
       </svg>}
     </>;
+  },
+
+
+  // scanner : un rectangle rouge saute de Landkreis en Landkreis et se verrouille sur le bon
+  scan: ({c}) => {
+    const i = kIndex(c.story);
+    const st = lotteryState(c.lt, i, 11, settleOf(c));
+    const v = fullView(900);
+    const pos = (k: number) => ({x: 540 + (KREISE[k].x - v.cx) * v.scale, y: 930 + (KREISE[k].y - v.cy) * v.scale});
+    const cur = Object.entries(st.lit).sort((a, b) => b[1] - a[1])[0];
+    const k = st.settled ? i : cur ? Number(cur[0]) : i;
+    const P = pos(k);
+    const lock = prog(c.lt, st.tSettle, 0.35);
+    const w = lerp(190, 120, eOut(lock));
+    const sweep = (c.lt * 900) % 2100 - 100;
+    return <>
+      <GermanyMap view={v} centerY={930} lit={st.lit} target={i} targetA={st.settled ? 0.7 + 0.3 * Math.sin(c.lt * 12) : 0} />
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        {!st.settled && <rect x={0} y={sweep} width={1080} height={8} fill={C.red} opacity={0.45} />}
+        <line x1={0} y1={P.y} x2={1080} y2={P.y} stroke={C.red} strokeWidth={2} opacity={0.6} />
+        <line x1={P.x} y1={0} x2={P.x} y2={1920} stroke={C.red} strokeWidth={2} opacity={0.6} />
+        <rect x={P.x - w / 2} y={P.y - w / 2} width={w} height={w} fill="none" stroke={st.settled ? '#fff' : C.red} strokeWidth={7} style={{filter: `drop-shadow(0 0 12px ${C.red})`}} />
+        {lock > 0 && <Arrow x={P.x + 80} y={P.y + 80} p={lock} t={c.lt} />}
+      </svg>
+      {lock > 0 && <div style={{position: 'absolute', left: P.x + 80, top: P.y - 150, fontFamily: F.type, fontSize: 34, color: '#fff', background: C.red, padding: '4px 14px', opacity: lock}}>{c.story.kreis.plate} ✓</div>}
+    </>;
+  },
+
+  // épingles : des punaises rouges tombent sur la carte ; une seule reste, sur le bon Landkreis
+  pins: ({c}) => {
+    const i = kIndex(c.story), end = settleOf(c);
+    const st = lotteryState(c.lt, i, 23, end);
+    const v = fullView(900);
+    const pins = Object.entries(st.lit).map(([k, a]) => ({x: KREISE[+k].x, y: KREISE[+k].y, a: +k === i && st.settled ? 1 : Math.min(1, a * 1.6)}));
+    if (st.settled && !pins.some((p) => p.x === KREISE[i].x)) pins.push({x: KREISE[i].x, y: KREISE[i].y, a: 1});
+    return <>
+      <GermanyMap view={v} centerY={930} lit={st.lit} target={i} targetA={st.settled ? 0.7 + 0.3 * Math.sin(c.lt * 12) : 0} pins={pins} />
+      <Lock c={c} i={i} t0={st.tSettle} />
+    </>;
+  },
+
+  // loupe : une loupe glisse sur la carte, grossit chaque Landkreis tiré au sort et s'arrête sur le bon
+  loupe: ({c}) => {
+    const i = kIndex(c.story), end = settleOf(c);
+    const v = fullView(900);
+    const st = lotteryState(c.lt, i, 31, end);
+    const P = smoothPick(c.lt, i, 31, end, v);
+    const R = 190, zoom = 2.8;
+    return <>
+      <GermanyMap view={v} centerY={930} lit={st.lit} target={i} targetA={st.settled ? 0.7 + 0.3 * Math.sin(c.lt * 12) : 0} />
+      <div style={{position: 'absolute', left: P.x - 540, top: P.y - 930, width: 1080, height: 1920, clipPath: `circle(${R}px at 540px 930px)`, background: '#1a0c0c'}}>
+        <GermanyMap view={{cx: P.mx, cy: P.my, scale: v.scale * zoom}} centerY={930} lit={st.lit} target={i} targetA={st.settled ? 1 : 0} />
+      </div>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <line x1={P.x + R * 0.72} y1={P.y + R * 0.72} x2={P.x + R * 1.45} y2={P.y + R * 1.45} stroke="#2a1f1f" strokeWidth={34} strokeLinecap="round" />
+        <circle cx={P.x} cy={P.y} r={R} fill="rgba(255,255,255,0.05)" stroke="#e8e1d8" strokeWidth={14} />
+        <circle cx={P.x} cy={P.y} r={R} fill="none" stroke={st.settled ? C.red : '#5a4b46'} strokeWidth={5} />
+      </svg>
+      <Lock c={c} i={i} t0={st.tSettle} ringless />
+    </>;
+  },
+
+  // caméra : la caméra file de région en région (carte zoomée), puis recule et montre le bon Landkreis
+  whip: ({c}) => {
+    const i = kIndex(c.story), end = settleOf(c);
+    const v = fullView(900);
+    const st = lotteryState(c.lt, i, 41, end);
+    const P = smoothPick(c.lt, i, 41, end, v);
+    const back = eInOut(prog(c.lt, st.tSettle, 0.45));
+    const near = {cx: P.mx, cy: P.my, scale: v.scale * 2.6};
+    const view = back > 0 ? mixView(v, {cx: KREISE[i].x, cy: KREISE[i].y, scale: v.scale * 2.6}, 1 - back) : near;
+    return <>
+      <GermanyMap view={view} centerY={930} lit={st.lit} target={i} targetA={st.settled ? 0.7 + 0.3 * Math.sin(c.lt * 12) : 0} />
+      {back <= 0 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}><DrawRect x={340} y={730} w={400} h={400} p={1} sw={6} /></svg>}
+      {back >= 1 && <Lock c={c} i={i} t0={st.tSettle + 0.45} />}
+    </>;
+  },
+};
+
+const scenes: Record<string, React.FC<{c: Ctx}>> = {
+  // ---------- 0. Tirage au sort (avant la voix) ----------
+  // Le début change à chaque vidéo (story.intro, choisi automatiquement par scripts/akte.mjs) :
+  // toujours un tirage au sort sur la carte, mais animé différemment : roulette (Landkreise qui clignotent),
+  // scan (rectangle rouge qui saute), pins (punaises qui tombent), loupe (loupe qui glisse), whip (caméra qui file).
+  lottery: ({c}) => {
+    const v = (c.story as any).intro ?? 'roulette';
+    const I = intros[v] ?? intros.roulette;
+    return <I c={c} />;
   },
 
   // ---------- 1. Zoom sur le Landkreis + plaque ----------

@@ -45,6 +45,21 @@ story.imgBase = `jobs/${series}/${name}/img/`;
 const portrait = fs.existsSync(imgDir) ? fs.readdirSync(imgDir).find((f) => /^portrait\.(jpe?g|png|webp)$/i.test(f)) : undefined;
 if (portrait) for (const sh of story.shots) for (const it of (sh.scene === 'photos' ? sh.items ?? [] : [])) if (!it.img && ['sil', 'woman'].includes(it.kind)) it.img = portrait;
 if (portrait) console.log(`visage réel : ${portrait} placé dans les Polaroids`);
+// début de vidéo différent à chaque vidéo (TikTok pénalise les débuts identiques) : toujours la roulette sur la carte, animée autrement ;
+// chaque nouvelle vidéo prend la variante suivante ; une vidéo déjà montée garde la sienne ; "intro" dans story.json force un choix
+{
+  const INTROS = ['roulette', 'scan', 'pins', 'loupe', 'whip'];
+  const f = path.join(root, 'jobs', series, '_intros.json');
+  const used = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {order: [], by: {}};
+  if (opts.intro) story.intro = opts.intro;
+  if (!story.intro) story.intro = used.by[name];
+  if (!story.intro) {
+    const last = used.order.length ? used.by[used.order[used.order.length - 1]] : 'roulette';
+    story.intro = INTROS[(INTROS.indexOf(last) + 1) % INTROS.length];
+  }
+  if (!opts.still && used.by[name] !== story.intro) { used.by[name] = story.intro; used.order = [...used.order.filter((x) => x !== name), name]; fs.writeFileSync(f, JSON.stringify(used, null, 1)); }
+  console.log(`début de vidéo : ${story.intro}`);
+}
 story.name = name; story.country = country; story.audio = `jobs/${series}/${name}/voix.mp3`; story.voiceDur = dur;
 story.words = JSON.parse(fs.readFileSync(path.join(job, 'words.json'), 'utf8'));
 
