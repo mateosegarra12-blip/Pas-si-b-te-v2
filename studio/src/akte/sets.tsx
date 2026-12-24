@@ -19,7 +19,7 @@ export const Sky: React.FC<{moon?: boolean; tone?: string}> = ({moon = true, ton
 
 export const Ground: React.FC<{y?: number}> = ({y = 1380}) => <rect x={0} y={y} width={1080} height={1920 - y} fill="#0a0707" />;
 
-export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number; snow?: boolean; tracks?: number; smoke?: boolean; attic?: boolean; item?: boolean; ufo?: string; marks?: boolean; voice?: boolean}> = ({set, t, windows = 0.4, police, fire, lt = 0, snow, tracks, smoke, attic, item, ufo, marks, voice}) => {
+export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?: boolean; fire?: boolean; lt?: number; snow?: boolean; tracks?: number; smoke?: boolean; attic?: boolean; item?: boolean; ufo?: string; marks?: boolean; voice?: boolean; beam?: boolean; cable?: boolean}> = ({set, t, windows = 0.4, police, fire, lt = 0, snow, tracks, smoke, attic, item, ufo, marks, voice, beam, cable}) => {
   const siren = police ? (Math.sin(t * 14) > 0 ? 'rgba(60,110,255,0.32)' : 'rgba(230,40,40,0.32)') : null;
   let body: React.ReactNode = null;
   if (set === 'house' || set === 'farm') {
@@ -234,6 +234,19 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       <rect x={880} y={860} width={140} height={90} fill="#3a4143" stroke="#596062" strokeWidth={4} />
       {Array.from({length: 4}).map((_, i) => <line key={i} x1={895 + i * 34} y1={880} x2={895 + i * 34} y2={935} stroke="#9aa2a4" strokeWidth={5} />)}
     </g>;
+  } else if (set === 'avenue') {
+    // avenue au petit matin (gris-bleu, pas noir) : route en perspective, trottoir, arbres nus, réverbères
+    body = <g>
+      <rect width={1080} height={1380} fill="url(#dawn)" />
+      <rect x={0} y={760} width={1080} height={300} fill="rgba(210,200,200,0.10)" />
+      {Array.from({length: 9}).map((_, i) => { const x = 40 + i * 130 + (i % 2) * 20, h = 380 + rnd(i * 3) * 160; return <g key={i} stroke="#2c2a30" fill="none"><line x1={x} y1={1000} x2={x} y2={1000 - h} strokeWidth={14} />{[0.4, 0.6, 0.8].map((f, j) => <path key={j} d={`M${x} ${1000 - h * f} q${(j % 2 ? 1 : -1) * 60} -50 ${(j % 2 ? 1 : -1) * 90} -120`} strokeWidth={6} />)}</g>; })}
+      <path d="M0 1000 L1080 1000 L1080 1920 L0 1920Z" fill="#4a4648" />
+      <path d="M420 1000 L660 1000 L1080 1600 L1080 1920 L0 1920 L0 1600Z" fill="#3a383c" />
+      {Array.from({length: 6}).map((_, i) => { const u = ((i / 6) + t * 0.15) % 1; const y = 1000 + u * u * 900, w = 6 + u * 30, h = 10 + u * 90; return <rect key={i} x={540 - w / 2} y={y} width={w} height={h} fill="#c9c2b4" opacity={0.75} />; })}
+      <path d="M660 1000 L1080 1560 L1080 1600 L652 1000Z" fill="#8a8486" />
+      <path d="M420 1000 L0 1560 L0 1600 L428 1000Z" fill="#8a8486" />
+      {[260, 820].map((x, i) => <g key={i}><line x1={x} y1={1060} x2={x} y2={700} stroke="#2a282c" strokeWidth={10} /><circle cx={x + (i ? -30 : 30)} cy={700} r={14} fill="rgba(255,236,190,0.9)" /><circle cx={x + (i ? -30 : 30)} cy={700} r={60} fill="rgba(255,236,190,0.12)" /></g>)}
+    </g>;
   } else if (set === 'beach') {
     // plage la nuit : mer, parasols, lumières d'hôtels
     body = <g>
@@ -251,14 +264,14 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
   }
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-      <defs><linearGradient id="snowfield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8f8794" /><stop offset=".6" stopColor="#625a68" /><stop offset="1" stopColor="#2a2430" /></linearGradient><radialGradient id="fairglow"><stop offset="0" stopColor="#ff9a50" stopOpacity={0.16} /><stop offset="1" stopColor="#ff9a50" stopOpacity={0} /></radialGradient><linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0.6} /><stop offset=".6" stopColor="#3a1414" stopOpacity={0.3} /><stop offset="1" stopColor="#000" stopOpacity={0.8} /></linearGradient></defs>
-      <Sky moon={set !== 'factory'} />
+      <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b4252" /><stop offset=".7" stopColor="#6a5a5c" /><stop offset="1" stopColor="#8a6e66" /></linearGradient><linearGradient id="snowfield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8f8794" /><stop offset=".6" stopColor="#625a68" /><stop offset="1" stopColor="#2a2430" /></linearGradient><radialGradient id="fairglow"><stop offset="0" stopColor="#ff9a50" stopOpacity={0.16} /><stop offset="1" stopColor="#ff9a50" stopOpacity={0} /></radialGradient><linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0.6} /><stop offset=".6" stopColor="#3a1414" stopOpacity={0.3} /><stop offset="1" stopColor="#000" stopOpacity={0.8} /></linearGradient></defs>
+      {set !== 'avenue' && <Sky moon={set !== 'factory'} />}
       {body}
       {snow ? <g>
         <rect x={0} y={1380} width={1080} height={540} fill="url(#snowfield)" />
         <path d="M0 1380 Q300 1360 540 1384 T1080 1376 L1080 1400 L0 1400Z" fill="#8a8290" opacity={0.6} />
         {Array.from({length: 60}).map((_, i) => <circle key={i} cx={(rnd(i * 1.7) * 1080 + Math.sin(t + i) * 20) % 1080} cy={((rnd(i * 2.9) * 1920) + t * (60 + rnd(i) * 50)) % 1920} r={2 + rnd(i * 5) * 3} fill="#fff" opacity={0.55} />)}
-      </g> : <Ground />}
+      </g> : set === 'avenue' ? null : <Ground />}
       {tracks !== undefined && (() => {
         // traces de pas qui partent de la forêt (bas gauche) vers la porte, et aucune qui revient
         const n = 14, shown = Math.floor(n * tracks);
@@ -285,6 +298,16 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
         {[0, 1, 2, 3].map((i) => { const u = ((lt * 0.9 + i * 0.25) % 1); return <path key={i} d={`M${vx - 60 - u * 260} ${vy - 40 - u * 360} Q${vx} ${vy - 120 - u * 520} ${vx + 60 + u * 260} ${vy - 40 - u * 360}`} fill="none" stroke="#e0261e" strokeWidth={10 - u * 6} opacity={0.9 * (1 - u)} />; })}
         <circle cx={vx} cy={vy} r={70 + 12 * Math.sin(t * 11)} fill={`rgba(224,38,30,${0.22 + 0.12 * Math.sin(t * 11)})`} />
       </g>; })()}
+      {beam && <g transform={set === 'avenue' ? 'translate(0,-330)' : undefined}>
+        {/* lumière invisible (barrière lumineuse) en travers de la route, rendue visible en rouge */}
+        <rect x={20} y={1520} width={34} height={80} fill="#2a2224" stroke="#5a4b46" strokeWidth={3} /><rect x={1026} y={1520} width={34} height={80} fill="#2a2224" stroke="#5a4b46" strokeWidth={3} />
+        <line x1={54} y1={1556} x2={54 + 972 * Math.min(1, lt / 0.6)} y2={1556} stroke="rgba(255,40,30,0.35)" strokeWidth={22} />
+        <line x1={54} y1={1556} x2={54 + 972 * Math.min(1, lt / 0.6)} y2={1556} stroke="#ff3a2a" strokeWidth={4 + 2 * Math.sin(t * 20)} />
+      </g>}
+      {cable && <g transform={set === 'avenue' ? 'translate(0,-470)' : undefined}>
+        <rect x={0} y={1440} width={1080} height={480} fill="rgba(40,30,28,0.6)" />
+        <path d={`M40 1700 L${40 + 1000 * Math.min(1, lt / 1.2)} 1700`} stroke="#d6261f" strokeWidth={10} strokeDasharray="30 14" style={{filter: 'drop-shadow(0 0 8px #d6261f)'}} />
+      </g>}
       {snow && (set === 'farm' || set === 'house') && <path d={set === 'farm' ? 'M110 992 L540 728 L970 992 L940 1000 L540 752 L140 1000Z' : 'M230 1018 L540 776 L850 1018 L830 1026 L540 798 L250 1026Z'} fill="#cfc8d2" opacity={0.85} />}
       {smoke && Array.from({length: 6}).map((_, i) => <circle key={i} cx={760 + Math.sin(t * 0.8 + i) * 25} cy={820 - ((t * 45 + i * 55) % 330)} r={24 + ((t * 45 + i * 55) % 330) / 8} fill="rgba(200,190,190,0.16)" />)}
       {smoke && <rect x={735} y={800} width={50} height={110} fill="#1d1414" />}

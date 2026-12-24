@@ -264,6 +264,17 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
         {sp > 0 && <text y={86} textAnchor="middle" fontFamily={F.title} fontSize={40} fill="#5d594f">{(arg ?? '1 DM').split(' ').slice(1).join(' ')}</text>}
       </g>
     </g>); }
+    case 'limo': return v(<g>
+      {/* berline blindée sombre mais lisible (reflets, phares allumés) */}
+      <ellipse cx={200} cy={300} rx={190} ry={20} fill="rgba(0,0,0,.5)" />
+      <path d="M20 250 L40 200 Q70 190 110 186 L150 140 Q170 125 200 125 L270 125 Q295 125 310 145 L340 186 Q375 192 385 215 L388 250Z" fill="#3c3f46" stroke="#9aa0aa" strokeWidth={4} />
+      <path d="M160 145 L195 140 L195 185 L130 185Z M210 140 L268 140 Q285 142 295 160 L315 185 L210 185Z" fill="#8fa2b8" opacity={0.75} />
+      <line x1={30} y1={222} x2={385} y2={222} stroke="#c9ced6" strokeWidth={3} />
+      <rect x={14} y={240} width={380} height={26} rx={10} fill="#2a2c31" />
+      <circle cx={100} cy={270} r={34} fill="#111" stroke="#555" strokeWidth={6} /><circle cx={310} cy={270} r={34} fill="#111" stroke="#555" strokeWidth={6} />
+      <rect x={372} y={205} width={18} height={14} rx={4} fill="#fff6d8" /><path d="M390 212 L470 190 L470 236Z" fill="rgba(255,246,216,0.25)" />
+      <circle cx={210} cy={118} r={8} fill="#c9ced6" />
+    </g>);
     case 'suitcase': return v(<g>
       <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
       <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />
@@ -276,7 +287,7 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
     case 'police': return v(<g><path d="M40 260 L70 200 Q100 160 160 156 L250 156 Q300 160 330 200 L360 260 Z" fill="#e9e6e0" /><rect x={30} y={250} width={340} height={40} rx={14} fill="#2f5d3a" /><rect x={160} y={140} width={80} height={18} rx={6} fill={Math.sin(t * 18) > 0 ? '#3a7bff' : '#123'} /><circle cx={110} cy={292} r={30} fill="#111" /><circle cx={290} cy={292} r={30} fill="#111" /><text x={200} y={278} textAnchor="middle" fontFamily={F.title} fontSize={26} fill="#fff">{T.police}</text></g>);
     case 'camper': return v(<g><rect x={40} y={130} width={320} height={150} rx={20} fill="#d9d2c4" /><rect x={290} y={170} width={60} height={60} fill="#5b6a77" /><rect x={70} y={160} width={80} height={50} fill="#5b6a77" /><circle cx={110} cy={290} r={28} fill="#111" /><circle cx={300} cy={290} r={28} fill="#111" /></g>);
     case 'dna': return v(<g>{Array.from({length: 14}).map((_, i) => { const y = 40 + i * 24; const a = Math.sin(i * 0.6 + t * 2) * 90; return <g key={i}><line x1={200 - a} y1={y} x2={200 + a} y2={y} stroke={i % 3 ? '#7fb6ff' : '#ff6a6a'} strokeWidth={4} /><circle cx={200 - a} cy={y} r={8} fill="#cfe2ff" /><circle cx={200 + a} cy={y} r={8} fill="#cfe2ff" /></g>; })}</g>);
-    case 'bike': return v(<g fill="none" stroke="#1d1b1b" strokeWidth={14}><circle cx={110} cy={260} r={70} /><circle cx={290} cy={260} r={70} /><path d="M110 260 L180 160 L290 260 M180 160 H260 L290 260 M160 140 H200" /></g>);
+    case 'bike': return v(<g fill="none" stroke="#8a7e78" strokeWidth={14}><circle cx={110} cy={260} r={70} /><circle cx={290} cy={260} r={70} /><path d="M110 260 L180 160 L290 260 M180 160 H260 L290 260 M160 140 H200" /></g>);
     case 'cassette': return v(<g><rect x={60} y={130} width={280} height={170} rx={14} fill="#2a2523" stroke="#5a4b46" strokeWidth={4} /><rect x={100} y={160} width={200} height={70} rx={8} fill="#e9e2d2" /><circle cx={150} cy={195} r={22} fill="#2a2523" /><circle cx={250} cy={195} r={22} fill="#2a2523" /></g>);
     case 'radio': return v(<g><rect x={50} y={130} width={300} height={190} rx={20} fill="#7a4a26" /><rect x={80} y={160} width={140} height={120} fill="#3a2414" />{Array.from({length: 8}).map((_, i) => <rect key={i} x={92 + i * 16} y={220 - Math.abs(Math.sin(t * 9 + i)) * 50} width={8} height={Math.abs(Math.sin(t * 9 + i)) * 50 + 6} fill={C.amber} />)}<circle cx={290} cy={250} r={30} fill="#2a1a10" /></g>);
     default: return v(<text x={200} y={230} textAnchor="middle" fontFamily={F.title} fontSize={120} fill="#7a6a64">?</text>);

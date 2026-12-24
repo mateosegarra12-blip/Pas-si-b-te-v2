@@ -60,6 +60,7 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| — | HG · Hochtaunuskreis (HE) | **Alfred Herrhausen**, 1989 | Le patron de la Deutsche Bank tué dans sa Mercedes blindée par une bombe sur un vélo, déclenchée par une barrière lumineuse. Faux ouvriers, câble sous l'asphalte, revendication RAF… aucun auteur jamais condamné. *(hors liste ; personne nommée comme suspect)* | → script : `scripts/14-herrhausen.txt` (2026-12-24, roulette de base)
 | 9 | HH · Hamburg | **Hilal Ercan**, 1999 | Une fillette de 10 ans part acheter du chewing-gum avec 1 mark… et ne revient jamais. Un inconnu donne rendez-vous à la famille dans une église : personne ne vient. *(suspect qui a avoué puis s'est rétracté : jamais nommé)* | → script : `scripts/13-hilal-ercan.txt` (2026-12-24)
 | 15 | M · München (BY) | **Oktoberfest-Attentat**, 1980 | Une bombe à l'entrée de la fête de la bière : 13 morts. « Il était seul »… mais une main retrouvée sur place n'appartient à personne, puis disparaît. Les preuves sont détruites. *(M déjà vu au #11)* | → script : `scripts/12-oktoberfest.txt` (2026-12-24)
 | 17 | R · Regensburg (BY) | **Le fantôme « Chopper »**, 1981–82 | Une voix sortie des lavabos, des crachoirs et du téléphone insulte les patients d'un dentiste de Neutraubling. Police et Poste ne trouvent rien… jusqu'à un détail. *(bizarre ; assistante mineure : jamais nommée)* | → script : `scripts/11-chopper.txt` (2026-12-22)

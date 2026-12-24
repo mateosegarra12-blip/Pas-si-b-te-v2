@@ -1,0 +1,324 @@
+{
+ "intro": "roulette",
+ "kreis": {
+  "name": "Hochtaunuskreis",
+  "type": "Kreis",
+  "plate": "HG",
+  "label": "HG · NOVEMBER 1989",
+  "city": "Bad Homburg"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "30. November",
+   "scene": "mapzoom",
+   "title": "HG · 30. November 1989"
+  },
+  {
+   "at": "Drei Wochen",
+   "scene": "news",
+   "paper": "DIE ZEITUNG",
+   "date": "November 1989",
+   "headline": "Die Mauer ist offen",
+   "kicker": "Drei Wochen später …",
+   "silKind": "man",
+   "title": "Drei Wochen nach",
+   "sub": "dem Fall der Mauer",
+   "subAt": "Mauer"
+  },
+  {
+   "at": "Kurz nach halb",
+   "scene": "place",
+   "set": "avenue",
+   "title": "8:30 Uhr",
+   "sub": "ein gepanzerter Mercedes",
+   "subAt": "Mercedes",
+   "prop": "limo",
+   "propX": 540,
+   "propY": 1180,
+   "propSize": 560
+  },
+  {
+   "at": "Hinten sitzt",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Alfred Herrhausen"
+    }
+   ],
+   "title": "Alfred Herrhausen",
+   "sub": "Chef der Deutschen Bank",
+   "subAt": "Bank"
+  },
+  {
+   "at": "Einer der mächtigsten",
+   "scene": "word",
+   "text": "MÄCHTIG",
+   "size": 170,
+   "title": "Einer der",
+   "sub": "mächtigsten Männer",
+   "subAt": "mächtigsten"
+  },
+  {
+   "at": "Vor ihm fährt",
+   "scene": "place",
+   "set": "avenue",
+   "title": "Begleitwagen",
+   "sub": "vorne und hinten",
+   "subAt": "Hinter",
+   "prop": "limo",
+   "propX": 540,
+   "propY": 1180,
+   "propSize": 480
+  },
+  {
+   "at": "Er ist gut",
+   "scene": "word",
+   "text": "GESCHÜTZT",
+   "size": 160,
+   "title": "Er ist gut"
+  },
+  {
+   "at": "Am Straßenrand steht",
+   "scene": "place",
+   "set": "avenue",
+   "title": "Am Straßenrand",
+   "sub": "ein Fahrrad",
+   "subAt": "Fahrrad",
+   "prop": "bike",
+   "propX": 880,
+   "propY": 1120,
+   "propSize": 380
+  },
+  {
+   "at": "Quer über die",
+   "scene": "place",
+   "set": "avenue",
+   "beam": true,
+   "title": "Ein Lichtstrahl",
+   "sub": "unsichtbar",
+   "subAt": "unsichtbarer",
+   "prop": "bike",
+   "propX": 880,
+   "propY": 1120,
+   "propSize": 300
+  },
+  {
+   "at": "Der Mercedes durchbricht",
+   "scene": "place",
+   "set": "avenue",
+   "beam": true,
+   "title": "Der Mercedes",
+   "sub": "durchbricht ihn",
+   "subAt": "durchbricht",
+   "prop": "limo",
+   "propX": 480,
+   "propY": 1290,
+   "propSize": 520
+  },
+  {
+   "at": "Eine Bombe",
+   "scene": "place",
+   "set": "avenue",
+   "fire": true,
+   "title": "Eine Bombe",
+   "sub": "am Fahrrad",
+   "subAt": "Fahrrad"
+  },
+  {
+   "at": "Sie durchschlägt",
+   "scene": "doc",
+   "head": "TATORT · BAD HOMBURG",
+   "text": "Panzerung durchschlagen. Genau an seiner Tür.",
+   "hl": [
+    "genau"
+   ],
+   "title": "Durch die Panzerung"
+  },
+  {
+   "at": "Er stirbt sofort",
+   "scene": "place",
+   "set": "avenue",
+   "police": true,
+   "title": "Er stirbt sofort",
+   "sub": "der Fahrer überlebt",
+   "subAt": "überlebt",
+   "prop": "police",
+   "propX": 540,
+   "propY": 1180,
+   "propSize": 460
+  },
+  {
+   "at": "Wochen vorher",
+   "scene": "place",
+   "set": "avenue",
+   "title": "Wochen vorher",
+   "sub": "Männer am Straßenrand",
+   "subAt": "Straßenrand",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 300
+    },
+    {
+     "kind": "man",
+     "x": 720
+    }
+   ]
+  },
+  {
+   "at": "Verkleidet als",
+   "scene": "place",
+   "set": "avenue",
+   "title": "Verkleidet",
+   "sub": "als Bauarbeiter",
+   "subAt": "Bauarbeiter",
+   "figures": [
+    {
+     "kind": "hood",
+     "x": 300
+    },
+    {
+     "kind": "hood",
+     "x": 720
+    }
+   ],
+   "zoom": 1.2
+  },
+  {
+   "at": "Sie haben ein Kabel",
+   "scene": "place",
+   "set": "avenue",
+   "cable": true,
+   "title": "Ein Kabel",
+   "sub": "unter dem Asphalt",
+   "subAt": "Asphalt"
+  },
+  {
+   "at": "Ein Bekennerschreiben",
+   "scene": "evidence",
+   "prop": "letter",
+   "bag": true,
+   "title": "Ein Bekennerschreiben",
+   "sub": "Absender: RAF",
+   "subAt": "RAF"
+  },
+  {
+   "at": "Aber wer genau",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "?"
+    },
+    {
+     "kind": "q",
+     "caption": "?"
+    },
+    {
+     "kind": "q",
+     "caption": "?"
+    }
+   ],
+   "title": "Wer genau?"
+  },
+  {
+   "at": "Wer hat den Lichtstrahl",
+   "scene": "place",
+   "set": "avenue",
+   "beam": true,
+   "title": "Wer spannte",
+   "sub": "den Lichtstrahl?",
+   "subAt": "Lichtstrahl",
+   "zoom": 1.2
+  },
+  {
+   "at": "Wer hat den Knopf",
+   "scene": "word",
+   "text": "WER?",
+   "size": 220,
+   "title": "Wer drückte den Knopf?"
+  },
+  {
+   "at": "Ein Mann gesteht",
+   "scene": "people",
+   "title": "Ein Mann gesteht",
+   "sub": "dann widerruft er",
+   "subAt": "widerruft",
+   "figures": [
+    {
+     "kind": "hood",
+     "label": "?"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Rund 1500",
+   "scene": "number",
+   "to": 1500,
+   "color": "red",
+   "size": 260,
+   "title": "Hinweise",
+   "sub": "über 30 Jahre",
+   "subAt": "dreißig"
+  },
+  {
+   "at": "Kein einziger",
+   "scene": "doc",
+   "head": "BUNDESANWALTSCHAFT",
+   "text": "Täter: unbekannt. Verurteilt: niemand.",
+   "hl": [
+    "niemand"
+   ],
+   "title": "Kein Täter",
+   "stamp": {
+    "text": "Ungelöst",
+    "at": "verurteilt",
+    "y": 1180
+   }
+  },
+  {
+   "at": "Die Männer vom",
+   "scene": "place",
+   "set": "avenue",
+   "title": "Die Männer",
+   "sub": "bis heute Phantome",
+   "subAt": "Phantome",
+   "figures": [
+    {
+     "kind": "hood",
+     "x": 300
+    },
+    {
+     "kind": "hood",
+     "x": 720
+    }
+   ],
+   "zoom": 1.25
+  },
+  {
+   "at": "Und du?",
+   "scene": "place",
+   "set": "avenue",
+   "beam": true,
+   "title": "Und du?",
+   "sub": "Wer steckt dahinter?",
+   "subAt": "dahinter",
+   "prop": "bike",
+   "propX": 880,
+   "propY": 1120,
+   "propSize": 380
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}
