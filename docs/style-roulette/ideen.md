@@ -2,7 +2,6 @@
 
 Règle : dès qu'un thème est choisi, il passe dans « Déjà utilisées ». Chaque chiffre est vérifié en ligne avant le script.
 
-1. **Schlafparalyse** — réveillé, mais impossible de bouger, et une ombre dans la chambre
 2. **Kälteallergie** — allergique au froid : une glace ou la piscine deviennent dangereuses
 3. **Migräne mit Aura** — d'abord des éclairs dans les yeux, puis la moitié de l'image disparaît
 4. **Blinddarmentzündung** — ça commence au nombril, puis ça descend à droite
@@ -45,4 +44,5 @@ Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst
 - Herz auf der rechten Seite / Situs inversus (épisode 04, 1re particularité)
 - Tetanus (épisode 05)
 - Meningitis / Hirnhautentzündung (épisode 06)
+- Schlafparalyse (épisode 07)
 - Dans tes vidéos françaises de référence : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil
