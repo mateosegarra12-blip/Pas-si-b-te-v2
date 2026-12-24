@@ -1,8 +1,10 @@
 {
  "order": [
-  "wiesn"
+  "wiesn",
+  "hilal"
  ],
  "by": {
-  "wiesn": "scan"
+  "wiesn": "scan",
+  "hilal": "pins"
  }
 }
