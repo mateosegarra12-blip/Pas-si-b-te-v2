@@ -1,0 +1,41 @@
+{
+ "title": "Les cages à tigres",
+ "tail": 0.6,
+ "shots": [
+  {"at": 0, "scene": "tHook"},
+  {"at": "vietnam", "scene": "vietnam"},
+  {"at": "tu es etudiant", "scene": "etudiant", "marks": {"emmene": "emmene"}},
+  {"at": "des cellules", "scene": "cellules", "marks": {"barreaux": "barreaux", "tigres": "tigres"}},
+  {"at": "on te pousse", "scene": "pousse", "marks": {"chevilles": "chevilles"}},
+  {"at": "jour 1", "scene": "tj1", "marks": {"lever": "lever", "allonger": "allonger"}},
+  {"at": "jour 3", "scene": "tj3", "marks": {"gardes": "gardes", "animal": "animal"}},
+  {"at": "semaine 2", "scene": "ts2", "marks": {"demandes": "demandes", "seau": "saut", "jette": "jette", "peau": "peau"}},
+  {"at": "mois 2", "scene": "tm2", "marks": {"dors": "dors"}},
+  {"at": "mois 6", "scene": "tm6", "marks": {"detache": "detache", "lever": "lever", "rampes": "rampes"}},
+  {"at": "juillet", "scene": "deputes", "marks": {"carte": "carte", "porte": "porte"}},
+  {"at": "les photos", "scene": "photos"},
+  {"at": "et quelques mois", "scene": "contrat", "marks": {"petites": "plus petites"}}
+ ],
+ "counters": [
+  {"at": "1969", "num": "1969", "until": "tu es etudiant"},
+  {"at": "metre et demi", "num": "1,5", "post": " M"},
+  {"at": "quatre autres", "num": "5", "post": " DANS LA CAGE", "size": 120, "until": "chevilles"},
+  {"at": "jour 1", "pre": "JOUR ", "num": "1"},
+  {"at": "jour 3", "pre": "JOUR ", "num": "3"},
+  {"at": "semaine 2", "pre": "SEMAINE ", "num": "2"},
+  {"at": "mois 2", "pre": "MOIS ", "num": "2"},
+  {"at": "mois 6", "pre": "MOIS ", "num": "6"},
+  {"at": "juillet", "pre": "JUILLET ", "num": "1970", "size": 130}
+ ],
+ "sfx": [
+  {"at": "vietnam", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "emmene", "file": "whoosh_2.wav", "pre": 0.1},
+  {"at": "tigres", "file": "impact_1.wav"},
+  {"at": "pousse", "file": "impact_2.wav"},
+  {"at": "jette", "file": "whoosh_3.wav", "pre": 0.1},
+  {"at": "rampes", "file": "thud_1.wav"},
+  {"at": "porte", "file": "impact_2.wav"},
+  {"at": "les photos", "file": "whoosh_1.wav", "pre": 0.1},
+  {"at": "plus petites", "file": "impact_1.wav"}
+ ]
+}
