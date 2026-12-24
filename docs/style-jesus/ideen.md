@@ -9,7 +9,6 @@
 | 6 | Jesus, darf ich bei der Steuer schummeln? | Römer 13,7 | Das Finanzamt sieht nicht alles. Ich schon. | Finanzamt |
 | 7 | Jesus, darf ein Christ aus der Kirche austreten? | Matthäus 18,20 | Austreten kannst du aus einer Liste. Nicht aus meinem Herzen. | Amt |
 | 8 | Jesus, ist eine Notlüge eine Sünde? | Epheser 4,25 | Eine kleine Lüge braucht immer eine große Schwester. | Wohnzimmer |
-| 9 | Jesus, wie oft muss ich jemandem vergeben? | Matthäus 18,22 | Hör auf zu zählen. Ich habe bei dir auch aufgehört. | Brücke |
 | 10 | Jesus, darf ein Christ reich sein? | 1. Timotheus 6,10 | Du darfst Geld haben. Aber Geld darf dich nicht haben. | Bank |
 | 11 | Jesus, darf ich im Auto fluchen? | Epheser 4,29 | Das Auto hört nichts. Dein Kind auf dem Rücksitz schon. | Autobahn |
 | 12 | Jesus, ist Fremdgehen im Kopf schon Betrug? | Matthäus 5,28 | Treue beginnt nicht im Bett. Sie beginnt in deinen Augen. | Café |
@@ -27,3 +26,4 @@ Les références des 20 versets ont été contrôlées dans le texte Schlachter 
 ## Déjà utilisées
 - Jesus, kommt mein Hund auch in den Himmel? (Lukas 12,6) — épisode 01 `hund`
 - Jesus, hast du wirklich am 24. Dezember Geburtstag? (Lukas 2,11) — épisode 02 `weihnachten`, 1er décor : Weihnachtsmarkt
+- Jesus, wie oft muss ich jemandem vergeben? (Matthäus 18,22) — épisode 03 `vergeben`, script écrit, voix attendues
