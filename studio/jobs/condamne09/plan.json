@@ -1,0 +1,42 @@
+{
+ "title": "Écartelé",
+ "tail": 0.6,
+ "shots": [
+  {"at": 0, "scene": "eHook"},
+  {"at": "paris", "scene": "paris"},
+  {"at": "tu t'appelles", "scene": "damiens", "marks": {"frappe": "frappe", "canif": "canif"}},
+  {"at": "la lame", "scene": "egrat", "marks": {"roi": "toucher"}},
+  {"at": "place de", "scene": "greve", "marks": {"fenetres": "fenetres", "allonge": "allonge"}},
+  {"at": "etape 1", "scene": "e1", "marks": {"brule": "brule", "soufre": "souffre"}},
+  {"at": "etape 2", "scene": "e2", "marks": {"bras": "bras", "poitrine": "poitrine", "cuisses": "cuisses"}},
+  {"at": "etape 3", "scene": "e3", "marks": {"plomb": "plomb", "hurles": "hurles", "tait": "foule se"}},
+  {"at": "etape 4", "scene": "e4", "marks": {"corde": "corde", "chevaux": "quatre chevaux"}},
+  {"at": "le bourreau donne", "scene": "tirent", "marks": {"signal": "signal", "tirent": "tirent", "craquent": "craquent", "tendu": "tendu"}},
+  {"at": "une heure", "scene": "heure", "marks": {"six": "deux chevaux", "rien": "rien", "epuises": "epuises", "tete": "tete"}},
+  {"at": "alors", "scene": "tendons", "marks": {"couteau": "couteau", "coupe": "coupe", "chevaux": "aider"}},
+  {"at": "ce jour", "scene": "dernier"},
+  {"at": "et le roi", "scene": "roi", "marks": {"lit": "lit"}}
+ ],
+ "counters": [
+  {"at": "mars", "num": "1757", "until": "tu t'appelles"},
+  {"at": "centimetre", "num": "1", "post": " CM", "until": "toucher"},
+  {"at": "etape 1", "pre": "ÉTAPE ", "num": "1"},
+  {"at": "etape 2", "pre": "ÉTAPE ", "num": "2"},
+  {"at": "etape 3", "pre": "ÉTAPE ", "num": "3", "until": "foule se"},
+  {"at": "etape 4", "pre": "ÉTAPE ", "num": "4"},
+  {"at": "une heure", "num": "1", "post": " HEURE", "until": "six"},
+  {"at": "six", "num": "6", "post": " CHEVAUX", "until": "toi"}
+ ],
+ "sfx": [
+  {"at": "paris", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "frappe", "file": "impact_2.wav"},
+  {"at": "toucher", "file": "impact_1.wav"},
+  {"at": "allonge", "file": "thud_1.wav"},
+  {"at": "brule", "file": "whoosh_3.wav"},
+  {"at": "plomb", "file": "whoosh_3.wav"},
+  {"at": "tirent", "file": "impact_1.wav"},
+  {"at": "craquent", "file": "impact_2.wav"},
+  {"at": "coupe", "file": "whoosh_3.wav"},
+  {"at": "ce jour", "file": "impact_1.wav"}
+ ]
+}
