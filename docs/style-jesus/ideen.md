@@ -15,7 +15,6 @@
 | 13 | Jesus, darf ich sonntags ausschlafen? | Hebräer 10,25 | Ich bin jeden Sonntag da. Nur dein Platz ist leer. | Schlafzimmer |
 | 14 | Jesus, sind Filter auf meinen Selfies eine Lüge? | 1. Samuel 16,7 | Für dein Herz gibt es keinen Filter. Du brauchst auch keinen. | Badezimmer |
 | 15 | Jesus, sehe ich meine Oma im Himmel wieder? | Johannes 11,25 | Du denkst, du hast sie verloren. Ich habe sie gefunden. | Omas Küche |
-| 16 | Jesus, warum habe ich ständig Angst? | 1. Petrus 5,7 | Du trägst das seit Monaten. Gib es mir heute. | Schlafzimmer bei Nacht |
 | 17 | Jesus, ich kann nicht beten. Was soll ich sagen? | Matthäus 6,7 | Das hier war gerade ein Gebet. | Bergwiese |
 | 18 | Jesus, muss ein Christ mit dem Sex bis zur Ehe warten? | Hebräer 13,4 | Wer dich wirklich liebt, rechnet nicht mit der Uhr. | Standesamt |
 | 19 | Jesus, darf ich meine Ex blockieren? | Matthäus 5,44 | Blockier die Nummer. Aber nicht dein Herz. | Parkbank |
@@ -27,3 +26,4 @@ Les références des 20 versets ont été contrôlées dans le texte Schlachter 
 - Jesus, kommt mein Hund auch in den Himmel? (Lukas 12,6) — épisode 01 `hund`
 - Jesus, hast du wirklich am 24. Dezember Geburtstag? (Lukas 2,11) — épisode 02 `weihnachten`, 1er décor : Weihnachtsmarkt
 - Jesus, wie oft muss ich jemandem vergeben? (Matthäus 18,22) — épisode 03 `vergeben`, 1er décor : Brücke
+- Jesus, warum habe ich ständig Angst? (1. Petrus 5,7) — épisode 04 `angst`, script écrit, voix attendues, 1er décor : Supermarkt
