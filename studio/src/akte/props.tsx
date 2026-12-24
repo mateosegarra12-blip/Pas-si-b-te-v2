@@ -254,6 +254,16 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <path d="M150 330 L150 220 L120 160 Q112 140 128 136 Q142 134 150 150 L170 190 L170 80 Q170 62 186 62 Q202 62 202 80 L202 170 L206 66 Q206 48 222 48 Q238 48 238 66 L236 172 L246 86 Q248 70 263 71 Q278 73 276 90 L268 190 L282 120 Q286 105 300 108 Q313 112 309 128 L290 240 Q282 300 250 330Z" fill="#3a3432" stroke="#b5aaa2" strokeWidth={6} strokeLinejoin="round" />
       <line x1={250} y1={330} x2={300} y2={380} stroke="#c9a65a" strokeWidth={4} /><rect x={290} y={370} width={90} height={46} rx={6} fill={C.paper} transform="rotate(12 335 393)" /><text x={335} y={402} textAnchor="middle" fontFamily={F.type} fontSize={26} fill="#111" transform="rotate(12 335 393)">?</text>
     </g>);
+    case 'coin': { const sp = Math.cos(t * 2.2); return v(<g>
+      {/* pièce qui tourne lentement (ex. coin:1 DM) */}
+      <ellipse cx={200} cy={340} rx={110} ry={16} fill="rgba(0,0,0,.45)" />
+      <g transform={`translate(200,200) scale(${Math.max(0.12, Math.abs(sp))},1)`}>
+        <circle r={130} fill="#c8c4b8" stroke="#7d786c" strokeWidth={10} />
+        <circle r={104} fill="none" stroke="#9a958a" strokeWidth={4} />
+        {sp > 0 && <text y={30} textAnchor="middle" fontFamily={F.title} fontSize={110} fill="#5d594f">{(arg ?? '1 DM').split(' ')[0]}</text>}
+        {sp > 0 && <text y={86} textAnchor="middle" fontFamily={F.title} fontSize={40} fill="#5d594f">{(arg ?? '1 DM').split(' ').slice(1).join(' ')}</text>}
+      </g>
+    </g>); }
     case 'suitcase': return v(<g>
       <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
       <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />

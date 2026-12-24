@@ -1,0 +1,375 @@
+{
+ "kreis": {
+  "name": "Hamburg Städte",
+  "type": "Kreis",
+  "plate": "HH",
+  "label": "HH · JANUAR 1999",
+  "city": "Lurup"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "27. Januar",
+   "scene": "mapzoom",
+   "title": "HH · 27. Januar 1999"
+  },
+  {
+   "at": "Hamburg",
+   "scene": "place",
+   "set": "flats",
+   "windows": 0.6,
+   "title": "Hamburg-Lurup",
+   "sub": "ein Wohnviertel",
+   "subAt": "Lurup"
+  },
+  {
+   "at": "Hilal ist zehn",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Hilal, 10"
+    }
+   ],
+   "title": "Hilal",
+   "sub": "10 Jahre alt",
+   "subAt": "zehn"
+  },
+  {
+   "at": "Sie kommt nach Hause",
+   "scene": "doc",
+   "head": "HALBJAHRESZEUGNIS · 1999",
+   "text": "Ein gutes Zeugnis.",
+   "hl": [
+    "gutes"
+   ],
+   "title": "Ein gutes Zeugnis"
+  },
+  {
+   "at": "Sie will sich",
+   "scene": "evidence",
+   "prop": "coin:1 DM",
+   "bag": false,
+   "title": "Eine D-Mark",
+   "sub": "für Kaugummi",
+   "subAt": "Kaugummi",
+   "size": 560
+  },
+  {
+   "at": "Der Weg zur",
+   "scene": "place",
+   "set": "town",
+   "windows": 0.5,
+   "title": "Der Weg",
+   "sub": "zur Elbgaupassage",
+   "subAt": "Elbgaupassage",
+   "figures": [
+    {
+     "kind": "child",
+     "x": 200,
+     "walk": 260,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "Ein Einkaufszentrum",
+   "scene": "place",
+   "set": "town",
+   "windows": 0.8,
+   "title": "Elbgaupassage",
+   "sub": "voller Menschen",
+   "subAt": "Menschen",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 180,
+     "walk": 40
+    },
+    {
+     "kind": "woman",
+     "x": 360,
+     "walk": -40
+    },
+    {
+     "kind": "man",
+     "x": 720,
+     "walk": 30
+    },
+    {
+     "kind": "woman",
+     "x": 880,
+     "walk": -30
+    }
+   ]
+  },
+  {
+   "at": "Hilal geht los",
+   "scene": "place",
+   "set": "flats",
+   "title": "Hilal geht los",
+   "sub": "allein",
+   "subAt": "Allein",
+   "figures": [
+    {
+     "kind": "child",
+     "x": 420,
+     "walk": 220,
+     "s": 1.0
+    }
+   ],
+   "windows": 0.5
+  },
+  {
+   "at": "Und kommt nie",
+   "scene": "place",
+   "set": "flats",
+   "title": "Und kommt",
+   "sub": "nie wieder zurück",
+   "subAt": "zurück",
+   "zoom": 1.2,
+   "stamp": {
+    "text": "Vermisst",
+    "at": "zurück",
+    "y": 1250
+   },
+   "windows": 0.3
+  },
+  {
+   "at": "Die Polizei sucht",
+   "scene": "place",
+   "set": "street",
+   "police": true,
+   "title": "Die Polizei sucht",
+   "sub": "überall",
+   "subAt": "überall",
+   "prop": "police",
+   "propX": 760,
+   "propY": 1420,
+   "propSize": 420
+  },
+  {
+   "at": "Kein Schuh",
+   "scene": "files",
+   "title": "Keine Spur",
+   "items": [
+    {
+     "head": "SCHUH",
+     "lines": [
+      "—"
+     ]
+    },
+    {
+     "head": "TASCHE",
+     "lines": [
+      "—"
+     ]
+    },
+    {
+     "head": "SPUR",
+     "lines": [
+      "—"
+     ]
+    }
+   ],
+   "stamp": {
+    "text": "Keine Spur",
+    "at": "Spur",
+    "y": 1300
+   }
+  },
+  {
+   "at": "Dann ruft ein",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Ein Unbekannter",
+   "sub": "hat Hinweise",
+   "subAt": "Hinweise"
+  },
+  {
+   "at": "Treffpunkt",
+   "scene": "place",
+   "set": "kloster",
+   "title": "Treffpunkt: eine Kirche",
+   "sub": "3. Februar 1999",
+   "subAt": "Februar"
+  },
+  {
+   "at": "Die Familie wartet",
+   "scene": "place",
+   "set": "kloster",
+   "title": "Die Familie wartet",
+   "sub": "stundenlang",
+   "subAt": "Stundenlang",
+   "figures": [
+    {
+     "kind": "woman",
+     "x": 380
+    },
+    {
+     "kind": "man",
+     "x": 540
+    },
+    {
+     "kind": "man",
+     "x": 700
+    }
+   ]
+  },
+  {
+   "at": "Niemand kommt",
+   "scene": "word",
+   "text": "NIEMAND KOMMT",
+   "size": 130,
+   "title": "Und dann"
+  },
+  {
+   "at": "Ein Mann gesteht",
+   "scene": "people",
+   "title": "Ein Mann gesteht",
+   "sub": "dann widerruft er",
+   "subAt": "widerruft",
+   "figures": [
+    {
+     "kind": "hood",
+     "label": "?"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Eine Anklage",
+   "scene": "doc",
+   "head": "STAATSANWALTSCHAFT",
+   "text": "Geständnis widerrufen. Keine Anklage.",
+   "hl": [
+    "Keine Anklage"
+   ],
+   "title": "Keine Anklage"
+  },
+  {
+   "at": "Die Jahre vergehen",
+   "scene": "place",
+   "set": "river",
+   "title": "Taucher suchen",
+   "sub": "in einem Gewässer",
+   "subAt": "Gewässer"
+  },
+  {
+   "at": "Polizisten durchkämmen",
+   "scene": "place",
+   "set": "forest",
+   "title": "Ein Wald",
+   "sub": "durchkämmt",
+   "subAt": "durchkämmen",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 250,
+     "walk": 60
+    },
+    {
+     "kind": "man",
+     "x": 540,
+     "walk": 60
+    },
+    {
+     "kind": "man",
+     "x": 830,
+     "walk": 60
+    }
+   ],
+   "stamp": {
+    "text": "Nichts",
+    "at": "Nichts",
+    "y": 1250
+   }
+  },
+  {
+   "at": "5000 Euro",
+   "scene": "number",
+   "to": 5000,
+   "suffix": " €",
+   "color": "red",
+   "size": 220,
+   "title": "Belohnung",
+   "sub": "kein entscheidender Hinweis",
+   "subAt": "Hinweis"
+  },
+  {
+   "at": "2025 wird",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Wo ist Hilal?"
+    }
+   ],
+   "title": "2025",
+   "sub": "auf Smoothie-Flaschen",
+   "subAt": "Smoothie"
+  },
+  {
+   "at": "Ihre Familie",
+   "scene": "people",
+   "title": "Ihre Familie",
+   "sub": "gibt nicht auf",
+   "subAt": "auf",
+   "figures": [
+    {
+     "kind": "woman",
+     "label": "Familie"
+    },
+    {
+     "kind": "man"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Ein Mädchen, eine",
+   "scene": "evidence",
+   "prop": "coin:1 DM",
+   "bag": false,
+   "title": "Eine D-Mark",
+   "sub": "ein paar Minuten",
+   "subAt": "Minuten",
+   "zoom": 1.2,
+   "size": 560
+  },
+  {
+   "at": "Wo ist Hilal",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "vermisst seit 27.1.1999"
+    }
+   ],
+   "title": "Wo ist Hilal?",
+   "stamp": {
+    "text": "Vermisst",
+    "at": "Hilal",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Und du?",
+   "scene": "place",
+   "set": "street",
+   "title": "Und du?",
+   "sub": "1999 in Lurup?",
+   "subAt": "Lurup"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}
