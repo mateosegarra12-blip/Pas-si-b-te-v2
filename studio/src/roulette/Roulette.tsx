@@ -33,19 +33,19 @@ const Rad: React.FC<{t: number; frage: string; rad: string[][]; pos: number; tar
     {on && treffer && <Pill text={treffer} bg={TAG.red.bg} fg="#fff" size={86} x={540} y={1318} rot={4} s={k * (1 + .02 * Math.sin(t * 8))} max={860} />}
   </AbsoluteFill>;
 };
-const Uhr: React.FC<{h: number; h0: number; t: number}> = ({h, h0, t}) => { const q = (h - h0) / (24 - h0), x = 176 + 26 + 676 * q, abend = h >= 18, m = Math.floor((h % 1) * 60);
-  const col = h < 12 ? '#FFB74A' : h < 18 ? '#5FA8F8' : '#7B5BE0';
+const Uhr: React.FC<{h: number; h0: number; h1: number; t: number}> = ({h, h0, h1, t}) => { const q = (h - h0) / (h1 - h0), x = 176 + 26 + 676 * q, abend = h >= 18 && h < 30, m = Math.floor((h % 1) * 60);
+  const col = h < 12 ? '#FFB74A' : h < 18 ? '#5FA8F8' : abend ? '#7B5BE0' : '#FFB74A';
   return <AbsoluteFill><svg width={1080} height={560}><rect x={176} y={356} width={728} height={56} rx={28} fill={INK} transform="translate(5 8)" /><rect x={176} y={350} width={728} height={56} rx={28} fill="#fff" stroke={INK} strokeWidth={8} /><rect x={186} y={360} width={Math.max(36, x - 186)} height={36} rx={18} fill={col} />
     <g transform={`translate(${x} 378) rotate(${t * 40})`}>{!abend && Array.from({length: 8}, (_, i) => <path key={i} transform={`rotate(${i * 45})`} d="M32 0 H43" stroke={INK} strokeWidth={6} strokeLinecap="round" />)}</g>
     <g transform={`translate(${x} 378)`}>{abend ? <path d="M6 -30 A30 30 0 1 0 30 12 A24 24 0 0 1 6 -30 Z" fill="#FFF3B8" stroke={INK} strokeWidth={7} strokeLinejoin="round" /> : <circle r={23} fill="#FFD43B" stroke={INK} strokeWidth={7} />}</g></svg>
-    <div style={{position: 'absolute', left: 540, top: 478, transform: 'translate(-50%,-50%)', background: INK, color: HI, borderRadius: 20, padding: '6px 34px', fontFamily: FONT, fontWeight: 800, fontSize: 58, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{Math.floor(h)}:{String(m).padStart(2, '0')} <span style={{fontSize: 40}}>UHR</span></div></AbsoluteFill>; };
+    <div style={{position: 'absolute', left: 540, top: 478, transform: 'translate(-50%,-50%)', background: INK, color: HI, borderRadius: 20, padding: '6px 34px', fontFamily: FONT, fontWeight: 800, fontSize: 58, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{Math.floor(h) % 24}:{String(m).padStart(2, '0')} <span style={{fontSize: 40}}>UHR</span></div></AbsoluteFill>; };
 const Szene: React.FC<{sz: any; t: number}> = ({sz, t}) => { const u = t - sz.t0, D = sz.t1 - sz.t0;
   const zoom = 1 + .05 * u / D, out = sz.raus !== undefined ? Math.max(0, t - sz.raus - .15) : 0;
-  return <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '540px 980px'}}><svg width={1080} height={1920}>{sz.dinge.map((d: any, i: number) => { const at = d.ab ?? sz.t0 - .06 + i * .1, k = pop(t, at); if (!k) return null; const El = DINGE[d.el];
+  return <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '540px 980px'}}><svg width={1080} height={1920}>{sz.dinge.map((d: any, i: number) => { const at = d.ab ?? sz.t0 - .06 + i * .1, k = d.fest ? 1 : pop(t, at); if (!k) return null; const El = DINGE[d.el];
       const p: any = {...d}; for (const key of ['q', 'grow', 'riss', 'knubbel', 'sabber', 'schaum', 'herz', 'zitter']) if (Array.isArray(d[key])) p[key] = interpolate(t, d[key], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
       p.mood = step(d.mood, t, 'ok'); p.pose = step(d.pose, t, 'normal'); let rot = 0; if (d.kipp) { rot = d.kipp[0][0]; for (const [v, a] of d.kipp) if (a !== undefined && t >= a) rot += (v - rot) * Math.min(1, pop(t, a)); }
       delete p.x; delete p.y; delete p.s; const fall = out ? Math.pow(Math.max(0, out - i * .1), 2) * 2600 : 0;
-      return <g key={i} transform={`translate(${d.x} ${d.y + fall + Math.sin(t * 1.9 + i * 2) * 7}) rotate(${rot}) scale(${(d.s ?? 1) * k})`}><El {...p} t={t} /></g>; })}</svg>
+      return <g key={i} transform={`translate(${d.x} ${d.y + fall + (d.fest ? 0 : Math.sin(t * 1.9 + i * 2) * 7)}) rotate(${rot}) scale(${(d.s ?? 1) * k})`}><El {...p} t={t} /></g>; })}</svg>
     {sz.tags.map((g: any, i: number) => { const k = pop(t, g.ab); return k ? <Pill key={i} text={g.text} {...TAG[g.farbe]} size={g.gross ? 74 : 50} x={g.x} y={Math.min(g.y, g.gross ? 1368 : 1392)} rot={(i % 2 ? -3.5 : 3) + Math.sin(t * 2.4 + i) * 1.1} s={k} max={g.gross ? 800 : 620} /> : null; })}</AbsoluteFill>; };
 const Caption: React.FC<{caps: any[]; t: number}> = ({caps, t}) => { const c = caps.find((c) => t >= c.s && t < c.e); if (!c) return null; const n = c.words.map((w: any) => w.w).join(' ').length, f = Math.min(66, 860 / (n * .69)), k = Math.min(1, .86 + (t - c.s) * 2);
   let act = 0; c.words.forEach((w: any, i: number) => { if (t >= w.s) act = i; });
@@ -56,5 +56,5 @@ export const Roulette: React.FC<{job: any}> = ({job}) => { const t = useCurrentF
   if (t < job.tStart) body = <><Grund bg={job.bgStart} t={t} /><Rad t={t} frage={job.frage} rad={job.rad} pos={ti - N + L * 9 + radPos(t, job.cross, N)} target={ti} lock={job.tStop} treffer={job.treffer} /><AbsoluteFill style={{background: '#fff', opacity: interpolate(t, [job.tStop, job.tStop + .06, job.tStop + .3], [0, .5, 0], clamp)}} />
     {t > job.t24 && t < job.t24 + 1.1 && <Pill text="24 H" bg={HI} fg={INK} size={62} x={540} y={1318} rot={3} s={pop(t, job.t24)} />}</>;
   else if (t >= job.tEnde) body = <><Grund bg={job.bgEnde} t={t} /><Rad t={t} frage={job.endFrage} rad={job.rad} pos={L * 9 + 1 + radPos(t, job.crossEnde, 0)} target={0} />{t > job.endTagAb && <Pill text={job.endTag} {...TAG.yellow} size={48} x={540} y={1330} rot={3} s={pop(t, job.endTagAb)} max={900} />}</>;
-  else { const sz = job.szenen.find((s: any) => t < s.t1) ?? job.szenen.at(-1); const h = interpolate(t, [sz.t0, sz.t1], sz.uhr); body = <><Grund bg={sz.bg} t={t} /><Szene sz={sz} t={t} /><Uhr h={h} h0={job.szenen[0].uhr[0] - .2} t={t} /></>; }
+  else { const sz = job.szenen.find((s: any) => t < s.t1) ?? job.szenen.at(-1); const h = interpolate(t, [sz.t0, sz.t1], sz.uhr); body = <><Grund bg={sz.bg} t={t} /><Szene sz={sz} t={t} /><Uhr h={h} h0={job.szenen[0].uhr[0] - .2} h1={job.szenen.at(-1).uhr[1] > 24 ? job.szenen[0].uhr[0] + 23.8 : 24} t={t} /></>; }
   return <AbsoluteFill>{body}<Caption caps={job.caps} t={t} />{job.audio && <Audio src={staticFile(job.audio)} />}</AbsoluteFill>; };

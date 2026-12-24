@@ -1,0 +1,940 @@
+{
+ "frage": "WELCHE KRANKHEIT HEUTE?",
+ "treffer": "SCHLAFPARALYSE",
+ "tempo": 1.0,
+ "bgStart": "blau",
+ "bgEnde": "koralle",
+ "rad": [
+  [
+   "icon_schluckauf",
+   "SCHLUCKAUF"
+  ],
+  [
+   "icon_migraene",
+   "MIGRÄNE"
+  ],
+  [
+   "icon_tinnitus",
+   "TINNITUS"
+  ],
+  [
+   "icon_schlaf",
+   "SCHLAFPARALYSE"
+  ],
+  [
+   "icon_meningitis",
+   "MENINGITIS"
+  ],
+  [
+   "icon_laeuse",
+   "LÄUSE"
+  ],
+  [
+   "icon_tetanus",
+   "TETANUS"
+  ],
+  [
+   "icon_windpocken",
+   "WINDPOCKEN"
+  ],
+  [
+   "icon_grippe",
+   "GRIPPE"
+  ]
+ ],
+ "stop": "bei:",
+ "start": "Auch bekannt",
+ "ende": "Und, worauf",
+ "endTag": "SCHREIB'S IN DIE KOMMENTARE",
+ "endTagAb": "nächsten",
+ "endFrage": "WAS KOMMT ALS NÄCHSTES?",
+ "szenen": [
+  {
+   "ab": "Auch bekannt",
+   "bg": "rosa",
+   "uhr": [
+    7.5,
+    7.6
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 540,
+     "y": 1010,
+     "s": 0.86,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "als"
+      ]
+     ],
+     "q": [
+      "als",
+      "Schlaflähmung"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "SCHLAFLÄHMUNG",
+     "farbe": "red",
+     "ab": "Schlaflähmung",
+     "x": 540,
+     "y": 1370,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Etwa acht",
+   "bg": "sonne",
+   "uhr": [
+    7.6,
+    7.7
+   ],
+   "dinge": [
+    {
+     "el": "menge",
+     "x": 540,
+     "y": 990,
+     "s": 0.82,
+     "n": 12.5,
+     "hot": [
+      7,
+      16
+     ],
+     "hotMood": "schock"
+    }
+   ],
+   "tags": [
+    {
+     "text": "8 PROZENT",
+     "farbe": "red",
+     "ab": "acht",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Bei Studenten",
+   "bg": "mint",
+   "uhr": [
+    7.7,
+    7.8
+   ],
+   "dinge": [
+    {
+     "el": "studenten",
+     "x": 540,
+     "y": 960,
+     "s": 1.05
+    }
+   ],
+   "tags": [
+    {
+     "text": "STUDENTEN",
+     "farbe": "blue",
+     "ab": "Studenten",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "ÜBER 1 VON 4",
+     "farbe": "red",
+     "ab": "mehr",
+     "x": 540,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Acht Uhr",
+   "bg": "pfirsich",
+   "uhr": [
+    8,
+    10
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 320,
+     "y": 900,
+     "s": 1.05,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schmerz",
+       "Prüfungsstress"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "Prüfungsstress"
+      ]
+     ]
+    },
+    {
+     "el": "buecher",
+     "x": 770,
+     "y": 1090,
+     "s": 0.98
+    }
+   ],
+   "tags": [
+    {
+     "text": "KAUM GESCHLAFEN",
+     "farbe": "blue",
+     "ab": "kaum",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "STRESS!",
+     "farbe": "red",
+     "ab": "Prüfungsstress",
+     "x": 320,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Fünfzehn Uhr",
+   "bg": "limette",
+   "uhr": [
+    15,
+    16.5
+   ],
+   "dinge": [
+    {
+     "el": "schultisch",
+     "x": 440,
+     "y": 1010,
+     "s": 1.05
+    },
+    {
+     "el": "kaffee",
+     "x": 830,
+     "y": 1040,
+     "s": 0.82,
+     "ab": "Noch"
+    }
+   ],
+   "tags": [
+    {
+     "text": "SO MÜDE",
+     "farbe": "blue",
+     "ab": "Augen",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "NOCH EIN KAFFEE",
+     "farbe": "orange",
+     "ab": "Kaffee",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Dreiundzwanzig",
+   "bg": "nacht",
+   "uhr": [
+    23,
+    23.5
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "mood": "schlaf",
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "ENDLICH IM BETT",
+     "farbe": "mint",
+     "ab": "Bett",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Du schläfst",
+   "bg": "lila",
+   "uhr": [
+    23.5,
+    24
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 540,
+     "y": 1010,
+     "s": 0.86,
+     "mood": "schlaf"
+    }
+   ],
+   "tags": [
+    {
+     "text": "AUF DEM RÜCKEN",
+     "farbe": "white",
+     "ab": "Rücken",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "FEHLER!",
+     "farbe": "red",
+     "ab": "Fehler",
+     "x": 540,
+     "y": 1375,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vier Uhr",
+   "bg": "nacht",
+   "uhr": [
+    28,
+    28.01
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "mood": [
+      [
+       "schlaf"
+      ],
+      [
+       "ok",
+       "wachst"
+      ]
+     ],
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "DU BIST WACH",
+     "farbe": "yellow",
+     "ab": "auf",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Aber du kannst",
+   "bg": "magenta",
+   "uhr": [
+    28.01,
+    28.015
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 540,
+     "y": 1010,
+     "s": 0.86,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "nicht"
+      ]
+     ],
+     "q": [
+      "nicht",
+      "bewegen"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "GELÄHMT!",
+     "farbe": "red",
+     "ab": "bewegen",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "KEIN FINGER",
+     "farbe": "white",
+     "ab": "Finger",
+     "x": 220,
+     "y": 1130
+    },
+    {
+     "text": "KEIN BEIN",
+     "farbe": "white",
+     "ab": "Bein",
+     "x": 840,
+     "y": 1290
+    }
+   ]
+  },
+  {
+   "ab": "Du willst",
+   "bg": "koralle",
+   "uhr": [
+    28.015,
+    28.018
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 420,
+     "y": 1010,
+     "s": 1.6,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "schreien"
+      ]
+     ],
+     "bust": true
+    },
+    {
+     "el": "stumm",
+     "x": 800,
+     "y": 800,
+     "s": 0.95,
+     "ab": "schreien"
+    }
+   ],
+   "tags": [
+    {
+     "text": "KEIN TON",
+     "farbe": "red",
+     "ab": "Ton",
+     "x": 540,
+     "y": 1380,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vier Uhr eins",
+   "bg": "nacht",
+   "uhr": [
+    28.02,
+    28.024
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "mood": "schock",
+     "q": [
+      "Da",
+      "jemand"
+     ],
+     "grow": [
+      "Er",
+      "näher"
+     ],
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "WER IST DA?",
+     "farbe": "white",
+     "ab": "jemand",
+     "x": 800,
+     "y": 1385
+    },
+    {
+     "text": "EIN SCHATTEN",
+     "farbe": "red",
+     "ab": "Schatten",
+     "x": 300,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Und etwas",
+   "bg": "tuerkis",
+   "uhr": [
+    28.024,
+    28.03
+   ],
+   "dinge": [
+    {
+     "el": "brustdruck",
+     "x": 540,
+     "y": 930,
+     "s": 1,
+     "q": [
+      "Und",
+      "drückt"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "DRUCK AUF DER BRUST",
+     "farbe": "red",
+     "ab": "Brust",
+     "x": 540,
+     "y": 640
+    }
+   ]
+  },
+  {
+   "ab": "Was passiert",
+   "bg": "himmel",
+   "uhr": [
+    28.03,
+    28.031
+   ],
+   "dinge": [
+    {
+     "el": "hirnschalter",
+     "x": 540,
+     "y": 1000,
+     "s": 1,
+     "q": [
+      "schaltet",
+      "ab"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "WAS PASSIERT HIER?",
+     "farbe": "white",
+     "ab": "passiert",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "MUSKELN AUS",
+     "farbe": "red",
+     "ab": "Muskeln",
+     "x": 540,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "damit du",
+   "bg": "mint",
+   "uhr": [
+    28.031,
+    28.031
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 540,
+     "y": 1010,
+     "s": 0.86,
+     "mood": "schlaf",
+     "pose": "jubel",
+     "zitter": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "ZU DEINEM SCHUTZ",
+     "farbe": "green",
+     "ab": "schlägst",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Heute",
+   "bg": "sonne",
+   "uhr": [
+    28.031,
+    28.032
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 540,
+     "y": 1010,
+     "s": 0.86,
+     "mood": "schock",
+     "traum": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "KOPF: WACH",
+     "farbe": "green",
+     "ab": "Kopf",
+     "x": 250,
+     "y": 680
+    },
+    {
+     "text": "KÖRPER: TRÄUMT",
+     "farbe": "violet",
+     "ab": "Körper",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Der Schatten",
+   "bg": "pfirsich",
+   "uhr": [
+    28.032,
+    28.033
+   ],
+   "dinge": [
+    {
+     "el": "auge",
+     "x": 540,
+     "y": 1000,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUR EIN TRAUM",
+     "farbe": "violet",
+     "ab": "Traum",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "MIT OFFENEN AUGEN",
+     "farbe": "white",
+     "ab": "offenen",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Früher",
+   "bg": "nacht",
+   "uhr": [
+    28.033,
+    28.033
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "mood": "schock",
+     "alp": true,
+     "riss": [
+      "ein",
+      "Alp"
+     ],
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "FRÜHER",
+     "farbe": "white",
+     "ab": "Früher",
+     "x": 850,
+     "y": 650
+    },
+    {
+     "text": "EIN ALP",
+     "farbe": "violet",
+     "ab": "Alp",
+     "x": 540,
+     "y": 1375,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Daher",
+   "bg": "magenta",
+   "uhr": [
+    28.033,
+    28.033
+   ],
+   "dinge": [
+    {
+     "el": "alp",
+     "x": 540,
+     "y": 980,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "ALBTRAUM",
+     "farbe": "red",
+     "ab": "Albtraum",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vier Uhr zwei",
+   "bg": "nacht",
+   "uhr": [
+    28.034,
+    28.04
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "mood": [
+      [
+       "schock"
+      ],
+      [
+       "ok",
+       "atmest"
+      ]
+     ],
+     "q": 1,
+     "grow": 1,
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "RUHIG ATMEN",
+     "farbe": "mint",
+     "ab": "ruhig",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Dein kleiner",
+   "bg": "lila",
+   "uhr": [
+    28.04,
+    28.045
+   ],
+   "dinge": [
+    {
+     "el": "fingerzucken",
+     "x": 560,
+     "y": 980,
+     "s": 1,
+     "q": [
+      "Finger",
+      "zuckt"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ER ZUCKT!",
+     "farbe": "red",
+     "ab": "zuckt",
+     "x": 540,
+     "y": 680,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Und plötzlich",
+   "bg": "nacht",
+   "uhr": [
+    28.045,
+    28.05
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "mood": [
+      [
+       "schock"
+      ],
+      [
+       "froh",
+       "vorbei"
+      ]
+     ],
+     "q": 1,
+     "grow": 1,
+     "weg": true,
+     "riss": [
+      "plötzlich",
+      "alles"
+     ],
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "VORBEI!",
+     "farbe": "green",
+     "ab": "vorbei",
+     "x": 540,
+     "y": 1375,
+     "gross": true
+    },
+    {
+     "text": "LEER",
+     "farbe": "white",
+     "ab": "leer",
+     "x": 880,
+     "y": 720
+    }
+   ]
+  },
+  {
+   "ab": "Die gute",
+   "bg": "sonne",
+   "uhr": [
+    31,
+    31.2
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 330,
+     "y": 900,
+     "s": 1.05,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "gruselig"
+      ],
+      [
+       "froh",
+       "harmlos"
+      ]
+     ]
+    },
+    {
+     "el": "schild",
+     "x": 770,
+     "y": 970,
+     "s": 1.2,
+     "ab": "meist"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GUTE NACHRICHT",
+     "farbe": "green",
+     "ab": "gute",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "MEIST HARMLOS",
+     "farbe": "violet",
+     "ab": "harmlos",
+     "x": 540,
+     "y": 1380,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Und jetzt",
+   "bg": "himmel",
+   "uhr": [
+    31.2,
+    31.4
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 910,
+     "s": 1.05,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "gesehen"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "zeigen",
+       "du"
+      ]
+     ]
+    },
+    {
+     "el": "erinnerung",
+     "x": 750,
+     "y": 900,
+     "s": 1.2,
+     "ab": "Hast"
+    }
+   ],
+   "tags": [
+    {
+     "text": "SCHON ERLEBT?",
+     "farbe": "yellow",
+     "ab": "erlebt",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "WAS HAST DU GESEHEN?",
+     "farbe": "red",
+     "ab": "Was",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  }
+ ]
+}
