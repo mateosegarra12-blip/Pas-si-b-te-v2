@@ -1,0 +1,418 @@
+{
+ "kreis": {
+  "name": "München",
+  "type": "Kreis",
+  "plate": "M",
+  "label": "M · SEPTEMBER 1980",
+  "city": "Theresienwiese"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "26. September",
+   "scene": "mapzoom",
+   "title": "M · 26. September 1980"
+  },
+  {
+   "at": "Oktoberfest in München",
+   "scene": "place",
+   "set": "fair",
+   "title": "Oktoberfest",
+   "sub": "Freitagabend",
+   "subAt": "Freitagabend",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 160,
+     "walk": 60
+    },
+    {
+     "kind": "woman",
+     "x": 300,
+     "walk": 60
+    }
+   ]
+  },
+  {
+   "at": "Tausende Menschen",
+   "scene": "place",
+   "set": "fair",
+   "title": "Tausende Menschen",
+   "sub": "am Haupteingang",
+   "subAt": "Haupteingang",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 150,
+     "walk": 80
+    },
+    {
+     "kind": "woman",
+     "x": 290,
+     "walk": 80
+    },
+    {
+     "kind": "man",
+     "x": 430,
+     "walk": 80
+    },
+    {
+     "kind": "woman",
+     "x": 570,
+     "walk": 80
+    },
+    {
+     "kind": "man",
+     "x": 710,
+     "walk": 80
+    },
+    {
+     "kind": "man",
+     "x": 850,
+     "walk": 80
+    }
+   ]
+  },
+  {
+   "at": "Um 22 Uhr",
+   "scene": "evidence",
+   "prop": "bin",
+   "bag": false,
+   "title": "22:19 Uhr",
+   "sub": "ein Papierkorb",
+   "subAt": "Papierkorb",
+   "size": 620
+  },
+  {
+   "at": "Eine Bombe",
+   "scene": "place",
+   "set": "fair",
+   "fire": true,
+   "police": true,
+   "title": "Eine Bombe"
+  },
+  {
+   "at": "Dreizehn Menschen",
+   "scene": "number",
+   "to": 13,
+   "color": "red",
+   "size": 300,
+   "title": "Tote",
+   "sub": "über 200 Verletzte",
+   "subAt": "zweihundert"
+  },
+  {
+   "at": "Einer der Toten",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "der Täter, 21"
+    }
+   ],
+   "title": "Einer der Toten",
+   "sub": "der Täter selbst",
+   "subAt": "Täter"
+  },
+  {
+   "at": "Ein Student",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Student, 21"
+    }
+   ],
+   "title": "Ein Student",
+   "sub": "21 Jahre alt",
+   "subAt": "21",
+   "zoom": 1.2
+  },
+  {
+   "at": "Die Ermittler sind",
+   "scene": "people",
+   "title": "Die Ermittler",
+   "sub": "er war allein",
+   "subAt": "allein",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Ermittler"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "1982 wird",
+   "scene": "doc",
+   "head": "GENERALBUNDESANWALT · 1982",
+   "text": "Einzeltäter. Verfahren eingestellt.",
+   "hl": [
+    "Einzeltäter"
+   ],
+   "title": "1982",
+   "stamp": {
+    "text": "Geschlossen",
+    "at": "geschlossen",
+    "y": 1180
+   }
+  },
+  {
+   "at": "Aber am Tatort",
+   "scene": "place",
+   "set": "fair",
+   "police": true,
+   "title": "Am Tatort",
+   "sub": "etwas passt nicht",
+   "subAt": "passt",
+   "zoom": 1.2
+  },
+  {
+   "at": "Eine abgetrennte Hand",
+   "scene": "evidence",
+   "prop": "hand",
+   "bag": true,
+   "title": "Eine Hand"
+  },
+  {
+   "at": "Sie gehört keinem",
+   "scene": "evidence",
+   "prop": "hand",
+   "bag": true,
+   "title": "Keinem der Opfer",
+   "zoom": 1.15
+  },
+  {
+   "at": "Ein Sprengstoffexperte",
+   "scene": "people",
+   "title": "Ein Sprengstoffexperte",
+   "sub": "auch nicht vom Täter",
+   "subAt": "Täter",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Experte"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Wessen Hand",
+   "scene": "word",
+   "text": "WESSEN HAND?",
+   "size": 140,
+   "title": "Niemand weiß es"
+  },
+  {
+   "at": "Denn die Hand verschwindet",
+   "scene": "evidence",
+   "prop": "hand",
+   "bag": true,
+   "title": "Auf dem Weg ins Labor",
+   "stamp": {
+    "text": "Verschwunden",
+    "at": "verschwindet",
+    "y": 1280
+   }
+  },
+  {
+   "at": "Ein Zeuge sagt",
+   "scene": "people",
+   "title": "Ein Zeuge",
+   "sub": "kurz vor der Explosion",
+   "subAt": "Explosion",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Zeuge"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "mit zwei Männern",
+   "scene": "cctv",
+   "set": "fair",
+   "date": "26/09/1980",
+   "time": "22:1",
+   "where": "Haupteingang",
+   "title": "Zwei Männer",
+   "sub": "am Papierkorb",
+   "subAt": "Papierkorb",
+   "figures": [
+    {
+     "kind": "hood",
+     "x": 380
+    },
+    {
+     "kind": "man",
+     "x": 540
+    },
+    {
+     "kind": "hood",
+     "x": 700
+    }
+   ]
+  },
+  {
+   "at": "Eine Krankenschwester",
+   "scene": "people",
+   "title": "Eine Krankenschwester",
+   "sub": "ein Patient ohne Unterarm",
+   "subAt": "Unterarm",
+   "figures": [
+    {
+     "kind": "woman",
+     "label": "Krankenschwester"
+    },
+    {
+     "kind": "man",
+     "label": "?"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Die Spur führt",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "Patient?"
+    }
+   ],
+   "title": "Die Spur",
+   "stamp": {
+    "text": "Nirgendwohin",
+    "at": "nirgendwohin",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Dann werden die Beweise",
+   "scene": "files",
+   "title": "Die Beweise",
+   "sub": "vernichtet",
+   "subAt": "vernichtet",
+   "items": [
+    {
+     "head": "ASSERVAT 1",
+     "lines": [
+      "…"
+     ]
+    },
+    {
+     "head": "ASSERVAT 2",
+     "lines": [
+      "…"
+     ]
+    },
+    {
+     "head": "ASSERVAT 3",
+     "lines": [
+      "…"
+     ]
+    }
+   ],
+   "stamp": {
+    "text": "Vernichtet",
+    "at": "vernichtet",
+    "y": 1350
+   }
+  },
+  {
+   "at": "Alle 504",
+   "scene": "number",
+   "to": 504,
+   "color": "red",
+   "size": 260,
+   "title": "Asservate",
+   "sub": "aus Platzmangel?",
+   "subAt": "Platzmangel"
+  },
+  {
+   "at": "2014 wird",
+   "scene": "date",
+   "year": 2014,
+   "title": "Neu aufgerollt"
+  },
+  {
+   "at": "2020 das Ergebnis",
+   "scene": "doc",
+   "head": "BUNDESANWALTSCHAFT · 2020",
+   "text": "Motiv: rechtsextrem. Mittäter: nicht nachweisbar.",
+   "hl": [
+    "rechtsextrem",
+    "nicht nachweisbar"
+   ],
+   "title": "2020"
+  },
+  {
+   "at": "Mittäter?",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "Mittäter?"
+    },
+    {
+     "kind": "q",
+     "caption": "Mittäter?"
+    }
+   ],
+   "title": "Mittäter?",
+   "stamp": {
+    "text": "Nicht nachweisbar",
+    "at": "nachweisbar",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Die Hand bleibt",
+   "scene": "evidence",
+   "prop": "hand",
+   "bag": true,
+   "title": "Die Hand",
+   "sub": "ein Rätsel",
+   "subAt": "Rätsel"
+  },
+  {
+   "at": "War er wirklich",
+   "scene": "place",
+   "set": "fair",
+   "title": "War er wirklich",
+   "sub": "allein?",
+   "subAt": "allein",
+   "zoom": 1.2,
+   "figures": [
+    {
+     "kind": "hood",
+     "x": 300
+    },
+    {
+     "kind": "hood",
+     "x": 780
+    }
+   ]
+  },
+  {
+   "at": "Und du?",
+   "scene": "evidence",
+   "prop": "bin",
+   "bag": false,
+   "title": "Und du?",
+   "sub": "Was glaubst du?",
+   "subAt": "glaubst",
+   "size": 620
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

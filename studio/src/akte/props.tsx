@@ -240,6 +240,20 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
         <rect x={134} y={70 + i * 70} width={132} height={56} rx={12} fill={i % 2 ? '#3a3f46' : '#2f7d55'} />
         <text x={200} y={105 + i * 70} textAnchor="middle" fontFamily={F.cap} fontWeight={700} fontSize={19} fill="#fff">{l}</text></g>; })}
     </g>); }
+    case 'bin': return v(<g>
+      {/* corbeille grillagée (Papierkorb) ; la mèche rougeoie */}
+      <ellipse cx={200} cy={340} rx={120} ry={18} fill="rgba(0,0,0,.45)" />
+      <path d="M100 110 L300 110 L270 335 L130 335Z" fill="#26201f" stroke="#7a6e68" strokeWidth={8} />
+      {Array.from({length: 7}).map((_, i) => <line key={i} x1={115 + i * 28} y1={112} x2={138 + i * 21} y2={333} stroke="#7a6e68" strokeWidth={4} />)}
+      {[170, 240, 300].map((y) => <line key={y} x1={100 + (y - 110) * 0.13} y1={y} x2={300 - (y - 110) * 0.13} y2={y} stroke="#7a6e68" strokeWidth={4} />)}
+      <ellipse cx={200} cy={110} rx={100} ry={18} fill="#1a1414" stroke="#9a8e88" strokeWidth={8} />
+      <circle cx={230} cy={100} r={10 + 4 * Math.sin(t * 13)} fill="#ff4a2a" /><circle cx={230} cy={100} r={34} fill={`rgba(255,80,40,${0.25 + 0.15 * Math.sin(t * 13)})`} />
+    </g>);
+    case 'hand': return v(<g transform="rotate(-12 200 200)">
+      {/* main stylisée (contour gris, sans gore), avec étiquette d'asservat */}
+      <path d="M150 330 L150 220 L120 160 Q112 140 128 136 Q142 134 150 150 L170 190 L170 80 Q170 62 186 62 Q202 62 202 80 L202 170 L206 66 Q206 48 222 48 Q238 48 238 66 L236 172 L246 86 Q248 70 263 71 Q278 73 276 90 L268 190 L282 120 Q286 105 300 108 Q313 112 309 128 L290 240 Q282 300 250 330Z" fill="#3a3432" stroke="#b5aaa2" strokeWidth={6} strokeLinejoin="round" />
+      <line x1={250} y1={330} x2={300} y2={380} stroke="#c9a65a" strokeWidth={4} /><rect x={290} y={370} width={90} height={46} rx={6} fill={C.paper} transform="rotate(12 335 393)" /><text x={335} y={402} textAnchor="middle" fontFamily={F.type} fontSize={26} fill="#111" transform="rotate(12 335 393)">?</text>
+    </g>);
     case 'suitcase': return v(<g>
       <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
       <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />
