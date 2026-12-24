@@ -7,7 +7,8 @@ import {SCENES_KONV} from './ShotsKonveyer';
 import {SCENES_BROD} from './ShotsBrodequins';
 import {SCENES_CAG} from './ShotsCagoules';
 import {SCENES_TIG} from './ShotsTigres';
-const SCENES = {...S1, ...SCENES_CALAS, ...SCENES_KONV, ...SCENES_BROD, ...SCENES_CAG, ...SCENES_TIG};
+import {SCENES_LING} from './ShotsLingchi';
+const SCENES = {...S1, ...SCENES_CALAS, ...SCENES_KONV, ...SCENES_BROD, ...SCENES_CAG, ...SCENES_TIG, ...SCENES_LING};
 
 export type CShot = {scene: string; t: number; end: number; m: Record<string, number>; hook?: boolean};
 export type CCap = {t: number; end: number; words: string[]; red: number[]; wt?: number[]};

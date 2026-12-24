@@ -1,0 +1,40 @@
+{
+ "title": "Les mille coupures",
+ "tail": 0.6,
+ "shots": [
+  {"at": 0, "scene": "lHook"},
+  {"at": "pekin", "scene": "pekin"},
+  {"at": "tu t'appelles", "scene": "sentence", "marks": {"prince": "prince", "lingchi": "lingchi"}},
+  {"at": "on t'amene", "scene": "place", "marks": {"soldats": "soldats", "photo": "photo"}},
+  {"at": "on t'attache", "scene": "poteau", "marks": {"bras": "bras", "poitrine": "poitrine"}},
+  {"at": "avant de commencer", "scene": "opium", "marks": {"fumer": "fumer", "longtemps": "longtemps"}},
+  {"at": "coupure 1", "scene": "k1", "marks": {"lame": "lame", "entaille": "entaille", "froid": "froid", "douleur": "douleur", "essuie": "essuie", "recommence": "recommence"}},
+  {"at": "coupure 2", "scene": "k2", "marks": {"cote": "cote", "tord": "tord", "foule": "foule se"}},
+  {"at": "coupure 5", "scene": "k5", "marks": {"bras": "bras", "opium": "opium brouille"}},
+  {"at": "coupure 10", "scene": "k10", "marks": {"ciel": "ciel", "photos": "photos", "souris": "souris"}},
+  {"at": "le bourreau continue", "scene": "fin", "marks": {"lache": "lache"}},
+  {"at": "les photos des", "scene": "cartes", "marks": {"europe": "europe"}},
+  {"at": "et deux semaines", "scene": "edit", "marks": {"abolit": "abolit", "derniers": "derniers"}}
+ ],
+ "counters": [
+  {"at": "avril", "num": "1905", "until": "tu t'appelles"},
+  {"at": "des centaines", "num": "100", "pre": "+ ", "until": "soldats"},
+  {"at": "coupure 1", "pre": "COUPURE ", "num": "1"},
+  {"at": "coupure 2", "pre": "COUPURE ", "num": "2"},
+  {"at": "coupure 5", "pre": "COUPURE ", "num": "5"},
+  {"at": "coupure 10", "pre": "COUPURE ", "num": "10", "until": "photos"},
+  {"at": "deux semaines", "num": "2", "post": " SEMAINES", "until": "abolit"}
+ ],
+ "sfx": [
+  {"at": "pekin", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "lingchi", "file": "impact_1.wav"},
+  {"at": "photo", "file": "whoosh_2.wav"},
+  {"at": "on t'attache", "file": "thud_1.wav"},
+  {"at": "entaille", "file": "whoosh_3.wav", "pre": 0.1},
+  {"at": "cote", "file": "whoosh_3.wav", "pre": 0.1},
+  {"at": "bras", "file": "whoosh_3.wav", "pre": 0.1},
+  {"at": "photos", "file": "impact_2.wav"},
+  {"at": "lache", "file": "impact_2.wav"},
+  {"at": "abolit", "file": "impact_1.wav"}
+ ]
+}
