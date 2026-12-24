@@ -19,6 +19,19 @@ const PX = 540; // position du prisonnier
 const PS = 1.0;
 const PHEAD: [number, number] = [PX, FLOOR - 400 * PS];
 
+// bond vers les barreaux (pieds restés enchaînés au sol)
+const REACH = {
+  head: [0, -585] as [number, number], neck: [0, -515] as [number, number], tilt: -6,
+  shL: [-60, -492] as [number, number], shR: [60, -492] as [number, number], elL: [-90, -610] as [number, number], elR: [90, -610] as [number, number], haL: [-70, -730] as [number, number], haR: [70, -730] as [number, number],
+  hipL: [-34, -270] as [number, number], hipR: [34, -270] as [number, number], knL: [-100, -150] as [number, number], knR: [100, -150] as [number, number], ftL: [-120, -10] as [number, number], ftR: [120, -10] as [number, number],
+};
+// plié, mains sur le visage (après la chaux)
+const COVER = {
+  head: [0, -380] as [number, number], neck: [0, -318] as [number, number], tilt: 18,
+  shL: [-58, -300] as [number, number], shR: [58, -300] as [number, number], elL: [-110, -250] as [number, number], elR: [110, -250] as [number, number], haL: [-26, -380] as [number, number], haR: [26, -380] as [number, number],
+  hipL: [-34, -110] as [number, number], hipR: [34, -110] as [number, number], knL: [-90, -150] as [number, number], knR: [90, -150] as [number, number], ftL: [-120, -10] as [number, number], ftR: [120, -10] as [number, number],
+};
+
 const lastHit = (t: number, hits: number[]) => {
   const h = hits.filter((x) => x <= t).pop();
   return h === undefined ? 9 : t - h;
@@ -123,21 +136,47 @@ const Yard: React.FC<{t: number; door?: number}> = ({t, door = 0}) => (
 );
 
 export const SCENES_TIG: Record<string, (p: SceneProps) => Out> = {
-  // HOOK (clair) : la cage en coupe, toi enchaîné, un garde jette la chaux (coups calés sur les zooms)
+  // HOOK (clair) : le perso se débat. Il bondit vers les barreaux, les chaînes le retiennent, il prend la chaux en plein visage,
+  // se plie en hurlant, retente, et reprend un jet. Action du perso à chaque coup, pas seulement des zooms.
   tHook: ({t, d}) => {
     const hits = [0.85, 1.4, d - 0.7];
     const dt = lastHit(t, hits);
+    const nHit = hits.filter((x) => x <= t).length;
+    // phase 1 : bond vers le haut (0 → 0.3) puis tiré en bas par les chaînes (0.55 → 0.8)
+    const up1 = t < 0.85 ? easeOut(clamp01(t / 0.25)) * (1 - ease(clamp01((t - 0.55) / 0.25)) * 0.55) : 0;
+    // phase 3 : retente d'attraper les barreaux entre le 2e et le 3e coup
+    const up2 = t > 2 && t < d - 0.7 ? ease(clamp01((t - 2) / 0.9)) : 0;
+    const up = Math.max(up1, up2 * 0.9);
+    const cover = nHit > 0 ? Math.max(0, 1 - clamp01((dt - 0.5) / 0.5)) * (1 - up2) : 0; // mains sur le visage après un jet
+    let pose = mixPose(POSES.sitFloor, REACH, up);
+    pose = mixPose(pose, COVER, cover * (1 - up));
+    const tremble = (nHit > 0 && dt < 1 ? 7 : 3) * Math.sin(t * 47);
+    const recoil = dt < 0.5 && nHit > 0 ? (1 - dt / 0.5) * -16 : 0;
+    const taut = up > 0.4;
     return {
       el: (
         <Cage t={t} light={1.3} mates={2} guards={[880]}>
-          <Prisoner t={t} mood={dt < 0.8 ? 'pain' : 'fear'} heat={dt < 0.8 ? 1 : 0.4} look={[0.3, -1]} />
-          <LimeCloud dt={dt} />
-          {dt < 0.4 && <Waves x={PHEAD[0] + 90} y={PHEAD[1]} t={dt} side={1} />}
-          {dt < 0.08 && <rect x={-300} y={-300} width={1680} height={2520} fill="#fff" opacity={0.4} />}
+          {/* halo rouge de douleur qui pulse à chaque coup */}
+          <circle cx={PX} cy={FLOOR - 300} r={360} fill="url(#heat)" opacity={dt < 0.6 ? 0.9 * (1 - dt / 0.6) + 0.25 : 0.25 + 0.1 * Math.sin(t * 9)} />
+          <g transform={`translate(${tremble} 0) rotate(${recoil} ${PX} ${FLOOR})`}>
+            <Toi pose={pose} x={PX} y={FLOOR} s={PS} costume={PRIS} mood="pain" look={up > 0.3 ? [0, -1] : [0.2, 0.4]} heatShoulders={dt < 0.8 ? 1 : 0.5} />
+          </g>
+          {/* fers + chaînes tendues vers la barre quand il tire */}
+          {[-1, 1].map((sd) => (
+            <g key={sd}>
+              <rect x={PX + sd * 120 - 22} y={FLOOR - 34} width={44} height={26} rx={8} fill="none" stroke={taut ? K.red : '#8A8A92'} strokeWidth={9} filter={taut ? 'url(#glowS)' : undefined} />
+              {taut && Array.from({length: 5}).map((_, k) => <line key={k} x1={PX + sd * 120} y1={FLOOR - 30} x2={PX + sd * 120 + Math.sin(t * 60 + k * 2) * 40} y2={FLOOR - 30 - 20 - k * 12} stroke="#FFD27A" strokeWidth={4} />)}
+            </g>
+          ))}
+          {/* cri */}
+          {(dt < 0.6 || up1 > 0.6) && <Waves x={PHEAD[0] + 110} y={PHEAD[1] - up * 150} t={t % 0.6} side={1} />}
+          {(dt < 0.6 || up1 > 0.6) && <Waves x={PHEAD[0] - 110} y={PHEAD[1] - up * 150} t={t % 0.6} side={-1} />}
+          <g opacity={0.5}><LimeCloud dt={dt} y={PHEAD[1] - 60} /></g>
+          {dt < 0.1 && <rect x={-300} y={-300} width={1680} height={2520} fill="#fff" opacity={0.55} />}
         </Cage>
       ),
-      zoom: [PX, PHEAD[1] + 40, 1, 1],
-      shake: dt < 0.2 ? 14 : 0,
+      zoom: [PX, FLOOR - 330, 1.25, 1.25],
+      shake: dt < 0.25 ? 18 : up1 > 0.3 && t > 0.55 && t < 0.8 ? 12 : 0,
     };
   },
 
