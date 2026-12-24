@@ -175,7 +175,7 @@ export const JesusEpisode: React.FC<{ep: Ep}> = ({ep}) => {
         {hh ? <g transform={`translate(35,${lerp(feet - 1250, feet - 800, out((t - hh.s0) / .9)) + Math.sin(t * 3.2) * 13}) scale(${hh.p * .84})`}><circle cy={-190} r={330} fill="url(#glow)" opacity={.8} /><Hund t={t} ange /></g> : null}
       </g>
         {fo ? <g transform={`translate(540,365) rotate(${-6 + Math.sin(t * 2.2) * 3}) scale(${fo.p * 1.12})`}><rect x={-190} y={-225} width={380} height={440} rx={14} fill="#fffaf0" stroke="#6b3218" strokeWidth={7} /><rect x={-160} y={-195} width={320} height={310} fill="#7cc7c0" stroke="#6b3218" strokeWidth={5} /><path d="M-157,60 Q-60,20 157,64 L157,112 L-157,112Z" fill="#8fae4a" /><g transform="translate(0,108) scale(.68)"><Hund t={t} /></g><text x={0} y={180} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={48} fill="#c8432f">{fo.text}</text></g> : null}
-        {EX.filter((e) => ITEMS.includes(e.typ)).map((e, i) => <g key={i} transform={`translate(${e.x ?? 540},${(e.y ?? 365) + Math.sin(t * 2.4 + i) * 9}) rotate(${Math.sin(t * 2 + i * 2) * 2.4}) scale(${e.p * (e.s ?? 1.1)})`}><Item typ={e.typ} text={e.text} t={t} u={t - e.s0} amp={talk} /></g>)}
+        {EX.filter((e) => ITEMS.includes(e.typ)).map((e, i) => <g key={i} transform={`translate(${e.x ?? 540},${(e.y ?? 365) + Math.sin(t * 2.4 + i) * 9}) rotate(${Math.sin(t * 2 + i * 2) * 2.4}) scale(${e.p * (e.s ?? 1.1)})`}><Item typ={e.typ} text={e.text} t={t} u={t - e.s0} amp={talk} pulli={ep.story.pulli} /></g>)}
         {bp ? <g transform={`translate(545,365)`}><Bibel t={t} p={bp * 1.25} /></g> : null}
         {zp ? <g transform={`translate(${905 + (1 - zp) * 420},770) scale(1.02)`}><Wecker t={t} /></g> : null}
       {/* neige (dehors) ou poussière dorée */}

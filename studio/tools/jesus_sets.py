@@ -460,7 +460,117 @@ def huegel():
         x = R.choice([-1, 1])*R.uniform(1.75, 5.2); y = R.uniform(.4, 9); r = R.uniform(.08, .15); cyl(x, y, 0, .02, .26, mat('#5f8f3f')); c = R.choice(['#ff8a6b', '#ffd15c', '#fff6e6', '#5fc3c4', '#e2473c']); ball(x, y, .32, r, mat(c), (1, 1, .7)); ball(x, y-.03, .32+r*.5, r*.45, mat('#ffd15c'))
     bird(-2.2, 2.6); bird(2.4, 3.6)
 
-{'bruecke': bruecke, 'schlafzimmer': schlafzimmer, 'bergsee': bergsee, 'huegel': huegel, 'weihnachtsmarkt': weihnachtsmarkt, 'altstadt_winter': altstadt, 'wohnzimmer': wohnzimmer, 'stall': stall, 'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
+def schrift(txt, x, y, z, size, m):
+    bpy.ops.object.text_add(location=(x, y, z), rotation=(math.radians(90), 0, 0)); t = bpy.context.object; t.data.body = txt; t.data.size = size; t.data.align_x = 'CENTER'; t.data.extrude = .01; t.data.materials.append(m); reg(t)
+def wagen(x, y, k=1.0, voll=True):
+    "chariot de supermarché"
+    g = mat('#c9d2da', metal=.6, rough=.35); r = mat('#e2473c')
+    for z in (.75, 1.05, 1.35): [box(x+s_*.55*k, y, z*k, .04, 1.5*k, .05, g, .01) for s_ in (-1, 1)]; [box(x, y+s_*.75*k, z*k, 1.12*k, .04, .05, g, .01) for s_ in (-1, 1)]
+    for i in range(6): [box(x-.5*k+i*.2*k, y+s_*.75*k, .72*k, .03, .03, .68*k, g, .005) for s_ in (-1, 1)]
+    for i in range(7): [box(x+s_*.55*k, y-.7*k+i*.233*k, .72*k, .03, .03, .68*k, g, .005) for s_ in (-1, 1)]
+    box(x, y, .7*k, 1.1*k, 1.5*k, .05, g); cyl(x-.6*k, y-.85*k, 1.5*k, .055*k, 1.2*k, r, rot=(0, 90, 0)).location.x = x
+    for a in (-1, 1):
+        for b in (-1, 1): box(x+a*.45*k, y+b*.6*k, .16*k, .05, .05, .56*k, g); ball(x+a*.45*k, y+b*.6*k, .11*k, .11*k, mat('#2b3140'), (.5, 1, 1))
+    if voll:
+        C = ['#e2473c', '#f6c14a', '#2aa39c', '#fff3dd', '#6aa34e', '#f08a3c']
+        for i in range(13): box(x+R.uniform(-.36, .36)*k, y+R.uniform(-.5, .5)*k, .8*k, R.uniform(.2, .34)*k, .24*k, R.uniform(.5, .95)*k, mat(C[i % 6]), .04, (0, R.uniform(-9, 9), 0))
+        cyl(x+.25*k, y-.4*k, .9*k, .07*k, 1.15*k, mat('#d99a55'), rot=(0, 14, 0)); ball(x-.3*k, y-.45*k, 1.6*k, .17*k, mat('#8db852'))
+def supermarkt():
+    "allée de supermarché, chariot abandonné au milieu"
+    sky('#eaf6f4', '#fff0d2', .9); [area(0, y, 9, 260, '#fff2d8', 5, (0, 0, 0)) for y in (1, 10)]; area(0, -5, 7, 160, '#ffe2b8', 5, (55, 0, 0))
+    floor(mat('#f3ead8', rough=.35, bump=.1)); c = cur[0]
+    for i in range(-3, 4):
+        for j in range(-6, 16): (i+j) % 2 or box(i*1.25, .4+j*1.25, -.03, 1.24, 1.24, .045, mat('#bfe0d8', rough=.35, bump=.1), 0)
+    C = ['#e2473c', '#f6c14a', '#2aa39c', '#fff3dd', '#6aa34e', '#f08a3c', '#5a78b8', '#ff9c8a']
+    for sd, nm in ((-1, 'g'), (1, 'd')):
+        for u in range(4):
+            group(f'regal_{nm}{u}'); y = 2.9+u*3.5; x = sd*3.55; box(x+sd*.55, y, 0, .12, 3.4, 5.2, mat('#fff8ec')); box(x, y-1.7, 0, 1.3, .1, 5.2, mat('#2aa39c')); box(x-sd*.05, y, 5.15, 1.5, 3.5, .5, mat(['#e2573f', '#2aa39c'][(u+(sd > 0)) % 2]), .05)
+            for lv in range(5):
+                z = .12+lv*1.0; box(x, y, z, 1.25, 3.4, .1, mat('#fff8ec'), .02); box(x-sd*.64, y, z-.05, .03, 3.4, .17, mat('#ffd15c'), 0)
+                k = R.randint(0, 2); yy = y-1.5
+                while yy < y+1.5:
+                    w = R.uniform(.24, .42); cc = mat(R.choice(C), rough=.5)
+                    if k == 0: box(x-sd*.25, yy+w/2, z+.1, .6, w*.92, R.uniform(.5, .74), cc, .03)
+                    elif k == 1: cyl(x-sd*.35, yy+w/2, z+.1, w*.45, R.uniform(.35, .55), cc, v=16)
+                    else: cyl(x-sd*.35, yy+w/2, z+.1, w*.4, .42, cc, v=14); cyl(x-sd*.35, yy+w/2, z+.5, w*.16, .22, cc, v=10)
+                    yy += w+.03
+    group('kuehl'); box(0, 17.6, 0, 7.4, .8, 6.4, mat('#cfe9ee')); box(0, 17.15, .5, 6.6, .06, 4.9, mat('#eafcff', emit=.8))
+    for lv in range(4): box(0, 17.0, .6+lv*1.2, 6.6, .3, .08, mat('#ffffff')); [box(-3.1+i*.41, 16.95, .7+lv*1.2, .3, .25, R.uniform(.5, .85), mat(R.choice(C)), .04) for i in range(16)]
+    box(0, 17.0, 5.6, 7.4, .5, 1.0, mat('#e2573f')); schrift('FRISCH', 0, 16.7, 5.82, .72, mat('#fff8ec', emit=.4))
+    group('lampen'); [box(sx*1.5, y, 9.0, .4, 2.4, .1, mat('#fff6dc', emit=5)) for sx in (-1, 1) for y in (5, 9, 13)]
+    group('wagen'); wagen(0, 7.2, 1.25)
+    group('obst')
+    for sd in (-1, 1):
+        x = sd*2.35; box(x, 2.4, 0, .95, 1.2, .8, mat('#b9774a'), .05); [ball(x+R.uniform(-.34, .34), 2.4+R.uniform(-.45, .45), .82+R.uniform(0, .22), .17, mat(['#e2473c', '#f08a3c'][sd > 0], rough=.4)) for _ in range(26)]
+def cafe():
+    "café : grande porte vitrée, tables, lampes suspendues, comptoir"
+    sky('#ffe9c8', '#ffd9a0', .75); area(0, 1, 9.5, 420, '#ffddb0', 7, (0, 0, 0)); area(0, -5, 7, 230, '#ffd8a8', 5, (55, 0, 0))
+    floor(wallmap(mat('#c98f62', 'brick', '#b67c50', .7), 'xy')); w = mat('#fff3df'); h = mat('#a0623a'); d = mat('#6b3f24')
+    group('wand'); box(0, 11, 0, 18, .4, 20, mat('#e98f6c')); box(0, 10.72, 0, 18, .2, 2.7, mat('#2f8f8a')); [box(x*1.15, 10.58, .4, .95, .08, 1.9, mat('#38a099'), .03) for x in range(-7, 8)]; box(0, 10.6, 2.65, 18, .3, .16, w)
+    group('tuer'); box(0, 10.5, 0, 3.4, .35, 7.0, w, .08); box(0, 10.35, 0, 2.8, .2, 6.5, mat('#d8523f'), .05); box(0, 10.22, 1.7, 2.1, .08, 4.3, mat('#bfe6ef', emit=.9)); box(0, 10.15, 1.7, .09, .08, 4.3, w); box(0, 10.15, 3.8, 2.1, .08, .09, w); ball(1.1, 10.1, 3.0, .15, GOLD()); box(0, 10.2, 7.15, 2.3, .3, .85, mat('#1f9a5c', emit=.5), .08); schrift('AUSGANG', 0, 10.0, 7.42, .4, mat('#ffffff', emit=2)); ball(-.5, 10.2, 2.6, .6, mat('#8db852', emit=.2), (1, .1, .8)); ball(.5, 10.2, 2.4, .5, mat('#6aa34e', emit=.2), (1, .1, .8))
+    group('fenster')
+    for sd in (-1, 1):
+        x = sd*3.7; box(x, 10.6, 3.2, 2.7, .3, 4.0, w, .06); box(x, 10.42, 3.4, 2.3, .1, 3.6, mat('#c5e8ee', emit=.9)); [box(x+a, 10.36, 3.4, .6, .06, b, mat(k, emit=.3), 0) for a, b, k in ((-.75, 1.6, '#e8b08a'), (-.1, 2.2, '#9cc9bb'), (.65, 1.4, '#f3cf9a'))]; box(x, 10.3, 3.4, .09, .1, 3.6, w)
+        for k in range(8): box(sd*3.7-1.4+k*.4, 9.9, 7.1, .4, 1.5, .1, mat('#fff3df' if k % 2 else '#d8523f'), .02, (28, 0, 0))
+    group('tische_g'); 
+    def tisch(x, y):
+        cyl(x, y, 1.35, .85, .1, h, v=36); cyl(x, y, 0, .08, 1.35, d); cyl(x, y, 0, .45, .07, d); cyl(x+.2, y-.3, 1.45, .17, .2, w, r2=.21); cyl(x+.2, y-.3, 1.62, .18, .02, mat('#6b3f24')); cyl(x-.3, y, 1.45, .1, .3, mat('#5fc3c4')); [ball(x-.3+R.uniform(-.14, .14), y, 1.9+R.uniform(-.06, .12), .1, mat(R.choice(['#ff8a6b', '#ffd15c']))) for _ in range(5)]
+        for a in (-1, 1): cyl(x+a*1.15, y+.3, .85, .4, .1, mat('#d8523f'), v=24); [cyl(x+a*1.15+b*.25, y+.3+e*.22, 0, .04, .86, d) for b in (-1, 1) for e in (-1, 1)]; box(x+a*1.5, y+.3, .95, .09, .65, .95, h, .06)
+    tisch(-3.3, 4.2); tisch(-3.2, 7.8); group('tische_d'); tisch(3.3, 4.2); tisch(3.2, 7.8)
+    group('lampen'); [(cyl(x, y, 6.6, .025, 8, d), cyl(x, y, 6.1, .62, .5, mat('#2f8f8a'), r2=.14), ball(x, y, 6.05, .24, mat('#fff0c0', emit=9))) for x, y in ((-2.7, 6), (2.7, 6))]
+    group('pflanzen')
+    for sd in (-1, 1): cyl(sd*2.15, 9.4, 0, .34, .7, mat('#f6c14a'), r2=.42); [ball(sd*2.15+R.uniform(-.3, .3), 9.4, 1.1+i*.28, .3, mat(['#4f8f4c', '#6aa34e'][i % 2]), lump=.1) for i in range(6)]
+    group('stern_deko'); [ball(x*.8, 10.0, 9.0-.5*math.cos(x*.55), .1, mat('#ffe08a', emit=9)) for x in range(-7, 8)]
+def olive(x, y, h, s_):
+    t = mat('#8a6a4c', bump=.8); cyl(x, y, 0, .42*s_, h*.6, t, r2=.26*s_, v=10, rot=(0, 7, 0)); [ball(x+a*s_, y, .1, .28*s_, t, (1.4, 1, .5)) for a in (-.4, .4)]
+    for a, r in ((-1, -34), (1, 32), (.1, 4)): cyl(x+.08+a*.28*s_, y, h*.52, .2*s_, h*.55, t, r2=.09*s_, v=8, rot=(0, r, 0))
+    for i in range(11): ball(x+R.uniform(-1.25, 1.25)*s_, y+R.uniform(-.5, .5)*s_, h+R.uniform(-.1, .95)*s_, s_*R.uniform(.45, .7), mat(R.choice(['#6f9a72', '#86ad7c', '#5b8a72', '#9dbd8c'])), lump=.28*s_)
+def oelgarten():
+    "Gethsémani : oliviers sous la pleine lune, lanternes, ville au loin"
+    sky('#4b74c4', '#f2bfa0', .95); sun(1.9, '#cfdcff', (48, 0, 28)); area(0, 1, 7.5, 380, '#ffd8a0', 6, (0, 0, 0)); area(0, -5, 7, 200, '#ffdcb4', 5, (55, 0, 0))
+    floor(mat('#8ba86a', bump=.7)); box(0, 10, -.03, 2.9, 40, .06, mat('#e3c396', bump=.7), .02)
+    group('mond'); ball(1.9, 40, 19.5, 2.3, mat('#fff4c8', emit=1.8), (1, .1, 1)); [ball(R.uniform(-10, 10), 41, R.uniform(13, 29), R.uniform(.06, .15), mat('#fff6d8', emit=8)) for _ in range(46)]; cl = mat('#c9d4f2', emit=.25); cloud(-5, 37, 17, 1.6, cl); cloud(5.4, 38, 24, 1.7, cl)
+    group('stadt'); ball(0, 33, -2.4, 9, mat('#b98a6a'), (1.7, .5, .75))
+    for i, (x, h) in enumerate(((-7.5, 1.6), (-6, 2.3), (-4.4, 1.7), (-2.7, 2.6), (2.7, 2.4), (4.3, 1.8), (6, 2.5), (7.6, 1.6))): z = 4.2-abs(x)*.28; box(x, 29.4, z-1, 1.5, 1, h+1, mat(['#f0cfa0', '#e3b98c'][i % 2])); [box(x+a, 28.85, z+h*.4, .24, .06, .42, mat('#ffcf6e', emit=3)) for a in (-.35, .35)]
+    box(0, 29.6, 3.4, 3.0, 1.2, 2.6, mat('#fff0d0')); box(0, 29.6, 5.95, 3.3, 1.4, .22, GOLD()); box(0, 29.7, 6.1, 1.9, 1.0, 1.5, mat('#fff0d0')); box(0, 29.7, 7.55, 2.15, 1.2, .2, GOLD()); box(0, 29.1, 6.15, .6, .1, 1.05, mat('#ffcf6e', emit=2)); [cyl(x*.62, 28.9, 3.4, .13, 2.55, mat('#fff8e6'), v=14) for x in (-2, -1, 1, 2)]
+    group('mauer')
+    for i in range(-9, 10):
+        if abs(i) > 1: [box(i*.92+(lv % 2)*.4, 18.5, lv*.42, .88, .6, .4, mat(R.choice(['#cdb08c', '#bfa07c', '#dcc09c']), bump=.6), .08) for lv in range(4)]
+    for sd in (-1, 1): box(sd*1.35, 18.4, 0, .6, .8, 2.7, mat('#e3c79e'), .08); ball(sd*1.35, 18.4, 2.95, .34, mat('#ffe0a0', emit=5))
+    for sd, nm in ((-1, 'g'), (1, 'd')): group('oliven_'+nm+'1'); olive(sd*3.5, 6.2, 3.5, 1.35); group('oliven_'+nm+'2'); olive(sd*4.6, 11.5, 3.6, 1.45); group('oliven_'+nm+'3'); olive(sd*3.3, 16, 3.0, 1.1)
+    group('felsen')
+    for x, y, r in ((-2.5, 3.3, .6), (-3.3, 2.7, .42), (2.7, 3.0, .52), (3.4, 3.7, .7), (1.95, 8.6, .4), (-1.95, 9.4, .42)): ball(x, y, r*.3, r, mat('#c4b2a2', bump=.6), (1.2, 1, .7), lump=.14*r)
+    group('laternen')
+    for x, y in ((-1.85, 5.2), (1.85, 6.6), (-1.75, 12), (1.75, 13.4)): cyl(x, y, 0, .24, .1, mat('#2b3140'), v=6); cyl(x, y, .1, .19, .48, mat('#ffd98a', emit=7), v=6); cyl(x, y, .58, .27, .2, mat('#2b3140'), r2=.04, v=6); torus(x, y, .86, .11, .025, mat('#2b3140'))
+    group('blumen')
+    for _ in range(50): x = R.choice([-1, 1])*R.uniform(1.7, 5); y = R.uniform(.4, 9); ball(x, y, .17, R.uniform(.07, .12), mat(R.choice(['#fff6e6', '#ffd15c', '#c9b6f2'])))
+def leuchtturm():
+    "phare au lever du soleil, mer calme, dunes et ponton de bois"
+    sky('#66bbdc', '#ffcf9c', 1.08); sun(4.0, '#ffd39c', (54, 0, 34)); area(0, 1, 8, 230, '#ffe4b8', 7, (0, 0, 0))
+    floor(mat('#4bb0ba', bump=.35, rough=.22)); sa = mat('#efd09c', bump=.8); box(0, -6, -.45, 24, 24, .47, sa, .2)
+    group('himmel'); cl = mat('#fff3e0', emit=.4); cloud(-5, 38, 14, 1.8, cl); cloud(4.6, 40, 24, 2.0, cl); cloud(-3.8, 40, 21, 1.5, cl); ball(-3.6, 46, 6.6, 3.0, mat('#ffe59c', emit=1.9), (1, .1, 1))
+    group('wellen'); [box(R.uniform(-9, 9), y, .02, R.uniform(1.6, 3.4), .1, .04, mat('#e9fbf6'), .02) for y in (9, 11.5, 14, 17, 21, 25, 29) for _ in range(3)]; ball(-6.6, 33, -.3, 3.2, mat('#7fa85a'), (1.5, .6, .45))
+    group('felsen'); [ball(x, y, z, r, mat(k, bump=.7), (1.3, 1, .7), lump=.2*r) for x, y, z, r, k in ((1.9, 19, .2, 3.1, '#b09c90'), (4.6, 20, 0, 2.4, '#9c8a84'), (-.4, 18, -.2, 1.5, '#c0aca0'), (6.6, 19, -.2, 1.8, '#b09c90'))]; ball(2.2, 19, 1.3, 2.6, mat('#8fb558', bump=.6), (1.3, 1, .45))
+    group('turm'); x, y = 2.1, 19
+    for i in range(6): cyl(x, y, 2.0+i*1.55, 1.32-i*.11, 1.56, mat('#fff6e8' if i % 2 else '#dd4a38'), r2=1.21-i*.11, v=40)
+    for z in (4.4, 7.5): box(x, y-1.16+z*.04, z, .36, .3, .6, mat('#3a4a6a'), .05)
+    box(x, y-1.3, 2.0, .62, .2, 1.15, mat('#2f8f8a'), .06)
+    cyl(x, y, 11.3, 1.12, .16, mat('#2b3140'), v=40); [cyl(x+1.04*math.cos(k*math.pi/8), y+1.04*math.sin(k*math.pi/8), 11.4, .03, .5, mat('#2b3140'), v=6) for k in range(16)]; torus(x, y, 11.9, 1.04, .035, mat('#2b3140'), (0, 0, 0))
+    cyl(x, y, 11.45, .6, 1.15, mat('#fff0b0', emit=5), v=24); cyl(x, y, 12.6, .82, .75, mat('#dd4a38'), r2=.08, v=32); ball(x, y, 13.4, .13, GOLD())
+    group('haus'); box(4.9, 18.6, 1.4, 2.0, 1.6, 1.5, mat('#fff6e8')); poly([(3.7, 2.85), (6.1, 2.85), (4.9, 4.1)], 17.7, 1.9, mat('#dd4a38')); [box(4.9+a, 17.75, 1.9, .4, .08, .55, mat('#ffd27a', emit=1.4)) for a in (-.5, .5)]
+    group('steg'); h = mat('#b9774a')
+    for i in range(22): box(-.5+i*.045, 5.2+i*.56, .2, 2.0, .5, .12, h if i % 2 else mat('#c98a58'), .03, (0, 0, R.uniform(-1.2, 1.2)))
+    for sd in (-1, 1): [cyl(-.5+i*.225+sd*1.05, 5.4+i*2.8, -.2, .11, 1.3, mat('#8a5230')) for i in range(5)]
+    group('boot'); c = mat('#2f8f8a'); ball(-4.1, 13.5, .2, 1.2, c, (1.5, .6, .5)); cyl(-4.1, 13.5, .5, .06, 3.3, mat('#8a5230')); poly([(-3.95, 1.2), (-2.6, 1.2), (-3.95, 3.7)], 13.45, .05, mat('#fff6e8')); poly([(-4.25, 1.2), (-5.2, 1.2), (-4.25, 3.2)], 13.45, .05, mat('#ff9c7a'))
+    group('duenen')
+    for sd in (-1, 1):
+        ball(sd*5.2, 4.2, -.4, 2.0, sa, (1.4, 1, .6))
+        for i in range(5): box(sd*(2.4+i*.62), 5.0-i*.35, 0, .1, .1, 1.1, mat('#d9a878'), .02, (0, R.uniform(-6, 6), 0))
+        box(sd*3.65, 4.3, .75, 2.7, .05, .09, mat('#d9a878'), .01, (0, 0, -sd*29.5))
+    for i in range(80): sd = R.choice([-1, 1]); cyl(sd*R.uniform(2.6, 4.9), R.uniform(2.4, 5.2), 0, .025, R.uniform(.5, 1.15), mat(R.choice(['#9dbb5c', '#7fa653', '#c7c06a'])), r2=.004, v=5, rot=(0, R.uniform(-20, 20), 0))
+    group('muscheln'); [ball(R.choice([-1, 1])*R.uniform(1.6, 3.6), R.uniform(.5, 3), .06, R.uniform(.08, .16), mat(R.choice(['#ffb3a0', '#fff6e8', '#ffd15c'])), (1.2, 1, .5)) for _ in range(16)]; bird(-1.9, 3.4); bird(2.0, 2.5)
+
+{'supermarkt': supermarkt, 'cafe': cafe, 'oelgarten': oelgarten, 'leuchtturm': leuchtturm, 'bruecke': bruecke, 'schlafzimmer': schlafzimmer, 'bergsee': bergsee, 'huegel': huegel, 'weihnachtsmarkt': weihnachtsmarkt, 'altstadt_winter': altstadt, 'wohnzimmer': wohnzimmer, 'stall': stall, 'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
 
 # ---------- caméra et rendu ----------
 OVER = 1.1

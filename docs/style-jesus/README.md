@@ -28,8 +28,8 @@ Même trame que les références, allongée à deux endroits :
 Modèle : `studio/jobs/jesus/weihnachten/script.txt` (17 répliques). `node scripts/jesus_texte.mjs <nom>` affiche le total.
 Champs de `story.json` pour ce format : `wechsel` (répliques où le décor change, une de moins que `sets`), `schnee` (décors où il neige),
 `muetze` (bonnet), `tempo` (`{"m":1,"j":1.05}` ; mettre 1 si l'utilisateur a déjà accéléré son MP3), `extras` avec `x`, `y`, `s`,
-et `bleibt: true` pour qu'un objet reste pendant la réplique suivante. Objets prêts : geld, luege, essen, zimmer, stille, wach, schlaeft, zaehler, striche, beutel, stein, sorry, leer, kalender, kollege, baum, geschenk, gans, torte, anruf, herz (`src/jesus/Items.tsx`).
-Décors prêts : bruecke, schlafzimmer, bergsee, huegel, park, altstadt, altstadt_winter, kirche, weihnachtsmarkt, wohnzimmer, stall. Musique : `sfx/musik_lang.mp3`, la même, bouclée sur 2 min.
+et `bleibt: true` pour qu'un objet reste pendant la réplique suivante. Objets prêts : frau, puls, flucht, koffer, haus, schild, tuer, suche, maske, akku, gebet, freunde, last, arzt, bubble, geld, luege, essen, zimmer, stille, wach, schlaeft, zaehler, striche, beutel, stein, sorry, leer, kalender, kollege, baum, geschenk, gans, torte, anruf, herz (`src/jesus/Items.tsx`).
+Décors prêts : supermarkt, cafe, oelgarten, leuchtturm, bruecke, schlafzimmer, bergsee, huegel, park, altstadt, altstadt_winter, kirche, weihnachtsmarkt, wohnzimmer, stall. Musique : `sfx/musik_lang.mp3`, la même, bouclée sur 2 min.
 
 ## Image
 - Personnages papier découpé (bord crème, trait brun, bras détachés, gros yeux ronds) dans un décor 3D doré.

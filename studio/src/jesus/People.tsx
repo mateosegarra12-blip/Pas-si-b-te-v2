@@ -63,7 +63,7 @@ const BODY = 'M-112,330 Q-124,120 -106,56 Q-84,0 0,0 Q84,0 106,56 Q124,120 112,3
 
 /** Jonas : notre personnage — houppette blond cuivré, taches de rousseur, pull à capuche, petit poisson cousu */
 export const Jonas: React.FC<Body> = (p) => {
-  const k = p.kollege ?? 0, skin = ['#f3b98b', '#d99a6c', '#f6c9a4', '#efb28a', '#f3c7a6', '#f3b98b'][k], c = p.c ?? ['#e8694a', '#4d9a6a', '#d9a13a', '#3d6fa8', '#8d6aa8', '#e0a030'][k], hc = ['#dd8f3a', '#3a2a22', '#a8542a', '#4a3326', '#e6e2da', '#b5612a'][k];
+  const k = p.kollege ?? 0, skin = ['#f3b98b', '#d99a6c', '#f6c9a4', '#efb28a', '#f3c7a6', '#f3b98b', '#eeb189', '#c98f63'][k], c = p.c ?? ['#e8694a', '#4d9a6a', '#d9a13a', '#3d6fa8', '#8d6aa8', '#e0a030', '#b8557c', '#fbfaf4'][k], hc = ['#dd8f3a', '#3a2a22', '#a8542a', '#4a3326', '#e6e2da', '#b5612a', '#54301f', '#2b211d'][k];
   return <g>
     {[-46, 46].map((x) => <g key={x} transform={`translate(${x},-150)`}><P d="M-36,-10 L36,-10 L33,112 L-33,112 Z" c="#3f6487" t="tissu" /><P d="M-38,112 Q-40,146 -30,148 L46,148 Q50,126 22,116 L18,108 L-34,108 Z" c="#fff3dd" rim={12}><path d="M-34,138 L46,138" stroke="#e0a53c" strokeWidth={6} /></P></g>)}
     <g transform={`translate(0,${-476 + p.bob * .4})`}>

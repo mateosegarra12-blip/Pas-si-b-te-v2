@@ -26,4 +26,4 @@ Les références des 20 versets ont été contrôlées dans le texte Schlachter 
 - Jesus, kommt mein Hund auch in den Himmel? (Lukas 12,6) — épisode 01 `hund`
 - Jesus, hast du wirklich am 24. Dezember Geburtstag? (Lukas 2,11) — épisode 02 `weihnachten`, 1er décor : Weihnachtsmarkt
 - Jesus, wie oft muss ich jemandem vergeben? (Matthäus 18,22) — épisode 03 `vergeben`, 1er décor : Brücke
-- Jesus, warum habe ich ständig Angst? (1. Petrus 5,7) — épisode 04 `angst`, script écrit, voix attendues, 1er décor : Supermarkt
+- Jesus, warum habe ich ständig Angst? (1. Petrus 5,7) — épisode 04 `angst`, 1er décor : Supermarkt
