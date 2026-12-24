@@ -26,4 +26,4 @@ Les références des 20 versets ont été contrôlées dans le texte Schlachter 
 ## Déjà utilisées
 - Jesus, kommt mein Hund auch in den Himmel? (Lukas 12,6) — épisode 01 `hund`
 - Jesus, hast du wirklich am 24. Dezember Geburtstag? (Lukas 2,11) — épisode 02 `weihnachten`, 1er décor : Weihnachtsmarkt
-- Jesus, wie oft muss ich jemandem vergeben? (Matthäus 18,22) — épisode 03 `vergeben`, script écrit, voix attendues
+- Jesus, wie oft muss ich jemandem vergeben? (Matthäus 18,22) — épisode 03 `vergeben`, 1er décor : Brücke

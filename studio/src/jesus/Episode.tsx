@@ -108,7 +108,7 @@ const Phone: React.FC<{ep: Ep; t: number; vi: number; inT: number; outT: number}
   if (t < inT || t > outT + .4) return null;
   const V = ep.lines[vi], a = back((t - inT) / .5, 1.1), b = clamp((t - outT) / .36), y = (1 - a) * 1250 + b * b * 1500 + Math.sin(t * 2.1) * 7;
   const key = ep.story.wichtig.split(' ').map(norm); const vw = V.words.map((w) => norm(w.w)); let k0 = -1; for (let i = 0; i + key.length <= vw.length; i++) if (key.every((q, j) => q === vw[i + j])) k0 = i;
-  const done = V.words.filter((w) => t >= w.s - .03).length; const nCh = V.words.reduce((s, w) => s + w.w.length + 1, 0); const fs = nCh > 190 ? 33 : nCh > 130 ? 38 : 43;
+  const done = V.words.filter((w) => t >= w.s - .03).length; const nCh = V.words.reduce((s, w) => s + w.w.length + 1, 0); const sil = (w: string) => ep.story.trennung?.[w] ?? w, lang = Math.max(...V.words.flatMap((w) => sil(w.w).split('|')).map((x) => x.length + 1)); const fs = Math.min(372 / (lang * .56), nCh > 190 ? 33 : nCh > 130 ? 38 : nCh > 85 ? 43 : 52);
   const skin = '#f3b98b', c = ep.story.pulli, ink = '#6b3218', rim = '#ffeccb';
   const hand = (s: number) => <g transform={`translate(${540 + s * 262},1150) scale(${s},1)`}>
     <path d="M-52,60 L92,60 L330,900 L90,900Z" fill={c} stroke={rim} strokeWidth={26} strokeLinejoin="round" /><path d="M-52,60 L92,60 L330,900 L90,900Z" fill={c} stroke={ink} strokeWidth={7} strokeLinejoin="round" /><path d="M-52,60 L92,60 L330,900 L90,900Z" fill="url(#tissu)" /><path d="M-40,100 L103,100" stroke="rgba(90,30,15,.4)" strokeWidth={14} />
@@ -124,8 +124,8 @@ const Phone: React.FC<{ep: Ep; t: number; vi: number; inT: number; outT: number}
         <div style={{position: 'absolute', top: 20, left: 165, width: 130, height: 34, borderRadius: 20, background: '#15161f'}} />
         <div style={{textAlign: 'center', fontFamily: F, color: '#fff', marginTop: 74}}><div style={{fontWeight: 800, fontSize: 112, lineHeight: 1, letterSpacing: -4}}>09:41</div><div style={{fontWeight: 600, fontSize: 31, marginTop: 6}}>{ep.story.datum}</div></div>
         <div style={{margin: '20px 20px', background: 'rgba(255,253,247,.97)', borderRadius: 30, padding: '20px 24px 20px', fontFamily: "'Lora', serif", boxShadow: '0 10px 26px rgba(20,40,40,.25)'}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 12, fontFamily: F, fontWeight: 800, fontSize: 23, color: '#17706f', marginBottom: 12}}><AppIcon s={40} />{ep.story.app} · Bibelvers</div>
-          <div style={{fontWeight: 700, fontSize: fs, lineHeight: 1.24}}>{V.words.map((w, i) => { const isK = k0 >= 0 && i >= k0 && i < k0 + key.length, on = i < done; return <span key={i} style={{color: on ? (isK ? '#0c8f55' : '#1f2d63') : '#b9b4ad', background: on && isK ? 'rgba(80,225,160,.22)' : 'none'}}>{i ? ' ' : '„'}{w.w}{i === V.words.length - 1 ? '“' : ''}</span>; })}</div>
+          <div style={{display: 'flex', alignItems: 'center', gap: 12, fontFamily: F, fontWeight: 800, fontSize: 23, color: '#17706f', marginBottom: 12}}>{ep.story.app ? <><AppIcon s={40} />{ep.story.app} · Bibelvers</> : <><svg width={44} height={34} viewBox="0 0 44 34"><path d="M22,6 Q12,-1 2,4 L2,29 Q12,25 22,32 Q32,25 42,29 L42,4 Q32,-1 22,6Z" fill="#fff8ea" stroke="#17706f" strokeWidth={3.4} strokeLinejoin="round" /><path d="M22,6 L22,31" stroke="#17706f" strokeWidth={3} /></svg>Bibelvers</>}</div>
+          <div style={{fontWeight: 700, fontSize: fs, lineHeight: 1.24}}>{V.words.map((w, i) => { const isK = k0 >= 0 && i >= k0 && i < k0 + key.length, on = i < done; return <span key={i} style={{color: on ? (isK ? '#0c8f55' : '#1f2d63') : '#b9b4ad', background: on && isK ? 'rgba(80,225,160,.22)' : 'none'}}>{i ? ' ' : '„'}{sil(w.w).replace('|', '\u00AD')}{i === V.words.length - 1 ? '“' : ''}</span>; })}</div>
           <div style={{fontFamily: F, fontWeight: 800, fontSize: 26, color: '#d5603a', marginTop: 12}}>{ep.story.stelle}</div>
         </div>
       </div>
@@ -146,10 +146,10 @@ export const JesusEpisode: React.FC<{ep: Ep}> = ({ep}) => {
   // gestes : bras qui ponctue chaque mot fort
   const gest = (on: boolean, s: number) => (on ? Math.sin(t * 4.3 + s) * 11 + sm * 16 : Math.sin(t * 1.7 + s) * 3);
   const wt = (e: Extra) => { const ws = L[e.zeile].words.filter((w) => norm(w.w) === norm(e.wort)); return (ws[(e.n ?? 1) - 1] ?? L[e.zeile].words[0]).s - .06; };
-  const EX = (ep.story.extras ?? []).map((e) => { const s = wt(e), q = e.typ === 'hundhimmel' ? 0 : clamp((t - Math.min(s + e.bis, e.bleibt ? 1e9 : (L[e.zeile + 1]?.start ?? 1e9) - .3)) / .22); return {...e, s0: s, p: t < s ? 0 : back((t - s) / .34, 2) * (1 - q)}; }).filter((e) => e.p > 0);
+  const EX = (ep.story.extras ?? []).map((e) => { const s = wt(e), q = e.typ === 'hundhimmel' ? 0 : clamp((t - Math.min(s + e.bis, ...(ep.story.extras ?? []).filter((o) => o !== e && (o.x ?? 540) === (e.x ?? 540) && wt(o) > s + .2).map((o) => wt(o) - .16), e.bleibt ? 1e9 : (L[e.zeile + 1]?.start ?? 1e9) - .3)) / .22); return {...e, s0: s, p: t < s ? 0 : back((t - s) / .34, 2) * (1 - q)}; }).filter((e) => e.p > 0);
   const vb = vi - 2, bs = L[vb].words[1]?.s ?? L[vb].start, be = L[a2].start - .17, bp = t < bs || t > be ? 0 : back((t - bs) / .4, 1.5) * (1 - clamp((t - be + .2) / .2));
   const zw = L[vb].words.find((w) => /zeit/i.test(w.w))?.s ?? L[vb].end - .8, zp = t < zw - .1 || t > be ? 0 : back((t - zw + .1) / .36, 1.4) * (1 - clamp((t - be + .2) / .2));
-  const app = L[a2].words.find((w) => norm(w.w) === norm(ep.story.app))?.s ?? L[a2].start + 4, lw = L[a2].words, inT = lw[lw.length - 2].s - .12, outT = L[vi].end + .1; const ap = t < app - .05 || t > inT + .1 ? 0 : back((t - app + .05) / .34, 1.9) * (1 - clamp((t - inT + .08) / .18));
+  const app = (ep.story.app && L[a2].words.find((w) => norm(w.w) === norm(ep.story.app!))?.s) || 1e9, lw = L[a2].words, inT = lw[lw.length - 2].s - .12, outT = L[vi].end + .1; const ap = t < app - .05 || t > inT + .1 ? 0 : back((t - app + .05) / .34, 1.9) * (1 - clamp((t - inT + .08) / .18));
   const snow = (ep.story.schnee ?? []).includes(ep.story.sets[tr.filter((x) => t >= x + .45).length]);
   const CY = 735; // point fixe du zoom sur les personnages
   const world = `translate(${W / 2},${CY}) scale(${c.z}) translate(${-c.x},${-CY})`;

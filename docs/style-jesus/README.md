@@ -10,12 +10,16 @@ Relevé sur 7 vidéos (34 à 38 s) : piercing, vote, tatouage, athée, kebab, pi
 | 3 | M | « Ja… » + détail personnel + ce que les gens disent | – 9,4 s |
 | 4 | J | « Die Antwort auf deine Frage steht in der Bibel. Kennst du sie? » | – 12,4 s |
 | 5 | M | « Nein… Die Bibel, ich hab nie wirklich Zeit, sie zu lesen. » | – 15,5 s |
-| 6 | J | « Dann zeige ich sie dir. Und wenn du keine Zeit hast … Apps wie … Hier, lies. » | – 23,5 s |
+| 6 | J | « Dann zeige ich sie dir. Hier, lies. » | – 18 s |
 | 7 | V | le verset, lu par M sur le téléphone | – 29 s |
 | 8 | M | « Ah… also … ? » : il reformule | – 33 s |
 | 9 | J | punchline courte, qui retourne la question | – 36 s |
 
 Les répliques 4, 5 et 6 ne changent jamais : c'est la signature de la série.
+
+## Jamais d'appli ni de marque
+Les références citaient une appli (« Verso ») : c'était une pub déguisée. Ne jamais la reprendre, ni dans la voix ni à l'écran.
+Le téléphone reste, avec seulement le verset (`stelle`, `wichtig` ; `trennung` pour couper un mot trop long). Les caractères libérés vont à l'histoire.
 
 ## Longueur : 1400 caractères au total (les deux voix réunies, ± 50), environ 1 min
 Même trame que les références, allongée à deux endroits :
@@ -24,14 +28,14 @@ Même trame que les références, allongée à deux endroits :
 Modèle : `studio/jobs/jesus/weihnachten/script.txt` (17 répliques). `node scripts/jesus_texte.mjs <nom>` affiche le total.
 Champs de `story.json` pour ce format : `wechsel` (répliques où le décor change, une de moins que `sets`), `schnee` (décors où il neige),
 `muetze` (bonnet), `tempo` (`{"m":1,"j":1.05}` ; mettre 1 si l'utilisateur a déjà accéléré son MP3), `extras` avec `x`, `y`, `s`,
-et `bleibt: true` pour qu'un objet reste pendant la réplique suivante. Objets prêts : kalender, kollege, baum, geschenk, gans, torte, anruf, herz (`src/jesus/Items.tsx`).
-Décors prêts : park, altstadt, altstadt_winter, kirche, weihnachtsmarkt, wohnzimmer, stall. Musique : `sfx/musik_lang.mp3`, la même, bouclée sur 2 min.
+et `bleibt: true` pour qu'un objet reste pendant la réplique suivante. Objets prêts : geld, luege, essen, zimmer, stille, wach, schlaeft, zaehler, striche, beutel, stein, sorry, leer, kalender, kollege, baum, geschenk, gans, torte, anruf, herz (`src/jesus/Items.tsx`).
+Décors prêts : bruecke, schlafzimmer, bergsee, huegel, park, altstadt, altstadt_winter, kirche, weihnachtsmarkt, wohnzimmer, stall. Musique : `sfx/musik_lang.mp3`, la même, bouclée sur 2 min.
 
 ## Image
 - Personnages papier découpé (bord crème, trait brun, bras détachés, gros yeux ronds) dans un décor 3D doré.
 - 3 décors par vidéo : le 1er illustre le sujet, le décor s'effondre et se reconstruit aux répliques 4 et 6.
 - Titre 3D en deux lignes (0,75 s puis 1,35 s), sous-titres de 2-3 mots, mot en cours coloré.
-- Bible qui flotte + réveil (réplique 5), carte de l'appli, téléphone tenu à deux mains, verset surligné mot à mot.
+- Bible qui flotte + réveil (réplique 5), téléphone tenu à deux mains, verset surligné mot à mot.
 - Musique : la même nappe dans 5 vidéos sur 7 (les vidéos piercing et athée n'en ont pas).
 
 ## Notre patte
