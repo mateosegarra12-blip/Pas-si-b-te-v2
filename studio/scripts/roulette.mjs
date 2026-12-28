@@ -8,6 +8,7 @@ import {SPRACHEN, lang} from '../src/roulette/sprachen.mjs';
 const root = path.resolve(import.meta.dirname, '..'), [name, ...rest] = process.argv.slice(2), opt = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const dir = path.join(root, 'jobs/roulette', name), F = (f) => path.join(dir, f), pub = path.join(root, 'public/roulette');
 const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1; J.lang = lang(J, name); const L = SPRACHEN[J.lang]; if (!L) throw new Error(`Langue inconnue : ${J.lang}`);
+if (J.art) J.frage ??= L.fragen[J.art]; // art : koerper, phobie, ohne (rien = maladie)
 for (const k of ['stop', 'ende', 'endTag', 'endTagAb', 'endFrage', 'frage']) J[k] ??= L[k];
 J.rad = J.rad.map((r) => { const x = typeof r === 'string' ? [r, L.rad[r]] : r; if (!x[1]) throw new Error(`Nom manquant (${J.lang}) pour ${x[0]} dans sprachen.mjs`); return x; }); if (L.rad[J.treffer]) J.treffer = L.rad[J.treffer];
 if (!fs.existsSync(F('words.json'))) { // minutage automatique de la voix, puis texte exact du script

@@ -49,5 +49,11 @@ Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst
 
 ## Versions françaises
 - La paralysie du sommeil (`paralysie-fr`, épisode FR 01) : montée
-- À adapter : calcul rénal, mononucléose, rage, cœur à droite, tétanos, méningite
+- Scripts écrits, attendent la voix : `rage-fr`, `tetanos-fr`, `meningite-fr` (dessins prêts), `yeuxvairons-fr`, `sixdoigts-fr`, `sanssommeil-fr`, `araignees-fr`
+- À adapter : calcul rénal, mononucléose, cœur à droite
 - Ne pas refaire (déjà dans les vidéos françaises de référence) : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil
+
+## Autres concepts, même roulette (`art` dans story.json)
+- **Phobies** (`"art": "phobie"`) : « La roulette choisit une phobie… ». Araignées (écrit), vide, clowns, foule, ascenseur, sang et piqûres, mer profonde, orage, avion, noir, trous, parler en public
+- **Se passer de…** (`"art": "ohne"`) : « La roulette choisit une chose, et tu vas t'en passer… ». Sommeil (écrit), eau, téléphone, odorat, vue, sel, sucre
+- **Particularités du corps** : `"art": "koerper"`
