@@ -48,6 +48,6 @@ Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst
 - Dans tes vidéos françaises de référence : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil
 
 ## Versions françaises
-- La paralysie du sommeil (`paralysie-fr`, épisode FR 01) : script et mise en scène prêts, attend la voix
+- La paralysie du sommeil (`paralysie-fr`, épisode FR 01) : montée
 - À adapter : calcul rénal, mononucléose, rage, cœur à droite, tétanos, méningite
 - Ne pas refaire (déjà dans les vidéos françaises de référence) : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil

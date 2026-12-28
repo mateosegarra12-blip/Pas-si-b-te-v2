@@ -315,14 +315,14 @@
     {
      "text": "PAS UN DOIGT",
      "farbe": "white",
-     "ab": "doigt",
+     "ab": "Pas un",
      "x": 220,
      "y": 1130
     },
     {
      "text": "PAS UNE JAMBE",
      "farbe": "white",
-     "ab": "jambe",
+     "ab": "Pas une",
      "x": 840,
      "y": 1290
     }
@@ -391,7 +391,7 @@
      ],
      "grow": [
       "Elle",
-      "s'approche"
+      "+.7"
      ],
      "fest": true
     }
@@ -436,7 +436,7 @@
     {
      "text": "UN POIDS SUR LA POITRINE",
      "farbe": "red",
-     "ab": "poitrine",
+     "ab": "appuie",
      "x": 540,
      "y": 640
     }
@@ -456,8 +456,8 @@
      "y": 1000,
      "s": 1,
      "q": [
-      "éteint",
-      "muscles"
+      "cerveau",
+      "éteint"
      ]
     }
    ],
@@ -472,7 +472,7 @@
     {
      "text": "MUSCLES ÉTEINTS",
      "farbe": "red",
-     "ab": "muscles",
+     "ab": "éteint",
      "x": 540,
      "y": 1385,
      "gross": true
@@ -501,7 +501,7 @@
     {
      "text": "POUR TE PROTÉGER",
      "farbe": "green",
-     "ab": "coups",
+     "ab": "t'éviter",
      "x": 540,
      "y": 1385
     }
@@ -590,7 +590,7 @@
      "alp": true,
      "riss": [
       "qu'un",
-      "démon"
+      "+.4"
      ],
      "fest": true
     }
@@ -632,7 +632,7 @@
     {
      "text": "CAUCHEMAR",
      "farbe": "red",
-     "ab": "cauchemar",
+     "ab": "vient",
      "x": 540,
      "y": 1360,
      "gross": true
@@ -750,7 +750,7 @@
     {
      "text": "VIDE",
      "farbe": "white",
-     "ab": "vide",
+     "ab": "coin",
      "x": 880,
      "y": 720
     }
@@ -802,7 +802,7 @@
     {
      "text": "SOUVENT SANS DANGER",
      "farbe": "violet",
-     "ab": "danger",
+     "ab": "plus",
      "x": 540,
      "y": 1380,
      "gross": true
@@ -853,14 +853,14 @@
     {
      "text": "DÉJÀ ARRIVÉ ?",
      "farbe": "yellow",
-     "ab": "arrivé",
+     "ab": "ça",
      "x": 540,
      "y": 640
     },
     {
      "text": "T'AS VU QUOI ?",
      "farbe": "red",
-     "ab": "vu",
+     "ab": "T'as",
      "x": 540,
      "y": 1385
     }
