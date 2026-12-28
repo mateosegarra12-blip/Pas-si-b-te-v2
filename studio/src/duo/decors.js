@@ -6,36 +6,36 @@ const crepi = (base, n=2600, seed=8) => (g, w, h) => { g.fillStyle = base; g.fil
   g.globalAlpha = .12; g.strokeStyle = '#7d7265'; for (let i=0;i<40;i++) { g.beginPath(); let x=r()*w,y=r()*h; g.moveTo(x,y); for (let k=0;k<5;k++) { x+=(r()-.5)*50; y+=(r()-.5)*50; g.lineTo(x,y); } g.stroke(); } };
 export function salon() {
   const s = new THREE.Group();
-  s.add(M(new THREE.PlaneGeometry(16, 12), mat('#fff', { map: toile(1024, 1024, bois('#cfa77d', '#7d5534', 8), [2, 2]), roughness: .55 }), [0,0,1], [-Math.PI/2,0,0]));
-  s.add(M(new THREE.PlaneGeometry(16, 8), mat('#fff', { roughness: .95, map: toile(1024, 1024, crepi('#e3dacd'), [3, 1.5]) }), [0,4,-2.6]));
+  s.add(M(new THREE.PlaneGeometry(16, 12), mat('#fff', { map: toile(1024, 1024, bois('#a89684', '#5c4a3b', 8), [2, 2]), roughness: .55 }), [0,0,1], [-Math.PI/2,0,0]));
+  s.add(M(new THREE.PlaneGeometry(16, 8), mat('#fff', { roughness: .95, map: toile(1024, 1024, crepi('#c9c8c5'), [3, 1.5]) }), [0,4,-2.6]));
   s.add(M(boite(16,.2,.08,.02), mat('#fbf6ee'), [0,.1,-2.55]));
   // fenêtre rectangulaire + rideaux
   const ciel = toile(512, 512, (g, w, h) => { const d = g.createLinearGradient(0,0,0,h); d.addColorStop(0,'#3f9ff0'); d.addColorStop(1,'#bfe6ff'); g.fillStyle = d; g.fillRect(0,0,w,h);
-    g.fillStyle = '#fff'; for (const [x,y,a,b] of [[90,150,150,40],[130,115,80,40],[330,250,150,38],[370,218,70,38]]) g.fillRect(x-a/2+40,y,a,b);
-    for (const [x,b] of [[0,150],[95,215],[200,120],[300,190],[410,140]]) { g.fillStyle = '#8fb4cc'; g.fillRect(x,h-b,88,b); g.fillStyle = '#fff3b8'; for (let i=0;i<3;i++) for (let k=0;k<b/42-1;k++) if ((i+k*2)%3) g.fillRect(x+12+i*25,h-b+14+k*40,14,20); } });
+const r = hasard(21); for (const [cx,cy,l] of [[130,150,150],[370,240,170],[300,90,90]]) for (let i=0;i<90;i++) { g.globalAlpha=.09; g.fillStyle='#fff'; g.beginPath(); const u=(r()-.5)*2; g.ellipse(cx+u*l*.6,cy-r()*46*(1-u*u),16+r()*34,10+r()*17,0,0,7); g.fill(); }
+    g.globalAlpha=1; for (let i=0;i<16;i++) { const x=i*34-8,b=70+r()*130; g.fillStyle=['#8c98a3','#9ba6af','#7e8b97'][i%3]; g.fillRect(x,h-b,40,b); g.fillStyle='rgba(60,75,92,.45)'; for (let k=0;k<b/14-1;k++) g.fillRect(x+5,h-b+7+k*14,30,6); } });
   const f = new THREE.Group(); f.position.set(1.35, 2.65, -2.55); s.add(f); const cad = mat('#6b5344');
   f.add(M(new THREE.PlaneGeometry(1.7,1.9), new THREE.MeshBasicMaterial({ map: ciel }), [0,0,.02]));
   for (const x of [-.87,0,.87]) f.add(M(boite(x ? .1 : .06,2,.1,.02), cad, [x,0,.04]));
   for (const y of [-.97,.15,.97]) f.add(M(boite(1.84,y===.15 ? .06 : .1,.1,.02), cad, [0,y,.04]));
   f.add(M(new THREE.CylinderGeometry(.03,.03,2.9,12), mat('#3d342e'), [0,1.16,.18], [0,0,Math.PI/2]));
-  for (const x of [-1.12,1.12]) for (let i=0;i<4;i++) f.add(M(boite(.12,2.35,.09,.04), mat('#2f8f8a', { roughness: .95 }), [x+(i-1.5)*.115,-.04,.14+(i%2)*.04]));
+  for (const x of [-1.12,1.12]) for (let i=0;i<4;i++) f.add(M(boite(.12,2.35,.09,.04), mat('#4b4f57', { roughness: .95 }), [x+(i-1.5)*.115,-.04,.14+(i%2)*.04]));
   // étagère
   const e = new THREE.Group(); e.position.set(-1.45, 2.3, -2.35); s.add(e); e.add(M(boite(1.7,.08,.4,.02), mat('#fff', { map: toile(512,128,bois('#8a5c3a','#4c2e1a',1,2)) })));
-  [['#d6452f',.44],['#2f8f8a',.52],['#e8b72c',.4],['#5b4aa0',.48],['#efe6d6',.42]].forEach(([c,h],i) => e.add(M(boite(.11,h,.28,.01), mat(c), [-.7+i*.13,.04+h/2,0], [0,0,i===4?-.16:0])));
-  e.add(M(boite(.2,.17,.2,.02), mat('#c96a45'), [.42,.125,0]), M(boite(.15,.34,.15,.03), mat('#3f9a55'), [.42,.36,0]), M(boite(.1,.14,.1,.02), mat('#3f9a55'), [.54,.42,0]));
+  [['#6b2c28',.44],['#2f4246',.52],['#a48a4a',.4],['#33343c',.48],['#cfc8ba',.42]].forEach(([c,h],i) => e.add(M(boite(.11,h,.28,.01), mat(c), [-.7+i*.13,.04+h/2,0], [0,0,i===4?-.16:0])));
+  e.add(M(boite(.2,.17,.2,.02), mat('#6b5a4c'), [.42,.125,0]), M(boite(.15,.34,.15,.03), mat('#4f6b45'), [.42,.36,0]), M(boite(.1,.14,.1,.02), mat('#4f6b45'), [.54,.42,0]));
   // canapé en gros blocs
-  const can = new THREE.Group(); can.position.set(.2,0,-1.75); s.add(can); const tx = c => mat('#fff', { roughness: 1, map: toile(256,256,crepi(c,700,3)) }), a = tx('#5d6b85'), b = tx('#6f7e9a');
+  const can = new THREE.Group(); can.position.set(.2,0,-1.75); s.add(can); const tx = c => mat('#fff', { roughness: 1, map: toile(256,256,crepi(c,700,3)) }), a = tx('#77706a'), b = tx('#8a827b');
   can.add(M(boite(3.9,.42,1.05,.07), a, [0,.36,0]), M(boite(3.9,1.0,.34,.08), a, [0,.85,-.42]), M(boite(.42,.85,1.08,.08), a, [-1.95,.56,0]), M(boite(.42,.85,1.08,.08), a, [1.95,.56,0]));
   for (const x of [-.87,.87]) can.add(M(boite(1.68,.24,.86,.07), b, [x,.68,.08]));
-  const cous = toile(128,128,g => { g.fillStyle='#e8b72c'; g.fillRect(0,0,128,128); g.fillStyle='#c4472f'; for (let y=0;y<128;y+=32) for (let x=0;x<128;x+=32) if ((x+y)/32%2) g.fillRect(x,y,32,32); }, [2,2]);
-  can.add(M(boite(.56,.56,.18,.07), mat('#fff', { map: cous }), [-1.35,1.05,.02], [-.25,.2,.2]), M(boite(.52,.52,.18,.07), mat('#c4472f', { roughness: 1 }), [1.32,1.02,.02], [-.25,-.2,-.15]));
+  const cous = toile(128,128,g => { g.fillStyle='#4d5a4a'; g.fillRect(0,0,128,128); g.fillStyle='#5f6e5b'; for (let y=0;y<128;y+=32) for (let x=0;x<128;x+=32) if ((x+y)/32%2) g.fillRect(x,y,32,32); }, [2,2]);
+  can.add(M(boite(.56,.56,.18,.07), mat('#fff', { map: cous }), [-1.35,1.05,.02], [-.25,.2,.2]), M(boite(.52,.52,.18,.07), mat('#7a2f2b', { roughness: 1 }), [1.32,1.02,.02], [-.25,-.2,-.15]));
   // tapis à carreaux
-  s.add(M(boite(4.4,.03,2.9,.01), mat('#efe6d6', { roughness: 1 }), [0,.012,.6]));
-  s.add(M(new THREE.PlaneGeometry(4.2,2.7), mat('#fff', { roughness: 1, map: toile(512,512,(g,w,h) => { g.fillStyle='#3f8f86'; g.fillRect(0,0,w,h); const r=hasard(6); for (let y=0;y<4;y++) for (let x=0;x<4;x++) if ((x+y)%2) { g.fillStyle='#57a79d'; g.fillRect(x*w/4,y*h/4,w/4,h/4); } for (let i=0;i<9000;i++) { g.globalAlpha=.13; g.fillStyle=r()>.5?'#fff':'#000'; g.fillRect(r()*w,r()*h,2,5); } }, [2,1.3]) }), [0,.032,.6], [-Math.PI/2,0,0]));
+  s.add(M(boite(4.4,.03,2.9,.01), mat('#55565a', { roughness: 1 }), [0,.012,.6]));
+  s.add(M(new THREE.PlaneGeometry(4.2,2.7), mat('#fff', { roughness: 1, map: toile(512,512,(g,w,h) => { g.fillStyle='#6a6c70'; g.fillRect(0,0,w,h); const r=hasard(6); for (let y=0;y<4;y++) for (let x=0;x<4;x++) if ((x+y)%2) { g.fillStyle='#74767a'; g.fillRect(x*w/4,y*h/4,w/4,h/4); } for (let i=0;i<9000;i++) { g.globalAlpha=.13; g.fillStyle=r()>.5?'#fff':'#000'; g.fillRect(r()*w,r()*h,2,5); } }, [2,1.3]) }), [0,.032,.6], [-Math.PI/2,0,0]));
   return s;
 }
 export function table() {
-  const g = new THREE.Group(), m = mat('#fff', { map: toile(1024, 512, bois('#a9713f', '#5a3318', 3, 5)), roughness: .5 }), u = mat('#84532c');
+  const g = new THREE.Group(), m = mat('#fff', { map: toile(1024, 512, bois('#8f6a48', '#4a2f1b', 3, 5)), roughness: .5 }), u = mat('#6b472b');
   const top = M(boite(3.4,.1,1.5,.04), u, [0,.72,0]); g.add(top);
   g.add(M(new THREE.PlaneGeometry(3.32,1.42), m, [0,.772,0], [-Math.PI/2,0,0]));
   for (const x of [-1.5,1.5]) for (const z of [-.6,.6]) g.add(M(new THREE.CylinderGeometry(.06,.045,.7,16), u, [x,.35,z]));
@@ -44,7 +44,7 @@ export function table() {
 // ---------- la plante (pousse: 0 → 1 petite, → 2 fleur, jusqu'à 8 géante) ----------
 export class Plante {
   constructor() {
-    this.o = new THREE.Group(); const p = mat('#ff8f6b', { roughness: .7 });
+    this.o = new THREE.Group(); const p = mat('#6f7072', { roughness: .9 });
     this.pot = new THREE.Group(); this.o.add(this.pot);
     this.pot.add(M(new THREE.LatheGeometry([[0,0],[.15,0],[.17,.02],[.215,.27],[.245,.28],[.245,.35],[.215,.36],[.2,.32]].map(a => new THREE.Vector2(...a)), 40), p), M(new THREE.CylinderGeometry(.205,.2,.02,32), mat('#6b4330', { roughness: 1 }), [0,.315,0]));
     this.fpot = {}; for (const n of ['dort','joie','peur']) this.fpot[n] = toile(256, 256, g => { g.strokeStyle = g.fillStyle = '#5a2530'; g.lineWidth = 11; g.lineCap = 'round'; const a = (x,y,r,s,e) => { g.beginPath(); g.arc(x,y,r,s,e); g.stroke(); };
@@ -54,12 +54,12 @@ export class Plante {
       g.globalAlpha=.5; g.fillStyle='#ff5d6c'; for (const x of [38,218]) { g.beginPath(); g.ellipse(x,146,20,12,0,0,7); g.fill(); } });
     const fg = new THREE.PlaneGeometry(1,1,12,8), P = fg.attributes.position; for (let i=0;i<P.count;i++) { const y=.15+P.getY(i)*.25, r=.172+(y-.02)*.17+.008, a=P.getX(i)*1.45; P.setXYZ(i,Math.sin(a)*r,y,Math.cos(a)*r); }
     this.face = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ transparent: true })); this.face.visible = false; this.pot.add(this.face);
-    this.vert = mat('#55bd5f'); this.vert2 = mat('#6fd071', { side: 2 });
+    this.vert = mat('#4c7a3f'); this.vert2 = mat('#5b8c48', { side: 2 });
     this.tige = new THREE.Mesh(new THREE.BufferGeometry(), this.vert); this.tige.castShadow = true; this.o.add(this.tige);
     this.feuilles = Array.from({ length: 10 }, () => { const f = new THREE.Group(); f.add(M(boule, this.vert2, [.5,0,0], [0,0,0], [.5,.05,.24])); this.o.add(f); return f; });
     this.fleur = new THREE.Group(); this.o.add(this.fleur); this.petales = [];
-    for (let i=0;i<9;i++) { const q = new THREE.Group(); q.rotation.y = i*Math.PI*2/9; const pt = M(boule, mat(i%2 ? '#ff7db0' : '#ff97c1'), [.62,0,0], [0,0,0], [.5,.07,.27]); const h = new THREE.Group(); h.add(pt); q.add(h); this.fleur.add(q); this.petales.push(h); }
-    this.fleur.add(M(boule, mat('#ffd23f', { roughness: .8 }), [0,.04,0], [0,0,0], [.33,.2,.33]));
+    for (let i=0;i<9;i++) { const q = new THREE.Group(); q.rotation.y = i*Math.PI*2/9; const pt = M(boule, mat(i%2 ? '#e9e4da' : '#f6f2ea'), [.62,0,0], [0,0,0], [.5,.07,.27]); const h = new THREE.Group(); h.add(pt); q.add(h); this.fleur.add(q); this.petales.push(h); }
+    this.fleur.add(M(boule, mat('#c98f1e', { roughness: .9 }), [0,.04,0], [0,0,0], [.33,.2,.33]));
   }
   pose({ pos=[0,.77,0], taille=.16, courbe=0, fleur=0, face='dort', epais, tremble=0, roule=0, facing=.9, echelle=1 }, t) {
     this.o.scale.setScalar(echelle);
@@ -76,7 +76,7 @@ export class Plante {
   }
 }
 // ---------- eau ----------
-export const eauMat = () => new THREE.MeshPhysicalMaterial({ color: '#4fc3f0', roughness: .08, transparent: true, opacity: .8, clearcoat: 1 });
+export const eauMat = () => new THREE.MeshPhysicalMaterial({ color: '#9cc9da', roughness: .08, transparent: true, opacity: .8, clearcoat: 1 });
 export class Gouttes { // gerbe d'éclaboussures : naissance t0, gravité, calculée à partir du temps (toujours identique)
   constructor(n, { seed=1, r=.035, m=eauMat() }={}) { this.n=n; this.m = new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,9), m, n); this.m.frustumCulled=false; this.m.castShadow=true; const h=hasard(seed); this.d=Array.from({length:n},()=>[h(),h(),h(),h(),h()]); this.r=r; this.o=this.m; }
   // f(i, rnd) → {p:[x,y,z], v:[..], t0}
@@ -89,7 +89,7 @@ export class Jet { // filet d'eau entre deux points
 }
 export class Mer { // grande nappe d'eau qui monte dans la pièce
   constructor() { this.g=new THREE.PlaneGeometry(16,9,90,56); this.g.rotateX(-Math.PI/2); this.base=this.g.attributes.position.array.slice();
-    this.o=new THREE.Group(); const m=new THREE.MeshPhysicalMaterial({ color:'#35b4ea', roughness:.12, transparent:true, opacity:.84, clearcoat:.6 }); this.s=new THREE.Mesh(this.g,m); this.s.receiveShadow=true; this.o.add(this.s);
+    this.o=new THREE.Group(); const m=new THREE.MeshPhysicalMaterial({ color:'#4d93ad', roughness:.12, transparent:true, opacity:.84, clearcoat:.6 }); this.s=new THREE.Mesh(this.g,m); this.s.receiveShadow=true; this.o.add(this.s);
     const r=hasard(4); this.ec=Array.from({length:34},()=>{const e=M(new THREE.TorusGeometry(1,.09,6,28),new THREE.MeshBasicMaterial({color:'#e9fbff',transparent:true,opacity:.65}),[(r()-.5)*7,0,-2.2+r()*5],[-Math.PI/2,0,0]);e.castShadow=false;e.userData=r()*3;this.o.add(e);return e;}); }
   h(x,z,t,a) { return a*(Math.sin(x*1.7+t*2.6)*.5+Math.sin(z*2.3-t*2.1+x)*.35+Math.sin((x+z)*3.4+t*4)*.15); }
   pose(t,y,a=.08) { this.o.position.y=y; this.y=y; this.a=a; const P=this.g.attributes.position; for(let i=0;i<P.count;i++) P.setY(i,this.h(this.base[i*3],this.base[i*3+2],t,a)); P.needsUpdate=true; this.g.computeVertexNormals();
@@ -98,8 +98,8 @@ export class Mer { // grande nappe d'eau qui monte dans la pièce
 // ---------- accessoires ----------
 export function pipette() { const g=new THREE.Group(); g.add(M(boule,mat('#ff6b57'),[0,.2,0],[0,0,0],[.065,.1,.065]),M(new THREE.CylinderGeometry(.035,.035,.2,16),new THREE.MeshPhysicalMaterial({color:'#dff6ff',transparent:true,opacity:.6,roughness:.1}),[0,.04,0]),M(new THREE.CylinderGeometry(.03,.008,.1,16),new THREE.MeshPhysicalMaterial({color:'#dff6ff',transparent:true,opacity:.6,roughness:.1}),[0,-.1,0]),M(new THREE.CylinderGeometry(.026,.026,.12,12),eauMat(),[0,.01,0])); return g; }
 export function verre() { const g=new THREE.Group(); const v=new THREE.MeshPhysicalMaterial({color:'#e8f8ff',transparent:true,opacity:.3,roughness:.05,side:2,depthWrite:false}); g.add(M(new THREE.CylinderGeometry(.15,.12,.36,28,1,true),v),M(new THREE.CylinderGeometry(.12,.12,.02,28),v,[0,-.18,0]),M(new THREE.TorusGeometry(.15,.009,8,36),mat('#fff'),[0,.18,0],[Math.PI/2,0,0])); g.eau=M(new THREE.CylinderGeometry(.138,.115,.28,28),eauMat(),[0,-.03,0]); g.add(g.eau); return g; }
-export function seau() { const g=new THREE.Group(), c=mat('#2a9d9a',{side:2}); g.add(M(new THREE.CylinderGeometry(.4,.29,.62,36,1,true),c),M(new THREE.CylinderGeometry(.29,.29,.03,36),c,[0,-.3,0]),M(new THREE.TorusGeometry(.4,.032,10,44),mat('#fff1d6'),[0,.31,0],[Math.PI/2,0,0]),M(new THREE.TorusGeometry(.355,.018,8,44),mat('#fff1d6'),[0,.05,0],[Math.PI/2,0,0])); g.eau=M(new THREE.CylinderGeometry(.385,.37,.03,36),eauMat(),[0,.22,0]); g.add(g.eau); return g; }
+export function seau() { const g=new THREE.Group(), c=mat('#a3a8ad',{side:2,metalness:.55,roughness:.38}); g.add(M(new THREE.CylinderGeometry(.4,.29,.62,36,1,true),c),M(new THREE.CylinderGeometry(.29,.29,.03,36),c,[0,-.3,0]),M(new THREE.TorusGeometry(.4,.032,10,44),mat('#fff1d6'),[0,.31,0],[Math.PI/2,0,0]),M(new THREE.TorusGeometry(.355,.018,8,44),mat('#fff1d6'),[0,.05,0],[Math.PI/2,0,0])); g.eau=M(new THREE.CylinderGeometry(.385,.37,.03,36),eauMat(),[0,.22,0]); g.add(g.eau); return g; }
 export function vanne() { // gros robinet mural
-  const g=new THREE.Group(), t=mat('#5b8fd6',{roughness:.35}); g.add(M(new THREE.CylinderGeometry(.24,.24,2.6,28),t,[0,1.3,-.25]),M(new THREE.CylinderGeometry(.32,.32,.14,28),t,[0,.75,-.25]),M(new THREE.CylinderGeometry(.32,.32,.14,28),t,[0,2.05,-.25]),M(new THREE.CylinderGeometry(.09,.09,.4,18),mat('#fff1d6'),[0,1.4,.05],[Math.PI/2,0,0]));
-  g.roue=new THREE.Group(); g.roue.position.set(0,1.4,.26); g.add(g.roue); const r=mat('#ff6b57',{roughness:.4}); g.roue.add(M(new THREE.TorusGeometry(.42,.06,14,48),r)); for(let i=0;i<3;i++) g.roue.add(M(boite(.82,.07,.05,.02),r,[0,0,0],[0,0,i*Math.PI/3])); g.roue.add(M(boule,mat('#fff1d6'),[0,0,.03],[0,0,0],[.1,.1,.06]));
-  g.add(M(boite(1.02,.42,.05,.05),mat('#2a9d9a'),[0,2.42,.0]),M(new THREE.PlaneGeometry(.94,.34),mat('#fff',{map:toile(512,184,c=>{c.fillStyle='#fff1d6';c.fillRect(0,0,512,184);c.fillStyle='#2f86d8';for(let r=0;r<2;r++){c.beginPath();c.moveTo(60,70+r*55);for(let i=0;i<=20;i++)c.lineTo(60+i*19.6,70+r*55+Math.sin(i*1.25)*15);c.lineWidth=17;c.strokeStyle='#2f86d8';c.stroke();}})}),[0,2.42,.09])); return g; }
+  const g=new THREE.Group(), t=mat('#8b9299',{metalness:.6,roughness:.4}); g.add(M(new THREE.CylinderGeometry(.24,.24,2.6,28),t,[0,1.3,-.25]),M(new THREE.CylinderGeometry(.32,.32,.14,28),t,[0,.75,-.25]),M(new THREE.CylinderGeometry(.32,.32,.14,28),t,[0,2.05,-.25]),M(new THREE.CylinderGeometry(.09,.09,.4,18),mat('#fff1d6'),[0,1.4,.05],[Math.PI/2,0,0]));
+  g.roue=new THREE.Group(); g.roue.position.set(0,1.4,.26); g.add(g.roue); const r=mat('#a8322a',{roughness:.45}); g.roue.add(M(new THREE.TorusGeometry(.42,.06,14,48),r)); for(let i=0;i<3;i++) g.roue.add(M(boite(.82,.07,.05,.02),r,[0,0,0],[0,0,i*Math.PI/3])); g.roue.add(M(boule,mat('#fff1d6'),[0,0,.03],[0,0,0],[.1,.1,.06]));
+  g.add(M(boite(1.02,.42,.05,.05),mat('#3a3d44'),[0,2.42,.0]),M(new THREE.PlaneGeometry(.94,.34),mat('#fff',{map:toile(512,184,c=>{c.fillStyle='#fff1d6';c.fillRect(0,0,512,184);c.fillStyle='#2f86d8';for(let r=0;r<2;r++){c.beginPath();c.moveTo(60,70+r*55);for(let i=0;i<=20;i++)c.lineTo(60+i*19.6,70+r*55+Math.sin(i*1.25)*15);c.lineWidth=17;c.strokeStyle='#2f86d8';c.stroke();}})}),[0,2.42,.09])); return g; }

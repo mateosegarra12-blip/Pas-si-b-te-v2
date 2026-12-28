@@ -20,30 +20,32 @@ function visage(qui, nom) {
     const bouche = (w, h, y=Y+95, langue=true) => { g.save(); g.beginPath(); g.moveTo(320-w, y); g.quadraticCurveTo(320, y-10, 320+w, y); g.bezierCurveTo(320+w, y+h*1.3, 320-w, y+h*1.3, 320-w, y); g.closePath(); g.fillStyle = '#6b1f33'; g.fill(); g.clip(); if (langue) ov(320, y+h*1.02, w*.62, h*.42, '#ff7f8a'); g.restore(); g.beginPath(); g.moveTo(320-w, y); g.quadraticCurveTo(320, y-10, 320+w, y); g.bezierCurveTo(320+w, y+h*1.3, 320-w, y+h*1.3, 320-w, y); g.closePath(); g.stroke(); };
     const etoile = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI/2+i*Math.PI/5, q = i%2 ? r*.48 : r; g.lineTo(x+Math.cos(a)*q, y+Math.sin(a)*q); } g.closePath(); g.fill(); g.lineWidth = 8; g.stroke(); g.lineWidth = 15; };
     const coeur = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(x, y+r); g.bezierCurveTo(x-r*1.7, y-r*.2, x-r*.7, y-r*1.2, x, y-r*.4); g.bezierCurveTo(x+r*.7, y-r*1.2, x+r*1.7, y-r*.2, x, y+r); g.fill(); };
+    // sourcils épais = signature de Pépin ; yeux mi-clos, jamais de joues roses ni de reflets
+    const sou = (a, b, c, d) => { g.lineWidth = 26; g.lineCap = 'butt'; li(L-50, a, L+44, b); li(R-44, c, R+50, d); g.lineCap = 'round'; g.lineWidth = 12; };
+    const mi = (dx=0, haut=.45) => { for (const x of [L, R]) { g.save(); g.beginPath(); g.rect(x-60, Y-34+68*haut, 120, 90); g.clip(); ov(x, Y, 40, 34, '#fff'); g.lineWidth = 8; g.beginPath(); g.ellipse(x, Y, 40, 34, 0, 0, 7); g.stroke(); ov(x+dx, Y+6, 15, 17); g.restore(); g.lineWidth = 12; li(x-44, Y-34+68*haut, x+44, Y-34+68*haut); } };
     if (qui === 'pepin') {
-      joues('#ff8f5a');
       ({
-        neutre() { oeil(L); oeil(R); co(275, Y+112, 320, Y+128, 365, Y+112); },
-        cligne() { co(L-34, Y, L, Y+18, L+34, Y); co(R-34, Y, R, Y+18, R+34, Y); co(275, Y+112, 320, Y+128, 365, Y+112); },
-        joie() { oeil(L); oeil(R); bouche(72, 74); },
-        rire() { co(L-38, Y+16, L, Y-44, L+38, Y+16); co(R-38, Y+16, R, Y-44, R+38, Y+16); bouche(86, 92); },
-        fixe() { blanc(L, 50, 14, 24, 20); blanc(R, 50, -14, 24, 20); g.lineWidth = 13; co(300, Y+122, 320, Y+108, 340, Y+122); },
-        surpris() { blanc(L, 58, 0, 0, 16); blanc(R, 58, 0, 0, 16); li(L-45, Y-98, L+30, Y-112); li(R-30, Y-112, R+45, Y-98); ov(320, Y+138, 30, 42, '#6b1f33'); g.beginPath(); g.ellipse(320, Y+138, 30, 42, 0, 0, 7); g.stroke(); },
-        blase() { for (const x of [L, R]) { ov(x, Y+10, 44, 34, '#fff'); g.fillRect(x-58, Y-42, 116, 0); ov(x+16, Y+12, 17, 19); li(x-52, Y-14, x+52, Y-14); } li(L-52, Y-74, L+46, Y-62); li(R-46, Y-92, R+52, Y-104); li(272, Y+122, 330, Y+118, 366, Y+128); },
-        etoiles() { etoile(L, Y, 66, '#fff3b0'); etoile(R, Y, 66, '#fff3b0'); bouche(80, 92); },
-        coquin() { for (const [x, s] of [[L, 1], [R, -1]]) { ov(x, Y+12, 40, 30); ov(x+8, Y+8, 11, 11, '#fff'); li(x-54*s, Y-60, x+48*s, Y-20); } g.beginPath(); g.moveTo(250, Y+104); g.quadraticCurveTo(330, Y+168, 398, Y+84); g.stroke(); li(384, Y+76, 412, Y+90); },
-        effort() { li(L-36, Y-30, L+30, Y, L-36, Y+30); li(R+36, Y-30, R-30, Y, R+36, Y+30); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(258, Y+92, 124, 44, 18); g.fill(); g.stroke(); g.lineWidth = 7; li(258, Y+114, 382, Y+114); for (const x of [289, 320, 351]) li(x, Y+92, x, Y+136); },
-        panique() { blanc(L, 66, 8, 4, 11); blanc(R, 60, -8, -4, 11); li(L-50, Y-92, L+36, Y-124); li(R-36, Y-124, R+50, Y-92); bouche(94, 128, Y+84); },
-        triste() { oeil(L, 26, 36); oeil(R, 26, 36); li(L-46, Y-54, L+36, Y-82); li(R-36, Y-82, R+46, Y-54); co(272, Y+134, 320, Y+92, 368, Y+134); },
+        neutre() { sou(Y-62, Y-62, Y-62, Y-62); mi(0, .3); li(282, Y+112, 358, Y+112); },
+        cligne() { sou(Y-58, Y-58, Y-58, Y-58); li(L-40, Y+8, L+40, Y+8); li(R-40, Y+8, R+40, Y+8); li(282, Y+112, 358, Y+112); },
+        joie() { sou(Y-70, Y-78, Y-78, Y-70); mi(0, .18); co(262, Y+100, 330, Y+146, 392, Y+88); },
+        rire() { sou(Y-84, Y-66, Y-66, Y-84); li(L-38, Y+4, L+38, Y+4); li(R-38, Y+4, R+38, Y+4); bouche(78, 66, Y+88, false); },
+        fixe() { sou(Y-84, Y-84, Y-84, Y-84); blanc(L, 38, 6, 16, 11); blanc(R, 38, -6, 16, 11); li(296, Y+116, 344, Y+116); },
+        surpris() { sou(Y-104, Y-108, Y-108, Y-104); blanc(L, 44, 0, 0, 9); blanc(R, 44, 0, 0, 9); g.strokeRect(296, Y+104, 48, 34); },
+        blase() { sou(Y-40, Y-40, Y-58, Y-66); mi(16, .5); li(272, Y+118, 336, Y+118, 372, Y+108); },
+        etoiles() { sou(Y-96, Y-104, Y-104, Y-96); blanc(L, 42, 0, 4, 22); blanc(R, 42, 0, 4, 22); co(256, Y+98, 320, Y+140, 384, Y+98); },
+        coquin() { sou(Y-66, Y-34, Y-34, Y-66); mi(-12, .42); co(272, Y+114, 350, Y+128, 396, Y+84); },
+        effort() { sou(Y-54, Y-18, Y-18, Y-54); li(L-38, Y+10, L+38, Y+10); li(R-38, Y+10, R+38, Y+10); g.fillStyle = '#fff'; g.fillRect(262, Y+92, 116, 38); g.strokeRect(262, Y+92, 116, 38); g.lineWidth = 6; li(262, Y+111, 378, Y+111); for (const x of [291, 320, 349]) li(x, Y+92, x, Y+130); },
+        panique() { sou(Y-96, Y-116, Y-116, Y-96); blanc(L, 48, 6, 2, 7); blanc(R, 42, -6, -2, 7); bouche(80, 96, Y+84, false); },
+        triste() { sou(Y-46, Y-72, Y-72, Y-46); mi(0, .4); co(274, Y+126, 320, Y+100, 366, Y+126); },
       }[nom] || (() => { throw Error('Expression inconnue : ' + nom); }))();
     } else {
-      joues('#ff9db0'); const m = () => { co(278, Y+66, 300, Y+92, 320, Y+68); co(320, Y+68, 340, Y+92, 362, Y+66); };
+      const plat = () => { g.lineWidth = 10; li(292, Y+74, 348, Y+74); g.lineWidth = 12; };
       ({
-        zen() { co(L-36, Y-4, L, Y+24, L+36, Y-4); co(R-36, Y-4, R, Y+24, R+36, Y-4); m(); },
-        yeux() { oeil(L, 34, 42); oeil(R, 34, 42); m(); },
-        cote() { for (const x of [L, R]) { ov(x, Y, 38, 44); ov(x-16, Y-10, 14, 14, '#fff'); } li(294, Y+78, 346, Y+78); },
-        content() { co(L-38, Y+16, L, Y-38, L+38, Y+16); co(R-38, Y+16, R, Y-38, R+38, Y+16); bouche(48, 52, Y+58); },
-        coeurs() { coeur(L, Y, 48, '#ff4f75'); coeur(R, Y, 48, '#ff4f75'); bouche(46, 48, Y+62); },
+        zen() { li(L-34, Y, L+34, Y); li(R-34, Y, R+34, Y); plat(); },
+        yeux() { ov(L, Y, 21, 26); ov(R, Y, 21, 26); plat(); },
+        cote() { ov(L, Y, 34, 30, '#fff'); ov(R, Y, 34, 30, '#fff'); ov(L+16, Y+3, 15, 19); ov(R+16, Y+3, 15, 19); g.lineWidth = 15; li(L-38, Y-16, L+38, Y-16); li(R-38, Y-16, R+38, Y-16); plat(); },
+        content() { li(L-34, Y, L+34, Y); li(R-34, Y, R+34, Y); co(286, Y+66, 324, Y+88, 358, Y+62); },
+        coeurs() { ov(L, Y, 21, 26); ov(R, Y, 21, 26); co(286, Y+66, 324, Y+88, 358, Y+62); },
       }[nom] || (() => { throw Error('Expression inconnue : ' + nom); }))();
     }
   });
@@ -77,7 +79,8 @@ class Bras {
 export class Pepin {
   constructor() {
     this.o = new THREE.Group(); this.c = new THREE.Group(); this.o.add(this.c);
-    const jaune = mat('#ffc81f', { roughness: .4 }), pull = mat('#ff6b4a', { roughness: .75 }), pull2 = mat('#e4532f', { roughness: .8 }), pant = mat('#3b3f78', { roughness: .7 }), blanc = mat('#fff6e6'), vert = mat('#4fb56a', { side: 2 });
+    const tissu = (c, n=900) => mat('#fff', { roughness: .95, map: toile(256, 256, (g, w, h) => { g.fillStyle = c; g.fillRect(0,0,w,h); for (let i = 0; i < n*4; i++) { const r = Math.abs(Math.sin(i*12.9898)*43758.5453)%1, q = Math.abs(Math.sin(i*78.233)*12543.123)%1; g.fillStyle = i%2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.09)'; g.fillRect(r*w, q*h, 2, 5); } }) });
+    const jaune = mat('#e9b52b', { roughness: .5 }), pull = tissu('#3a3d44'), pull2 = tissu('#2b2d33'), pant = tissu('#5f6d80'), blanc = mat('#d9d6d0'), bonnet = tissu('#7a2f2b');
     // jambes : bloc pantalon + basket
     this.jambes = [-1, 1].map(s => { const j = new THREE.Group(); j.position.set(s*.2, .74, 0); j.add(bloc(.375, .62, .39, pant, [0,-.29,0]), bloc(.39, .17, .44, blanc, [0,-.655,.025]), bloc(.395, .05, .45, pull, [0,-.72,.025], .02)); this.c.add(j); return j; });
     const corps = this.corps = new THREE.Group(); this.c.add(corps);
@@ -86,10 +89,10 @@ export class Pepin {
     for (const s of [-1, 1]) corps.add(M(new THREE.CapsuleGeometry(.013, .15, 4, 8), blanc, [s*.085, .74, .222]));
     this.tete = new THREE.Group(); this.tete.position.y = .89; corps.add(this.tete);
     this.tete.add(bloc(.64, .58, .56, jaune, [0,.3,0], .1));
-    this.face = new THREE.Mesh(new THREE.PlaneGeometry(.68, .68), new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); this.face.position.set(0, .285, .2835); this.tete.add(this.face);
+    this.face = new THREE.Mesh(new THREE.PlaneGeometry(.74, .74), new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); this.face.position.set(0, .235, .2835); this.tete.add(this.face);
     this.pousse = new THREE.Group(); this.pousse.position.y = .58; this.tete.add(this.pousse);
-    this.pousse.add(bloc(.035, .15, .035, vert, [0,.06,0], .01));
-    for (const s of [-1, 1]) { const f = bloc(.21, .095, .06, vert, [s*.115, .18, 0], .02); f.rotation.z = s*.5; this.pousse.add(f); }
+    this.pousse.visible = false;
+    this.tete.add(bloc(.68, .2, .6, bonnet, [0,.55,0], .08), bloc(.7, .1, .62, bonnet, [0,.47,0], .035));
     this.bras = [new Bras(corps, pull, jaune), new Bras(corps, pull, jaune)];
     this.pose({}, 0);
   }
@@ -114,7 +117,7 @@ export const HAUT = 0; // debout derrière la table
 export class Plouf {
   constructor() {
     this.o = new THREE.Group(); this.c = new THREE.Group(); this.o.add(this.c);
-    const peau = mat('#8fded0', { roughness: .5 }), ventre = mat('#fff3de'), corail = mat('#ff7d8f', { roughness: .7 }), rose = mat('#ffb0b8', { side: 2 });
+    const peau = mat('#7d9a98', { roughness: .6 }), ventre = mat('#c9c6ba'), corail = mat('#8f4a50', { roughness: .8 }), rose = mat('#a8686c', { side: 2 });
     this.corps = new THREE.Group(); this.c.add(this.corps);
     this.corps.add(M(boule, peau, [0,.27,0], [0,0,0], [.27,.29,.24]), M(boule, ventre, [0,.26,.055], [0,0,0], [.2,.22,.2]));
     this.pattes = [-1, 1].map(s => { const p = M(boule, peau, [s*.25,.33,.12], [0,0,s*.7], [.055,.12,.055]); this.corps.add(p); return p; });
@@ -130,7 +133,7 @@ export class Plouf {
       for (let j = 0; j < 4; j++) for (const q of [-1, 1]) b.add(M(boule, corail, [q*.05,.09+j*.05,0], [0,0,-q*.9], [.022,.052,.022]));
       this.tete.add(b); this.branchies.push(b);
     }
-    for (let i = 0; i < 3; i++) this.tete.add(M(boule, mat('#6cc7b8'), [(i-1)*.11, .24+.315*Math.sqrt(1-((i-1)*.25)**2)-.006, .06-.03*Math.abs(i-1)], [0,0,0], [.03,.012,.03]));
+    for (let i = 0; i < 3; i++) this.tete.add(M(boule, mat('#667f7d'), [(i-1)*.11, .24+.315*Math.sqrt(1-((i-1)*.25)**2)-.006, .06-.03*Math.abs(i-1)], [0,0,0], [.03,.012,.03]));
     const g = new THREE.PlaneGeometry(1, 1, 26, 26), P = g.attributes.position;
     for (let i = 0; i < P.count; i++) { const x = P.getX(i)*.74, y = P.getY(i)*.56; const z = Math.sqrt(Math.max(0, 1-(x/D[0])**2-(y/D[1])**2)); P.setXYZ(i, x, y+.235, z*D[2]+.007); }
     this.face = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); this.tete.add(this.face);

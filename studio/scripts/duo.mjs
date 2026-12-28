@@ -29,8 +29,10 @@ if (!opt('son')) {
   fs.writeFileSync(tmp+'/lots.txt', lots.map((_, i) => `file 'lot-${i}.mp4'`).join('\n')); ff(['-f','concat','-safe','0','-i',tmp+'/lots.txt','-c','copy',tmp+'/brut.mp4']);
 }
 // ---- son : musique + bruitages placés par l'histoire ----
+// voix de Pépin et Plouf jouées plus graves : ton pince-sans-rire
+const GRAVE = { hum: .7, ooh: .72, oh: .7, rire: .72, panique: .78, chirp: .72 };
 const SFX = RAC+'/public/duo/sfx/', ent = [], fil = []; let d = 0, n = 0;
-for (const pl of infos.plans) { for (const [t, s, v=1, r=1] of pl.son) { const f = ['.mp3','.wav'].map(e => SFX+s+e).find(fs.existsSync); if (!f) { console.error('Bruitage manquant : '+s); process.exit(1); } ent.push('-i', f); fil.push(`[${n}]aresample=44100,asetrate=${Math.round(44100*r)},aresample=44100,aformat=channel_layouts=stereo,volume=${v},adelay=${Math.round((d+t)*1000)}:all=1[s${n}]`); n++; } d += pl.duree; }
+for (const pl of infos.plans) { for (const [t, s, v=1, r=1] of pl.son) { const f = ['.mp3','.wav'].map(e => SFX+s+e).find(fs.existsSync); if (!f) { console.error('Bruitage manquant : '+s); process.exit(1); } ent.push('-i', f); fil.push(`[${n}]aresample=44100,asetrate=${Math.round(44100*r*(GRAVE[s] ?? 1))},aresample=44100,aformat=channel_layouts=stereo,volume=${v},adelay=${Math.round((d+t)*1000)}:all=1[s${n}]`); n++; } d += pl.duree; }
 ent.push('-stream_loop','-1','-i', SFX+'musique'+(fs.existsSync(SFX+'musique.mp3') ? '.mp3' : '.wav'));
 fil.push(`[${n}]aresample=44100,aformat=channel_layouts=stereo,volume=${infos.musique?.volume ?? .3}[mu]`, Array.from({ length: n }, (_, i) => `[s${i}]`).join('')+`amix=inputs=${n}:normalize=0:duration=longest,asplit[fx][cle]`, `[mu][cle]sidechaincompress=threshold=.08:ratio=4:attack=8:release=180[m2]`, `[m2][fx]amix=inputs=2:normalize=0:duration=first,atrim=0:${d},loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100[out]`);
 ff([...ent,'-filter_complex',fil.join(';'),'-map','[out]','-t',d,'-c:a','pcm_s16le',tmp+'/son.wav']); log('son mixé');
