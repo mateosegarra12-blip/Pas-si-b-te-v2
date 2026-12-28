@@ -80,7 +80,7 @@ export class Pepin {
   constructor() {
     this.o = new THREE.Group(); this.c = new THREE.Group(); this.o.add(this.c);
     const tissu = (c, n=900) => mat('#fff', { roughness: .95, map: toile(256, 256, (g, w, h) => { g.fillStyle = c; g.fillRect(0,0,w,h); for (let i = 0; i < n*4; i++) { const r = Math.abs(Math.sin(i*12.9898)*43758.5453)%1, q = Math.abs(Math.sin(i*78.233)*12543.123)%1; g.fillStyle = i%2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.09)'; g.fillRect(r*w, q*h, 2, 5); } }) });
-    const jaune = mat('#e9b52b', { roughness: .5 }), pull = tissu('#3a3d44'), pull2 = tissu('#2b2d33'), pant = tissu('#5f6d80'), blanc = mat('#d9d6d0'), bonnet = tissu('#7a2f2b');
+    const jaune = this.peau = mat('#e9b52b', { roughness: .5 }), pull = tissu('#3a3d44'), pull2 = tissu('#2b2d33'), pant = tissu('#5f6d80'), blanc = mat('#d9d6d0'), bonnet = tissu('#7a2f2b');
     // jambes : bloc pantalon + basket
     this.jambes = [-1, 1].map(s => { const j = new THREE.Group(); j.position.set(s*.2, .74, 0); j.add(bloc(.375, .62, .39, pant, [0,-.29,0]), bloc(.39, .17, .44, blanc, [0,-.655,.025]), bloc(.395, .05, .45, pull, [0,-.72,.025], .02)); this.c.add(j); return j; });
     const corps = this.corps = new THREE.Group(); this.c.add(corps);
@@ -92,7 +92,7 @@ export class Pepin {
     this.face = new THREE.Mesh(new THREE.PlaneGeometry(.74, .74), new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); this.face.position.set(0, .235, .2835); this.tete.add(this.face);
     this.pousse = new THREE.Group(); this.pousse.position.y = .58; this.tete.add(this.pousse);
     this.pousse.visible = false;
-    this.tete.add(bloc(.68, .2, .6, bonnet, [0,.55,0], .08), bloc(.7, .1, .62, bonnet, [0,.47,0], .035));
+    this.bonnet = new THREE.Group(); this.bonnet.add(bloc(.68, .2, .6, bonnet, [0,.55,0], .08), bloc(.7, .1, .62, bonnet, [0,.47,0], .035)); this.tete.add(this.bonnet);
     this.bras = [new Bras(corps, pull, jaune), new Bras(corps, pull, jaune)];
     this.pose({}, 0);
   }
