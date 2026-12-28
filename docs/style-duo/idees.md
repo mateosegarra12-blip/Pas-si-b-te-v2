@@ -5,7 +5,6 @@
 1. **Gonfler un ballon : 1 souffle / 10 / 100 / 1000** — le ballon soulève la maison ; Plouf le perce d'un doigt.
 2. **Le réveil : lundi vs samedi** — lundi, Pépin fond dans son lit ; samedi, il est debout avant le soleil, et tout est fermé.
 3. **Construire une cabane : 1 min / 1 h / 1 jour** — la sienne s'écroule trois fois ; celle de Plouf est un simple carton, parfait.
-4. **Le piment : niveau 1 / 5 / 10 / 100** — Pépin crache du feu ; Plouf y grille sa guimauve.
 5. **Ranger sa chambre : ce que je dis vs ce que je fais** — tout est poussé dans l'armoire, qui explose.
 6. **Se cacher : débutant vs expert** — Pépin derrière un cactus ; Plouf est sur sa tête depuis le début.
 7. **Le bonhomme de neige : 1 flocon / 1 boule / 1 avalanche** — Pépin devient le bonhomme de neige.
@@ -25,3 +24,4 @@
 
 ## Déjà utilisées
 - **01 — Arroser la plante : 1 goutte / 1 verre / 1 seau / 1 piscine** (`jobs/duo/arroser`)
+- **02 — Le piment : LEVEL 1 / LEVEL 5 / LEVEL 10** (`jobs/duo/piment`)
