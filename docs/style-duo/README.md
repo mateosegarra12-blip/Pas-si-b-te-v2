@@ -4,9 +4,10 @@ Inspiré du **genre** des 7 vidéos envoyées (petits sketchs 3D sans voix off).
 Ne jamais reprendre : le personnage jaune de Roblox, le capybara de « capybluh », des personnages de jeux connus, des marques, ou les sons des vidéos de référence.
 
 ## Nos personnages
-- **Pépin** : graine jaune, pousse verte sur la tête, salopette corail, bottes bleu canard. Impatient, gourmand, en fait toujours trop.
+- **Pépin** : avatar en blocs façon jeu vidéo (tête cube jaune, gros bras carrés qui se plient), pousse verte, sweat à capuche corail, pantalon indigo, baskets blanches. Impatient, gourmand, en fait toujours trop.
 - **Plouf** : bébé axolotl menthe, branchies corail. Zen, ne force jamais, gagne toujours à la fin.
-- Décor : salon pêche et menthe, fenêtre ronde, étagère au cactus. Toujours lumineux.
+- Décor façon jeu vidéo : gros volumes simples et vraies textures (mur en crépi, parquet, canapé en blocs, fenêtre sur la ville). Toujours lumineux.
+- Retour du 28/12/2026 : la première version toute ronde a été refusée, l'utilisateur veut le style blocs.
 
 ## Ce qui fait marcher le genre (mesuré sur les 7 vidéos)
 | Élément | Mesure |

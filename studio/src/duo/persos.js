@@ -1,5 +1,6 @@
 // Nos deux personnages originaux : PÉPIN (jaune, gourmand et impatient) et PLOUF (bébé axolotl menthe, toujours zen).
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mat, M, boule, toile, k, clamp } from './outils.js';
 const NOIR = '#2b1d2e';
 
@@ -47,65 +48,69 @@ function visage(qui, nom) {
     }
   });
 }
-// membre souple : tube entre deux points, qui se plie tout seul
-class Membre {
-  constructor(parent, m, r) { this.r = r; this.o = new THREE.Mesh(new THREE.BufferGeometry(), m); this.o.castShadow = true; parent.add(this.o); }
-  trace(a, b, pli) {
-    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), C = A.clone().lerp(B, .5).add(new THREE.Vector3(...pli));
-    this.o.geometry.dispose(); this.o.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A, C, B), 16, this.r, 10);
+// ---------- avatar en blocs ----------
+const bloc = (w, h, d, m, pos, r=.05) => M(new RoundedBoxGeometry(w, h, d, 5, r), m, pos);
+// gros bras carré qui se plie : section carrée aux bords ronds balayée de l'épaule à la main
+class Bras {
+  constructor(parent, manche, peau) { this.o = [manche, peau].map(m => { const x = new THREE.Mesh(new THREE.BufferGeometry(), m); x.castShadow = x.receiveShadow = true; parent.add(x); return x; }); }
+  trace(a, b, cote) {
+    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), D = B.clone().sub(A), d = Math.max(.12, D.length()), L = .8; D.normalize();
+    const plie = Math.sqrt(Math.max(0, L*L - Math.min(d, L)**2))*.62;
+    const pole = new THREE.Vector3(cote*.8, -.55, -.35); pole.addScaledVector(D, -pole.dot(D)).normalize();
+    const C = A.clone().lerp(B, .5).addScaledVector(pole, plie), cb = new THREE.QuadraticBezierCurve3(A, C, B);
+    const T0 = cb.getTangent(1), fin = B.clone().addScaledVector(T0, .1), N = 26, K = 20, e = .135, pts = [];
+    const c2 = q => q < .9 ? cb.getPoint(q/.9) : B.clone().lerp(fin, (q-.9)/.1), tg = q => cb.getTangent(Math.min(1, q/.9));
+    const faire = (g, q0, q1, k, bouts) => {
+      const P = [], I = [];
+      for (let n = 0; n <= N; n++) {
+        const x = n/N, q = q0+(q1-q0)*x, c = c2(q), t = tg(q), u = new THREE.Vector3(0, 0, 1).addScaledVector(t, -t.z); if (u.lengthSq() < .02) u.set(0, 1, 0).addScaledVector(t, -t.y); u.normalize(); const v = t.clone().cross(u);
+        let r = e*k; if (bouts) { const z = Math.min(1, (1-x)*N/3); r *= .72+.28*Math.sqrt(1-(1-z)**2); }
+        for (let m = 0; m < K; m++) { const an = m/K*2*Math.PI, co = Math.cos(an), si = Math.sin(an), f = 1/Math.pow(Math.abs(co)**7+Math.abs(si)**7, 1/7); P.push(c.x+(u.x*co+v.x*si)*r*f, c.y+(u.y*co+v.y*si)*r*f, c.z+(u.z*co+v.z*si)*r*f); }
+      }
+      for (let n = 0; n < N; n++) for (let m = 0; m < K; m++) { const a = n*K+m, b = n*K+(m+1)%K; I.push(a, b, a+K, b, b+K, a+K); }
+      for (const n of [0, N]) { const c = c2(n ? q1 : q0), z = P.length/3; P.push(c.x, c.y, c.z); for (let m = 0; m < K; m++) { const a = n*K+m, b = n*K+(m+1)%K; n ? I.push(a, b, z) : I.push(b, a, z); } }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+    };
+    [[0, .56, 1.07, false], [.5, 1, 1, true]].forEach((z, n) => { this.o[n].geometry.dispose(); this.o[n].geometry = faire(new THREE.BufferGeometry(), ...z); });
   }
 }
-const _p = [[0,0],[.3,.02],[.46,.14],[.535,.36],[.52,.6],[.455,.85],[.42,1.05],[.415,1.22],[.37,1.42],[.25,1.57],[.11,1.65],[0,1.67]].map(p => new THREE.Vector2(...p));
-const profil = new THREE.SplineCurve(_p).getPoints(90).map(p => new THREE.Vector2(Math.max(0, p.x), p.y));
-const rayon = y => { for (let i = 1; i < profil.length; i++) if (profil[i].y >= y) { const a = profil[i-1], b = profil[i]; return a.x + (b.x-a.x)*clamp((y-a.y)/(b.y-a.y || 1)); } return 0; };
-
 export class Pepin {
   constructor() {
     this.o = new THREE.Group(); this.c = new THREE.Group(); this.o.add(this.c);
-    const jaune = this.jaune = mat('#ffbf1c', { roughness: .45 }), corail = mat('#ff6b57', { roughness: .8 }), vert = mat('#4fb56a', { side: 2 }), botte = mat('#2a9d9a');
-    const corps = new THREE.Group(); corps.position.y = .2; this.c.add(corps); this.corps = corps;
-    corps.add(M(new THREE.LatheGeometry(profil, 56), jaune));
-    // salopette
-    const bas = profil.filter(p => p.y <= .56).map(p => new THREE.Vector2(p.x+.014, p.y)); bas.push(new THREE.Vector2(rayon(.56)-.01, .565));
-    corps.add(M(new THREE.LatheGeometry(bas, 56), corail));
-    for (const s of [-1, 1]) {
-      const pts = []; for (let i = 0; i <= 10; i++) { const y = .54+.26*i/10, a = s*(.42+.05*i/10), r = rayon(y)+.012; pts.push(new THREE.Vector3(Math.sin(a)*r, y, Math.cos(a)*r)); }
-      corps.add(M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, .03, 8), corail));
-      const a = s*.42, r = rayon(.54)+.03; corps.add(M(boule, mat('#fff1d6'), [Math.sin(a)*r, .52, Math.cos(a)*r], [0, a, 0], [.045,.045,.02]));
-    }
-    // visage collé sur la peau
-    const g = new THREE.PlaneGeometry(1, 1, 26, 26), P = g.attributes.position;
-    for (let i = 0; i < P.count; i++) { const u = P.getX(i), v = P.getY(i), y = 1.13+v*.86, r = rayon(y)+.008, a = u*1.95; P.setXYZ(i, Math.sin(a)*r, y, Math.cos(a)*r); }
-    this.face = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); corps.add(this.face);
-    // pousse sur la tête
-    this.pousse = new THREE.Group(); this.pousse.position.y = 1.64; corps.add(this.pousse);
-    this.pousse.add(M(new THREE.CylinderGeometry(.018, .026, .16, 10), vert, [0,.07,0]));
-    for (const s of [-1, 1]) this.pousse.add(M(boule, vert, [s*.12, .2, 0], [0, 0, s*.65], [.14,.035,.075]));
-    this.bras = [new Membre(corps, jaune, .062), new Membre(corps, jaune, .062)];
-    this.mains = [M(boule, jaune, [0,0,0], [0,0,0], [.125,.125,.115]), M(boule, jaune, [0,0,0], [0,0,0], [.125,.125,.115])];
-    this.pouces = this.mains.map((m, i) => { const p = M(boule, jaune, [(i ? -1 : 1)*.7, .55, .3], [0,0,0], .42); m.add(p); corps.add(m); return p; });
-    this.pieds = [-1, 1].map(s => { const p = M(boule, botte, [s*.2, .1, .05], [0,0,0], [.16,.12,.22]); this.c.add(p); return p; });
-    this.tabouret = M(new THREE.CylinderGeometry(.36,.3,.34,32), mat('#b87842'), [0,-.17,0]); this.o.add(this.tabouret);
+    const jaune = mat('#ffc81f', { roughness: .4 }), pull = mat('#ff6b4a', { roughness: .75 }), pull2 = mat('#e4532f', { roughness: .8 }), pant = mat('#3b3f78', { roughness: .7 }), blanc = mat('#fff6e6'), vert = mat('#4fb56a', { side: 2 });
+    // jambes : bloc pantalon + basket
+    this.jambes = [-1, 1].map(s => { const j = new THREE.Group(); j.position.set(s*.2, .74, 0); j.add(bloc(.375, .62, .39, pant, [0,-.29,0]), bloc(.39, .17, .44, blanc, [0,-.655,.025]), bloc(.395, .05, .45, pull, [0,-.72,.025], .02)); this.c.add(j); return j; });
+    const corps = this.corps = new THREE.Group(); this.c.add(corps);
+    corps.add(bloc(.8, .72, .42, pull, [0,.53,0], .06), bloc(.82, .09, .44, pull2, [0,.2,0], .035), bloc(.42, .2, .03, pull2, [0,.38,.21], .014));
+    corps.add(bloc(.6, .2, .2, pull2, [0,.86,-.2], .09));                       // capuche
+    for (const s of [-1, 1]) corps.add(M(new THREE.CapsuleGeometry(.013, .15, 4, 8), blanc, [s*.085, .74, .222]));
+    this.tete = new THREE.Group(); this.tete.position.y = .89; corps.add(this.tete);
+    this.tete.add(bloc(.64, .58, .56, jaune, [0,.3,0], .1));
+    this.face = new THREE.Mesh(new THREE.PlaneGeometry(.68, .68), new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); this.face.position.set(0, .285, .2835); this.tete.add(this.face);
+    this.pousse = new THREE.Group(); this.pousse.position.y = .58; this.tete.add(this.pousse);
+    this.pousse.add(bloc(.035, .15, .035, vert, [0,.06,0], .01));
+    for (const s of [-1, 1]) { const f = bloc(.21, .095, .06, vert, [s*.115, .18, 0], .02); f.rotation.z = s*.5; this.pousse.add(f); }
+    this.bras = [new Bras(corps, pull, jaune), new Bras(corps, pull, jaune)];
     this.pose({}, 0);
   }
-  // p : pos, tourne, penche (avant), roule (côté), ecrase, face, g/d (mains, repère du corps), marche
+  // p : pos, tourne, penche (avant), roule (côté), ecrase, face, g/d (mains, repère du corps), marche, tete [x,y,z], assis
   pose(p, t) {
-    const { pos=[0,0,0], tourne=0, penche=0, roule=0, ecrase=1, face='neutre', g=[-.66,.42,.12], d=[.66,.42,.12], marche=0, pousse=0 } = p;
+    const { pos=[0,0,0], tourne=0, penche=0, roule=0, ecrase=1, face='neutre', g=[-.62,.12,.12], d=[.62,.12,.12], marche=0, pousse=0, tete=[0,0,0], assis=0 } = p;
     this.o.position.set(...pos); this.o.rotation.set(0, tourne, 0);
-    const res = 1 + Math.sin(t*4.2)*.008, e = ecrase*res;
-    this.c.rotation.set(penche, 0, roule + Math.sin(t*2.1)*.012); this.c.scale.set(1/Math.sqrt(e), e, 1/Math.sqrt(e));
-    const cligne = (t+.9) % 2.7 < .11 && ['neutre'].includes(face);
+    const e = ecrase*(1 + Math.sin(t*4.2)*.006);
+    this.c.rotation.set(penche, 0, roule*.8 + Math.sin(t*2.1)*.01); this.c.scale.set(1/Math.sqrt(e), e, 1/Math.sqrt(e));
+    this.tete.rotation.set(tete[0] + penche*.35 + Math.sin(t*2.6)*.015, tete[1] + Math.sin(t*1.1)*.04, tete[2] + roule*.9 + Math.sin(t*1.7)*.02);
+    const cligne = (t+.9) % 2.7 < .11 && face === 'neutre';
     this.face.material.map = visage('pepin', cligne ? 'cligne' : face);
     this.pousse.rotation.z = Math.sin(t*5)*.09 + pousse - roule*.8; this.pousse.rotation.x = -penche*.7;
-    [g, d].forEach((h, i) => { const s = i ? 1 : -1; this.mains[i].position.set(...h); this.bras[i].trace([s*.42, .78, .04], h, [s*.14, -.05, -.02]); });
-    this.tabouret && (this.tabouret.visible = pos[1] === HAUT);
-    const m = Math.sin(t*14)*marche; this.corps.position.y = .2 + Math.abs(m)*.05;
-    this.pieds.forEach((f, i) => { const s = i ? 1 : -1; f.position.set(s*.2, .1 + Math.max(0, s*m)*.14, .05 + s*m*.12); });
+    const m = Math.sin(t*14)*marche; this.corps.position.y = .54 - assis*.55 + Math.abs(m)*.03;
+    [g, d].forEach((h, i) => this.bras[i].trace([(i ? 1 : -1)*.5, .74, 0], h, i ? 1 : -1));
+    this.jambes.forEach((j, i) => { const s = i ? 1 : -1; j.position.y = .74 - assis*.55; j.rotation.set(-assis*1.45 + s*m*.5, assis*s*.16, 0); });
   }
   // attrape(0|1, [x,y,z]) : pose la main gauche/droite sur un point du décor
-  attrape(i, p) { this.o.updateWorldMatrix(true, true); const v = this.corps.worldToLocal(new THREE.Vector3(...p)), s = i ? 1 : -1; this.mains[i].position.copy(v); this.bras[i].trace([s*.42, .78, .04], v.toArray(), [s*.14, -.05, .06]); }
+  attrape(i, p) { this.o.updateWorldMatrix(true, true); const v = this.corps.worldToLocal(new THREE.Vector3(...p)), s = i ? 1 : -1; this.bras[i].trace([s*.5, .74, 0], v.toArray(), s); }
 }
-export const HAUT = .34; // hauteur du tabouret derrière la table
+export const HAUT = 0; // debout derrière la table
 export class Plouf {
   constructor() {
     this.o = new THREE.Group(); this.c = new THREE.Group(); this.o.add(this.c);

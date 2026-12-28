@@ -12,8 +12,8 @@ window.init = (ech=1) => {
   cam = new THREE.PerspectiveCamera(38, W/H, .1, 60);
   const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
   const lumieres = sc => {
-    sc.environment = env; sc.environmentIntensity = .42; sc.background = new THREE.Color('#ffdcc2');
-    sc.add(new THREE.HemisphereLight('#fff6ea', '#e0a982', .95));
+    sc.environment = env; sc.environmentIntensity = .42; sc.background = new THREE.Color('#e3dacd');
+    sc.add(new THREE.HemisphereLight('#ffffff', '#b9a48e', 1.0));
     soleil = new THREE.DirectionalLight('#fff0d8', 1.75); soleil.position.set(-3.2, 6.2, 5); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); soleil.shadow.radius = 5; soleil.shadow.bias = -.0004; soleil.shadow.normalBias = .02;
     Object.assign(soleil.shadow.camera, { left: -4, right: 4, top: 5, bottom: -4, far: 18 }); sc.add(soleil);
   };

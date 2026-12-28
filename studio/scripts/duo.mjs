@@ -35,13 +35,13 @@ ent.push('-stream_loop','-1','-i', SFX+'musique'+(fs.existsSync(SFX+'musique.mp3
 fil.push(`[${n}]aresample=44100,aformat=channel_layouts=stereo,volume=${infos.musique?.volume ?? .3}[mu]`, Array.from({ length: n }, (_, i) => `[s${i}]`).join('')+`amix=inputs=${n}:normalize=0:duration=longest,asplit[fx][cle]`, `[mu][cle]sidechaincompress=threshold=.08:ratio=4:attack=8:release=180[m2]`, `[m2][fx]amix=inputs=2:normalize=0:duration=first,atrim=0:${d},loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100[out]`);
 ff([...ent,'-filter_complex',fil.join(';'),'-map','[out]','-t',d,'-c:a','pcm_s16le',tmp+'/son.wav']); log('son mixé');
 // ---- titres (une vidéo par langue, sans recalculer les images) ----
-const police = fs.readFileSync(RAC+'/node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2').toString('base64');
+const police = fs.readFileSync(RAC+'/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2').toString('base64');
 const encodes = [], ffa = a => new Promise((ok, ko) => spawn('ffmpeg', ['-y','-v','error',...a], { stdio: 'inherit' }).on('close', c => c ? ko(Error('ffmpeg '+c)) : ok()));
 const tp = await un.b.newPage({ viewport: { width: 1080, height: 300 } });
 for (const lg of String(opt('langues','fr,en,de')).split(',')) {
   const mots = infos.titres[lg]; if (!mots) continue; const args = ['-i',tmp+'/brut.mp4','-i',tmp+'/son.wav'], actifs = [...new Set(infos.plans.map(p => p.actif))]; let v = `[0]scale=1080:1920[v0]`, c = 0;
   for (const a of actifs) {
-    await tp.setContent(`<style>@font-face{font-family:B;src:url(data:font/woff2;base64,${police});font-weight:800}body{margin:0;width:1080px;height:300px;display:flex;align-items:center;justify-content:center;gap:34px;font:800 64px B;color:#fff;-webkit-text-stroke:14px #2b1d2e;paint-order:stroke fill;white-space:nowrap;background:transparent}b{font-weight:800;color:#ffd23f;font-size:82px}</style><div id=z style="display:flex;align-items:center;gap:46px;word-spacing:10px">${mots.map((m, i) => i === a ? `<b>${m}</b>` : `<span>${m}</span>`).join('')}</div>`);
+    await tp.setContent(`<style>@font-face{font-family:B;src:url(data:font/woff2;base64,${police});font-weight:800}body{margin:0;width:1080px;height:300px;display:flex;align-items:center;justify-content:center;gap:34px;font:800 54px B;color:#fff;-webkit-text-stroke:13px #000;paint-order:stroke fill;white-space:nowrap;background:transparent}b{font-weight:800;color:#ffd23f;font-size:62px}</style><div id=z style="display:flex;align-items:center;gap:46px;word-spacing:0">${mots.map((m, i) => i === a ? `<b>${m}</b>` : `<span>${m}</span>`).join('')}</div>`);
     await tp.evaluate(async () => { await document.fonts.load('800 64px B'); await document.fonts.ready; const w = z.scrollWidth; if (w > 980) z.style.zoom = 980/w; });
     const f = `${tmp}/titre-${lg}-${a}.png`; await tp.screenshot({ path: f, omitBackground: true }); args.push('-i', f);
     let q = 0; const quand = infos.plans.map(p => { const r = p.actif === a ? `between(t,${q.toFixed(3)},${(q+p.duree-.001).toFixed(3)})` : ''; q += p.duree; return r; }).filter(Boolean).join('+');

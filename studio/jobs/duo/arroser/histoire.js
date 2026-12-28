@@ -48,7 +48,7 @@ export default {
       monte(S, sc) { S.v = verre(); S.j = new Jet(); S.ecl = new Gouttes(26, { r: .014, seed: 5 }); sc.add(S.v, S.j.o, S.ecl.o); },
       cam: t => ({ pos: k(t, [[0,[.2,1.85,3.95]],[2.9,[.05,1.8,3.75],'lin']]), vise: [.02,1.5,0] }),
       joue(t, S) {
-        const verse = k(t,[[.1,0],[.45,1],[1.75,1],[2.05,0]]), taille = k(t,[[0,.17],[.8,.17],[2.1,.62,'io']]);
+        const verse = k(t,[[.1,0],[.45,1],[1.75,1],[2.05,0]]), taille = k(t,[[0,.17],[.8,.17],[2.1,.48,'io']]);
         const d = k(t,[[0,[.62,1.2,.1]],[.4,[.36,1.62,.15]],[1.8,[.36,1.62,.15]],[2.2,[.72,1.0,.0]]]);
         S.a.pose({ pos: DERRIERE, penche: .12, roule: k(t,[[0,0],[.5,.08],[2.1,.04]]), face: etape(t,[[0,'coquin'],[1.05,'surpris'],[2.15,'joie']]), g: k(t,[[0,[-.5,.6,.42]],[2.1,[-.5,.6,.42]],[2.4,[-.6,1.05,.35]]]), ecrase: k(t,[[2.05,1],[2.2,1.08],[2.7,1,'boing']]) }, t);
         S.v.position.set(...d); S.a.attrape(1, [d[0]+.13, d[1]-.06, d[2]]); S.v.rotation.z = verse*1.45; S.v.eau.visible = t < 1.7; S.v.eau.scale.set(1,1-clamp((t-.4)/1.4)*.9,1); S.v.eau.position.y = -.03-.13*clamp((t-.4)/1.4);
@@ -64,7 +64,7 @@ export default {
       cam: t => ({ pos: k(t, [[0,[-.15,1.8,3.7]],[2.5,[-.06,1.75,3.25],'lin']]), vise: [-.02,1.52,0], fov: 38 }),
       joue(t, S) {
         S.a.pose({ pos: DERRIERE, penche: k(t,[[0,.1],[.5,.24]]), face: etape(t,[[0,'etoiles'],[1.25,'coquin']]), roule: k(t,[[0,0],[.4,-.08],[1.2,-.08],[1.5,.09]]), g: k(t,[[0,[-.42,.98,.42]],[1.2,[-.42,.98,.42]],[1.5,[-.12,.62,.6]]]), d: k(t,[[0,[.42,.98,.42]],[1.2,[.42,.98,.42]],[1.5,[.12,.66,.62]]]), ecrase: 1+Math.abs(Math.sin(t*9))*.035 }, t);
-        S.pl.pose({ echelle: .82, pos: [PX,Y,PZ], taille: .62, fleur: 1, face: 'joie', courbe: k(t,[[0,0],[.35,-.22],[1.4,-.2],[1.9,0]]) }, t);
+        S.pl.pose({ echelle: .82, pos: [PX,Y,PZ], taille: .48, fleur: 1, face: 'joie', courbe: k(t,[[0,0],[.35,-.22],[1.4,-.2],[1.9,0]]) }, t);
         S.b.pose({ pos: [-.48,Y,.12], tourne: .5, face: etape(t,[[0,'content'],[.4,'coeurs'],[1.6,'cote']]), ecrase: k(t,[[.35,1],[.5,1.1],[1,1,'boing']]) }, t);
       } },
     { // 5. Un seau, évidemment
@@ -75,13 +75,12 @@ export default {
       joue(t, S) {
         const h = k(t,[[0,[.42,.9,.6]],[.7,[.3,1.72,.42],'back'],[1.35,[.3,1.8,.32]],[1.6,[.3,1.85,.62],'in'],[2.4,[.3,1.85,.62]]]);
         S.a.pose({ pos: DERRIERE, face: etape(t,[[0,'effort'],[.95,'coquin'],[1.55,'rire']]), d: h, g: [-h[0],h[1],h[2]], ecrase: k(t,[[0,.9],[.7,1.05,'back'],[1.35,1.07],[1.6,.96]]), penche: k(t,[[0,.12],[.7,-.1],[1.35,-.14],[1.65,.2]]), roule: t<1.4 ? tremble(t,.012) : 0 }, t);
-        const a = S.a.mains[0].getWorldPosition(S.s.position.clone()), b = S.a.mains[1].getWorldPosition(S.s.position.clone());
-        S.s.position.copy(a.add(b).multiplyScalar(.5)); S.s.position.y += .16; const inc = k(t,[[1.35,0],[1.62,1.95,'in']]); S.s.rotation.x = inc; S.s.eau.visible = t < 1.58;
+        S.s.position.set(.2, h[1]+.74, h[2]-.66); S.a.attrape(0, [-.2, h[1]+.66, h[2]-.66]); S.a.attrape(1, [.6, h[1]+.66, h[2]-.66]); const inc = k(t,[[1.35,0],[1.62,1.95,'in']]); S.s.rotation.x = inc; S.s.eau.visible = t < 1.58;
         const src = [S.s.position.x-.05, S.s.position.y-.1, S.s.position.z+.3];
         S.bloc.pose(t, src, [PX,Y+.5,PZ+.03], .2, clamp((t-2.0)/.22), clamp((t-1.5)/.16));
         S.ecl.pose(t, (i,r) => ({ p:[PX+(r[3]-.5)*.4,Y+.55,PZ+.05], v:[(r[0]-.5)*4.2,1+r[1]*2.6,(r[2]-.35)*3.6], t0:1.62+r[3]*.45 }), Y-.5);
         const f = t>1.62 ? 1 : 0;
-        S.pl.pose({ echelle: .82, pos: [PX,Y,PZ], taille: k(t,[[0,.62],[1.6,.62],[1.72,.4],[2.4,.62,'boing']]), fleur: 1, face: etape(t,[[0,'joie'],[.6,'peur']]), courbe: k(t,[[1.6,0],[1.75,.8],[2.5,.1,'boing']]), tremble: t>.6 ? .02 : 0 }, t);
+        S.pl.pose({ echelle: .82, pos: [PX,Y,PZ], taille: k(t,[[0,.48],[1.6,.48],[1.72,.32],[2.4,.48,'boing']]), fleur: 1, face: etape(t,[[0,'joie'],[.6,'peur']]), courbe: k(t,[[1.6,0],[1.75,.8],[2.5,.1,'boing']]), tremble: t>.6 ? .02 : 0 }, t);
         S.b.pose({ pos: COIN, tourne: .4, face: etape(t,[[0,'yeux'],[1.62,'content']]), tete: [k(t,[[0,0],[.7,-.25],[1.6,0]]),0,0], ecrase: k(t,[[1.6,1],[1.75,.82],[2.3,1,'boing']]) }, t);
       } },
     { // 6. Elle explose vers le ciel et l'emporte
@@ -89,7 +88,7 @@ export default {
       son: [[0,'grandir',1,.8],[.5,'boing',.7],[.75,'panique',1],[1.7,'pop',1],[2.2,'chirp',.8]],
       cam: t => ({ pos: k(t, [[0,[.1,1.9,4.5]],[.5,[.1,1.9,4.5]],[1.7,[.08,2.5,7.0]],[3.1,[.05,2.55,6.6],'lin']]), vise: k(t,[[0,[.02,1.6,0]],[.5,[.02,1.6,0]],[1.7,[.1,2.3,0]],[3.1,[.1,2.35,0]]]), secousse: t<1.6 ? .012 : 0 }),
       joue(t, S) {
-        const taille = k(t,[[0,.62],[.35,.5],[1.7,2.75,'io'],[2.2,2.6]]);
+        const taille = k(t,[[0,.48],[.35,.4],[1.7,2.75,'io'],[2.2,2.6]]);
         S.pl.pose({ echelle: .82, pos: [PX,Y,PZ], taille, fleur: k(t,[[0,1],[1.6,1.1],[2.1,1.55,'boing']]), face: etape(t,[[0,'peur'],[1.8,'joie']]), tremble: t<1.6 ? .035 : 0, courbe: k(t,[[0,0],[1.7,0],[2.1,-.14],[2.8,-.08]]), epais: k(t,[[0,.02],[1.7,.06]]), facing: .75 }, t);
         // Pépin s'accroche à la tige et décolle
         const y = k(t,[[0,HAUT],[.45,HAUT],[1.7,1.35,'io'],[2.2,1.2,'io'],[3.1,1.25]]), acc = t>.45;
@@ -119,10 +118,10 @@ export default {
       cam: t => ({ pos: k(t, [[0,[.2,2.5,6.0]],[3,[.05,2.7,5.6],'lin']]), vise: k(t,[[0,[0,1.35,0]],[3,[0,1.75,0]]]), secousse: k(t,[[0,.02],[2,.004]]), roule: Math.sin(t*2.4)*.018 }),
       joue(t, S) {
         const y = k(t,[[0,.15],[2.4,1.55,'io'],[3,1.6]]); S.mer.pose(t, y, k(t,[[0,.2],[2.6,.1]]));
-        const fl = Math.max(HAUT, y-.45), roulis = Math.sin(t*5)*.16;
+        const fl = Math.max(HAUT, y-.85), roulis = Math.sin(t*5)*.16;
         S.a.pose({ pos: [k(t,[[0,.2],[3,.42]]), fl+HAUT*.0, k(t,[[0,-.72],[2,-.1]])], face: etape(t,[[0,'surpris'],[.35,'panique'],[2.35,'effort']]), roule: fl>HAUT ? roulis : 0, g: [-.62,1.15+Math.sin(t*19)*.22,.3], d: [.62,1.15-Math.sin(t*19)*.22,.3] }, t);
         if (S.table) { S.table.position.y = Math.max(0,y-.9)*.9; S.table.rotation.z = Math.sin(t*2)*.05*clamp(y-.8); }
-        S.pl.pose({ pos: [k(t,[[0,0],[3,-.12]]),Y+Math.max(0,y-.95),PZ-.25], taille: 1.75, fleur: 1.7, face: 'peur', roule: Math.sin(t*2.1)*.1*clamp(y), courbe: Math.sin(t*2)*.12, facing: .75 }, t);
+        S.pl.pose({ pos: [k(t,[[0,-.12],[3,-.14]]),Y+Math.max(0,y-.95),PZ-.25], taille: 1.75, fleur: 1.7, face: 'peur', roule: Math.sin(t*2.1)*.1*clamp(y), courbe: Math.sin(t*2)*.12, facing: .75 }, t);
         const py = Math.max(Y, y-.18);
         S.b.pose({ pos: [k(t,[[0,-.55],[1.5,-.6],[3,-.5]]), py, .55], tourne: .35, face: etape(t,[[0,'yeux'],[1.3,'content']]), nage: clamp(y-.8), roule: Math.sin(t*3)*.1*clamp(y-.8) }, t);
         S.ecl.pose(t, (i,h) => ({ p:[(h[0]-.5)*3.6,y-.05,-1+h[3]*2.4], v:[(h[4]-.5)*2.5,1.5+h[1]*3,(h[2]-.4)*2], t0:h[3]*2.3 }), y-.12);
@@ -137,12 +136,12 @@ export default {
         // la fleur géante sert de bouée
         S.pl.pose({ pos: [.3,y-.98+b,-.12], taille: .72, fleur: 5.4, face: 'joie', facing: .1, roule: Math.sin(t*1.8)*.03 }, t); S.pl.pot.visible = false;
         const plop = k(t,[[3.12,0],[3.2,1],[3.7,0,'boing']]);
-        S.a.pose({ pos: [.3,y-.14+b,-.18], face: etape(t,[[0,'fixe'],[1.2,'blase'],[3.12,'surpris'],[3.45,'blase']]), roule: Math.sin(t*1.8)*.03, tourne: k(t,[[0,0],[1.1,0],[1.5,-.3],[2.6,-.3],[3,0]]), g: [-.2,.62,.58], d: [.2,.66,.6], ecrase: .94-plop*.09, pousse: k(t,[[0,.5],[3.1,.5],[3.2,-.5],[3.9,.4,'boing']]) }, t);
+        S.a.pose({ assis: 1, pos: [.3,y-.06+b,-.3], face: etape(t,[[0,'fixe'],[1.2,'blase'],[3.12,'surpris'],[3.45,'blase']]), roule: Math.sin(t*1.8)*.03, tourne: k(t,[[0,0],[1.1,0],[1.5,-.3],[2.6,-.3],[3,0]]), g: [-.3,.3,.42], d: [.3,.34,.42], ecrase: .98-plop*.09, pousse: k(t,[[0,.5],[3.1,.5],[3.2,-.5],[3.9,.4,'boing']]) }, t);
         const x = k(t,[[0,-1.5],[1.3,-.52,'out'],[4,-.46]]);
         S.b.pose({ pos: [x,y-.22+b*1.5+Math.max(0,Math.sin((t-.9)*3.6))*(t>.9&&t<1.75?.32:0),.75], tourne: k(t,[[0,1],[1.2,.35],[4,.2]]), face: etape(t,[[0,'content'],[1.1,'coeurs'],[2.6,'zen'],[3.2,'content']]), nage: 1, roule: Math.sin(t*3.2)*.09, echelle: .8 }, t);
         S.gg.forEach((m,i) => { const q = (t*.8+i*.25)%1; m.position.set(.3+[-.36,.33,-.42,.4][i], y+1.55-q*q*1.1+[0,.1,-.2,-.1][i], .24); m.scale.setScalar(.016*(1-q*.4)); });
-        const a = clamp((t-2.75)/.37); S.g.visible = t>2.4 && t<3.12; S.g.position.set(.3, y+2.95-a*a*1.3, .0); S.g.scale.set(.036,.036*(1+a*.4),.036);
-        S.ecl.pose(t, (i,h) => ({ p:[.3,y+1.64,0], v:[(h[0]-.5)*2,1+h[1],(h[2]-.2)*1.6], t0:3.12 }), y);
+        const a = clamp((t-2.75)/.37); S.g.visible = t>2.4 && t<3.12; S.g.position.set(.3, y+2.8-a*a*1.3, -.25); S.g.scale.set(.036,.036*(1+a*.4),.036);
+        S.ecl.pose(t, (i,h) => ({ p:[.3,y+1.48,-.25], v:[(h[0]-.5)*2,1+h[1],(h[2]-.2)*1.6], t0:3.12 }), y);
       } },
   ],
 };
