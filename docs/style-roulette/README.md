@@ -1,4 +1,4 @@
-# Style « 24h-Roulette » (allemand)
+# Style « 24h-Roulette » (allemand et français)
 
 Refait à partir de 6 vidéos de référence (cheveux roux, aphte, gastro, gale, hyperhidrose, Verneuil).
 
@@ -42,3 +42,10 @@ Contrôle rapide : `--still=1,8,20`.
 
 ## Mixage (demande : voix toujours devant)
 Voix 19 dB au-dessus du fond en médiane (10 dB au plus serré) ; musique et bruitages baissent quand la voix parle ; volume final −14 LUFS. Ces réglages remplacent les niveaux relevés sur les références. Voix déjà accélérée : `"tempo": 1.0` dans story.json.
+
+## Français / allemand
+- Dossier qui finit par `-fr` (ou `"lang": "fr"` dans story.json) = vidéo française ; sinon allemande. Rien d'autre à régler.
+- Changent tout seuls : écoute de la voix, titres de début et de fin, noms des cases, heure (« 4 H 01 »), textes dessinés (SAMU, 15, EXAMEN, VACCINS, ON/OFF). Tout est dans `studio/src/roulette/sprachen.mjs`.
+- `rad` accepte juste les icônes (`"icon_tetanus"`), le nom vient de la langue ; `treffer` aussi. `trefferText` = nom long affiché en rouge.
+- Script français, phrases exactes des références : « La roulette choisit une maladie, et tu vas la vivre pendant vingt-quatre heures. A, B, C... et elle s'arrête sur : X. » (ou « une particularité du corps »), puis « Huit heures : … », « Erreur. », « Bonne nouvelle : … », et « Alors, tu veux que la roulette tombe sur quoi la prochaine fois ? »
+- Adapter un épisode allemand : garder les scènes et les dessins, changer les ancres et les étiquettes (modèle : `schlafparalyse` → `paralysie-fr`).

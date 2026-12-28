@@ -1,6 +1,7 @@
 # Recale le texte exact du script sur les temps entendus. Usage : align_script.py entendu.json script.txt words.json
 import json, re, sys, difflib
-h = json.load(open(sys.argv[1])); s = open(sys.argv[2], encoding="utf8").read().split(); n = lambda w: re.sub(r"\W", "", w.lower())
+h = json.load(open(sys.argv[1])); s = re.sub(r"\s+(?=[?!:;»])|(?<=«)\s+", "\u2060", open(sys.argv[2], encoding="utf8").read()).split(); s = [w.replace("\u2060", "\u00a0") for w in s]  # « mot ? » reste un seul mot, espace gardé à l'écran
+n = lambda w: re.sub(r"\W", "", w.lower())
 T = [None] * len(s)
 for tag, a0, a1, b0, b1 in difflib.SequenceMatcher(None, [n(x["w"]) for x in h], [n(x) for x in s], autojunk=False).get_opcodes():
     if tag == "equal":

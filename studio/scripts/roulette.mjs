@@ -1,15 +1,19 @@
 // Usage : node scripts/roulette.mjs <nom> [--still=1,5,20]
+// Langue : allemand, ou français si le dossier finit par « -fr » (ou "lang": "fr" dans story.json).
 // jobs/roulette/<nom>/ : voix.mp3, story.json (mise en scène), script.txt ; words.json est créé tout seul s'il manque.
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs'; import path from 'node:path'; import {execFileSync} from 'node:child_process';
+import {SPRACHEN, lang} from '../src/roulette/sprachen.mjs';
 const root = path.resolve(import.meta.dirname, '..'), [name, ...rest] = process.argv.slice(2), opt = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const dir = path.join(root, 'jobs/roulette', name), F = (f) => path.join(dir, f), pub = path.join(root, 'public/roulette');
+const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1; J.lang = lang(J, name); const L = SPRACHEN[J.lang]; if (!L) throw new Error(`Langue inconnue : ${J.lang}`);
+for (const k of ['stop', 'ende', 'endTag', 'endTagAb', 'endFrage', 'frage']) J[k] ??= L[k];
+J.rad = J.rad.map((r) => { const x = typeof r === 'string' ? [r, L.rad[r]] : r; if (!x[1]) throw new Error(`Nom manquant (${J.lang}) pour ${x[0]} dans sprachen.mjs`); return x; }); if (L.rad[J.treffer]) J.treffer = L.rad[J.treffer];
 if (!fs.existsSync(F('words.json'))) { // minutage automatique de la voix, puis texte exact du script
   const py = (f, ...a) => execFileSync('python3', ['-I', path.join(root, 'tools', f), ...a], {stdio: 'inherit'}), txt = fs.existsSync(F('script.txt')), raw = F(txt ? 'entendu.json' : 'words.json');
-  py('transcribe.py', F('voix.mp3'), raw, 'de', 'Roulette, Krankheit, Arzt.'); if (txt) { py('align_script.py', raw, F('script.txt'), F('words.json')); fs.rmSync(raw); }
+  py('transcribe.py', F('voix.mp3'), raw, J.lang, L.prompt); if (txt) { py('align_script.py', raw, F('script.txt'), F('words.json')); fs.rmSync(raw); }
 }
-const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1;
 const W = JSON.parse(fs.readFileSync(F('words.json'), 'utf8')).map((w) => ({w: w.w, s: w.s / sp, e: w.e / sp}));
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}. ]/gu, '').replace(/\.(?!\.\.)/g, (m, i, a) => (a.includes('...') ? m : ''));
 const plain = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -18,7 +22,7 @@ const find = (a, from = 0, to = 1e9) => { // début du (des) mot(s) dans la fen�
   for (let i = 0; i < W.length; i++) if (W[i].s >= from - .02 && W[i].s < to && q.every((x, k) => W[i + k] && plain(W[i + k].w) === plain(x) && (!x.includes('...') || W[i + k].w.includes('...')))) return W[i].s;
   throw new Error(`Ancre introuvable dans la voix : « ${a} » (entre ${from.toFixed(1)} et ${to.toFixed(1)} s)`);
 };
-J.tStop = find(J.stop) ; J.tStart = find(J.start) - .08; J.tEnde = find(J.ende) - .08; J.t24 = find('vierundzwanzig');
+J.tStop = find(J.stop) ; J.tStart = find(J.start) - .08; J.tEnde = find(J.ende) - .08; J.t24 = W.find((w) => L.t24.includes(plain(w.w)))?.s ?? find(L.t24[0]);
 let cur = 0; for (const s of J.szenen) { s.t0 = find(s.ab, cur) - .08; cur = s.t0 + .5; }
 J.szenen.forEach((s, i) => { const b = s.t1 = J.szenen[i + 1]?.t0 ?? J.tEnde, a = s.t0; const g = (x) => find(x, a, b);
   if (s.raus) s.raus = g(s.raus);
@@ -30,7 +34,7 @@ const REF = [.05, .15, .25, .33, .4, .5, .63, .73, .83, .93, 1.03, 1.13, 1.27, 1
 J.cross = REF.map((x) => +(x * k).toFixed(3)); J.crossEnde = Array.from({length: 40}, (_, i) => J.tEnde + .05 + i * .22).filter((x) => x < J.dauer);
 // Sous-titres : 1 à 3 mots, coupés à la ponctuation
 J.caps = []; let c = []; const flush = () => { if (c.length) J.caps.push({s: c[0].s, words: c}); c = []; };
-W.forEach((w) => { if ([...c, w].map((x) => x.w).join(' ').length > 19) flush(); c.push(w); if (/[.,:?!]$/.test(w.w) || c.length === 3) flush(); }); flush();
+W.forEach((w) => { if ([...c, w].map((x) => x.w).join(' ').length > 19) flush(); c.push(w); if (/[.,:;?!…]$/.test(w.w) || c.length === 3) flush(); }); flush();
 J.caps.forEach((x, i) => { x.e = Math.min(J.caps[i + 1]?.s ?? J.dauer, x.words.at(-1).e + .5); });
 // Bruitages : toc à chaque case, impact à l'arrêt, toc + souffle à chaque coupe, toc à chaque étiquette
 const fx = [], add = (n, t) => fx.push([n, +Math.max(0, t).toFixed(3)]); let last = -1;
