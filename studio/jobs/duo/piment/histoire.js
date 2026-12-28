@@ -14,7 +14,7 @@ export default {
   monte(sc) { const S = { a: new Pepin(), b: new Plouf(), pi: piment(), v: verre() }; sc.add(salon(), table(), S.a.o, S.b.o, S.pi, S.v);
     S.as = M(new THREE.CylinderGeometry(.24,.17,.035,40), mat('#e6e4df', { roughness: .3 }), [.1,Y+.02,.2]); sc.add(S.as);
     S.reste = [0,1].map(i => { const p = piment(); p.position.set(.2-i*.03,Y+.07+i*.05,.17+i*.07); p.rotation.set(0,.5+i*2.4,0); p.scale.setScalar(.8); sc.add(p); return p; });
-    const h = hasard(7); S.fum = Array.from({ length: 44 }, (_, i) => { const m = M(boule, new THREE.MeshStandardMaterial({ color: '#f4f4f2', transparent: true, opacity: .5, roughness: 1, depthWrite: false })); m.castShadow = false; m.userData = { c: i%2 ? 1 : -1, t: h()*1.5, a: h(), b: h(), r: h() }; sc.add(m); return m; });
+    const h = hasard(7); S.fum = Array.from({ length: 44 }, (_, i) => { const m = M(boule, new THREE.MeshStandardMaterial({ color: '#f4f4f2', transparent: true, opacity: .5, roughness: 1, depthWrite: false })); m.castShadow = false; m.userData = { c: [-1,1,0][i%3], t: h()*1.5, a: h(), b: h(), r: h() }; sc.add(m); return m; });
     return S; },
   plans: [
     { duree: 1.7, actif: 2, son: [[.02,'glisse',.4],[.5,'croque',1],[.95,'croque',.55,.85],[1.3,'croque',.45,.8]],
@@ -29,9 +29,9 @@ export default {
       cam: t => ({ pos: k(t, [[0,[.02,1.78,3.0]],[1.7,[.04,1.75,2.55],'lin'],[1.85,[.04,1.85,4.5],'out'],[2.8,[.04,1.85,4.3],'lin']]), vise: [.02,1.56,0], secousse: t>1.72 && t<2.4 ? .014 : 0 }),
       joue(t, S) { const q = k(t,[[.6,0],[1.7,1,'in']]), ex = clamp((t-1.72)/.12), vib = Math.sin(t*70)*.012*q;
         S.a.pose({ pos: [P[0]+vib,0,P[2]], ecrase: k(t,[[.8,1],[1.68,.94],[1.8,1.06,'out'],[2.4,1,'boing']]), face: etape(t,[[0,'neutre'],[.75,'blase'],[1.15,'fixe'],[1.72,'panique']]), tete: [k(t,[[1.2,0],[1.7,.12],[1.8,-.14],[2.8,-.05]]),0,0], g: k(t,[[0,[-.5,.36,.5]],[1.7,[-.5,.36,.5]],[1.85,[-.78,1.15,.3],'out']]), d: k(t,[[0,[.5,.4,.4]],[1.7,[.5,.4,.4]],[1.85,[.78,1.15,.3],'out']]) }, t);
-        S.a.peau.color.copy(JAUNE).lerp(ROUGE, q*.92); S.a.bonnet.position.y = k(t,[[1.7,0],[1.88,.42,'out'],[2.25,.1,'in'],[2.4,.17],[2.55,.1]]); S.a.bonnet.rotation.z = k(t,[[1.7,0],[1.9,.22],[2.3,-.06]]);
+        S.a.peau.color.copy(JAUNE).lerp(ROUGE, q*.92);
         S.pi.visible = false; S.v.position.set(-.3,Y+.19,.42);
-        S.fum.forEach(f => { const u = f.userData, a = t-1.72-u.t*.6; f.visible = a>0 && a<.75; if (!f.visible) return; const x = a/.75; f.position.set(P[0]+u.c*(.36+x*.75+u.a*.08), 1.68+x*(.12+u.b*.3), P[2]+.05+(u.a-.5)*.25); f.scale.setScalar(.03+x*(.1+u.r*.08)); f.material.opacity = .55*(1-x); });
+        S.fum.forEach(f => { const u = f.userData, a = t-1.72-u.t*.6; f.visible = a>0 && a<.75; if (!f.visible) return; const x = a/.75; f.position.set(P[0]+(u.c ? u.c*(.36+x*.75+u.a*.08) : (u.a-.5)*(.2+x*.5)), u.c ? 1.68+x*(.12+u.b*.3) : 2.02+x*(.4+u.b*.35), P[2]+.05+(u.a-.5)*.25); f.scale.setScalar(.03+x*(.1+u.r*.08)); f.material.opacity = .55*(1-x); });
         S.b.pose({ pos: [-.58,Y,.05], tourne: k(t,[[1.9,.5],[2.3,.1]]), face: etape(t,[[0,'cote'],[1.8,'yeux'],[2.4,'zen']]) }, t); } },
   ],
 };

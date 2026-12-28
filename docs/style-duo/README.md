@@ -4,7 +4,7 @@ Inspiré du **genre** des 7 vidéos envoyées (petits sketchs 3D sans voix off).
 Ne jamais reprendre : le personnage jaune de Roblox, le capybara de « capybluh », des personnages de jeux connus, des marques, ou les sons des vidéos de référence.
 
 ## Nos personnages
-- **Pépin** : avatar en blocs original. Tête cube jaune, bonnet bordeaux, sweat anthracite, jean, sourcils épais, yeux mi-clos. Pince-sans-rire, en fait toujours trop.
+- **Pépin** : avatar en blocs original. Tête cube jaune nue, deux gros yeux ronds de tailles différentes, t-shirt blanc à col noir, pantalon noir, baskets blanches. Bête et sûr de lui, en fait toujours trop.
 - **Plouf** : axolotl gris-vert au regard blasé, ne force jamais, gagne toujours à la fin.
 - Décor réaliste façon jeu vidéo : murs bruts, bois, gris, vraies textures. Clair, jamais sombre.
 - **Ton : adulte et ironique.** Refusé le 28/12/2026 : version ronde pastel, puis version trop enfantine (couleurs vives, joues roses, cœurs, musique au marimba).
