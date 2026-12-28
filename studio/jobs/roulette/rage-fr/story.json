@@ -1,0 +1,764 @@
+{
+ "lang": "fr",
+ "tempo": 1.0,
+ "treffer": "icon_tollwut",
+ "trefferText": "LA RAGE",
+ "bgStart": "koralle",
+ "bgEnde": "magenta",
+ "start": "Une fois",
+ "rad": [
+  "icon_migraene",
+  "icon_kraetze",
+  "icon_niere",
+  "icon_tollwut",
+  "icon_zahn",
+  "icon_laeuse",
+  "icon_druesen",
+  "icon_erfrierung",
+  "icon_windpocken"
+ ],
+ "szenen": [
+  {
+   "ab": "Une fois",
+   "bg": "lila",
+   "uhr": [
+    6.6,
+    6.7
+   ],
+   "dinge": [
+    {
+     "el": "schaedel",
+     "x": 540,
+     "y": 980,
+     "s": 1.25
+    },
+    {
+     "el": "virus",
+     "x": 860,
+     "y": 1180,
+     "s": 0.5,
+     "ab": "symptômes"
+    }
+   ],
+   "tags": [
+    {
+     "text": "PRESQUE TOUJOURS MORTEL",
+     "farbe": "red",
+     "ab": "presque",
+     "x": 540,
+     "y": 1340,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dans le",
+   "bg": "himmel",
+   "uhr": [
+    6.7,
+    6.8
+   ],
+   "dinge": [
+    {
+     "el": "erde",
+     "x": 390,
+     "y": 960,
+     "s": 1.2
+    },
+    {
+     "el": "hund",
+     "x": 800,
+     "y": 1060,
+     "s": 0.95,
+     "ab": "surtout",
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "boes",
+       "morsure"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "59 000 MORTS",
+     "farbe": "red",
+     "ab": "cinquante-neuf",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "PAR AN",
+     "farbe": "white",
+     "ab": "par",
+     "x": 810,
+     "y": 790
+    },
+    {
+     "text": "MORSURE DE CHIEN",
+     "farbe": "orange",
+     "ab": "morsure",
+     "x": 700,
+     "y": 1370
+    }
+   ]
+  },
+  {
+   "ab": "Il y a",
+   "bg": "sonne",
+   "uhr": [
+    6.8,
+    6.86
+   ],
+   "dinge": [
+    {
+     "el": "strand",
+     "x": 540,
+     "y": 1080,
+     "s": 1
+    },
+    {
+     "el": "figur",
+     "x": 430,
+     "y": 920,
+     "s": 0.85,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schmerz",
+       "te"
+      ]
+     ],
+     "pose": [
+      [
+       "jubel"
+      ],
+      [
+       "normal",
+       "te"
+      ]
+     ]
+    },
+    {
+     "el": "hund",
+     "x": 780,
+     "y": 1120,
+     "s": 0.9,
+     "ab": "chien",
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "boes",
+       "te"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "IL Y A 8 SEMAINES",
+     "farbe": "white",
+     "ab": "huit",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "IL TE MORD !",
+     "farbe": "red",
+     "ab": "te",
+     "x": 760,
+     "y": 820,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Juste",
+   "bg": "pfirsich",
+   "uhr": [
+    6.86,
+    6.9
+   ],
+   "dinge": [
+    {
+     "el": "arm",
+     "x": 560,
+     "y": 990,
+     "s": 1.15
+    }
+   ],
+   "tags": [
+    {
+     "text": "JUSTE UNE ÉGRATIGNURE ?",
+     "farbe": "white",
+     "ab": "égratignure",
+     "x": 540,
+     "y": 690
+    },
+    {
+     "text": "ERREUR !",
+     "farbe": "red",
+     "ab": "Erreur",
+     "x": 540,
+     "y": 1330,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Depuis",
+   "bg": "limette",
+   "uhr": [
+    6.9,
+    6.99
+   ],
+   "dinge": [
+    {
+     "el": "nerven",
+     "x": 540,
+     "y": 985,
+     "s": 0.93,
+     "q": [
+      "remonte",
+      "cerveau"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "PAR LES NERFS",
+     "farbe": "white",
+     "ab": "nerfs",
+     "x": 790,
+     "y": 1330
+    },
+    {
+     "text": "VERS LE CERVEAU",
+     "farbe": "red",
+     "ab": "jusqu'au",
+     "x": 800,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "ab": "Sept heures",
+   "bg": "mint",
+   "uhr": [
+    7,
+    8
+   ],
+   "dinge": [
+    {
+     "el": "arm",
+     "x": 560,
+     "y": 1010,
+     "s": 1.15,
+     "heil": true,
+     "q": [
+      "vieille",
+      "picote"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ÇA PICOTE",
+     "farbe": "red",
+     "ab": "picote",
+     "x": 540,
+     "y": 670
+    },
+    {
+     "text": "POURTANT GUÉRIE ?",
+     "farbe": "white",
+     "ab": "guérie",
+     "x": 540,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Dix heures",
+   "bg": "pfirsich",
+   "uhr": [
+    10,
+    11
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 390,
+     "y": 900,
+     "s": 1.02,
+     "mood": "muede",
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "mal"
+      ]
+     ],
+     "sweat": true
+    },
+    {
+     "el": "thermometer",
+     "x": 790,
+     "y": 1050,
+     "s": 1,
+     "ab": "fièvre",
+     "q": [
+      "fièvre",
+      "tête"
+     ]
+    },
+    {
+     "el": "blitz",
+     "x": 570,
+     "y": 790,
+     "s": 0.8,
+     "ab": "mal"
+    }
+   ],
+   "tags": [
+    {
+     "text": "FIÈVRE",
+     "farbe": "red",
+     "ab": "fièvre",
+     "x": 800,
+     "y": 690
+    },
+    {
+     "text": "JUSTE UNE GRIPPE ?",
+     "farbe": "white",
+     "ab": "penses",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Treize heures",
+   "bg": "sonne",
+   "uhr": [
+    13,
+    13.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.05,
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "trinken",
+       "soif"
+      ]
+     ],
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "gorge"
+      ]
+     ]
+    },
+    {
+     "el": "glas",
+     "x": 525,
+     "y": 1000,
+     "s": 0.55,
+     "ab": "soif"
+    },
+    {
+     "el": "rachen",
+     "x": 800,
+     "y": 1010,
+     "s": 0.72,
+     "ab": "gorge"
+    }
+   ],
+   "tags": [
+    {
+     "text": "SOIF",
+     "farbe": "blue",
+     "ab": "soif",
+     "x": 790,
+     "y": 720
+    },
+    {
+     "text": "GORGE BLOQUÉE",
+     "farbe": "red",
+     "ab": "gorge",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Bientôt",
+   "bg": "tuerkis",
+   "uhr": [
+    13.7,
+    14.6
+   ],
+   "dinge": [
+    {
+     "el": "glas",
+     "x": 780,
+     "y": 960,
+     "s": 1.75
+    },
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 930,
+     "s": 0.95,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "voir"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "fait"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "RIEN QUE VOIR L'EAU",
+     "farbe": "white",
+     "ab": "voir",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "PANIQUE !",
+     "farbe": "red",
+     "ab": "fait",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Seize heures",
+   "bg": "limette",
+   "uhr": [
+    16,
+    17
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schmerz",
+       "déclenche"
+      ],
+      [
+       "uebel",
+       "bave"
+      ]
+     ],
+     "sabber": [
+      "coule",
+      "bouche"
+     ]
+    },
+    {
+     "el": "wind",
+     "x": 790,
+     "y": 930,
+     "s": 1,
+     "ab": "courant"
+    }
+   ],
+   "tags": [
+    {
+     "text": "COURANT D'AIR",
+     "farbe": "white",
+     "ab": "courant",
+     "x": 790,
+     "y": 690
+    },
+    {
+     "text": "SPASMES",
+     "farbe": "red",
+     "ab": "des",
+     "x": 790,
+     "y": 1200
+    },
+    {
+     "text": "LA BAVE COULE",
+     "farbe": "blue",
+     "ab": "bave",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Dix-huit heures",
+   "bg": "himmel",
+   "uhr": [
+    18,
+    18.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 830,
+     "y": 980,
+     "s": 0.86,
+     "mood": [
+      [
+       "uebel"
+      ],
+      [
+       "schock",
+       "repenses"
+      ]
+     ],
+     "sabber": 0.7
+    },
+    {
+     "el": "figur",
+     "x": 270,
+     "y": 930,
+     "s": 0.95,
+     "look": "arzt",
+     "pose": "zeigen"
+    },
+    {
+     "el": "gedanke",
+     "x": 560,
+     "y": 800,
+     "s": 0.78,
+     "ab": "repenses"
+    }
+   ],
+   "tags": [
+    {
+     "text": "MORDU ?",
+     "farbe": "white",
+     "ab": "fait",
+     "x": 330,
+     "y": 650
+    },
+    {
+     "text": "LE CHIEN !",
+     "farbe": "red",
+     "ab": "repenses",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vingt heures",
+   "bg": "nacht",
+   "uhr": [
+    20,
+    20.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 900,
+     "s": 1.05,
+     "mood": "schock",
+     "pose": "kopf",
+     "sabber": 0.7
+    },
+    {
+     "el": "geister",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "ab": "choses"
+    }
+   ],
+   "tags": [
+    {
+     "text": "HALLUCINATIONS",
+     "farbe": "violet",
+     "ab": "choses",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Le virus",
+   "bg": "magenta",
+   "uhr": [
+    20.6,
+    21.4
+   ],
+   "dinge": [
+    {
+     "el": "gehirn",
+     "x": 540,
+     "y": 980,
+     "s": 1.25
+    }
+   ],
+   "tags": [
+    {
+     "text": "DANS LE CERVEAU",
+     "farbe": "white",
+     "ab": "dans",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "PRESQUE PLUS D'ESPOIR",
+     "farbe": "red",
+     "ab": "plus",
+     "x": 540,
+     "y": 1370,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Bonne nouvelle",
+   "bg": "mint",
+   "uhr": [
+    21.4,
+    22.1
+   ],
+   "dinge": [
+    {
+     "el": "spritze",
+     "x": 360,
+     "y": 950,
+     "s": 1.1,
+     "q": [
+      "juste",
+      "morsure"
+     ]
+    },
+    {
+     "el": "schild",
+     "x": 760,
+     "y": 960,
+     "s": 1.15,
+     "ab": "évite"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BONNE NOUVELLE",
+     "farbe": "green",
+     "ab": "nouvelle",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "LE VACCIN !",
+     "farbe": "violet",
+     "ab": "vaccin",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Donc",
+   "bg": "himmel",
+   "uhr": [
+    22.1,
+    22.6
+   ],
+   "dinge": [
+    {
+     "el": "arm",
+     "x": 520,
+     "y": 940,
+     "s": 1.05,
+     "schaum": [
+      "laves",
+      "minutes"
+     ]
+    },
+    {
+     "el": "seife",
+     "x": 560,
+     "y": 840,
+     "s": 0.8,
+     "ab": "plaie"
+    },
+    {
+     "el": "figur",
+     "x": 820,
+     "y": 1090,
+     "s": 0.62,
+     "look": "arzt",
+     "ab": "files",
+     "mood": "froh"
+    }
+   ],
+   "tags": [
+    {
+     "text": "15 MIN, EAU + SAVON",
+     "farbe": "blue",
+     "ab": "quinze",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "CHEZ LE MÉDECIN",
+     "farbe": "red",
+     "ab": "files",
+     "x": 400,
+     "y": 1240
+    },
+    {
+     "text": "MÊME UNE GRIFFURE",
+     "farbe": "white",
+     "ab": "Même",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  }
+ ]
+}

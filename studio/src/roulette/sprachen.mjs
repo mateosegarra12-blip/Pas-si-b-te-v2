@@ -5,14 +5,16 @@ export const SPRACHEN = {
     stop: 'bei', ende: 'Und worauf', t24: ['vierundzwanzig', '24'], prompt: 'Roulette, Krankheit, Arzt.',
     uhr: (h, m) => [`${h}:${m}`, 'UHR'], notruf: 'NOTRUF', nr: '112', rettung: 'RETTUNG', impfpass: 'IMPFPASS', pruefung: 'PRÜFUNG', an: 'AN', aus: 'AUS', jahre: 'JAHRE',
     rad: {icon_migraene: 'MIGRÄNE', icon_windpocken: 'WINDPOCKEN', icon_zahn: 'ZAHNSCHMERZEN', icon_niere: 'NIERENSTEIN', icon_kraetze: 'KRÄTZE', icon_laeuse: 'LÄUSE', icon_grippe: 'GRIPPE', icon_erfrierung: 'ERFRIERUNG', icon_schluckauf: 'SCHLUCKAUF', icon_druesen: 'DRÜSENFIEBER', icon_tollwut: 'TOLLWUT', icon_tetanus: 'TETANUS', icon_meningitis: 'MENINGITIS', icon_tinnitus: 'TINNITUS', icon_schlaf: 'SCHLAFPARALYSE',
-      icon_links: 'LINKSHÄNDER', icon_sommersprossen: 'SOMMERSPROSSEN', icon_sechs: 'SECHS FINGER', icon_herzrechts: 'HERZ RECHTS', icon_locken: 'LOCKEN', icon_augen: 'ZWEI AUGENFARBEN', icon_gruebchen: 'GRÜBCHEN'},
+      icon_links: 'LINKSHÄNDER', icon_sommersprossen: 'SOMMERSPROSSEN', icon_sechs: 'SECHS FINGER', icon_herzrechts: 'HERZ RECHTS', icon_locken: 'LOCKEN', icon_augen: 'ZWEI AUGENFARBEN', icon_gruebchen: 'GRÜBCHEN',
+      icon_ohnehandy: 'HANDY', icon_ohnewasser: 'WASSER', icon_ohnenase: 'GERUCH', icon_ohneschlaf: 'SCHLAF', icon_ohnesalz: 'SALZ', icon_ohnezucker: 'ZUCKER', icon_ohnesehen: 'SEHEN', icon_ohnemusik: 'MUSIK'},
   },
   fr: {
     frage: "QUELLE MALADIE AUJOURD'HUI ?", fragen: {koerper: "QUELLE PARTICULARITÉ AUJOURD'HUI ?", phobie: "QUELLE PHOBIE AUJOURD'HUI ?", ohne: 'TU VAS TE PASSER DE QUOI ?'}, endFrage: 'ET LA PROCHAINE FOIS ?', endTag: 'DIS-LE EN COMMENTAIRE', endTagAb: 'prochaine',
     stop: 'sur', ende: 'Alors tu veux', t24: ['vingtquatre', '24'], prompt: 'La roulette, maladie, médecin.',
     uhr: (h, m) => [`${h} H ${m}`, ''], notruf: 'URGENCES', nr: '15', rettung: 'SAMU', impfpass: 'VACCINS', pruefung: 'EXAMEN', an: 'ON', aus: 'OFF', jahre: 'ANS',
     rad: {icon_migraene: 'MIGRAINE', icon_windpocken: 'VARICELLE', icon_zahn: 'MAL DE DENTS', icon_niere: 'CALCUL RÉNAL', icon_kraetze: 'GALE', icon_laeuse: 'POUX', icon_grippe: 'GRIPPE', icon_erfrierung: 'ENGELURE', icon_schluckauf: 'HOQUET', icon_druesen: 'MONONUCLÉOSE', icon_tollwut: 'RAGE', icon_tetanus: 'TÉTANOS', icon_meningitis: 'MÉNINGITE', icon_tinnitus: 'ACOUPHÈNES', icon_schlaf: 'PARALYSIE',
-      icon_links: 'GAUCHER', icon_sommersprossen: 'TACHES DE ROUSSEUR', icon_sechs: 'SIX DOIGTS', icon_herzrechts: 'CŒUR À DROITE', icon_locken: 'BOUCLES', icon_augen: 'YEUX VAIRONS', icon_gruebchen: 'FOSSETTES'},
+      icon_links: 'GAUCHER', icon_sommersprossen: 'TACHES DE ROUSSEUR', icon_sechs: 'SIX DOIGTS', icon_herzrechts: 'CŒUR À DROITE', icon_locken: 'BOUCLES', icon_augen: 'YEUX VAIRONS', icon_gruebchen: 'FOSSETTES',
+      icon_ohnehandy: 'TÉLÉPHONE', icon_ohnewasser: 'EAU', icon_ohnenase: 'ODORAT', icon_ohneschlaf: 'SOMMEIL', icon_ohnesalz: 'SEL', icon_ohnezucker: 'SUCRE', icon_ohnesehen: 'VUE', icon_ohnemusik: 'MUSIQUE'},
   },
 };
 export const lang = (job, name = '') => job.lang ?? (name.endsWith('-fr') ? 'fr' : 'de');

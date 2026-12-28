@@ -1,0 +1,852 @@
+{
+ "lang": "fr",
+ "tempo": 1.0,
+ "art": "ohne",
+ "treffer": "icon_ohneschlaf",
+ "trefferText": "SANS SOMMEIL",
+ "bgStart": "tuerkis",
+ "bgEnde": "lila",
+ "start": "Une nuit",
+ "rad": [
+  "icon_ohnehandy",
+  "icon_ohnewasser",
+  "icon_ohnenase",
+  "icon_ohneschlaf",
+  "icon_ohnesalz",
+  "icon_ohnemusik",
+  "icon_ohnezucker",
+  "icon_ohnesehen"
+ ],
+ "szenen": [
+  {
+   "ab": "Une nuit",
+   "bg": "sonne",
+   "uhr": [
+    6.8,
+    6.95
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 350,
+     "y": 900,
+     "s": 1.05,
+     "mood": "froh",
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "jubel",
+       "facile"
+      ]
+     ]
+    },
+    {
+     "el": "mond",
+     "x": 790,
+     "y": 930,
+     "s": 0.86
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUIT BLANCHE",
+     "farbe": "violet",
+     "ab": "blanche",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "FACILE ?",
+     "farbe": "white",
+     "ab": "facile",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Sept heures",
+   "bg": "pfirsich",
+   "uhr": [
+    7,
+    7.3
+   ],
+   "dinge": [
+    {
+     "el": "wecker",
+     "x": 400,
+     "y": 960,
+     "s": 1.1
+    },
+    {
+     "el": "stoppuhr",
+     "x": 800,
+     "y": 1110,
+     "s": 0.8,
+     "ab": "chrono"
+    }
+   ],
+   "tags": [
+    {
+     "text": "RÉVEIL !",
+     "farbe": "yellow",
+     "ab": "réveil",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "LE CHRONO DÉMARRE",
+     "farbe": "red",
+     "ab": "chrono",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Vingt-trois heures",
+   "bg": "nacht",
+   "uhr": [
+    23,
+    23.3
+   ],
+   "dinge": [
+    {
+     "el": "freundebett",
+     "x": 540,
+     "y": 1000,
+     "s": 0.98
+    }
+   ],
+   "tags": [
+    {
+     "text": "TES POTES",
+     "farbe": "white",
+     "ab": "potes",
+     "x": 540,
+     "y": 650
+    }
+   ]
+  },
+  {
+   "ab": "Toi non",
+   "bg": "limette",
+   "uhr": [
+    23.3,
+    23.8
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 380,
+     "y": 900,
+     "s": 1.08,
+     "mood": "froh",
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "jubel",
+       "encore"
+      ]
+     ]
+    },
+    {
+     "el": "batterie",
+     "x": 800,
+     "y": 980,
+     "s": 0.95,
+     "von": 1,
+     "bis": 0.8,
+     "q": [
+      "sens",
+      "pleine"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "TOI, NON !",
+     "farbe": "red",
+     "ab": "non",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "EN PLEINE FORME",
+     "farbe": "green",
+     "ab": "pleine",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Minuit",
+   "bg": "lila",
+   "uhr": [
+    24,
+    24.2
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 370,
+     "y": 900,
+     "s": 1.05,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "muede",
+       "heures"
+      ]
+     ]
+    },
+    {
+     "el": "batterie",
+     "x": 800,
+     "y": 980,
+     "s": 0.95,
+     "von": 0.8,
+     "bis": 0.4,
+     "q": [
+      "dix-sept",
+      "debout"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "17 H DEBOUT",
+     "farbe": "red",
+     "ab": "dix-sept",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Tes réflexes",
+   "bg": "himmel",
+   "uhr": [
+    24.2,
+    24.5
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schock",
+       "demi-gramme"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "demi-gramme"
+      ]
+     ]
+    },
+    {
+     "el": "bier",
+     "x": 760,
+     "y": 980,
+     "s": 1.15,
+     "ab": "comme"
+    }
+   ],
+   "tags": [
+    {
+     "text": "COMME 0,5 G/L",
+     "farbe": "red",
+     "ab": "demi-gramme",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Et t'as",
+   "bg": "tuerkis",
+   "uhr": [
+    24.5,
+    24.7
+   ],
+   "dinge": [
+    {
+     "el": "glas",
+     "x": 540,
+     "y": 980,
+     "s": 1.9
+    }
+   ],
+   "tags": [
+    {
+     "text": "QUE DE L'EAU !",
+     "farbe": "white",
+     "ab": "l'eau",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Deux heures",
+   "bg": "sonne",
+   "uhr": [
+    26,
+    26.5
+   ],
+   "dinge": [
+    {
+     "el": "buch",
+     "x": 540,
+     "y": 985,
+     "s": 1.12,
+     "q": [
+      "relis",
+      "+1.9"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "LA MÊME PHRASE",
+     "farbe": "orange",
+     "ab": "même",
+     "x": 540,
+     "y": 640
+    }
+   ]
+  },
+  {
+   "ab": "Tu ris",
+   "bg": "rosa",
+   "uhr": [
+    26.5,
+    27
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "bust": true,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schmerz",
+       "t'énerves"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "TU RIS…",
+     "farbe": "yellow",
+     "ab": "ris",
+     "x": 300,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "TU T'ÉNERVES !",
+     "farbe": "red",
+     "ab": "t'énerves",
+     "x": 540,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Quatre heures",
+   "bg": "nacht",
+   "uhr": [
+    28,
+    28.4
+   ],
+   "dinge": [
+    {
+     "el": "plaid",
+     "x": 540,
+     "y": 860,
+     "s": 1.04,
+     "mood": "schmerz"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LE PIRE MOMENT",
+     "farbe": "red",
+     "ab": "pire",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "TU AS FROID",
+     "farbe": "blue",
+     "ab": "froid",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Ton corps",
+   "bg": "lila",
+   "uhr": [
+    28.4,
+    28.8
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 540,
+     "y": 1010,
+     "s": 0.86,
+     "mood": "muede",
+     "traum": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "TON CORPS : DODO",
+     "farbe": "violet",
+     "ab": "croit",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Cinq heures t'as",
+   "bg": "pfirsich",
+   "uhr": [
+    29,
+    29.2
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 330,
+     "y": 900,
+     "s": 1.05,
+     "mood": "muede",
+     "pose": "bauch"
+    },
+    {
+     "el": "salat",
+     "x": 780,
+     "y": 1010,
+     "s": 1,
+     "ab": "faim"
+    },
+    {
+     "el": "nein",
+     "x": 780,
+     "y": 990,
+     "s": 0.85,
+     "ab": "pas"
+    }
+   ],
+   "tags": [
+    {
+     "text": "FAIM !",
+     "farbe": "red",
+     "ab": "faim",
+     "x": 330,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "PAS UNE SALADE",
+     "farbe": "white",
+     "ab": "d'une",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "De chips",
+   "bg": "mint",
+   "uhr": [
+    29.2,
+    29.45
+   ],
+   "dinge": [
+    {
+     "el": "chips",
+     "x": 240,
+     "y": 900,
+     "s": 1.05
+    },
+    {
+     "el": "pizza",
+     "x": 790,
+     "y": 890,
+     "s": 1.05,
+     "ab": "pizza"
+    },
+    {
+     "el": "donut",
+     "x": 520,
+     "y": 1190,
+     "s": 0.85,
+     "ab": "sucre"
+    }
+   ],
+   "tags": [
+    {
+     "text": "CHIPS",
+     "farbe": "orange",
+     "ab": "chips",
+     "x": 240,
+     "y": 1150
+    },
+    {
+     "text": "PIZZA",
+     "farbe": "red",
+     "ab": "pizza",
+     "x": 800,
+     "y": 1150
+    },
+    {
+     "text": "SUCRE",
+     "farbe": "violet",
+     "ab": "sucre",
+     "x": 820,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Cinq heures trente",
+   "bg": "himmel",
+   "uhr": [
+    29.5,
+    29.51
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1060,
+     "s": 1.5,
+     "bust": true,
+     "mood": "muede"
+    },
+    {
+     "el": "digital",
+     "x": 540,
+     "y": 680,
+     "s": 0.72,
+     "mood": [
+      [
+       "5:30"
+      ],
+      [
+       "5:31",
+       "et une"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "TU FIXES LE MUR",
+     "farbe": "white",
+     "ab": "fixes",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Tu viens",
+   "bg": "magenta",
+   "uhr": [
+    29.52,
+    29.56
+   ],
+   "dinge": [
+    {
+     "el": "lider",
+     "x": 540,
+     "y": 1010,
+     "s": 1.6,
+     "q": [
+      "de",
+      "micro-sommeil"
+     ],
+     "riss": [
+      "rien",
+      "senti"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "MICRO-SOMMEIL",
+     "farbe": "red",
+     "ab": "micro-sommeil",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "RIEN SENTI !",
+     "farbe": "yellow",
+     "ab": "rien",
+     "x": 540,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Maintenant",
+   "bg": "nacht",
+   "uhr": [
+    29.7,
+    29.9
+   ],
+   "dinge": [
+    {
+     "el": "auto",
+     "x": 540,
+     "y": 990,
+     "s": 1,
+     "q": [
+      "imagine",
+      "volant"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ET AU VOLANT ?",
+     "farbe": "red",
+     "ab": "ça",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Sept heures",
+   "bg": "sonne",
+   "uhr": [
+    31,
+    31.1
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 370,
+     "y": 900,
+     "s": 1.05,
+     "mood": "muede",
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "debout"
+      ]
+     ]
+    },
+    {
+     "el": "batterie",
+     "x": 800,
+     "y": 980,
+     "s": 0.95,
+     "von": 0.25,
+     "bis": 0.06,
+     "q": [
+      "vingt-quatre",
+      "debout"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "24 H DEBOUT",
+     "farbe": "red",
+     "ab": "vingt-quatre",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Tes réflexes",
+   "bg": "koralle",
+   "uhr": [
+    31.1,
+    31.2
+   ],
+   "dinge": [
+    {
+     "el": "bier",
+     "x": 310,
+     "y": 980,
+     "s": 1
+    },
+    {
+     "el": "bier",
+     "x": 770,
+     "y": 980,
+     "s": 1,
+     "ab": "avec"
+    }
+   ],
+   "tags": [
+    {
+     "text": "COMME 1 G/L",
+     "farbe": "red",
+     "ab": "un",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "En France",
+   "bg": "himmel",
+   "uhr": [
+    31.2,
+    31.3
+   ],
+   "dinge": [
+    {
+     "el": "balken",
+     "x": 540,
+     "y": 985,
+     "s": 1,
+     "q": [
+      "c'est",
+      "limite"
+     ],
+     "texte": [
+      "0,5 g",
+      "1 g"
+     ],
+     "unter": [
+      "LIMITE",
+      "TOI"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "2 FOIS LA LIMITE",
+     "farbe": "red",
+     "ab": "deux",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Bonne nouvelle",
+   "bg": "mint",
+   "uhr": [
+    31.3,
+    31.4
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 540,
+     "y": 1010,
+     "s": 0.86,
+     "mood": "schlaf"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BONNE NOUVELLE",
+     "farbe": "green",
+     "ab": "nouvelle",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "1 OU 2 BONNES NUITS",
+     "farbe": "violet",
+     "ab": "une ou",
+     "x": 540,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Et toi",
+   "bg": "pfirsich",
+   "uhr": [
+    31.4,
+    31.5
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 360,
+     "y": 900,
+     "s": 1.05,
+     "mood": "froh",
+     "pose": "zeigen"
+    },
+    {
+     "el": "stoppuhr",
+     "x": 800,
+     "y": 980,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "TON RECORD ?",
+     "farbe": "red",
+     "ab": "record",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  }
+ ]
+}

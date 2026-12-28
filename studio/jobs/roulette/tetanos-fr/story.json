@@ -1,0 +1,878 @@
+{
+ "lang": "fr",
+ "tempo": 1.0,
+ "treffer": "icon_tetanus",
+ "trefferText": "LE TÉTANOS",
+ "bgStart": "tuerkis",
+ "bgEnde": "magenta",
+ "start": "En France",
+ "rad": [
+  "icon_laeuse",
+  "icon_windpocken",
+  "icon_erfrierung",
+  "icon_tetanus",
+  "icon_migraene",
+  "icon_zahn",
+  "icon_kraetze",
+  "icon_druesen",
+  "icon_grippe"
+ ],
+ "szenen": [
+  {
+   "ab": "En France",
+   "bg": "lila",
+   "uhr": [
+    6.5,
+    6.62
+   ],
+   "dinge": [
+    {
+     "el": "achtundvierzig",
+     "x": 540,
+     "y": 985,
+     "s": 1,
+     "q": [
+      "quatorze",
+      "+.9"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "48 MALADES",
+     "farbe": "orange",
+     "ab": "quarante-huit",
+     "x": 540,
+     "y": 600
+    },
+    {
+     "text": "14 MORTS",
+     "farbe": "red",
+     "ab": "quatorze",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Et aucun",
+   "bg": "himmel",
+   "uhr": [
+    6.62,
+    6.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 300,
+     "y": 910,
+     "s": 0.96,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "vaccins"
+      ]
+     ]
+    },
+    {
+     "el": "impfpass",
+     "x": 760,
+     "y": 980,
+     "s": 0.92,
+     "leer": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "AUCUN À JOUR",
+     "farbe": "red",
+     "ab": "aucun",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Il y a",
+   "bg": "sonne",
+   "uhr": [
+    6.7,
+    6.8
+   ],
+   "dinge": [
+    {
+     "el": "tritt",
+     "x": 540,
+     "y": 1080,
+     "s": 1,
+     "q": [
+      "marches",
+      "clou"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "IL Y A 1 SEMAINE",
+     "farbe": "white",
+     "ab": "une",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "AÏE !",
+     "farbe": "red",
+     "ab": "clou",
+     "x": 790,
+     "y": 860,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "C'est la",
+   "bg": "pfirsich",
+   "uhr": [
+    6.8,
+    6.88
+   ],
+   "dinge": [
+    {
+     "el": "nagel",
+     "x": 770,
+     "y": 980,
+     "s": 1.1
+    },
+    {
+     "el": "figur",
+     "x": 350,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "Erreur"
+      ]
+     ],
+     "pose": [
+      [
+       "kopf"
+      ],
+      [
+       "normal",
+       "Erreur"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "LA ROUILLE ?",
+     "farbe": "white",
+     "ab": "rouille",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "ERREUR !",
+     "farbe": "red",
+     "ab": "Erreur",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Ce sont",
+   "bg": "limette",
+   "uhr": [
+    6.88,
+    6.94
+   ],
+   "dinge": [
+    {
+     "el": "bakterien",
+     "x": 540,
+     "y": 985,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "DES BACTÉRIES",
+     "farbe": "violet",
+     "ab": "bactéries",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "DANS LA TERRE",
+     "farbe": "orange",
+     "ab": "dans",
+     "x": 540,
+     "y": 1360
+    }
+   ]
+  },
+  {
+   "ab": "Dans la plaie",
+   "bg": "rosa",
+   "uhr": [
+    6.94,
+    6.99
+   ],
+   "dinge": [
+    {
+     "el": "gift",
+     "x": 540,
+     "y": 985,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "POISON POUR LES NERFS",
+     "farbe": "red",
+     "ab": "poison",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Sept heures",
+   "bg": "sonne",
+   "uhr": [
+    7,
+    7.9
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schmerz",
+       "coince"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "trinken",
+       "mordre"
+      ]
+     ]
+    },
+    {
+     "el": "broetchen",
+     "x": 530,
+     "y": 1010,
+     "s": 0.62,
+     "ab": "mordre"
+    },
+    {
+     "el": "schloss",
+     "x": 810,
+     "y": 960,
+     "s": 1.25,
+     "ab": "mâchoire"
+    }
+   ],
+   "tags": [
+    {
+     "text": "MÂCHOIRE COINCÉE",
+     "farbe": "red",
+     "ab": "mâchoire",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Dix heures",
+   "bg": "mint",
+   "uhr": [
+    10,
+    10.4
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "ne"
+      ]
+     ],
+     "bust": true
+    },
+    {
+     "el": "schloss",
+     "x": 540,
+     "y": 1150,
+     "s": 0.95,
+     "ab": "ne"
+    }
+   ],
+   "tags": [
+    {
+     "text": "NE S'OUVRE PLUS",
+     "farbe": "red",
+     "ab": "s'ouvre",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Ton visage",
+   "bg": "pfirsich",
+   "uhr": [
+    10.4,
+    11
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "mood": [
+      [
+       "schmerz"
+      ],
+      [
+       "grinsen",
+       "tord"
+      ]
+     ],
+     "bust": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "UN SOURIRE ?",
+     "farbe": "white",
+     "ab": "grand",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "TU NE RIGOLES PAS !",
+     "farbe": "red",
+     "ab": "ne",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Treize heures",
+   "bg": "himmel",
+   "uhr": [
+    13,
+    14
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 400,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "grinsen",
+       "raide"
+      ]
+     ],
+     "zitter": [
+      "nuque",
+      "planche"
+     ]
+    },
+    {
+     "el": "brett",
+     "x": 800,
+     "y": 1000,
+     "s": 1,
+     "ab": "Dur"
+    }
+   ],
+   "tags": [
+    {
+     "text": "NUQUE",
+     "farbe": "orange",
+     "ab": "nuque",
+     "x": 170,
+     "y": 985
+    },
+    {
+     "text": "VENTRE",
+     "farbe": "orange",
+     "ab": "ventre",
+     "x": 170,
+     "y": 1140
+    },
+    {
+     "text": "DUR COMME UNE PLANCHE",
+     "farbe": "red",
+     "ab": "comme",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Seize heures",
+   "bg": "limette",
+   "uhr": [
+    16,
+    16.5
+   ],
+   "dinge": [
+    {
+     "el": "tuer",
+     "x": 280,
+     "y": 985,
+     "s": 1.02,
+     "q": [
+      "porte",
+      "claque"
+     ]
+    },
+    {
+     "el": "figur",
+     "x": 770,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schock",
+       "claque"
+      ],
+      [
+       "grinsen",
+       "corps"
+      ]
+     ],
+     "zitter": [
+      "tout",
+      "crispe"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "CLAC !",
+     "farbe": "yellow",
+     "ab": "claque",
+     "x": 330,
+     "y": 650,
+     "gross": true
+    },
+    {
+     "text": "CRISE !",
+     "farbe": "red",
+     "ab": "corps",
+     "x": 740,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Lumière",
+   "bg": "koralle",
+   "uhr": [
+    16.5,
+    17
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1000,
+     "s": 0.86,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "grinsen",
+       "tout"
+      ]
+     ],
+     "zitter": [
+      "tout",
+      "nouvelle"
+     ]
+    },
+    {
+     "el": "birne",
+     "x": 200,
+     "y": 800,
+     "s": 1
+    },
+    {
+     "el": "lautsprecher",
+     "x": 860,
+     "y": 800,
+     "s": 1,
+     "ab": "bruit"
+    },
+    {
+     "el": "finger",
+     "x": 860,
+     "y": 1160,
+     "s": 0.92,
+     "ab": "simple"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LUMIÈRE",
+     "farbe": "yellow",
+     "ab": "Lumière",
+     "x": 200,
+     "y": 1010
+    },
+    {
+     "text": "BRUIT",
+     "farbe": "blue",
+     "ab": "bruit",
+     "x": 870,
+     "y": 960
+    },
+    {
+     "text": "CONTACT",
+     "farbe": "mint",
+     "ab": "contact",
+     "x": 850,
+     "y": 1310
+    }
+   ]
+  },
+  {
+   "ab": "Dix-huit heures",
+   "bg": "tuerkis",
+   "uhr": [
+    18,
+    18.6
+   ],
+   "dinge": [
+    {
+     "el": "bogen",
+     "x": 540,
+     "y": 1030,
+     "s": 1,
+     "q": [
+      "plie",
+      "arc"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "COMME UN ARC",
+     "farbe": "red",
+     "ab": "comme",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Et le pire",
+   "bg": "magenta",
+   "uhr": [
+    18.6,
+    19
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1010,
+     "s": 1.75,
+     "mood": "grinsen",
+     "zitter": 0.6,
+     "bust": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "LE PIRE",
+     "farbe": "white",
+     "ab": "pire",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "CONSCIENT !",
+     "farbe": "yellow",
+     "ab": "conscient",
+     "x": 540,
+     "y": 1380,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vingt heures",
+   "bg": "nacht",
+   "uhr": [
+    20,
+    20.6
+   ],
+   "dinge": [
+    {
+     "el": "intensiv",
+     "x": 520,
+     "y": 1030,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "RÉANIMATION",
+     "farbe": "red",
+     "ab": "réanimation",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "SOMBRE",
+     "farbe": "violet",
+     "ab": "sombre",
+     "x": 300,
+     "y": 1330
+    },
+    {
+     "text": "SILENCE",
+     "farbe": "blue",
+     "ab": "silencieuse",
+     "x": 760,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "ab": "Une machine",
+   "bg": "blau",
+   "uhr": [
+    20.6,
+    21
+   ],
+   "dinge": [
+    {
+     "el": "beatmung",
+     "x": 540,
+     "y": 985,
+     "s": 1.12
+    }
+   ],
+   "tags": [
+    {
+     "text": "ELLE RESPIRE POUR TOI",
+     "farbe": "white",
+     "ab": "respire",
+     "x": 540,
+     "y": 1400
+    }
+   ]
+  },
+  {
+   "ab": "Bonne nouvelle",
+   "bg": "mint",
+   "uhr": [
+    21,
+    21.5
+   ],
+   "dinge": [
+    {
+     "el": "spritze",
+     "x": 360,
+     "y": 950,
+     "s": 1.1,
+     "q": [
+      "le",
+      "protège"
+     ]
+    },
+    {
+     "el": "schild",
+     "x": 760,
+     "y": 960,
+     "s": 1.15,
+     "ab": "te"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BONNE NOUVELLE",
+     "farbe": "green",
+     "ab": "nouvelle",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "SI TU FAIS TES RAPPELS",
+     "farbe": "violet",
+     "ab": "si",
+     "x": 540,
+     "y": 1360,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "À vingt-cinq",
+   "bg": "sonne",
+   "uhr": [
+    21.5,
+    22
+   ],
+   "dinge": [
+    {
+     "el": "kalender",
+     "x": 230,
+     "y": 960,
+     "s": 1,
+     "text": "25"
+    },
+    {
+     "el": "kalender",
+     "x": 540,
+     "y": 960,
+     "s": 1,
+     "text": "45",
+     "ab": "quarante-cinq"
+    },
+    {
+     "el": "kalender",
+     "x": 850,
+     "y": 960,
+     "s": 1,
+     "text": "65",
+     "ab": "soixante-cinq"
+    },
+    {
+     "el": "spritze",
+     "x": 540,
+     "y": 1210,
+     "s": 0.5,
+     "ab": "puis"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LES RAPPELS",
+     "farbe": "orange",
+     "ab": "vingt-cinq",
+     "x": 540,
+     "y": 680
+    },
+    {
+     "text": "PUIS TOUS LES 10 ANS",
+     "farbe": "red",
+     "ab": "tous",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Alors le",
+   "bg": "himmel",
+   "uhr": [
+    22,
+    22.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 290,
+     "y": 910,
+     "s": 0.96,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "date"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "date"
+      ]
+     ]
+    },
+    {
+     "el": "impfpass",
+     "x": 760,
+     "y": 980,
+     "s": 0.92,
+     "q": [
+      "tien",
+      "quand"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "IL DATE DE QUAND ?",
+     "farbe": "white",
+     "ab": "date",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "VA VÉRIFIER !",
+     "farbe": "red",
+     "ab": "Va",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  }
+ ]
+}
