@@ -1,0 +1,40 @@
+{
+ "title": "La question de l'eau",
+ "tail": 0.6,
+ "shots": [
+  {"at": 0, "scene": "qHook"},
+  {"at": "paris", "scene": "paris"},
+  {"at": "tu t'appelles", "scene": "marquise", "marks": {"poison": "empoisonne", "pere": "pere", "freres": "freres"}},
+  {"at": "ce matin", "scene": "salle", "marks": {"attache": "attache", "bras": "bras"}},
+  {"at": "un homme", "scene": "nez", "marks": {"pince": "pince", "corne": "corne"}},
+  {"at": "pichet 1", "scene": "p1", "marks": {"eau": "froide", "avales": "avales"}},
+  {"at": "pichet 2", "scene": "p2", "marks": {"ventre": "ventre", "tousses": "tous", "nez": "ressort", "cogne": "cogne"}},
+  {"at": "pichet 4", "scene": "p4", "marks": {"deborde": "deborde", "noyer": "noyer"}},
+  {"at": "tu cris", "scene": "cri", "marks": {"voulez": "voulez"}},
+  {"at": "pichet 6", "scene": "p6", "marks": {"gonfle": "gonfle", "tambour": "tambour", "souffle": "souffle"}},
+  {"at": "pichet 8", "scene": "p8", "marks": {"arrete": "arrete", "rien": "rien", "detache": "detache"}},
+  {"at": "quelques heures", "scene": "greve", "marks": {"coupe": "coupe", "foule": "foule"}},
+  {"at": "puis ton corps", "scene": "cendres", "marks": {"cendres": "cendres"}},
+  {"at": "ce jour", "scene": "lettre", "marks": {"air": "elle est", "respirerons": "respirerons"}}
+ ],
+ "counters": [
+  {"at": "juillet", "num": "1676", "until": "tu t'appelles"},
+  {"at": "pichet 1", "pre": "PICHET ", "num": "1"},
+  {"at": "pichet 2", "pre": "PICHET ", "num": "2"},
+  {"at": "pichet 4", "pre": "PICHET ", "num": "4", "until": "tu cris"},
+  {"at": "pichet 6", "pre": "PICHET ", "num": "6"},
+  {"at": "pichet 8", "pre": "PICHET ", "num": "8"}
+ ],
+ "sfx": [
+  {"at": "paris", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "empoisonne", "file": "impact_1.wav"},
+  {"at": "attache", "file": "thud_1.wav"},
+  {"at": "corne", "file": "whoosh_2.wav"},
+  {"at": "tous", "file": "impact_2.wav"},
+  {"at": "noyer", "file": "whoosh_3.wav"},
+  {"at": "tambour", "file": "thud_1.wav"},
+  {"at": "coupe", "file": "impact_1.wav"},
+  {"at": "cendres", "file": "whoosh_1.wav"},
+  {"at": "respirerons", "file": "impact_2.wav"}
+ ]
+}

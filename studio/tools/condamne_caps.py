@@ -11,6 +11,7 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", s)
 
 text = open(script, encoding="utf-8").read().replace("’", "'")
+text = re.sub(r"«\s+", "«", text); text = re.sub(r"\s+»", "»", text)  # guillemets collés au mot (jamais seuls dans un sous-titre)
 text = re.sub(r"(\b[A-ZÉ][a-zé]+), (\d{3,4})\.", r"\1 · \2.", text)  # « Florence, 1513. » → « Florence · 1513. »
 sw = [w for w in text.split() if w != "·"]
 sw_disp = []

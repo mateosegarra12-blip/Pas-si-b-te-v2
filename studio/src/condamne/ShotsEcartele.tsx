@@ -125,7 +125,7 @@ const Pincers: React.FC<{x: number; y: number; open?: number; rot?: number}> = (
   </g>
 );
 
-const Paris: React.FC<{t: number}> = ({t}) => (
+export const Paris: React.FC<{t: number}> = ({t}) => (
   <g>
     <rect width={1080} height={1920} fill="#F0D8B0" />
     <circle cx={760} cy={700} r={180} fill="#FFF0CC" />
@@ -150,7 +150,7 @@ const Paris: React.FC<{t: number}> = ({t}) => (
   </g>
 );
 
-const Facade: React.FC<{t: number; full?: number}> = ({t, full = 0}) => (
+export const Facade: React.FC<{t: number; full?: number}> = ({t, full = 0}) => (
   <g>
     <rect width={1080} height={1920} fill="#E8D4B0" />
     <rect x={0} y={300} width={1080} height={1200} fill="#C8B090" stroke="#7A6450" strokeWidth={6} />
