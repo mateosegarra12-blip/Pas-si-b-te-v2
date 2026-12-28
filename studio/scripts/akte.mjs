@@ -60,6 +60,12 @@ if (portrait) console.log(`visage réel : ${portrait} placé dans les Polaroids`
   if (!opts.still && used.by[name] !== story.intro) { used.by[name] = story.intro; used.order = [...used.order.filter((x) => x !== name), name]; fs.writeFileSync(f, JSON.stringify(used, null, 1)); }
   console.log(`début de vidéo : ${story.intro}`);
 }
+{
+  // texte de la miniature : la dernière vraie question du script (hors « Und du? / And you? »)
+  const sent = fs.readFileSync(path.join(job, 'script.txt'), 'utf8').replace(/\n/g, ' ').split(/(?<=[.!?])\s+/).map((l) => l.trim());
+  const q = sent.reverse().find((l) => /\?$/.test(l) && !/^(und du|and you)\b/i.test(l) && l.split(' ').length >= 3);
+  if (q) story.thumbText = q;
+}
 story.name = name; story.country = country; story.audio = `jobs/${series}/${name}/voix.mp3`; story.voiceDur = dur;
 story.words = JSON.parse(fs.readFileSync(path.join(job, 'words.json'), 'utf8'));
 
@@ -126,4 +132,11 @@ if (opts.still) {
     const r = JSON.parse(execFileSync('python3', ['-I', path.join(root, 'tools/qa_rhythm.py'), out]).toString());
     console.log(`RYTHME : mouvement ${r.pct_temps_en_mouvement} % du temps, plus longue immobilité ${r.plus_longue_immobilite_s} s`);
   } catch {}
+}
+// miniature automatique à mettre en couverture sur le compte
+if (!opts.still || opts.thumb) {
+  const tc = await selectComposition({serveUrl, id: 'AkteThumb', inputProps, browserExecutable});
+  const tout = (opts.out ?? path.join(root, 'out', `${series}_${name}.mp4`)).replace(/\.mp4$/, '_miniature.png');
+  await renderStill({serveUrl, composition: tc, output: tout, frame: 0, inputProps, browserExecutable, scale: 1});
+  console.log('miniature', tout);
 }

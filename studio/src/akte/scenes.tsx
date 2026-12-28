@@ -27,13 +27,13 @@ export const Plate: React.FC<{code: string; s?: number}> = ({code, s = 1}) => (
 
 // ---------- Débuts de vidéo (variantes) ----------
 const settleOf = (c: Ctx) => (c.story as any).tm.settle as number;
-const Arrow: React.FC<{x: number; y: number; p: number; t: number; rot?: number}> = ({x, y, p, t, rot = 45}) => (
+export const Arrow: React.FC<{x: number; y: number; p: number; t: number; rot?: number}> = ({x, y, p, t, rot = 45}) => (
   <g transform={`translate(${x + 160 * (1 - eOut(p)) + Math.sin(t * 9) * 8},${y}) rotate(${rot})`} opacity={p}>
     <path d="M0 0 L36 -26 L36 -12 L120 -12 L120 12 L36 12 L36 26Z" fill={C.red} stroke="#fff" strokeWidth={4} />
   </g>
 );
 // rectangle rouge qui se dessine (périmètre animé)
-const DrawRect: React.FC<{x: number; y: number; w: number; h: number; p: number; sw?: number}> = ({x, y, w, h, p, sw = 8}) => {
+export const DrawRect: React.FC<{x: number; y: number; w: number; h: number; p: number; sw?: number}> = ({x, y, w, h, p, sw = 8}) => {
   const per = 2 * (w + h);
   return <rect x={x} y={y} width={w} height={h} fill="none" stroke={C.red} strokeWidth={sw} strokeDasharray={per} strokeDashoffset={per * (1 - clamp(p))} style={{filter: `drop-shadow(0 0 14px ${C.red})`}} />;
 };

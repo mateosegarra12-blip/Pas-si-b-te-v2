@@ -6,7 +6,7 @@ import {C, F, FPS} from './theme';
 import {clamp, eOut, noise1, prog} from './lib';
 import {Base, Bokeh, Grain, Vignette} from './bg';
 import {Captions, groupWords} from './captions';
-import {Overlays, Scene, type Ctx} from './scenes';
+import {Arrow, DrawRect, Overlays, Plate, Scene, type Ctx} from './scenes';
 import {resolve, tAt} from './time';
 import type {Shot, Story} from './types';
 
@@ -78,6 +78,43 @@ export const Akte: React.FC<{story: Story}> = ({story: raw}) => {
         : <Sequence from={Math.round(story.tm.intro * FPS)}><Audio src={staticFile(story.audio)} /></Sequence>}
       <Audio src={staticFile('sfx/akte_drone.wav')} volume={0.32} loop />
       {sfx.map((s, j) => <Sequence key={j} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={45}><Audio src={staticFile(`sfx/${s.f}.wav`)} volume={s.v} /></Sequence>)}
+    </AbsoluteFill>
+  );
+};
+
+// Miniature (couverture du compte) : image-choc de l'histoire, plaque, grosse question, tampon, rectangle + flèche rouges.
+// Texte : story.thumb.title (sinon la dernière question du script) ; image : story.thumb.at (sinon 1er plan avec objet/décor fort).
+export const AkteThumb: React.FC<{story: Story}> = ({story: raw}) => {
+  setCountry((raw as any).country);
+  const story = useMemo(() => resolve(raw), [raw]);
+  const th = (raw as any).thumb ?? {};
+  const pick = story.shots.find((s) => th.at && s.at === th.at)
+    ?? story.shots.find((s) => s.teaser)
+    ?? story.shots.find((s) => ['place', 'evidence'].includes(s.scene) && (s.prop || s.voice || s.beam || s.fire))
+    ?? story.shots.find((s) => s.scene === 'place') ?? story.shots[2];
+  const shot = {...pick, stamp: undefined, title: undefined, sub: undefined} as Shot;
+  const c: Ctx = {t: (pick.start ?? 0) + 1.6, lt: 1.6, d: 3, shot, story, at: (p?: string, d = 0) => tAt(story, shot, p, d)};
+  const title: string = (th.title ?? (raw as any).thumbText ?? story.kreis.label).toUpperCase();
+  const ws = title.split(' ');
+  const red = th.red ? String(th.red).toUpperCase() : ws[ws.length - 1];
+  return (
+    <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
+      <Base />
+      <AbsoluteFill style={{transform: `scale(${th.zoom ?? 1.3})`, transformOrigin: th.origin ?? '50% 55%', filter: 'brightness(1.5) contrast(1.1) saturate(1.15)'}}><Scene c={c} /></AbsoluteFill>
+      <Vignette />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 52%, rgba(0,0,0,.85) 78%)'}} />
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <DrawRect x={110} y={480} w={860} h={720} p={1} sw={10} />
+        <Arrow x={900} y={1250} p={1} t={0} rot={-135} />
+      </svg>
+      <div style={{position: 'absolute', top: 280, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 24, alignItems: 'center'}}>
+        <Plate code={story.kreis.plate} s={0.9} />
+        <div style={{fontFamily: F.title, fontSize: 64, color: '#fff', letterSpacing: 4, textShadow: '5.0px 0.0px 0 #000, 4.6px 1.9px 0 #000, 3.5px 3.5px 0 #000, 1.9px 4.6px 0 #000, 0.0px 5.0px 0 #000, -1.9px 4.6px 0 #000, -3.5px 3.5px 0 #000, -4.6px 1.9px 0 #000, -5.0px 0.0px 0 #000, -4.6px -1.9px 0 #000, -3.5px -3.5px 0 #000, -1.9px -4.6px 0 #000, -0.0px -5.0px 0 #000, 1.9px -4.6px 0 #000, 3.5px -3.5px 0 #000, 4.6px -1.9px 0 #000'}}>{(story.kreis.label.split('·')[1] ?? '').trim()}</div>
+      </div>
+      <div style={{position: 'absolute', top: 1280, left: 50, right: 50, textAlign: 'center', fontFamily: F.title, fontWeight: 700, fontSize: title.length > 26 ? 120 : 140, lineHeight: 1.0, color: '#fff', letterSpacing: 2, textShadow: '9.0px 0.0px 0 #000, 8.6px 2.8px 0 #000, 7.3px 5.3px 0 #000, 5.3px 7.3px 0 #000, 2.8px 8.6px 0 #000, 0.0px 9.0px 0 #000, -2.8px 8.6px 0 #000, -5.3px 7.3px 0 #000, -7.3px 5.3px 0 #000, -8.6px 2.8px 0 #000, -9.0px 0.0px 0 #000, -8.6px -2.8px 0 #000, -7.3px -5.3px 0 #000, -5.3px -7.3px 0 #000, -2.8px -8.6px 0 #000, -0.0px -9.0px 0 #000, 2.8px -8.6px 0 #000, 5.3px -7.3px 0 #000, 7.3px -5.3px 0 #000, 8.6px -2.8px 0 #000, 4.5px 0.0px 0 #000, 3.6px 2.6px 0 #000, 1.4px 4.3px 0 #000, -1.4px 4.3px 0 #000, -3.6px 2.6px 0 #000, -4.5px 0.0px 0 #000, -3.6px -2.6px 0 #000, -1.4px -4.3px 0 #000, 1.4px -4.3px 0 #000, 3.6px -2.6px 0 #000, 0 12px 30px rgba(0,0,0,.9)'}}>
+        {ws.map((w, i) => <span key={i} style={{color: w.replace(/[?!.,]/g, '') === red.replace(/[?!.,]/g, '') ? C.red : '#fff'}}>{w}{i < ws.length - 1 ? ' ' : ''}</span>)}
+      </div>
+      <div style={{position: 'absolute', left: 540, top: 1700, transform: 'translate(-50%,-50%) rotate(-7deg)', border: `9px solid ${C.red}`, color: C.red, fontFamily: F.title, fontWeight: 700, fontSize: 76, padding: '2px 30px', letterSpacing: 6, background: 'rgba(0,0,0,.55)'}}>{T.unsolved}</div>
     </AbsoluteFill>
   );
 };

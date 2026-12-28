@@ -4,10 +4,13 @@ import {AbsoluteFill} from 'remotion';
 import {C, F} from './theme';
 import type {Word} from './types';
 
+// contour noir épais (anneau d'ombres nettes) : lisible sur n'importe quel fond
+const OUTLINE = '6.0px 0.0px 0 #000, 5.5px 2.3px 0 #000, 4.2px 4.2px 0 #000, 2.3px 5.5px 0 #000, 0.0px 6.0px 0 #000, -2.3px 5.5px 0 #000, -4.2px 4.2px 0 #000, -5.5px 2.3px 0 #000, -6.0px 0.0px 0 #000, -5.5px -2.3px 0 #000, -4.2px -4.2px 0 #000, -2.3px -5.5px 0 #000, -0.0px -6.0px 0 #000, 2.3px -5.5px 0 #000, 4.2px -4.2px 0 #000, 5.5px -2.3px 0 #000, 3.0px 0.0px 0 #000, 2.1px 2.1px 0 #000, 0.0px 3.0px 0 #000, -2.1px 2.1px 0 #000, -3.0px 0.0px 0 #000, -2.1px -2.1px 0 #000, -0.0px -3.0px 0 #000, 2.1px -2.1px 0 #000, 0 8px 18px rgba(0,0,0,.85)';
+
 type Group = {words: Word[]; s: number; e: number};
 
 export const groupWords = (all: (Word & {intro?: boolean})[]): Group[] => {
-  const words = all.filter((w) => !w.intro); // pas de sous-titres pendant le tirage (la phrase est en titre)
+  const words = all; // sous-titres dès la 1re seconde, y compris la phrase de série pendant le tirage
   const gs: Group[] = [];
   let cur: Word[] = [];
   const flush = () => { if (cur.length) gs.push({words: cur, s: cur[0].s, e: cur[cur.length - 1].e}); cur = []; };
@@ -32,7 +35,7 @@ export const Captions: React.FC<{words: Word[]; t: number; y?: number; groups: G
   const k = Math.min(1, (v - g.s + 0.03) / 0.09);
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      <div style={{position: 'absolute', top: y, left: 60, right: 60, textAlign: 'center', fontFamily: F.cap, fontWeight: 800, fontSize: 66, lineHeight: 1.15, color: '#fff', textShadow: '0 4px 14px rgba(0,0,0,0.9), 0 0 3px #000', transform: `scale(${0.94 + 0.06 * k})`, opacity: 0.4 + 0.6 * k}}>
+      <div style={{position: 'absolute', top: y, left: 60, right: 60, textAlign: 'center', fontFamily: F.cap, fontWeight: 800, fontSize: 66, lineHeight: 1.15, color: '#fff', textShadow: OUTLINE, transform: `scale(${0.94 + 0.06 * k})`, opacity: 0.4 + 0.6 * k}}>
         {g.words.map((w, i) => {
           // un seul mot rouge : le dernier mot commencé
           const cur = g.words.reduce((m, x, j) => (v >= x.s - 0.04 ? j : m), 0);
