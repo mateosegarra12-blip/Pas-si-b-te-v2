@@ -1,0 +1,200 @@
+{
+ "titel": [
+  "PARDONNER",
+  "COMBIEN DE FOIS ?"
+ ],
+ "sets": [
+  "bruecke",
+  "schlafzimmer",
+  "kirche",
+  "bergsee",
+  "huegel"
+ ],
+ "wechsel": [
+  4,
+  7,
+  12,
+  15
+ ],
+ "tempo": {
+  "m": 1.0,
+  "j": 1.0
+ },
+ "pulli": "#e8694a",
+ "datum": "mercredi 30 décembre",
+ "stelle": "Matthieu 18,22",
+ "wichtig": "jusqu'à soixante-dix fois sept fois.",
+ "rot": [
+  "pardonner",
+  "Pardonner,",
+  "pardonné",
+  "Pardonne-lui",
+  "pardon",
+  "frère",
+  "menti",
+  "excusé",
+  "argent",
+  "pierre",
+  "colère",
+  "compté"
+ ],
+ "stimmung": {
+  "2": "traurig",
+  "3": "traurig",
+  "4": "traurig",
+  "6": "verlegen",
+  "9": "staunen",
+  "11": "staunen",
+  "13": "traurig",
+  "14": "froh",
+  "15": "verlegen",
+  "16": "froh"
+ },
+ "extras": [
+  {
+   "typ": "geld",
+   "zeile": 2,
+   "wort": "l'argent",
+   "bis": 2.6,
+   "y": 390
+  },
+  {
+   "typ": "luege",
+   "zeile": 2,
+   "wort": "Après",
+   "bis": 2,
+   "text": "MENTEUR !",
+   "y": 345
+  },
+  {
+   "typ": "striche",
+   "zeile": 2,
+   "wort": "Trois",
+   "bis": 1.7,
+   "text": "3",
+   "y": 370
+  },
+  {
+   "typ": "essen",
+   "zeile": 2,
+   "wort": "Noël",
+   "bis": 5,
+   "y": 345
+  },
+  {
+   "typ": "geld",
+   "zeile": 4,
+   "wort": "l'argent",
+   "bis": 1.5,
+   "text": "x",
+   "y": 390
+  },
+  {
+   "typ": "sorry",
+   "zeile": 4,
+   "wort": "jamais",
+   "bis": 1.5,
+   "text": "Pardon",
+   "y": 390
+  },
+  {
+   "typ": "zimmer",
+   "zeile": 4,
+   "wort": "Avant",
+   "bis": 3,
+   "y": 345
+  },
+  {
+   "typ": "stille",
+   "zeile": 4,
+   "wort": "Aujourd'hui",
+   "bis": 2,
+   "y": 345
+  },
+  {
+   "typ": "wach",
+   "zeile": 4,
+   "wort": "nuit",
+   "bis": 4,
+   "text": "3:12",
+   "y": 390
+  },
+  {
+   "typ": "zaehler",
+   "zeile": 9,
+   "wort": "quatre",
+   "bis": 4.6,
+   "text": "490|2.8|PARDONNÉ",
+   "y": 370,
+   "bleibt": true
+  },
+  {
+   "typ": "beutel",
+   "zeile": 11,
+   "wort": "l'argent",
+   "bis": 2,
+   "y": 385
+  },
+  {
+   "typ": "beutel",
+   "zeile": 12,
+   "wort": "portefeuille",
+   "bis": 1.6,
+   "text": "x",
+   "y": 385
+  },
+  {
+   "typ": "stein",
+   "zeile": 12,
+   "wort": "pierre",
+   "bis": 3,
+   "y": 400
+  },
+  {
+   "typ": "sorry",
+   "zeile": 13,
+   "wort": "jamais",
+   "bis": 2,
+   "text": "Pardon",
+   "y": 390
+  },
+  {
+   "typ": "schlaeft",
+   "zeile": 14,
+   "wort": "Lui",
+   "bis": 2,
+   "y": 345
+  },
+  {
+   "typ": "wach",
+   "zeile": 14,
+   "wort": "Toi",
+   "bis": 2,
+   "text": "3:12",
+   "y": 390
+  },
+  {
+   "typ": "herz",
+   "zeile": 14,
+   "wort": "aussi",
+   "bis": 2,
+   "y": 390
+  },
+  {
+   "typ": "striche",
+   "zeile": 15,
+   "wort": "Combien",
+   "bis": 3,
+   "text": "3",
+   "y": 370
+  },
+  {
+   "typ": "leer",
+   "zeile": 16,
+   "wort": "jamais",
+   "bis": 4,
+   "y": 370
+  }
+ ],
+ "sprache": "fr"
+}

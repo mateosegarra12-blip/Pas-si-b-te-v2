@@ -54,3 +54,6 @@ Versets : Schlachter 1951, à vérifier mot à mot avant chaque script (« daß 
 
 ## Logo
 `node scripts/jesus_logo.mjs` (3 versions dans `logo/`, dessin : `studio/src/jesus/Logo.tsx`).
+
+## Version française
+`"sprache": "fr"` dans `story.json` (voix, guillemets et téléphone en français). Répliques fixes : « La réponse à ta question est écrite dans la Bible. Tu la connais ? » / « Non... La Bible, j'ai jamais vraiment le temps de la lire. » / « Alors je te la montre. Tiens, lis. » Français parlé, sans « ne ». Premier épisode : `pardon`, adapté de `vergeben`.

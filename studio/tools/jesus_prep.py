@@ -9,6 +9,7 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 SPEED = float(os.environ.get('TEMPO', '1.1'))   # débit des références
 GAP_LINE, GAP_MAX = .13, .24                      # silence entre répliques / maximum dans une réplique
 TEMPO = json.load(open(f'{JOB}/story.json')).get('tempo', {}) if os.path.exists(f'{JOB}/story.json') else {}
+LANG = json.load(open(f'{JOB}/story.json')).get('sprache', 'de') if os.path.exists(f'{JOB}/story.json') else 'de'
 def load(p, sr=SR, tempo=1.0):
     a = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(sr), '-af', f'atempo={tempo}', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(a, np.float32).copy()
@@ -22,9 +23,9 @@ try: model = WhisperModel('large-v3-turbo', compute_type='int8', cpu_threads=4)
 except Exception: model = WhisperModel('small', compute_type='int8', cpu_threads=4)
 def align(x16, ls):
     "mots du script -> temps, d'après la reconnaissance ; le texte affiché reste celui du script"
-    segs, _ = model.transcribe(x16, language='de', word_timestamps=True, beam_size=1, condition_on_previous_text=False)
+    segs, _ = model.transcribe(x16, language=LANG, word_timestamps=True, beam_size=1, condition_on_previous_text=False)
     H = [(norm(w.word), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
-    W = [(i, w) for i, l in enumerate(ls) for w in l['text'].split() if norm(w)]
+    W = [(i, w) for i, l in enumerate(ls) for w in re.split(r'[ \t]+', re.sub(r'\s+([?!:;»])', '\u00a0\\1', l['text'])) if norm(w)]
     T = [None]*len(W); a = [norm(w) for _, w in W]; b = [h[0] for h in H]
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if op == 'equal' or (op == 'replace' and i2-i1 == j2-j1):
