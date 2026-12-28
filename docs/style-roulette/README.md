@@ -49,3 +49,6 @@ Voix 19 dB au-dessus du fond en médiane (10 dB au plus serré) ; musique et bru
 - `rad` accepte juste les icônes (`"icon_tetanus"`), le nom vient de la langue ; `treffer` aussi. `trefferText` = nom long affiché en rouge.
 - Script français, phrases exactes des références : « La roulette choisit une maladie, et tu vas la vivre pendant vingt-quatre heures. A, B, C... et elle s'arrête sur : X. » (ou « une particularité du corps »), puis « Huit heures : … », « Erreur. », « Bonne nouvelle : … », et « Alors, tu veux que la roulette tombe sur quoi la prochaine fois ? »
 - Adapter un épisode allemand : garder les scènes et les dessins, changer les ancres et les étiquettes (modèle : `schlafparalyse` → `paralysie-fr`).
+
+## Description TikTok : ne jamais spoiler
+Ni le nom tiré par la roulette, ni la cause, ni la fin : pas dans le texte, pas dans les hashtags, pas dans le commentaire épinglé. On reprend le format (la roulette choisit, 24 h à vivre) avec un seul détail intrigant, puis une question. Hashtags neutres (#roulette #24h #maladie #corpshumain #apprendresurtiktok).
