@@ -1,0 +1,332 @@
+{
+ "kreis": {
+  "name": "Düsseldorf Städte",
+  "type": "Kreis",
+  "plate": "D",
+  "label": "D · APRIL 1991",
+  "city": "Düsseldorf"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "1. April",
+   "scene": "mapzoom",
+   "title": "D · 1. April 1991"
+  },
+  {
+   "at": "Halb zwölf",
+   "scene": "place",
+   "set": "house",
+   "windows": 0.0,
+   "attic": true,
+   "title": "23:30 Uhr",
+   "sub": "Düsseldorf",
+   "subAt": "Nacht"
+  },
+  {
+   "at": "In einem Haus",
+   "scene": "place",
+   "set": "house",
+   "windows": 0.67,
+   "attic": true,
+   "title": "Ein Haus am Rhein",
+   "sub": "noch Licht",
+   "subAt": "Licht",
+   "zoom": 1.2
+  },
+  {
+   "at": "Im Arbeitszimmer",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Detlev Rohwedder"
+    }
+   ],
+   "title": "Detlev Rohwedder",
+   "sub": "im Arbeitszimmer",
+   "subAt": "Arbeitszimmer"
+  },
+  {
+   "at": "Er ist Chef",
+   "scene": "doc",
+   "head": "TREUHANDANSTALT",
+   "text": "Chef: Detlev Rohwedder. Auftrag: die Firmen der DDR verkaufen.",
+   "hl": [
+    "verkaufen"
+   ],
+   "title": "Chef der Treuhand"
+  },
+  {
+   "at": "Für viele",
+   "scene": "word",
+   "text": "MEISTGEHASST",
+   "size": 140,
+   "title": "Für viele im Osten"
+  },
+  {
+   "at": "Er weiß",
+   "scene": "people",
+   "title": "Er weiß es",
+   "sub": "er ist in Gefahr",
+   "subAt": "Gefahr",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Rohwedder"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Draußen, gegenüber",
+   "scene": "place",
+   "set": "forest",
+   "title": "Ein Schrebergarten",
+   "sub": "gegenüber",
+   "subAt": "Schrebergarten",
+   "prop": "chair",
+   "propX": 540,
+   "propY": 1250,
+   "propSize": 460
+  },
+  {
+   "at": "sitzt jemand",
+   "scene": "people",
+   "title": "Jemand wartet",
+   "sub": "auf einem Plastikstuhl",
+   "subAt": "Plastikstuhl",
+   "figures": [
+    {
+     "kind": "hood",
+     "label": "?"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Rohwedder geht",
+   "scene": "place",
+   "set": "house",
+   "windows": 0.67,
+   "attic": true,
+   "title": "Am Fenster",
+   "figures": [
+    {
+     "kind": "man",
+     "x": 540,
+     "y": 1000,
+     "s": 0.45
+    }
+   ],
+   "zoom": 1.25
+  },
+  {
+   "at": "Ein Schuss",
+   "scene": "word",
+   "text": "EIN SCHUSS",
+   "size": 160,
+   "title": "23:30 Uhr"
+  },
+  {
+   "at": "Rund sechzig",
+   "scene": "number",
+   "to": 60,
+   "suffix": " m",
+   "color": "red",
+   "size": 260,
+   "title": "Entfernung",
+   "sub": "tödlich",
+   "subAt": "tödlich"
+  },
+  {
+   "at": "Ein zweiter",
+   "scene": "people",
+   "title": "Ein zweiter Schuss",
+   "sub": "trifft seine Frau",
+   "subAt": "Frau",
+   "figures": [
+    {
+     "kind": "woman",
+     "label": "seine Frau"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Ein dritter",
+   "scene": "evidence",
+   "prop": "book",
+   "bag": false,
+   "title": "Ein dritter Schuss",
+   "sub": "ein Buch im Regal",
+   "subAt": "Buch",
+   "size": 560
+  },
+  {
+   "at": "Dann ist der",
+   "scene": "place",
+   "set": "forest",
+   "prop": "chair",
+   "propX": 540,
+   "propY": 1250,
+   "propSize": 460,
+   "title": "Der Schütze",
+   "stamp": {
+    "text": "Weg",
+    "at": "weg",
+    "y": 1180
+   }
+  },
+  {
+   "at": "Im Garten finden",
+   "scene": "place",
+   "set": "forest",
+   "police": true,
+   "prop": "chair",
+   "propX": 540,
+   "propY": 1250,
+   "propSize": 460,
+   "title": "Der Stuhl",
+   "sub": "im Garten",
+   "subAt": "Stuhl"
+  },
+  {
+   "at": "Ein Bekennerschreiben",
+   "scene": "evidence",
+   "prop": "letter",
+   "bag": true,
+   "title": "Bekennerschreiben",
+   "sub": "der RAF",
+   "subAt": "RAF"
+  },
+  {
+   "at": "Und im Gebüsch",
+   "scene": "evidence",
+   "prop": "towel",
+   "bag": true,
+   "title": "Im Gebüsch",
+   "sub": "ein Handtuch",
+   "subAt": "Handtuch"
+  },
+  {
+   "at": "Zehn Jahre später",
+   "scene": "dna",
+   "title": "2001",
+   "sub": "ein Haar",
+   "subAt": "Haar"
+  },
+  {
+   "at": "zu einem Mitglied",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "RAF-Mitglied"
+    }
+   ],
+   "title": "Ein Treffer",
+   "sub": "ein Mitglied der RAF",
+   "subAt": "RAF"
+  },
+  {
+   "at": "Doch dieser Mann",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "† 1993"
+    }
+   ],
+   "title": "Doch dieser Mann",
+   "stamp": {
+    "text": "Tot seit 1993",
+    "at": "tot",
+    "y": 1250
+   }
+  },
+  {
+   "at": "War er der Schütze",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "q",
+     "caption": "Schütze?"
+    },
+    {
+     "kind": "q",
+     "caption": "Komplizen?"
+    }
+   ],
+   "title": "War er der Schütze?",
+   "sub": "war er allein?",
+   "subAt": "allein"
+  },
+  {
+   "at": "Bis heute ist",
+   "scene": "doc",
+   "head": "BUNDESANWALTSCHAFT",
+   "text": "Angeklagt: niemand.",
+   "hl": [
+    "niemand"
+   ],
+   "title": "Bis heute",
+   "stamp": {
+    "text": "Ungelöst",
+    "at": "angeklagt",
+    "y": 1180
+   }
+  },
+  {
+   "at": "Das Buch mit",
+   "scene": "evidence",
+   "prop": "book",
+   "bag": false,
+   "title": "Das Buch",
+   "sub": "heute im Museum",
+   "subAt": "Museum",
+   "size": 560,
+   "zoom": 1.2
+  },
+  {
+   "at": "Der Schütze vom",
+   "scene": "place",
+   "set": "forest",
+   "prop": "chair",
+   "propX": 540,
+   "propY": 1250,
+   "propSize": 460,
+   "title": "Der Schütze",
+   "sub": "ein Phantom",
+   "subAt": "Phantom",
+   "zoom": 1.25
+  },
+  {
+   "at": "Und du?",
+   "scene": "place",
+   "set": "forest",
+   "prop": "chair",
+   "propX": 540,
+   "propY": 1250,
+   "propSize": 460,
+   "figures": [
+    {
+     "kind": "hood",
+     "x": 560
+    }
+   ],
+   "title": "Und du?",
+   "sub": "Wer saß auf dem Stuhl?",
+   "subAt": "Stuhl"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

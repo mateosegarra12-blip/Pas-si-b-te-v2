@@ -275,6 +275,28 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <rect x={372} y={205} width={18} height={14} rx={4} fill="#fff6d8" /><path d="M390 212 L470 190 L470 236Z" fill="rgba(255,246,216,0.25)" />
       <circle cx={210} cy={118} r={8} fill="#c9ced6" />
     </g>);
+    case 'chair': return v(<g>
+      {/* chaise de jardin en plastique blanc */}
+      <ellipse cx={200} cy={350} rx={130} ry={18} fill="rgba(0,0,0,.45)" />
+      <path d="M120 90 Q200 60 280 90 L290 220 L110 220Z" fill="#e8e6e0" stroke="#9a968c" strokeWidth={6} />
+      {[150, 200, 250].map((x) => <line key={x} x1={x} y1={110} x2={x} y2={200} stroke="#b8b4aa" strokeWidth={8} />)}
+      <path d="M95 220 L305 220 L315 250 L85 250Z" fill="#f2f0ea" stroke="#9a968c" strokeWidth={6} />
+      <path d="M100 250 L80 350 M300 250 L320 350 M140 250 L135 340 M260 250 L265 340" stroke="#d8d5cc" strokeWidth={14} strokeLinecap="round" />
+      <path d="M95 160 L70 170 L80 230 M305 160 L330 170 L320 230" stroke="#d8d5cc" strokeWidth={12} fill="none" strokeLinecap="round" />
+    </g>);
+    case 'towel': return v(<g transform="rotate(-8 200 200)">
+      <path d="M70 120 Q200 100 330 125 L320 300 Q200 320 80 295Z" fill="#2f5aa0" stroke="#1c3866" strokeWidth={5} />
+      {[150, 170, 260, 280].map((y) => <path key={y} d={`M75 ${y} Q200 ${y - 14} 326 ${y + 4}`} stroke="#5b82c4" strokeWidth={6} fill="none" />)}
+      <path d="M210 200 q30 -20 60 6 q20 20 50 -4" stroke="#1a1410" strokeWidth={2.5} fill="none" />
+    </g>);
+    case 'book': return v(<g>
+      {/* livre avec un trou de balle */}
+      <ellipse cx={200} cy={330} rx={150} ry={18} fill="rgba(0,0,0,.45)" />
+      <path d="M80 110 L310 90 L320 300 L90 320Z" fill="#6a2a20" stroke="#3a1410" strokeWidth={6} />
+      <path d="M90 320 L320 300 L326 314 L96 334Z" fill="#e8e1d0" />
+      <rect x={140} y={150} width={130} height={14} fill="#c9a65a" transform="rotate(-5 200 157)" />
+      <circle cx={225} cy={230} r={20} fill="#0a0606" /><circle cx={225} cy={230} r={30} fill="none" stroke="#2a1410" strokeWidth={6} strokeDasharray="6 5" />
+    </g>);
     case 'suitcase': return v(<g>
       <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
       <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />
