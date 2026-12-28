@@ -2,11 +2,13 @@
  "order": [
   "wiesn",
   "hilal",
-  "herrhausen"
+  "herrhausen",
+  "rohwedder"
  ],
  "by": {
   "wiesn": "scan",
   "hilal": "pins",
-  "herrhausen": "roulette"
+  "herrhausen": "roulette",
+  "rohwedder": "scan"
  }
 }
