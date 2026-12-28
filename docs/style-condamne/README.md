@@ -137,6 +137,7 @@ Hooks (mise à jour du 21/12/2026) : **« Qu'est-ce que ça fait de / d'avoir…
 | 7 | Côn Sơn (Vietnam) · 1969 | « Qu'est-ce que ça fait d'être enchaîné au fond d'une cage jusqu'à ce que tes jambes ne te portent plus ? » | JOUR 1 → MOIS 6 | Après le scandale, l'armée américaine finance de nouvelles cellules… encore plus petites (cages à tigres) | → script : `scripts/07-cages-a-tigres.txt` (2026-12-24)
 | 8 | Pékin · 1905 | « Qu'est-ce que ça fait d'être découpé morceau par morceau, devant une foule, pendant qu'on te garde en vie ? » | COUPURE 1 → 10 | Photos vendues en cartes postales ; le lingchi est aboli 2 semaines après : tu es l'un des derniers | → script : `scripts/08-mille-coupures.txt` (2026-12-24)
 | 9 | Paris · 1757 | « Qu'est-ce que ça fait d'être tiré par quatre chevaux, un à chaque bras, un à chaque jambe ? » | ÉTAPE 1 → 4, puis 1 HEURE | Dernier écartelé de France ; le roi, lui, avait une égratignure d'1 cm | → script : `scripts/09-ecartele.txt` (2026-12-24)
+| 10 | Paris · 1676 | « Qu'est-ce que ça fait d'avoir un entonnoir dans la bouche, pendant qu'on verse pichet après pichet ? » | PICHET 1 → 8 | Cendres au vent : « Nous la respirerons » (Sévigné) | → script : `scripts/10-question-eau.txt` (2026-12-28)
 
 ## 7. Moteur de montage
 
