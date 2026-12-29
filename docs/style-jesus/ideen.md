@@ -30,3 +30,4 @@ Les références des 20 versets ont été contrôlées dans le texte Schlachter 
 
 ## Version française
 - Jésus, combien de fois je dois pardonner à quelqu'un ? (Matthieu 18,22) — épisode `pardon`, mêmes décors que `vergeben`
+- Jésus, est-ce que je vais revoir ma mamie au ciel ? (Jean 11,25) — épisode `mamie`, script écrit, voix attendues, 1er décor : cuisine de mamie (idée 15)
