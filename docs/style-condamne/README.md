@@ -138,6 +138,7 @@ Hooks (mise à jour du 21/12/2026) : **« Qu'est-ce que ça fait de / d'avoir…
 | 8 | Pékin · 1905 | « Qu'est-ce que ça fait d'être découpé morceau par morceau, devant une foule, pendant qu'on te garde en vie ? » | COUPURE 1 → 10 | Photos vendues en cartes postales ; le lingchi est aboli 2 semaines après : tu es l'un des derniers | → script : `scripts/08-mille-coupures.txt` (2026-12-24)
 | 9 | Paris · 1757 | « Qu'est-ce que ça fait d'être tiré par quatre chevaux, un à chaque bras, un à chaque jambe ? » | ÉTAPE 1 → 4, puis 1 HEURE | Dernier écartelé de France ; le roi, lui, avait une égratignure d'1 cm | → script : `scripts/09-ecartele.txt` (2026-12-24)
 | 10 | Paris · 1676 | « Qu'est-ce que ça fait d'avoir un entonnoir dans la bouche, pendant qu'on verse pichet après pichet ? » | PICHET 1 → 8 | Cendres au vent : « Nous la respirerons » (Sévigné) | → script : `scripts/10-question-eau.txt` (2026-12-28)
+| 11 | Londres · 1605 | « Qu'est-ce que ça fait d'être pendu par les poignets jusqu'à ce que tu ne saches plus écrire ton nom ? » | HEURE 1 → JOUR 4 | Signature « Guido » qui tremble ; il saute de l'échafaud et leur échappe ; chaque 5 novembre on brûle sa poupée | → script : `scripts/11-guy-fawkes.txt` (2026-12-29)
 
 ## 7. Moteur de montage
 
