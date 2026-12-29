@@ -72,9 +72,9 @@ yy, xx = np.mgrid[0:H, 0:W]; VIG = (1 - .26 * np.clip((((xx / W - .5) * 1.25) **
 grain = [np.random.default_rng(s).normal(0, 3.0, (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) for s in range(4)]
 def lire(i): return Image.open(f'{IMG}/{i:05d}.jpg').resize((W, H), Image.LANCZOS)
 def image(i):
-    t = i / FPS; r = C.get('rembobine'); rem = r and r['t0'] <= t < r['t1']
+    t = i / FPS; r = C.get('rembobine'); rem = r and round(r['t0'] * FPS) <= i < round(r['t1'] * FPS)
     if rem:      # retour rapide sur les plans déjà vus
-        u = (t - r['t0']) / (r['t1'] - r['t0']); k = int(r['de'] + (r['a'] - r['de']) * u); im = lire(k); a = np.asarray(im).copy(); g = np.random.default_rng(i)
+        u = min(1, max(0, (t - r['t0']) / (r['t1'] - r['t0']))); k = int(r['de'] + (r['a'] - r['de']) * u); im = lire(k); a = np.asarray(im).copy(); g = np.random.default_rng(i)
         for _ in range(7): y = int(g.integers(0, H - 130)); h = int(g.integers(12, 120)); a[y:y + h] = np.roll(a[y:y + h], int(g.integers(-90, 90)), 1)
         a[:, :, 0] = np.roll(a[:, :, 0], 9, 1); a[:, :, 2] = np.roll(a[:, :, 2], -9, 1); im = Image.fromarray(a)
     else: im = lire(i)
@@ -141,7 +141,7 @@ if __name__ == '__main__':
         sys.exit()
     from multiprocessing import Pool
     ff = os.environ.get('FFMPEG', 'ffmpeg'); wav = son()
-    p = subprocess.Popen([ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+    p = subprocess.Popen([ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     def octets(i): return image(i).tobytes()
     with Pool(4) as q:
         for b in q.imap(octets, range(N), chunksize=4): p.stdin.write(b)
