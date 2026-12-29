@@ -598,7 +598,80 @@ def kueche():
     box(3.5, 4.75, 1.35, .95, .1, 1.25, mat('#fff0d4'), .05, (8, 0, 0)); [box(3.5+a*.22, 4.66, 1.45+k*.24, .09, .04, .09, r, 0) for a in (-1.5, -.5, .5, 1.5) for k in range(4) if (k+int(a+1.5)) % 2]
     group('tapis'); cyl(0, 3.4, 0, 2.7, .05, cd, v=48); cyl(0, 3.4, .02, 2.35, .05, w, v=48); cyl(0, 3.4, .04, 1.9, .05, r, v=48)
 
-{'kueche': kueche, 'supermarkt': supermarkt, 'cafe': cafe, 'oelgarten': oelgarten, 'leuchtturm': leuchtturm, 'bruecke': bruecke, 'schlafzimmer': schlafzimmer, 'bergsee': bergsee, 'huegel': huegel, 'weihnachtsmarkt': weihnachtsmarkt, 'altstadt_winter': altstadt, 'wohnzimmer': wohnzimmer, 'stall': stall, 'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
+def terrasse():
+    "toit-terrasse à Paris, soir du Nouvel An : ciel rose, tour Eiffel, immeubles, feux d'artifice, guirlandes"
+    sky('#8d86dc', '#ffc49a', 1.05); sun(2.4, '#ffd0a8', (50, 0, 24)); area(0, 0, 8.5, 330, '#ffdcae', 6, (0, 0, 0)); area(0, -5, 7, 210, '#ffd8b4', 5, (55, 0, 0))
+    floor(wallmap(mat('#d29a66', 'brick', '#bd8452', .55), 'xy')); w = mat('#fff3df'); ir = mat('#c98a4a', metal=.3, rough=.5)
+    group('nuages'); cl = mat('#ffd9d2', emit=.35); cloud(-5.5, 46, 15, 1.8, cl); cloud(6, 47, 19, 1.9, cl); cloud(-3, 48, 27, 1.7, cl)
+    group('tour'); y = 34
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for (r0, z0), (r1, z1) in zip(((2.9, 0), (1.75, 4.2), (.95, 8.2), (.42, 13)), ((1.75, 4.2), (.95, 8.2), (.42, 13), (.12, 17.5))):
+                a = Vector((sx*r0, y+sy*r0, z0)); b = Vector((sx*r1, y+sy*r1, z1)); m_ = (a+b)/2; d = b-a
+                bpy.ops.mesh.primitive_cylinder_add(radius=.2-.007*z0, depth=d.length*1.02, location=m_, vertices=8); o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('Z', 'Y'); o.data.materials.append(ir); reg(o)
+    for z, r_ in ((4.2, 2.15), (8.2, 1.25), (13, .62)): box(0, y, z, r_*2, r_*2, .42, ir, .05)
+    for z0, z1, r0, r1 in ((.3, 4.2, 2.85, 1.75), (4.6, 8.2, 1.7, .95), (8.6, 13, .92, .42)):
+        n = 3
+        for k in range(n):
+            za = z0+(z1-z0)*k/n; zb = z0+(z1-z0)*(k+1)/n; ra = r0+(r1-r0)*k/n; rb = r0+(r1-r0)*(k+1)/n
+            if z0 < 1 and k < 2: continue
+            for s in (-1, 1): L_ = math.hypot(ra+rb, zb-za); box(0, y-(ra+rb)/2, (za+zb)/2-.05, L_, .08, .1, ir, 0, (0, s*math.degrees(math.atan2(zb-za, ra+rb)), 0))
+    torus(0, y-2.4, 1.5, 1.7, .14, ir); cyl(0, y, 17.4, .06, 2.2, ir); ball(0, y, 19.7, .2, mat('#fff0b0', emit=12))
+    for i in range(46): z = R.uniform(.5, 16.5); r_ = 2.8*(1-z/17.5)**1.5+.1; ball(R.choice([-1, 1])*r_, y-r_-.15, z, .075, mat('#ffe9a0', emit=14))
+    group('feux')
+    for x, z, r_, c in ((-6.2, 15.5, 2.5, '#ffd24a'), (6.4, 13.2, 2.2, '#ff7d9a'), (5.0, 20.5, 2.0, '#7ff0dc'), (-4.6, 21.8, 1.8, '#ff9a5a')):
+        for k in range(16):
+            a = k*math.pi/8
+            for q in range(1, 6): ball(x+r_*q/5*math.cos(a), 40, z+r_*q/5*math.sin(a)-.02*q*q, .05+.024*q, mat(c if q < 5 else '#fff6d8', emit=1.1))
+    for sd, n in ((-1, 'g'), (1, 'd')):
+        group('immeubles_'+n)
+        for i, (x, yy, w_, h_) in enumerate(((3.4, 15, 3.0, 5.2), (5.9, 19, 3.6, 7.0), (5.6, 27, 4.2, 6.2), (9.2, 30, 4.4, 9))):
+            x *= sd; c = ['#f4dcb4', '#eccaa0', '#f7e6c8', '#e8c09a'][(i+(sd > 0)) % 4]; box(x, yy, -3, w_, 2.4, h_+3, mat(c), .05); box(x, yy, h_, w_+.25, 2.6, .18, w, .04)
+            poly([(x-w_/2, h_+.15), (x+w_/2, h_+.15), (x+w_/2-.45, h_+1.45), (x-w_/2+.45, h_+1.45)], yy-1.1, 2.2, mat('#6f8fb0')); [box(x+a, yy-.4, h_+1.3, .34, .5, .75, mat('#c9653f')) for a in (-w_*.28, w_*.2)]
+            nx = int(w_//.95)
+            for k in range(nx):
+                xx = x+(k-(nx-1)/2)*.95; box(xx, yy-1.16, h_+.4, .46, .3, .7, mat('#ffd98a', emit=1.6), .04)
+                for f in range(int(h_//1.5)): z = h_-1.35-f*1.5; box(xx, yy-1.22, z, .5, .08, .95, mat('#ffd98a' if R.random() < .7 else '#7fa6c4', emit=1.5), .02); box(xx, yy-1.3, z-.06, .66, .14, .1, mat('#4a4f63'), 0)
+    group('balustrade'); g_ = mat('#2f8f8a')
+    box(0, 7.6, 0, 13, .4, .5, w, .05); box(0, 7.6, 1.95, 13, .22, .16, g_, .05); [box(x*.42, 7.6, .5, .08, .08, 1.5, g_, .01) for x in range(-14, 15)]; [torus(x*1.68, 7.56, 1.25, .3, .045, g_) for x in range(-3, 4)]
+    group('pots')
+    for sd in (-1, 1): box(sd*3.7, 6.7, 0, 1.8, .8, .75, mat('#c9653f'), .06); [ball(sd*3.7+R.uniform(-.75, .75), 6.7+R.uniform(-.2, .2), .95+R.uniform(0, .55), .3, mat(R.choice(['#5e9a50', '#7db05c'])), lump=.1) for _ in range(9)]; [ball(sd*3.7+R.uniform(-.8, .8), 6.35, 1.0+R.uniform(0, .6), .11, mat(R.choice(['#ff8a6b', '#ffd15c', '#fff3df']))) for _ in range(9)]
+    group('table'); cyl(-3.3, 3.9, 1.45, .95, .1, w, v=40); cyl(-3.3, 3.9, 0, .1, 1.45, g_); cyl(-3.3, 3.9, 0, .5, .08, g_); cyl(-3.3, 4.0, 1.55, .24, .5, mat('#b9c4cc', metal=.7, rough=.3), r2=.32); cyl(-3.25, 4.0, 1.75, .12, .5, mat('#2f7a4a'), rot=(0, 14, 0)); cyl(-3.12, 4.0, 2.2, .06, .3, GOLD(), rot=(0, 14, 0))
+    for x in (-3.8, -2.8): cyl(x, 3.5, 1.55, .13, .03, w); cyl(x, 3.5, 1.57, .02, .3, w); cyl(x, 3.5, 1.86, .07, .34, mat('#ffd98a', emit=.5), r2=.11)
+    group('ballons'); [(ball(3.4+a, 4.4+b, z, .42, mat(c, rough=.35), (1, 1, 1.18)), cyl(3.4+a*.5, 4.4+b, z-1.9, .012, 1.5, w)) for a, b, z, c in ((-.45, 0, 2.6, '#ffd15c'), (.4, .2, 3.1, '#d8523f'), (0, .4, 3.7, '#2aa39c'))]
+    group('guirlande'); kette(-5.2, 5.2, 7.2, 8.4, 19, 1.1); [R.choice([ball])(R.uniform(-3.6, 3.6), R.uniform(1, 5.5), .03, .07, mat(R.choice(['#ffd15c', '#d8523f', '#2aa39c', '#fff3df'])), (1.4, 1, .3)) for _ in range(60)]
+def petanque():
+    "place de village du Sud : platanes, maisons à volets, terrasse de café, fontaine, terrain de boules"
+    sky('#4fb2d6', '#ffe6b4', 1.05); sun(3.8, '#ffdfa0', (46, 0, 30)); w = mat('#fff3df'); st = mat('#d9a86e')
+    floor(mat('#ecc88c', bump=.7))
+    group('ciel'); cl = mat('#fff8ea', emit=.35); cloud(-4, 42, 18, 1.8, cl); cloud(5, 43, 23, 2.0, cl); ball(4.4, 46, 17.5, 1.9, mat('#ffe88a', emit=2.2), (1, .1, 1))
+    group('eglise'); box(.6, 32, 0, 3.0, 3, 9, mat('#f6deb0')); poly([(-1.1, 9), (2.3, 9), (.6, 11.6)], 30.4, 3, mat('#c9653f')); poly(arch(.6, 6.2, 1.1, .8, pointed=False), 30.3, .12, mat('#8a5a3c')); ball(.6, 30.3, 6.9, .34, GOLD()); box(.6, 31, 11.5, .13, .13, 1.2, GOLD()); box(.6, 31, 12.1, .65, .13, .13, GOLD())
+    for sd, n in ((-1, 'g'), (1, 'd')):
+        group('maisons_'+n)
+        for i, (x, y, w_, h_, c, v) in enumerate(((3.7, 15, 3.6, 5.6, '#f3b98a', '#4f93b8'), (5.6, 21, 4.0, 7.0, '#f8dc9a', '#5fa07c'), (4.2, 27, 3.6, 5.8, '#eea58e', '#7f86c4'))):
+            x *= sd; c, v = (c, v) if sd < 0 else (('#f8dc9a', '#d0694a') if i == 0 else ('#f0b0a0', '#4f93b8') if i == 1 else ('#fbe8c0', '#5fa07c')); box(x, y, 0, w_, 2.6, h_, mat(c)); poly([(x-w_/2-.2, h_), (x+w_/2+.2, h_), (x+w_/2-.3, h_+1.0), (x-w_/2+.3, h_+1.0)], y-1.5, 3, mat('#cf6b43', bump=.8))
+            for k in (-1, 1):
+                for f in range(1, int(h_//2)): z = f*2+.35; xx = x+k*w_*.24; box(xx, y-1.34, z, .62, .1, 1.1, mat('#8ec6d8', emit=.5), .02); [box(xx+q*.5, y-1.4, z-.04, .36, .09, 1.18, mat(v), .02) for q in (-1, 1)]
+            poly(arch(x, 0, 1.0, 1.4, pointed=False), y-1.42, .12, mat(v))
+    group('cafe')
+    for k in range(9): box(-5.3+k*.4, 12.6, 2.75, .4, 1.9, .1, mat('#fff3df' if k % 2 else '#d8523f'), .02, (24, 0, 0))
+    for x in (-4.6, -2.9): cyl(x, 11.4, 0, .06, 1.2, mat('#4a4f63')); cyl(x, 11.4, 1.2, .55, .08, mat('#d8523f'), v=30); cyl(x+.1, 11.3, 1.28, .09, .35, mat('#ffe08a'))
+    for sd, n in ((-1, 'g'), (1, 'd')):
+        group('platane_'+n)
+        for y, h, s in ((5.4, 4.6, 1.15), (10.5, 5.2, 1.2)):
+            x = sd*(4.0 if y < 8 else 4.4); cyl(x, y, 0, .36*s, h+.6, mat('#d8c3a0', bump=.9), r2=.24*s, v=12); [ball(x+R.uniform(-.3, .3), y-.34, R.uniform(.5, h-.4), .14, mat('#a89468'), (1, .3, 1.6)) for _ in range(6)]
+            [ball(x+R.uniform(-1.35, 1.35)*s, y+R.uniform(-.6, .6), h+R.uniform(.2, 2.3)*s, s*R.uniform(.65, .95), mat(R.choice(['#7fb04c', '#94c05a', '#6a9e46'])), lump=.35*s) for _ in range(11)]
+    group('fontaine'); cyl(.4, 17, 0, 1.9, .75, st, v=32); cyl(.4, 17, .55, 1.65, .24, mat('#7fd0e0', rough=.2), v=32); cyl(.4, 17, .5, .26, 2.0, st); cyl(.4, 17, 2.4, .35, .22, st, r2=.85, v=28); ball(.4, 17, 3.0, .3, st); [ball(.4+a*.8, 16.6, 1.2+k*.28, .1, mat('#dff6fa', emit=.5)) for a in (-1, 1) for k in range(5)]
+    group('terrain'); wd = mat('#a8693c'); box(0, 8.4, 0, 6.2, .22, .3, wd); [box(sd*3.1, 4.6, 0, .22, 7.8, .3, wd) for sd in (-1, 1)]
+    group('boules'); ac = mat('#aeb9c4', metal=.75, rough=.3)
+    for x, y, r_ in ((-1.0, 4.9, .3), (.15, 5.7, .3), (.75, 4.4, .3), (-2.35, 2.4, .36), (2.3, 2.7, .36), (-1.75, 1.7, .36)): ball(x, y, r_, r_, ac); torus(x, y, r_, r_*.99, .014, mat('#5a6470'), (90, 0, 0)); torus(x, y, r_, r_*.99, .014, mat('#5a6470'), (0, 0, 0))
+    ball(.1, 4.8, .15, .15, mat('#ff8a2e'))
+    group('banc'); b_ = mat('#4f9d6a'); [box(3.35, 7.1+k*.02, 1.0+k*.32, 2.0, .1, .22, b_, .04) for k in (0, 1, 2)]; [box(3.35, 6.3+k*.26, .78, 2.0, .2, .1, b_, .04) for k in range(3)]; [box(3.35+a*.85, 6.6, 0, .1, .7, .8, mat('#4a4f63')) for a in (-1, 1)]
+    group('fanions')
+    for i in range(15): x = -3.5+i*.5; z = 7.7-1.0*(1-((i-7)/7)**2); poly([(x-.19, z), (x+.19, z), (x, z-.5)], 10.4, .03, mat(['#d8523f', '#ffd15c', '#2f8f8a', '#fff3df'][i % 4]), 0)
+    bird(-1.5, 6.6); bird(1.7, 7.2)
+
+{'terrasse': terrasse, 'petanque': petanque, 'kueche': kueche, 'supermarkt': supermarkt, 'cafe': cafe, 'oelgarten': oelgarten, 'leuchtturm': leuchtturm, 'bruecke': bruecke, 'schlafzimmer': schlafzimmer, 'bergsee': bergsee, 'huegel': huegel, 'weihnachtsmarkt': weihnachtsmarkt, 'altstadt_winter': altstadt, 'wohnzimmer': wohnzimmer, 'stall': stall, 'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
 
 # ---------- caméra et rendu ----------
 OVER = 1.1

@@ -1,0 +1,252 @@
+{
+ "titel": [
+  "BLOQUER",
+  "MON EX ?"
+ ],
+ "sprache": "fr",
+ "sets": [
+  "terrasse",
+  "schlafzimmer",
+  "kirche",
+  "bergsee",
+  "petanque"
+ ],
+ "wechsel": [
+  4,
+  7,
+  11,
+  15
+ ],
+ "tempo": {
+  "m": 1.0,
+  "j": 1.0
+ },
+ "pulli": "#e0564a",
+ "datum": "mardi 5 janvier",
+ "stelle": "Luc 6,27",
+ "wichtig": "faites du bien à ceux qui vous haïssent.",
+ "rot": [
+  "bloquer",
+  "ex",
+  "manques.",
+  "pouce.",
+  "pouce",
+  "autre.",
+  "zoomé.",
+  "faux",
+  "bloque,",
+  "déteste",
+  "porte.",
+  "pierre.",
+  "Aïe.",
+  "bloque",
+  "cœur.",
+  "Supprime-le."
+ ],
+ "stimmung": {
+  "2": "verlegen",
+  "3": "normal",
+  "4": "verlegen",
+  "6": "verlegen",
+  "9": "staunen",
+  "10": "normal",
+  "11": "traurig",
+  "13": "traurig",
+  "15": "verlegen",
+  "16": "froh",
+  "17": "staunen",
+  "18": "froh"
+ },
+ "extras": [
+  {
+   "typ": "wach",
+   "zeile": 2,
+   "wort": "minuit,",
+   "bis": 1.3,
+   "text": "00:00",
+   "y": 390
+  },
+  {
+   "typ": "tchat",
+   "zeile": 2,
+   "wort": "Tu",
+   "bis": 6,
+   "text": "Tu me manques|Toi aussi|3.4",
+   "y": 375
+  },
+  {
+   "typ": "daumen",
+   "zeile": 2,
+   "wort": "pouce.",
+   "bis": 3,
+   "y": 385
+  },
+  {
+   "typ": "paar",
+   "zeile": 2,
+   "wort": "photo",
+   "bis": 3,
+   "y": 345,
+   "bleibt": true
+  },
+  {
+   "typ": "paar",
+   "zeile": 4,
+   "wort": "zoomé.",
+   "bis": 3,
+   "text": "zoom",
+   "y": 345
+  },
+  {
+   "typ": "stories",
+   "zeile": 4,
+   "wort": "regarde",
+   "bis": 2.2,
+   "y": 360
+  },
+  {
+   "typ": "profil",
+   "zeile": 4,
+   "wort": "faux",
+   "bis": 3,
+   "text": "Jean-Michel Pétanque|3 abonnés",
+   "y": 350
+  },
+  {
+   "typ": "bloquer",
+   "zeile": 4,
+   "wort": "bloquer.",
+   "bis": 1.6,
+   "text": "Bloquer",
+   "y": 400
+  },
+  {
+   "typ": "herz",
+   "zeile": 4,
+   "wort": "aimer",
+   "bis": 2,
+   "y": 390
+  },
+  {
+   "typ": "maske",
+   "zeile": 9,
+   "wort": "comme",
+   "bis": 3,
+   "text": "TOUT VA BIEN",
+   "y": 345
+  },
+  {
+   "typ": "cles",
+   "zeile": 10,
+   "wort": "laisser",
+   "bis": 3,
+   "y": 395
+  },
+  {
+   "typ": "bloquer",
+   "zeile": 11,
+   "wort": "bloque,",
+   "bis": 1.1,
+   "text": "Bloquer|Bloqué|0.5",
+   "y": 400
+  },
+  {
+   "typ": "bruch",
+   "zeile": 11,
+   "wort": "déteste",
+   "bis": 1.5,
+   "y": 385
+  },
+  {
+   "typ": "porte",
+   "zeile": 12,
+   "wort": "fermes",
+   "bis": 1.7,
+   "y": 370
+  },
+  {
+   "typ": "stein",
+   "zeile": 12,
+   "wort": "jettes",
+   "bis": 2.5,
+   "y": 400
+  },
+  {
+   "typ": "bubble",
+   "zeile": 13,
+   "wort": "change",
+   "bis": 3,
+   "text": "Et si…",
+   "y": 410
+  },
+  {
+   "typ": "herz",
+   "zeile": 14,
+   "wort": "ouvert",
+   "bis": 1.6,
+   "y": 390
+  },
+  {
+   "typ": "daumen",
+   "zeile": 14,
+   "wort": "mis",
+   "bis": 2.5,
+   "y": 385,
+   "bleibt": true
+  },
+  {
+   "typ": "bubble",
+   "zeile": 15,
+   "wort": "fais",
+   "bis": 2,
+   "text": "…",
+   "y": 410
+  },
+  {
+   "typ": "gebet",
+   "zeile": 16,
+   "wort": "Prie",
+   "bis": 2.4,
+   "y": 390
+  },
+  {
+   "typ": "bloquer",
+   "zeile": 16,
+   "wort": "bloque",
+   "bis": 1.7,
+   "text": "Bloquer|Bloqué|0.6",
+   "y": 400
+  },
+  {
+   "typ": "herz",
+   "zeile": 16,
+   "wort": "Mais",
+   "bis": 2,
+   "y": 390
+  },
+  {
+   "typ": "profil",
+   "zeile": 17,
+   "wort": "Jean-Michel",
+   "bis": 2,
+   "text": "Jean-Michel Pétanque|3 abonnés",
+   "y": 350,
+   "bleibt": true
+  },
+  {
+   "typ": "profil",
+   "zeile": 18,
+   "wort": "Supprime-le.",
+   "bis": 1.6,
+   "text": "Jean-Michel Pétanque|3 abonnés|x",
+   "y": 350
+  },
+  {
+   "typ": "hamac",
+   "zeile": 18,
+   "wort": "Lui",
+   "bis": 4,
+   "y": 345
+  }
+ ]
+}

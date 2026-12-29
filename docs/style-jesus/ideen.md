@@ -31,4 +31,4 @@ Les références des 20 versets ont été contrôlées dans le texte Schlachter 
 ## Version française
 - Jésus, combien de fois je dois pardonner à quelqu'un ? (Matthieu 18,22) — épisode `pardon`, mêmes décors que `vergeben`
 - Jésus, est-ce que je vais revoir ma mamie au ciel ? (Jean 11,25) — épisode `mamie`, 1er décor : cuisine de mamie (idée 15)
-- Jésus, est-ce que j'ai le droit de bloquer mon ex ? (Luc 6,27) — épisode `ex`, script écrit, voix attendues (idée 19)
+- Jésus, est-ce que j'ai le droit de bloquer mon ex ? (Luc 6,27) — épisode `ex`, 1er décor : toit de Paris (idée 19)

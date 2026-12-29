@@ -17,10 +17,22 @@ const exe = process.env.CHROME_PATH || fs.globSync('/opt/pw-browsers/chromium_he
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/jesus/index.tsx'), publicDir: path.join(root, 'public')});
 const base = {serveUrl, inputProps, browserExecutable: exe, chromiumOptions: {gl: 'swiftshader'}};
 const composition = await selectComposition({...base, id: 'Jesus'});
+// image abîmée par le navigateur (flash d'une seule image) : on la recalcule et on la remplace
+const suspects = (f) => [...execFileSync('python3', [path.join(root, 'tools/qa_glitch.py'), f]).toString().split('suspectes:')[1].matchAll(/\((\d+),/g)].map((m) => Number(m[1]));
+async function flicken(f) {
+  const bad = suspects(f); if (!bad.length) return; console.log('images recalculées :', bad.join(', '));
+  const fr = [...new Set(bad.flatMap((n) => [n - 1, n, n + 1]))].filter((n) => n >= 0 && n < composition.durationInFrames), tmp = fs.mkdtempSync(path.join(root, 'out', 'flick_')), neu = f.replace('.mp4', '_neu.mp4');
+  for (const n of fr) await renderStill({...base, composition, frame: n, output: path.join(tmp, `${n}.png`)});
+  const chain = fr.map((n, i) => `[${i ? 'v' + i : '0:v'}][${i + 1}:v]overlay=enable='eq(n,${n})':format=yuv420[v${i + 1}]`).join(';');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', f, ...fr.flatMap((n) => ['-i', path.join(tmp, `${n}.png`)]), '-filter_complex', chain, '-map', `[v${fr.length}]`, '-map', '0:a', '-c:a', 'copy', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', neu]);
+  fs.rmSync(tmp, {recursive: true}); fs.renameSync(neu, f);
+}
 if (o.still) await Promise.all([0, 1, 2, 3].map(async (k) => { const L = o.still.split(',').map(Number); for (let i = k; i < L.length; i += 4) await renderStill({...base, composition, frame: Math.round(L[i] * 30), scale: Number(o.scale ?? .4), output: path.join(root, 'out', `${name}_${String(i).padStart(2, '0')}.png`)}); }));
+else if ('flicken' in o) await flicken(path.join(root, 'out', `jesus_${name}.mp4`)); // --flicken : répare une vidéo déjà rendue
 else {
   const out = path.join(root, 'out', `jesus_${name}.mp4`), raw = out.replace('.mp4', '_brut.mp4');
   await renderMedia({...base, composition, codec: 'h264', audioCodec: 'aac', outputLocation: raw, crf: 18, imageFormat: 'jpeg', jpegQuality: 92, concurrency: 4, pixelFormat: 'yuv420p'});
+  await flicken(raw);
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]); fs.rmSync(raw);
   console.log('vidéo', out);
 }
