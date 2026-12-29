@@ -1,0 +1,213 @@
+{
+ "titel": [
+  "MAMIE",
+  "AU CIEL ?"
+ ],
+ "sprache": "fr",
+ "sets": [
+  "kueche",
+  "wohnzimmer",
+  "kirche",
+  "huegel",
+  "kueche"
+ ],
+ "wechsel": [
+  4,
+  7,
+  10,
+  14
+ ],
+ "tempo": {
+  "m": 1.0,
+  "j": 1.0
+ },
+ "pause": {
+  "15": 0.7,
+  "16": 0.45
+ },
+ "bip": 15,
+ "pulli": "#4a7fc4",
+ "datum": "samedi 2 janvier",
+ "stelle": "Jean 11,25",
+ "wichtig": "Celui qui croit en moi vivra,",
+ "rot": [
+  "mamie",
+  "partie",
+  "lendemain",
+  "lendemain.",
+  "vide.",
+  "perdue.",
+  "perdre",
+  "mort",
+  "mort,",
+  "pleuré",
+  "crêpes",
+  "l'aimais",
+  "aimer.",
+  "pardonné."
+ ],
+ "stimmung": {
+  "2": "traurig",
+  "3": "traurig",
+  "4": "traurig",
+  "6": "verlegen",
+  "9": "staunen",
+  "10": "froh",
+  "11": "traurig",
+  "12": "traurig",
+  "13": "traurig",
+  "15": "froh",
+  "16": "froh"
+ },
+ "extras": [
+  {
+   "typ": "mamie",
+   "zeile": 2,
+   "wort": "partie",
+   "bis": 2,
+   "y": 345
+  },
+  {
+   "typ": "crepes",
+   "zeile": 2,
+   "wort": "dimanches,",
+   "bis": 2.4,
+   "y": 345
+  },
+  {
+   "typ": "assiette",
+   "zeile": 2,
+   "wort": "gardait",
+   "bis": 1.6,
+   "y": 385
+  },
+  {
+   "typ": "appel",
+   "zeile": 2,
+   "wort": "m'a",
+   "bis": 4,
+   "text": "Mamie|Appel manqué|2.1",
+   "y": 375
+  },
+  {
+   "typ": "bubble",
+   "zeile": 2,
+   "wort": "demain.",
+   "bis": 1.4,
+   "text": "Demain…",
+   "y": 410
+  },
+  {
+   "typ": "vocal",
+   "zeile": 4,
+   "wort": "message",
+   "bis": 3.1,
+   "text": "Mamie|0:08",
+   "y": 375
+  },
+  {
+   "typ": "stuhl",
+   "zeile": 4,
+   "wort": "Noël,",
+   "bis": 5,
+   "y": 345
+  },
+  {
+   "typ": "bubble",
+   "zeile": 9,
+   "wort": "fini",
+   "bis": 2,
+   "text": "Pas fini ?",
+   "y": 410
+  },
+  {
+   "typ": "bruch",
+   "zeile": 10,
+   "wort": "l'avoir",
+   "bis": 1.6,
+   "y": 385
+  },
+  {
+   "typ": "himmel",
+   "zeile": 10,
+   "wort": "sais",
+   "bis": 3.5,
+   "y": 345
+  },
+  {
+   "typ": "bruch",
+   "zeile": 11,
+   "wort": "perdre",
+   "bis": 1.6,
+   "y": 385
+  },
+  {
+   "typ": "grab",
+   "zeile": 12,
+   "wort": "ami",
+   "bis": 2,
+   "y": 345
+  },
+  {
+   "typ": "traene",
+   "zeile": 12,
+   "wort": "pleuré",
+   "bis": 2.2,
+   "y": 385
+  },
+  {
+   "typ": "herz",
+   "zeile": 12,
+   "wort": "C'est",
+   "bis": 2,
+   "y": 390
+  },
+  {
+   "typ": "bruch",
+   "zeile": 13,
+   "wort": "l'aimais",
+   "bis": 2.5,
+   "y": 385
+  },
+  {
+   "typ": "vocal",
+   "zeile": 14,
+   "wort": "Huit",
+   "bis": 6,
+   "text": "Mamie|0:08",
+   "y": 375,
+   "bleibt": true
+  },
+  {
+   "typ": "vocal",
+   "zeile": 15,
+   "wort": "« Mon",
+   "bis": 2.05,
+   "text": "Mamie|0:08|3",
+   "y": 375
+  },
+  {
+   "typ": "assiette",
+   "zeile": 15,
+   "wort": "gardé",
+   "bis": 2,
+   "y": 385,
+   "bleibt": true
+  },
+  {
+   "typ": "himmel",
+   "zeile": 16,
+   "wort": "elle",
+   "bis": 3.1,
+   "y": 345,
+   "bleibt": true
+  },
+  {
+   "typ": "herz",
+   "zeile": 16,
+   "wort": "douté",
+   "bis": 3,
+   "y": 390
+  }
+ ]
+}

@@ -570,7 +570,35 @@ def leuchtturm():
     for i in range(80): sd = R.choice([-1, 1]); cyl(sd*R.uniform(2.6, 4.9), R.uniform(2.4, 5.2), 0, .025, R.uniform(.5, 1.15), mat(R.choice(['#9dbb5c', '#7fa653', '#c7c06a'])), r2=.004, v=5, rot=(0, R.uniform(-20, 20), 0))
     group('muscheln'); [ball(R.choice([-1, 1])*R.uniform(1.6, 3.6), R.uniform(.5, 3), .06, R.uniform(.08, .16), mat(R.choice(['#ffb3a0', '#fff6e8', '#ffd15c'])), (1.2, 1, .5)) for _ in range(16)]; bird(-1.9, 3.4); bird(2.0, 2.5)
 
-{'supermarkt': supermarkt, 'cafe': cafe, 'oelgarten': oelgarten, 'leuchtturm': leuchtturm, 'bruecke': bruecke, 'schlafzimmer': schlafzimmer, 'bergsee': bergsee, 'huegel': huegel, 'weihnachtsmarkt': weihnachtsmarkt, 'altstadt_winter': altstadt, 'wohnzimmer': wohnzimmer, 'stall': stall, 'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
+def kueche():
+    "cuisine de mamie : meubles menthe, carreaux crème, fenêtre à rideaux vichy, poêle à crêpes, table dressée"
+    sky('#ffeccb', '#ffdcab', .8); area(0, 1, 9.5, 430, '#ffe3bb', 7, (0, 0, 0)); area(-1, -5, 7, 240, '#ffdcae', 5, (55, 0, -8))
+    floor(wallmap(mat('#e9c79a', 'brick', '#c98f62', .7), 'xy')); w = mat('#fff6e6'); c = mat('#7cc4ae'); cd = mat('#5fae98'); h = mat('#b5743f'); r = mat('#d8523f'); cu = mat('#d98448', metal=.4, rough=.35)
+    group('wand'); box(0, 11, 0, 18, .4, 20, mat('#ffe9b8')); [box(x*1.1, 10.79, 0, .1, .03, 20, mat('#ffdf9f'), 0) for x in range(-8, 9)]
+    for i in range(-9, 10):
+        for k in range(3): box(i*.62, 10.72, 3.05+k*.62, .57, .12, .57, mat('#fffaf0' if (i+k) % 2 else '#bfe3d6'), .04)
+    group('fenetre'); box(0, 10.6, 4.95, 3.5, .3, 3.9, w, .06); box(0, 10.42, 5.15, 3.1, .1, 3.5, mat('#bfe6f2', emit=.95)); ball(.9, 10.36, 7.7, .42, mat('#ffe27a', emit=2.5), (1, .1, 1)); [ball(x, 10.36, 5.45, s, mat(k, emit=.25), (1.2, .1, .8)) for x, s, k in ((-.9, .5, '#8dbb62'), (.1, .42, '#6fa552'), (.9, .48, '#8dbb62'))]
+    box(0, 10.28, 5.15, .1, .1, 3.5, w); box(0, 10.28, 6.9, 3.1, .1, .1, w); box(0, 10.2, 4.8, 3.9, .7, .16, w); cyl(0, 10.0, 8.85, .05, 4.6, h, rot=(0, 90, 0)).location = (0, 10.0, 8.95)
+    for sd in (-1, 1): [box(sd*(1.35+k*.24), 10.05, 5.2+k*.12, .25, .18, 3.6-k*.12, r if k % 2 else w, .07) for k in range(4)]
+    for k in range(17): box(-2.1+k*.262, 9.95, 8.15, .25, .16, .75, r if k % 2 else w, .06)
+    for x, k in ((-.9, '#e2473c'), (0, '#ffb938'), (.9, '#e87fa0')): cyl(x, 10.0, 4.96, .19, .34, mat('#c9653f'), r2=.25); [ball(x+R.uniform(-.2, .2), 9.95, 5.45+R.uniform(0, .28), .14, mat(k if q % 2 else '#5f9d4c')) for q in range(7)]
+    group('meubles_g'); box(-3.5, 9.8, 0, 3.6, 1.7, 2.6, c, .06); [(box(-4.6+k*1.15, 8.92, .3, 1.0, .08, 2.0, cd, .05), ball(-4.25+k*1.15, 8.84, 1.4, .09, GOLD())) for k in range(3)]; box(-3.5, 9.75, 2.6, 3.8, 1.9, .2, h, .05)
+    for k, (x, k_) in enumerate(((-4.6, 1.0), (-3.95, .8), (-3.4, .62))): cyl(x, 9.5, 2.8, .27*k_, .72*k_, w, v=24); cyl(x, 9.5, 2.8+.72*k_, .29*k_, .1, r, v=24); ball(x, 9.5, 2.95+.72*k_, .07, r)
+    group('cuisiniere'); box(2.6, 9.7, 0, 2.0, 1.8, 2.75, w, .1); box(2.6, 8.76, .5, 1.5, .08, 1.25, mat('#3b2f33'), .08); box(2.6, 8.7, .62, 1.2, .06, .9, mat('#ffb45a', emit=1.2), .06); box(2.6, 8.62, 1.9, 1.5, .1, .1, GOLD()); [cyl(2.0+k*.4, 8.75, 2.3, .11, .1, r, rot=(90, 0, 0)) for k in range(4)]
+    cyl(2.6, 9.2, 2.8, .82, .14, mat('#2b2d38', rough=.4), r2=.9, v=40); cyl(2.6, 9.2, 2.92, .72, .05, mat('#f3bd62'), v=40); [ball(2.6+R.uniform(-.45, .45), 9.2+R.uniform(-.4, .4), 2.97, .1, mat('#c9803a'), (1.3, 1, .2)) for _ in range(9)]; box(3.95, 8.8, 2.86, 1.1, .16, .1, h, .04, (0, 0, -20))
+    group('etagere')
+    for sd in (-1, 1): box(sd*3.75, 10.2, 6.1, 2.5, .8, .14, h, .04); box(sd*3.75, 10.2, 8.0, 2.5, .8, .14, h, .04)
+    [cyl(-4.6+k*.8, 10.1, 6.62, .37, .08, mat(['#fff6e6', '#8fd0dc', '#f3a58e'][k]), rot=(80, 0, 0), v=30) for k in range(3)]; [(cyl(-4.6+k*.62, 10.0, 8.14, .2, .5, mat(['#e2473c', '#f6c14a', '#7a4a8a', '#e87f3a'][k]), v=20), cyl(-4.6+k*.62, 10.0, 8.64, .22, .12, w, v=20)) for k in range(4)]
+    [cyl(2.95+k*.6, 10.0, 6.24, .19, .34, mat(['#8fd0dc', '#e2705a', '#fff6e6'][k]), r2=.22, v=20) for k in range(3)]; ball(3.3, 10.0, 8.5, .36, mat('#f2ead8')); cyl(4.1, 10, 8.14, .26, .55, cu)
+    group('pendule'); cyl(0, 10.6, 10.2, .78, .2, h, rot=(90, 0, 0), v=40); cyl(0, 10.45, 10.2, .65, .2, w, rot=(90, 0, 0), v=40); box(0, 10.3, 10.2, .07, .05, .46, mat('#2b2d38')); box(.14, 10.3, 10.15, .34, .05, .07, mat('#2b2d38'))
+    group('casseroles'); [(cyl(x, 9.7, z+.42, .02, .5, h), cyl(x, 9.6, z, q, .16, cu, rot=(80, 0, 0), v=32), box(x, 9.62, z+q*.9, .09, .07, .6, h)) for x, z, q in ((-4.4, 4.95, .36), (-3.5, 5.0, .3), (3.4, 5.0, .3), (4.3, 4.95, .36))]
+    group('table'); cyl(-3.5, 4.3, 1.5, 1.35, .1, w, v=44); [box(-3.5+1.36*math.cos(a*math.pi/12), 4.3+1.36*math.sin(a*math.pi/12), .92, .37, .06, .64, r if a % 2 else w, .02, (0, 0, a*15+90)) for a in range(24)]; cyl(-3.5, 4.3, 0, .16, 1.5, h)
+    cyl(-3.3, 3.8, 1.6, .56, .06, mat('#8fd0dc'), r2=.66, v=36); [cyl(-3.3+a, 3.8, 1.67+k*.08, .5, .08, mat('#f0b95c'), v=30) for k, a in enumerate((-.03, .05))]; cyl(-4.2, 4.3, 1.6, .17, .3, mat('#e2705a'), r2=.2)
+    group('chaise'); s_ = mat('#5fae98'); box(3.5, 4.4, 1.05, 1.3, 1.2, .14, s_, .06); [box(3.5+a*.55, 4.4+b*.5, 0, .13, .13, 1.1, s_) for a in (-1, 1) for b in (-1, 1)]; [box(3.5+a*.42, 4.95, 1.1, .13, .12, 1.7, s_) for a in (-1.3, -.45, .45, 1.3)]; box(3.5, 4.95, 2.7, 1.35, .16, .32, s_, .08); box(3.5, 4.35, 1.18, 1.1, 1.0, .16, r, .08)
+    box(3.5, 4.75, 1.35, .95, .1, 1.25, mat('#fff0d4'), .05, (8, 0, 0)); [box(3.5+a*.22, 4.66, 1.45+k*.24, .09, .04, .09, r, 0) for a in (-1.5, -.5, .5, 1.5) for k in range(4) if (k+int(a+1.5)) % 2]
+    group('tapis'); cyl(0, 3.4, 0, 2.7, .05, cd, v=48); cyl(0, 3.4, .02, 2.35, .05, w, v=48); cyl(0, 3.4, .04, 1.9, .05, r, v=48)
+
+{'kueche': kueche, 'supermarkt': supermarkt, 'cafe': cafe, 'oelgarten': oelgarten, 'leuchtturm': leuchtturm, 'bruecke': bruecke, 'schlafzimmer': schlafzimmer, 'bergsee': bergsee, 'huegel': huegel, 'weihnachtsmarkt': weihnachtsmarkt, 'altstadt_winter': altstadt, 'wohnzimmer': wohnzimmer, 'stall': stall, 'park': park, 'altstadt': altstadt, 'kirche': kirche}[name]()
 
 # ---------- caméra et rendu ----------
 OVER = 1.1

@@ -14,6 +14,8 @@ def load(p, sr=SR, tempo=1.0):
     a = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(sr), '-af', f'atempo={tempo}', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(a, np.float32).copy()
 norm = lambda w: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', w.lower().replace('ß', 'ss')).encode('ascii', 'ignore').decode())
+_st = json.load(open(f'{JOB}/story.json')) if os.path.exists(f'{JOB}/story.json') else {}
+PAUSE = _st.get('pause', {}); BIP = _st.get('bip', -1)
 lines = []
 for l in open(f'{JOB}/script.txt', encoding='utf8'):
     m = re.match(r'\s*([MJV])\s*:\s*(.+)', l)
@@ -25,7 +27,15 @@ def align(x16, ls):
     "mots du script -> temps, d'après la reconnaissance ; le texte affiché reste celui du script"
     segs, _ = model.transcribe(x16, language=LANG, word_timestamps=True, beam_size=1, condition_on_previous_text=False)
     H = [(norm(w.word), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
-    W = [(i, w) for i, l in enumerate(ls) for w in re.split(r'[ \t]+', re.sub(r'\s+([?!:;»])', '\u00a0\\1', l['text'])) if norm(w)]
+    # la reconnaissance saute parfois un passage entier : on réécoute chaque trou où il y a du son
+    B = [0]+[h[2] for h in H]; N_ = [h[1] for h in H]+[len(x16)/16000]; lost = [(b, n) for b, n in zip(B, N_) if n-b > 2]
+    for b, n in lost:
+        c = x16[int(b*16000):int((n+.3)*16000)]
+        if np.sqrt((c**2).mean()) < .01: continue
+        sg, _ = model.transcribe(c, language=LANG, word_timestamps=True, beam_size=2, condition_on_previous_text=False)
+        H += [(norm(w.word), b+w.start, b+w.end) for q in sg for w in q.words if norm(w.word) and b+w.start < n-.05]
+    H.sort(key=lambda h: h[1])
+    W = [(i, w) for i, l in enumerate(ls) for w in re.split(r'[ \t]+', re.sub(r'«\s+', '«\u00a0', re.sub(r'\s+([?!:;»])', '\u00a0\\1', l['text']))) if norm(w)]
     T = [None]*len(W); a = [norm(w) for _, w in W]; b = [h[0] for h in H]
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if op == 'equal' or (op == 'replace' and i2-i1 == j2-j1):
@@ -83,7 +93,10 @@ for f, ids in src:
 out = [np.zeros(int(.05*SR))]; t = .05; res = []
 for i, l in enumerate(lines):
     p, ws = seg[i]; res.append({'who': l['who'], 'start': round(t, 3), 'end': round(t+len(p)/SR, 3), 'words': [{'w': w, 's': round(t+a, 3), 'e': round(t+b, 3)} for w, a, b in ws]})
-    out.append(p); g = GAP_LINE if i < len(lines)-1 else .55; out.append(np.zeros(int(g*SR))); t += len(p)/SR+g
+    out.append(p); g = GAP_LINE if i < len(lines)-1 else .55
+    g += PAUSE.get(str(i+1), 0); z = np.zeros(int(g*SR))      # story.pause : silence avant la réplique n
+    if i+1 == BIP: k = np.arange(int(.32*SR))/SR; b = len(z)-int(.42*SR); z[b:b+len(k)] += .1*np.sin(2*np.pi*880*k)*np.minimum(1, np.minimum(k, .32-k)/.02)   # story.bip : bip de messagerie
+    out.append(z); t += len(p)/SR+g
 y = np.concatenate(out); y = np.tanh(y*1.05)*.93
 import wave
 with wave.open(f'{PUB}/voix.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y*32767).astype(np.int16).tobytes())

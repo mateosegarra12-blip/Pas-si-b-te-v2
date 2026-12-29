@@ -28,8 +28,8 @@ Même trame que les références, allongée à deux endroits :
 Modèle : `studio/jobs/jesus/weihnachten/script.txt` (17 répliques). `node scripts/jesus_texte.mjs <nom>` affiche le total.
 Champs de `story.json` pour ce format : `wechsel` (répliques où le décor change, une de moins que `sets`), `schnee` (décors où il neige),
 `muetze` (bonnet), `tempo` (`{"m":1,"j":1.05}` ; mettre 1 si l'utilisateur a déjà accéléré son MP3), `extras` avec `x`, `y`, `s`,
-et `bleibt: true` pour qu'un objet reste pendant la réplique suivante. Objets prêts : frau, puls, flucht, koffer, haus, schild, tuer, suche, maske, akku, gebet, freunde, last, arzt, bubble, geld, luege, essen, zimmer, stille, wach, schlaeft, zaehler, striche, beutel, stein, sorry, leer, kalender, kollege, baum, geschenk, gans, torte, anruf, herz (`src/jesus/Items.tsx`).
-Décors prêts : supermarkt, cafe, oelgarten, leuchtturm, bruecke, schlafzimmer, bergsee, huegel, park, altstadt, altstadt_winter, kirche, weihnachtsmarkt, wohnzimmer, stall. Musique : `sfx/musik_lang.mp3`, la même, bouclée sur 2 min.
+et `bleibt: true` pour qu'un objet reste pendant la réplique suivante. Objets prêts : mamie, crepes, assiette, appel, vocal, stuhl, grab, traene, bruch, himmel, frau, puls, flucht, koffer, haus, schild, tuer, suche, maske, akku, gebet, freunde, last, arzt, bubble, geld, luege, essen, zimmer, stille, wach, schlaeft, zaehler, striche, beutel, stein, sorry, leer, kalender, kollege, baum, geschenk, gans, torte, anruf, herz (`src/jesus/Items.tsx`).
+Décors prêts : kueche (cuisine de mamie), supermarkt, cafe, oelgarten, leuchtturm, bruecke, schlafzimmer, bergsee, huegel, park, altstadt, altstadt_winter, kirche, weihnachtsmarkt, wohnzimmer, stall. Musique : `sfx/musik_lang.mp3`, la même, bouclée sur 2 min.
 
 ## Image
 - Personnages papier découpé (bord crème, trait brun, bras détachés, gros yeux ronds) dans un décor 3D doré.
@@ -57,3 +57,5 @@ Versets : Schlachter 1951, à vérifier mot à mot avant chaque script (« daß 
 
 ## Version française
 `"sprache": "fr"` dans `story.json` (voix, guillemets et téléphone en français). Répliques fixes : « La réponse à ta question est écrite dans la Bible. Tu la connais ? » / « Non... La Bible, j'ai jamais vraiment le temps de la lire. » / « Alors je te la montre. Tiens, lis. » Français parlé, sans « ne ». Premier épisode : `pardon`, adapté de `vergeben`.
+
+`story.json` accepte aussi `"pause": {"15": 0.7}` (silence en plus avant la réplique n) et `"bip": 15` (bip de messagerie juste avant).
