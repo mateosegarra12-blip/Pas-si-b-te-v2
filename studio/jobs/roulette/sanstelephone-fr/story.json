@@ -1,0 +1,719 @@
+{
+ "lang": "fr",
+ "tempo": 1.0,
+ "art": "ohne",
+ "treffer": "icon_ohnehandy",
+ "trefferText": "SANS TÉLÉPHONE",
+ "bgStart": "rosa",
+ "bgEnde": "tuerkis",
+ "start": "Facile",
+ "rad": [
+  "icon_ohneschlaf",
+  "icon_ohnezucker",
+  "icon_ohnemusik",
+  "icon_ohnehandy",
+  "icon_ohnewasser",
+  "icon_ohnenase",
+  "icon_ohnesalz",
+  "icon_ohnesehen"
+ ],
+ "szenen": [
+  {
+   "ab": "Facile",
+   "bg": "sonne",
+   "uhr": [
+    6.8,
+    6.95
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 350,
+     "y": 900,
+     "s": 1.05,
+     "mood": "froh",
+     "pose": [
+      [
+       "jubel"
+      ],
+      [
+       "normal",
+       "C'est"
+      ]
+     ]
+    },
+    {
+     "el": "icon_ohnehandy",
+     "x": 790,
+     "y": 950,
+     "s": 1.75,
+     "ab": "C'est"
+    }
+   ],
+   "tags": [
+    {
+     "text": "FACILE ?",
+     "farbe": "white",
+     "ab": "Facile",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "ON VA VOIR…",
+     "farbe": "violet",
+     "ab": "On",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Sept heures",
+   "bg": "pfirsich",
+   "uhr": [
+    7,
+    7.6
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 350,
+     "y": 1010,
+     "s": 0.8,
+     "mood": [
+      [
+       "schlaf"
+      ],
+      [
+       "schock",
+       "T'es"
+      ]
+     ]
+    },
+    {
+     "el": "wecker",
+     "x": 800,
+     "y": 960,
+     "s": 0.72
+    },
+    {
+     "el": "nein",
+     "x": 800,
+     "y": 960,
+     "s": 0.95,
+     "ab": "pas"
+    }
+   ],
+   "tags": [
+    {
+     "text": "PAS DE RÉVEIL",
+     "farbe": "white",
+     "ab": "réveil",
+     "x": 760,
+     "y": 1230
+    },
+    {
+     "text": "DÉJÀ EN RETARD !",
+     "farbe": "red",
+     "ab": "T'es",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Huit heures",
+   "bg": "himmel",
+   "uhr": [
+    8,
+    8.4
+   ],
+   "dinge": [
+    {
+     "el": "bus",
+     "x": 540,
+     "y": 1010,
+     "s": 1,
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "TOUS SUR LEUR ÉCRAN",
+     "farbe": "blue",
+     "ab": "tous",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "T'as jamais",
+   "bg": "lila",
+   "uhr": [
+    8.4,
+    8.8
+   ],
+   "dinge": [
+    {
+     "el": "stirnen",
+     "x": 540,
+     "y": 960,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "QUE DES FRONTS !",
+     "farbe": "orange",
+     "ab": "autant",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dix heures",
+   "bg": "limette",
+   "uhr": [
+    10,
+    10.3
+   ],
+   "dinge": [
+    {
+     "el": "hosentasche",
+     "x": 540,
+     "y": 985,
+     "s": 1,
+     "q": [
+      "poche",
+      "+.2"
+     ],
+     "riss": [
+      "Erreur",
+      "Elle"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ÇA VIBRE !",
+     "farbe": "yellow",
+     "ab": "vibre",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "VIDE !",
+     "farbe": "red",
+     "ab": "vide",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Ça s'appelle",
+   "bg": "nacht",
+   "uhr": [
+    10.3,
+    10.5
+   ],
+   "dinge": [
+    {
+     "el": "geisthandy",
+     "x": 540,
+     "y": 985,
+     "s": 0.95
+    }
+   ],
+   "tags": [
+    {
+     "text": "VIBRATION FANTÔME",
+     "farbe": "violet",
+     "ab": "vibration",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dans une",
+   "bg": "mint",
+   "uhr": [
+    10.5,
+    10.9
+   ],
+   "dinge": [
+    {
+     "el": "menge",
+     "x": 540,
+     "y": 1180,
+     "s": 1.25,
+     "n": 5,
+     "hot": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+     ],
+     "hotMood": "schock"
+    }
+   ],
+   "tags": [
+    {
+     "text": "PRESQUE 9 SUR 10",
+     "farbe": "red",
+     "ab": "presque",
+     "x": 540,
+     "y": 680,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Midi",
+   "bg": "rosa",
+   "uhr": [
+    12,
+    12.4
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 340,
+     "y": 900,
+     "s": 1.05,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schock",
+       "Ton"
+      ]
+     ],
+     "herz": [
+      "Ton",
+      "accélère"
+     ]
+    },
+    {
+     "el": "klingelhandy",
+     "x": 800,
+     "y": 980,
+     "s": 0.95,
+     "ab": "ça"
+    }
+   ],
+   "tags": [
+    {
+     "text": "PAS LE TIEN !",
+     "farbe": "white",
+     "ab": "côté",
+     "x": 800,
+     "y": 650
+    },
+    {
+     "text": "TON CŒUR ACCÉLÈRE",
+     "farbe": "red",
+     "ab": "cœur",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Des chercheurs",
+   "bg": "himmel",
+   "uhr": [
+    12.4,
+    13
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 250,
+     "y": 920,
+     "s": 0.98,
+     "look": "arzt",
+     "pose": "zeigen",
+     "mood": "ok"
+    },
+    {
+     "el": "ekg",
+     "x": 760,
+     "y": 960,
+     "s": 0.98,
+     "q": [
+      "répondre",
+      "plus"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "MESURÉ !",
+     "farbe": "white",
+     "ab": "mesuré",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "PLUS VITE !",
+     "farbe": "red",
+     "ab": "plus",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Quatorze heures",
+   "bg": "pfirsich",
+   "uhr": [
+    14,
+    14.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 270,
+     "y": 910,
+     "s": 0.98,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "après"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "Tu connais"
+      ]
+     ]
+    },
+    {
+     "el": "zettel",
+     "x": 745,
+     "y": 950,
+     "s": 0.98,
+     "q": [
+      "Zéro",
+      "+1"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "SON NUMÉRO ?",
+     "farbe": "white",
+     "ab": "numéro",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "ET APRÈS ?",
+     "farbe": "red",
+     "ab": "après",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dix-sept heures",
+   "bg": "limette",
+   "uhr": [
+    17,
+    17.4
+   ],
+   "dinge": [
+    {
+     "el": "wegweiser",
+     "x": 800,
+     "y": 950,
+     "s": 0.95
+    },
+    {
+     "el": "figur",
+     "x": 330,
+     "y": 900,
+     "s": 1.02,
+     "mood": "schock",
+     "pose": "kopf"
+    }
+   ],
+   "tags": [
+    {
+     "text": "PERDU !",
+     "farbe": "red",
+     "ab": "perdu",
+     "x": 330,
+     "y": 650,
+     "gross": true
+    },
+    {
+     "text": "PAS DE CARTE",
+     "farbe": "white",
+     "ab": "carte",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Tu demandes",
+   "bg": "sonne",
+   "uhr": [
+    17.4,
+    17.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 900,
+     "s": 1.02,
+     "mood": "froh",
+     "pose": "zeigen"
+    },
+    {
+     "el": "figur",
+     "x": 780,
+     "y": 900,
+     "s": 1.02,
+     "look": "b",
+     "mood": "froh"
+    }
+   ],
+   "tags": [
+    {
+     "text": "UN VRAI HUMAIN !",
+     "farbe": "green",
+     "ab": "humain",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vingt heures",
+   "bg": "tuerkis",
+   "uhr": [
+    20,
+    20.6
+   ],
+   "dinge": [
+    {
+     "el": "klo",
+     "x": 310,
+     "y": 1150,
+     "s": 1.05
+    },
+    {
+     "el": "figur",
+     "x": 310,
+     "y": 905,
+     "s": 0.92,
+     "bust": true,
+     "mood": "muede"
+    },
+    {
+     "el": "shampoo",
+     "x": 790,
+     "y": 980,
+     "s": 0.95,
+     "q": [
+      "lis",
+      "fois"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "L'ÉTIQUETTE…",
+     "farbe": "white",
+     "ab": "l'étiquette",
+     "x": 310,
+     "y": 650
+    },
+    {
+     "text": "DEUX FOIS !",
+     "farbe": "red",
+     "ab": "Deux",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Vingt-trois heures",
+   "bg": "nacht",
+   "uhr": [
+    23,
+    23.6
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "fest": true,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schlaf",
+       "et"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "PAS D'ÉCRAN",
+     "farbe": "white",
+     "ab": "d'écran",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "TU DORS DÉJÀ",
+     "farbe": "mint",
+     "ab": "dors",
+     "x": 540,
+     "y": 1385
+    }
+   ]
+  },
+  {
+   "ab": "Sept heures",
+   "bg": "sonne",
+   "uhr": [
+    31,
+    31.2
+   ],
+   "dinge": [
+    {
+     "el": "nachrichten",
+     "x": 540,
+     "y": 1010,
+     "s": 0.95,
+     "q": [
+      "rend",
+      "quarante-trois"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "140 DU MÊME GROUPE",
+     "farbe": "violet",
+     "ab": "quarante",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Bonne nouvelle",
+   "bg": "mint",
+   "uhr": [
+    31.2,
+    31.3
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 340,
+     "y": 900,
+     "s": 1.05,
+     "mood": "froh",
+     "pose": "jubel"
+    },
+    {
+     "el": "pokal",
+     "x": 800,
+     "y": 960,
+     "s": 0.85,
+     "ab": "t'as"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BONNE NOUVELLE",
+     "farbe": "green",
+     "ab": "nouvelle",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "PRESQUE RIEN RATÉ",
+     "farbe": "violet",
+     "ab": "presque",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Et toi",
+   "bg": "koralle",
+   "uhr": [
+    31.3,
+    31.4
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 360,
+     "y": 900,
+     "s": 1.05,
+     "mood": "froh",
+     "pose": "zeigen"
+    },
+    {
+     "el": "stoppuhr",
+     "x": 800,
+     "y": 980,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "COMBIEN D'HEURES ?",
+     "farbe": "red",
+     "ab": "combien",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  }
+ ]
+}
