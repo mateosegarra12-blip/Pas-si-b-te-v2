@@ -1,0 +1,40 @@
+{
+ "title": "Guy Fawkes",
+ "tail": 0.6,
+ "shots": [
+  {"at": 0, "scene": "gHook"},
+  {"at": "londres", "scene": "londres"},
+  {"at": "tu t'appelles", "scene": "cave", "marks": {"trouve": "trouve", "barils": "barils", "sauter": "sauter"}},
+  {"at": "on t'enferme", "scene": "tour", "marks": {"signe": "signe", "doucement": "doucement", "bout": "bout"}},
+  {"at": "on attache", "scene": "anneaux", "marks": {"anneaux": "anneaux", "retire": "retire"}},
+  {"at": "heure 1", "scene": "h1", "marks": {"poids": "poids", "scie": "scie"}},
+  {"at": "heure 2", "scene": "h2", "marks": {"violettes": "violettes", "sens": "sens"}},
+  {"at": "heure 4", "scene": "h4", "marks": {"epaules": "epaules", "respiration": "respiration", "decroche": "decroche", "recommence": "recommence"}},
+  {"at": "jour 4", "scene": "j4", "marks": {"noms": "noms", "plume": "plume", "guido": "guido", "archives": "archives"}},
+  {"at": "janvier", "scene": "janvier", "marks": {"peine": "peine", "traine": "traine", "trois": "trois"}},
+  {"at": "tu montes", "scene": "echelle", "marks": {"aider": "aider", "sautes": "sautes", "nuque": "nuque", "echappes": "echappes"}},
+  {"at": "depuis", "scene": "bonfire", "marks": {"feux": "feux", "poupee": "poupee"}}
+ ],
+ "counters": [
+  {"at": "novembre", "num": "1605", "until": "tu t'appelles"},
+  {"at": "36", "num": "36", "post": " BARILS", "until": "sauter"},
+  {"at": "heure 1", "pre": "HEURE ", "num": "1"},
+  {"at": "heure 2", "pre": "HEURE ", "num": "2"},
+  {"at": "heure 4", "pre": "HEURE ", "num": "4", "until": "decroche"},
+  {"at": "jour 4", "pre": "JOUR ", "num": "4", "until": "plume"},
+  {"at": "janvier", "pre": "JANVIER ", "num": "1606", "size": 130, "until": "peine"},
+  {"at": "chaque 5", "num": "5", "post": " NOVEMBRE", "until": "poupee"}
+ ],
+ "sfx": [
+  {"at": "londres", "file": "whoosh_1.wav", "pre": 0.15},
+  {"at": "sauter", "file": "impact_1.wav"},
+  {"at": "retire", "file": "impact_2.wav"},
+  {"at": "scie", "file": "whoosh_3.wav"},
+  {"at": "decroche", "file": "thud_1.wav"},
+  {"at": "guido", "file": "impact_2.wav"},
+  {"at": "peine", "file": "impact_1.wav"},
+  {"at": "sautes", "file": "whoosh_2.wav"},
+  {"at": "nuque", "file": "impact_1.wav"},
+  {"at": "feux", "file": "whoosh_1.wav"}
+ ]
+}
