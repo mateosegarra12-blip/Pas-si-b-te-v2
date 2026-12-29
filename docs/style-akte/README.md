@@ -50,7 +50,6 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 3 | HO · Hof (BY) | **Fall Peggy**, 2001 | Un homme condamné, puis acquitté en 2014 ; ses restes retrouvés en 2016 en Thuringe… à côté de l'ADN d'un terroriste du NSU — contamination. Toujours sans coupable. |
 | 5 | B · Berlin | **Rebecca Reusch**, 2019 | Une ado de 15 ans disparaît un matin, dans la maison de sa sœur. Jamais retrouvée. *(personne n'est condamné : ne nommer aucun suspect)* |
 | 6 | HEF · Hersfeld-Rotenburg (HE) | **Le cannibale de Rotenburg**, 2001 | Une petite annonce sur Internet… et quelqu'un y répond. |
-| 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une caisse enterrée dans la forêt. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. |
 | 13 | HH · Hamburg | **Fritz Honka**, 1975 | Un incendie dans un immeuble de St. Pauli ; les pompiers ouvrent le grenier… |
 | 16 | RA · Rastatt (BW) | **Harry Wörz**, 1997 | Condamné pour une agression qu'il n'a pas commise, il se bat 13 ans pour être acquitté. Le vrai coupable ? Jamais trouvé. |
 | 18 | HX · Höxter (NW) | **La maison de l'horreur de Höxter**, 2016 | Des petites annonces de rencontre, une ferme isolée, un couple. (traitement très sobre) |
@@ -60,6 +59,7 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une fillette enterrée dans une caisse en forêt avec des tuyaux d'aération qui ne suffisent pas. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. *(condamné jamais nommé ; tampon miniature « ZWEIFEL »)* | → script : `scripts/16-ursula-herrmann.txt` (2026-12-29)
 | — | D · Düsseldorf (NW) | **Detlev Rohwedder**, 1991 | Le patron de la Treuhand abattu à sa fenêtre depuis un jardin ouvrier, à 60 m ; une chaise en plastique, une serviette, un cheveu qui mène à un mort. Personne n'est jamais inculpé. *(hors liste ; membre RAF décédé jamais nommé)* | → script : `scripts/15-rohwedder.txt` (2026-12-28)
 | — | HG · Hochtaunuskreis (HE) | **Alfred Herrhausen**, 1989 | Le patron de la Deutsche Bank tué dans sa Mercedes blindée par une bombe sur un vélo, déclenchée par une barrière lumineuse. Faux ouvriers, câble sous l'asphalte, revendication RAF… aucun auteur jamais condamné. *(hors liste ; personne nommée comme suspect)* | → script : `scripts/14-herrhausen.txt` (2026-12-24, roulette de base)
 | 9 | HH · Hamburg | **Hilal Ercan**, 1999 | Une fillette de 10 ans part acheter du chewing-gum avec 1 mark… et ne revient jamais. Un inconnu donne rendez-vous à la famille dans une église : personne ne vient. *(suspect qui a avoué puis s'est rétracté : jamais nommé)* | → script : `scripts/13-hilal-ercan.txt` (2026-12-24)

@@ -89,5 +89,5 @@ Forcer un choix : `"intro": "loupe"` dans story.json, ou `--intro=loupe` dans la
 - **Sous-titres dès la 1re seconde** : la phrase de série (« Der Fall, der deinen Landkreis nicht loslässt. ») est sous-titrée elle aussi.
 - **Contour noir épais** autour de chaque mot des sous-titres : lisible sur n'importe quel fond.
 - **Miniature automatique** : chaque montage crée aussi `out/<série>_<nom>_miniature.png` (couverture à choisir sur TikTok). Elle reprend l'image la plus forte de l'histoire (1er plan décor/objet, ou celui marqué `"teaser": true`), éclaircie, avec la plaque + la date, la dernière vraie question du script en très gros (dernier mot en rouge), un rectangle + une flèche rouges et le tampon UNGELÖST.
-  Réglages facultatifs dans story.json : `"thumb": {"title": "Wer saß auf diesem Stuhl?", "red": "Stuhl?", "at": "Draußen, gegenüber", "zoom": 1.3}`.
+  Réglages facultatifs dans story.json : `"thumb": {"title": "Wer saß auf diesem Stuhl?", "red": "Stuhl?", "at": "Draußen, gegenüber", "zoom": 1.3, "stamp": "Zweifel"}` (tampon : UNGELÖST par défaut, à changer si quelqu'un a été condamné).
   Refaire seulement la miniature : ajouter `--still=1 --thumb` à la commande.

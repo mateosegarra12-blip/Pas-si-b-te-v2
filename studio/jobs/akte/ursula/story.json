@@ -1,0 +1,317 @@
+{
+ "kreis": {
+  "name": "Landsberg",
+  "type": "Kreis",
+  "plate": "LL",
+  "label": "LL · SEPTEMBER 1981",
+  "city": "Eching am Ammersee"
+ },
+ "thumb": {
+  "title": "Das Mädchen in der Kiste",
+  "red": "Kiste",
+  "at": "In einer Holzkiste",
+  "stamp": "Zweifel"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "15. September",
+   "scene": "mapzoom",
+   "title": "LL · 15. September 1981"
+  },
+  {
+   "at": "Eching",
+   "scene": "place",
+   "set": "town",
+   "windows": 0.6,
+   "title": "Eching am Ammersee",
+   "sub": "ein ruhiger Ort",
+   "subAt": "Ammersee"
+  },
+  {
+   "at": "Ursula ist zehn",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Ursula, 10"
+    }
+   ],
+   "title": "Ursula",
+   "sub": "10 Jahre alt",
+   "subAt": "zehn"
+  },
+  {
+   "at": "Am Abend fährt",
+   "scene": "place",
+   "set": "town",
+   "windows": 0.5,
+   "title": "Vom Turnen",
+   "sub": "mit dem Fahrrad",
+   "subAt": "Fahrrad",
+   "prop": "bike",
+   "propX": 360,
+   "propY": 1250,
+   "propSize": 340
+  },
+  {
+   "at": "Der Weg führt",
+   "scene": "place",
+   "set": "forest",
+   "title": "Durch ein Waldstück",
+   "sub": "am Abend",
+   "subAt": "Waldstück",
+   "prop": "bike",
+   "propX": 540,
+   "propY": 1250,
+   "propSize": 340
+  },
+  {
+   "at": "Zu Hause kommt",
+   "scene": "place",
+   "set": "house",
+   "windows": 0.67,
+   "title": "Zu Hause",
+   "sub": "kommt sie nie an",
+   "subAt": "nie"
+  },
+  {
+   "at": "Im Wald liegt",
+   "scene": "evidence",
+   "prop": "bike",
+   "bag": false,
+   "title": "Im Wald",
+   "sub": "nur ihr Fahrrad",
+   "subAt": "Fahrrad",
+   "size": 560
+  },
+  {
+   "at": "Dann kommen Briefe",
+   "scene": "doc",
+   "head": "ERPRESSERBRIEF",
+   "text": "ZWEI MILLIONEN MARK",
+   "hl": [
+    "MILLIONEN"
+   ],
+   "title": "Briefe",
+   "sub": "aus Zeitungsbuchstaben",
+   "subAt": "Zeitungsbuchstaben"
+  },
+  {
+   "at": "Die Entführer wollen",
+   "scene": "number",
+   "to": 2000000,
+   "suffix": " DM",
+   "color": "red",
+   "size": 150,
+   "title": "Lösegeld"
+  },
+  {
+   "at": "Dann kommen Anrufe",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Anrufe",
+   "sub": "niemand sagt ein Wort",
+   "subAt": "Wort"
+  },
+  {
+   "at": "Man hört nur",
+   "scene": "evidence",
+   "prop": "radio",
+   "bag": false,
+   "title": "Nur eine Melodie",
+   "sub": "eines Radiosenders",
+   "subAt": "Radiosenders"
+  },
+  {
+   "at": "Neunzehn Tage",
+   "scene": "date",
+   "day": 4,
+   "month": "Oktober",
+   "year": 1981,
+   "title": "19 Tage später"
+  },
+  {
+   "at": "Ganz in der Nähe",
+   "scene": "place",
+   "set": "forest",
+   "police": true,
+   "title": "Ganz in der Nähe",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 300
+    },
+    {
+     "kind": "cop",
+     "x": 760
+    }
+   ]
+  },
+  {
+   "at": "In einer Holzkiste",
+   "scene": "evidence",
+   "prop": "box",
+   "bag": false,
+   "title": "Eine Holzkiste",
+   "sub": "im Waldboden vergraben",
+   "subAt": "vergraben",
+   "size": 620
+  },
+  {
+   "at": "Mit Licht",
+   "scene": "evidence",
+   "prop": "box:open",
+   "bag": false,
+   "title": "Licht, Comics",
+   "sub": "Süßigkeiten",
+   "subAt": "Süßigkeiten",
+   "size": 620
+  },
+  {
+   "at": "Und mit Rohren",
+   "scene": "evidence",
+   "prop": "box:pipes",
+   "bag": false,
+   "title": "Rohre",
+   "sub": "für die Luft",
+   "subAt": "Luft",
+   "size": 620
+  },
+  {
+   "at": "Aber die Luft",
+   "scene": "word",
+   "text": "DIE LUFT REICHT NICHT",
+   "size": 110,
+   "title": "Aber"
+  },
+  {
+   "at": "Ursula ist schon",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "Ursula, 10"
+    }
+   ],
+   "title": "Nach wenigen Stunden",
+   "stamp": {
+    "text": "Tot",
+    "at": "gestorben",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Siebenundzwanzig",
+   "scene": "number",
+   "to": 27,
+   "suffix": " Jahre",
+   "color": "red",
+   "size": 220,
+   "title": "Kein Täter"
+  },
+  {
+   "at": "Dann, 2008",
+   "scene": "date",
+   "year": 2008,
+   "title": "Die Festnahme"
+  },
+  {
+   "at": "Ein Mann aus",
+   "scene": "people",
+   "title": "Ein Mann aus der Gegend",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "der Verurteilte"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Bei ihm",
+   "scene": "evidence",
+   "prop": "tape",
+   "bag": false,
+   "title": "Ein altes Tonbandgerät",
+   "sub": "für die Anrufe?",
+   "subAt": "Anrufe",
+   "size": 600
+  },
+  {
+   "at": "Er sagt",
+   "scene": "evidence",
+   "prop": "tape",
+   "bag": false,
+   "title": "„Vom Flohmarkt“",
+   "zoom": 1.2,
+   "size": 600
+  },
+  {
+   "at": "2010 wird er",
+   "scene": "evidence",
+   "prop": "gavel",
+   "bag": false,
+   "title": "2010",
+   "sub": "lebenslang",
+   "subAt": "Lebenslang"
+  },
+  {
+   "at": "Er beteuert",
+   "scene": "people",
+   "title": "Er beteuert",
+   "sub": "„Ich war es nicht“",
+   "subAt": "nicht",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "der Verurteilte"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Und ausgerechnet",
+   "scene": "people",
+   "title": "Ursulas Bruder",
+   "sub": "zweifelt am Urteil",
+   "subAt": "zweifelt",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "ihr Bruder"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Wer hat die Kiste",
+   "scene": "evidence",
+   "prop": "box",
+   "bag": false,
+   "title": "Wer hat die Kiste",
+   "sub": "wirklich gebaut?",
+   "subAt": "gebaut",
+   "size": 620,
+   "zoom": 1.2
+  },
+  {
+   "at": "Und du?",
+   "scene": "place",
+   "set": "forest",
+   "title": "Und du?",
+   "sub": "Glaubst du dem Urteil?",
+   "subAt": "Urteil"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

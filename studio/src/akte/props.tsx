@@ -297,6 +297,29 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <rect x={140} y={150} width={130} height={14} fill="#c9a65a" transform="rotate(-5 200 157)" />
       <circle cx={225} cy={230} r={20} fill="#0a0606" /><circle cx={225} cy={230} r={30} fill="none" stroke="#2a1410" strokeWidth={6} strokeDasharray="6 5" />
     </g>);
+    case 'box': { const mode = arg ?? 'closed'; return v(<g>
+      {/* caisse en bois enterrée (coupe du sol) ; box:open = intérieur visible, box:pipes = tuyaux d'aération vers la surface */}
+      <rect x={-60} y={40} width={520} height={360} fill="#3a2a1e" />
+      {[90, 160, 240, 320].map((y, i) => <path key={i} d={`M-60 ${y} Q100 ${y - 10} 200 ${y + 6} T460 ${y}`} stroke="#4a3626" strokeWidth={6} fill="none" />)}
+      <rect x={-60} y={30} width={520} height={16} fill="#2a4a22" />
+      {mode === 'pipes' && [130, 270].map((x) => <g key={x}><rect x={x - 10} y={20} width={20} height={110} fill="#8a8a86" stroke="#4a4a46" strokeWidth={3} /><path d={`M${x - 14} 22 L${x + 14} 22`} stroke="#4a4a46" strokeWidth={6} /></g>)}
+      <rect x={60} y={130} width={280} height={190} fill={mode === 'open' ? '#1a120c' : '#8a6a42'} stroke="#4a3420" strokeWidth={8} />
+      {mode !== 'open' && [175, 225, 275].map((y) => <line key={y} x1={64} y1={y} x2={336} y2={y} stroke="#5a4428" strokeWidth={5} />)}
+      {mode === 'open' && <g>
+        <circle cx={200} cy={165} r={14} fill={`rgba(255,236,170,${0.8 + 0.2 * Math.sin(t * 5)})`} /><circle cx={200} cy={165} r={60} fill="rgba(255,236,170,0.18)" />
+        <rect x={90} y={250} width={70} height={50} fill="#d6261f" transform="rotate(-8 125 275)" /><rect x={98} y={258} width={54} height={8} fill="#f2d24a" transform="rotate(-8 125 275)" />
+        <rect x={180} y={262} width={60} height={42} fill="#2f6fb5" transform="rotate(6 210 283)" />
+        {[0, 1, 2].map((i) => <circle key={i} cx={275 + i * 18} cy={292 - (i % 2) * 10} r={9} fill={['#e8a33a', '#d6261f', '#5fa86a'][i]} />)}
+      </g>}
+    </g>); }
+    case 'tape': return v(<g>
+      {/* magnétophone à bandes (bobines qui tournent) */}
+      <ellipse cx={200} cy={330} rx={170} ry={18} fill="rgba(0,0,0,.45)" />
+      <rect x={40} y={110} width={320} height={210} rx={14} fill="#3a3532" stroke="#7a706a" strokeWidth={5} />
+      {[120, 280].map((x, i) => <g key={x} transform={`rotate(${t * 90 * (i ? 1 : 1.2)} ${x} 185)`}><circle cx={x} cy={185} r={58} fill="#1a1716" stroke="#9a908a" strokeWidth={4} /><circle cx={x} cy={185} r={14} fill="#9a908a" />{[0, 120, 240].map((a) => <rect key={a} x={x - 4} y={135} width={8} height={36} fill="#5a524c" transform={`rotate(${a} ${x} 185)`} />)}</g>)}
+      <path d="M120 243 L200 262 L280 243" stroke="#4a3a2a" strokeWidth={4} fill="none" />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={110 + i * 50} y={280} width={34} height={22} rx={4} fill={i === 1 ? C.red : '#cfc8bc'} />)}
+    </g>);
     case 'suitcase': return v(<g>
       <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
       <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />
