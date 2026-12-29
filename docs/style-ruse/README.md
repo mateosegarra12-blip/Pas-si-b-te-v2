@@ -38,3 +38,12 @@ Temps mesuré ici : 53 s l'image en 1080x1920 (20 échantillons), 12 s en 540x96
 
 ## Production
 Idée choisie, puis script, puis voix ElevenLabs (MP3), puis montage. L'idée utilisée passe dans « Déjà utilisées » (`idees.md`).
+
+## Personnages
+Test : `test-soldat.jpg` (`studio/blender/ruse/test_soldat.py`, à lancer dans l'environnement `bpy`).
+- Corps et squelette : extension MPFB (dépôt `makehumancommunity/mpfb2`), installée dans Blender.
+- Peaux, yeux, cheveux, vêtements : paquet Ubuntu `makehuman-data` 1.1.1, copié dans les données utilisateur de MPFB. Les maillages sont en `.npz` : les convertir en `.obj`. Fichiers sous licence AGPL : ne pas les mettre dans ce dépôt.
+- Uniforme : chemise teintée en kaki, chapeau de brousse construit en 3D, mains placées par IK.
+
+## Langues
+Scripts en français et en allemand (`-de`). En allemand, écrire les nombres en toutes lettres pour la voix.
