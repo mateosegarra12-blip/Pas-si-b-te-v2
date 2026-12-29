@@ -1,0 +1,23 @@
+[0.0-2.3] Ces soldats font bouillir leur cartouche.
+[2.4-4.9] Après, ils vont les échanger contre de la nourriture.
+[5.1-6.4] Regarde ces deux cartouches.
+[6.6-9.8] Il y en a une qui sort de la casserole et l'autre est toute neuve.
+[10.0-11.6] Tu saurais dire laquelle a bouillie ?
+[11.6-14.1] Le soldat espère bien que le marchand verra pas la différence.
+[14.7-15.8] Pendant la guerre en Afghanistan,
+[16.4-18.8] certains soldats soviétiques sont tellement isolés
+[18.8-21.7] que pour manger frais, ils font du troc avec les habitants.
+[21.9-24.2] Imagine, tu donnes tes munitions à un marchand.
+[24.5-26.0] En échange, il te file du pain.
+[26.3-29.3] Ton pote lui donne un chargeur entier pour une petite boîte.
+[29.3-30.5] Tu vas voir ce qu'il y a dedans.
+[30.9-34.2] Mais pendant que tu manges, regarde où ta caisse de cartouche peut finir.
+[34.4-37.9] Le marchand peut la revendre aux combattants afghans qui attaquent ton poste.
+[38.0-41.3] Et le gars en face peut te tirer dessus avec les balles que t'as échangé contre du pain.
+[41.6-43.3] Alors, en faisant bouillir les cartouches,
+[43.5-47.5] les soldats espéraient que quand l'ennemi a puré sur la détente, rien ne partirait.
+[47.7-49.4] Et tu te rappelles la petite boîte ?
+[49.4-51.8] Un soldat raconte qu'avec un seul chargeur,
+[51.9-56.0] il pouvait offrir à sa copine du mascara, du pharapeau pierre et de la poudre.
+[56.2-58.9] Au fait, la cartouche qui a bouillie, c'était celle de gauche.
+[58.9-62.5] Et même celle-là pouvait encore tuer le soldat qu'il avait échangé.

@@ -1,0 +1,40 @@
+# Style « Ruse de guerre » (3D réaliste, vidéos militaires)
+
+6 vidéos de référence analysées : fausses empreintes, dentier de Tojo, balle-piège au Vietnam, tunnel des commandos portugais, assiettes de Budapest, cartouches bouillies. Transcriptions automatiques dans `transcriptions/` (quelques mots mal entendus).
+
+## Mesures
+| Élément | Références |
+|---|---|
+| Durée | 61 à 69 s |
+| Script | 1 250 à 1 580 caractères, 223 à 296 mots, environ 21 caractères/s |
+| Phrases | 8 à 12 mots en moyenne |
+| Plans | 20 à 46 par vidéo (détection automatique), soit 1,4 à 3,1 s |
+| Image | 3D réaliste façon jeu vidéo, lumière du jour, très gros plans d'objets, vues en coupe |
+| Sous-titres | un mot à la fois, police carrée grasse (proche de Russo One), blanc à contour noir, mot-clé jaune, vers 70 % de la hauteur |
+| Repères | flèches fines et étiquettes (GAUCHE / DROITE, BALLE, ARBRE) |
+| Compte | écrit dans le décor (caisse, marmite, mur), jamais collé par-dessus |
+
+## La recette du script
+1. **Accroche paradoxale (0-5 s)** : un objet banal fait une chose impossible. Présent, « ce / cette / il / elle ». Pas de bonjour, pas de date.
+2. **« Regarde »** : on montre l'objet de près. Souvent une devinette (« à ton avis, laquelle ? »).
+3. **Le contexte arrive après**, en une ou deux phrases : guerre, lieu, enjeu.
+4. **Chaîne de problèmes** : « Sauf que », « Le problème, c'est que », « Alors », « Mais ». Chaque solution crée le problème suivant.
+5. **On met le spectateur dedans** : « tu », « ton pote », « le gars en face ».
+6. **Un détail planté** au début, oublié, qui revient à la fin.
+7. **Chute sèche** en une phrase courte qui retourne l'histoire ou répond à la devinette. Jamais d'appel à s'abonner.
+
+Langue parlée : « y'a », « il en sait rien », « t'es », mots simples, chiffres concrets. Pas de morale, pas de gore.
+Chaque fait est vérifié avant d'écrire. Une légende ou une version contestée n'est jamais présentée comme sûre.
+
+## Notre patte
+| Références | Nous |
+|---|---|
+| Mot-clé et flèches jaunes `#FFC93C` | **vert vision nocturne `#B9F53A`** |
+| Kakis et verts | terres chaudes, ciel bleu acier, rouille et laiton |
+| Décor plein cadre | l'objet de la ruse toujours éclairé comme une pièce de musée |
+
+Test : `test-style.jpg`, fait avec Blender (Cycles) par `studio/blender/ruse/test_fusil.py`.
+Temps mesuré ici : 53 s l'image en 1080x1920 (20 échantillons), 12 s en 540x960 (24 échantillons). Beaucoup trop lent pour 1 800 images : le moteur de montage doit utiliser un rendu temps réel ou réutiliser des images.
+
+## Production
+Idée choisie, puis script, puis voix ElevenLabs (MP3), puis montage. L'idée utilisée passe dans « Déjà utilisées » (`idees.md`).
