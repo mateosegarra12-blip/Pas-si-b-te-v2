@@ -7,7 +7,8 @@ import fs from 'node:fs'; import path from 'node:path'; import {execFileSync} fr
 import {SPRACHEN, lang} from '../src/roulette/sprachen.mjs';
 const root = path.resolve(import.meta.dirname, '..'), [name, ...rest] = process.argv.slice(2), opt = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const dir = path.join(root, 'jobs/roulette', name), F = (f) => path.join(dir, f), pub = path.join(root, 'public/roulette');
-const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1; J.lang = lang(J, name); const L = SPRACHEN[J.lang]; if (!L) throw new Error(`Langue inconnue : ${J.lang}`);
+const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1; J.lang = lang(J, name); J.stil = Number(opt.stil ?? J.stil ?? 2); // 2 = style actuel (Rouli), 1 = ancien
+ const L = SPRACHEN[J.lang]; if (!L) throw new Error(`Langue inconnue : ${J.lang}`);
 if (J.art) J.frage ??= L.fragen[J.art]; // art : koerper, phobie, ohne (rien = maladie)
 for (const k of ['stop', 'ende', 'endTag', 'endTagAb', 'endFrage', 'frage']) J[k] ??= L[k];
 J.rad = J.rad.map((r) => { const x = typeof r === 'string' ? [r, L.rad[r]] : r; if (!x[1]) throw new Error(`Nom manquant (${J.lang}) pour ${x[0]} dans sprachen.mjs`); return x; }); if (L.rad[J.treffer]) J.treffer = L.rad[J.treffer];
@@ -50,5 +51,5 @@ const browserExecutable = process.env.CHROME_PATH || ['/opt/pw-browsers/chromium
 const t0 = Date.now(), serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: tmpPub}), inputProps = {job: J};
 const composition = await selectComposition({serveUrl, id: 'Roulette', inputProps, browserExecutable});
 if (opt.still) await Promise.all(opt.still.split(',').map((s) => renderStill({serveUrl, composition, inputProps, browserExecutable, frame: Math.round(s * 30), scale: .3, output: path.join(opt.out ?? root + '/out', `s_${Number(s).toFixed(2).padStart(6, '0')}.png`)})));
-else { const out = path.join(root, 'out', `${name}.mp4`); await renderMedia({serveUrl, composition, inputProps, browserExecutable, codec: 'h264', audioCodec: 'aac', crf: 19, x264Preset: 'veryfast', pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, concurrency: 4, outputLocation: out}); console.log(`vidéo ${out} : ${J.dauer.toFixed(1)} s, faite en ${((Date.now() - t0) / 1000).toFixed(0)} s`); }
+else { const out = path.join(root, 'out', `${opt.als ?? name}.mp4`); await renderMedia({serveUrl, composition, inputProps, browserExecutable, codec: 'h264', audioCodec: 'aac', crf: 19, x264Preset: 'veryfast', pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, concurrency: 4, frameRange: opt.bis ? [0, Math.round(opt.bis * 30)] : null, outputLocation: out}); console.log(`vidéo ${out} : ${J.dauer.toFixed(1)} s, faite en ${((Date.now() - t0) / 1000).toFixed(0)} s`); }
 console.log('coupes', J.szenen.map((s) => s.t0.toFixed(1)).join(' '), '| arrêt', J.tStop.toFixed(2), '| fin', J.dauer.toFixed(1)); fs.rmSync(tmpPub, {recursive: true, force: true});
