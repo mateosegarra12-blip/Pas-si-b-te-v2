@@ -320,6 +320,36 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <path d="M120 243 L200 262 L280 243" stroke="#4a3a2a" strokeWidth={4} fill="none" />
       {[0, 1, 2, 3].map((i) => <rect key={i} x={110 + i * 50} y={280} width={34} height={22} rx={4} fill={i === 1 ? C.red : '#cfc8bc'} />)}
     </g>);
+    case 'lore': { const x = ((t * 60) % 260) - 40; return v(<g>
+      {/* petit wagonnet sur des rails désaffectés, qui roule (l'argent dedans) */}
+      <path d="M-80 330 L480 330 M-80 352 L480 352" stroke="#7a6a60" strokeWidth={8} />
+      {Array.from({length: 12}).map((_, i) => <rect key={i} x={-70 + i * 48} y={324} width={14} height={36} fill="#4a3a2e" />)}
+      <g transform={`translate(${x},0)`}>
+        <path d="M40 220 L200 220 L185 310 L55 310Z" fill="#5a5450" stroke="#2a2422" strokeWidth={6} />
+        {[0, 1, 2].map((i) => <rect key={i} x={70 + i * 36} y={196 - i * 6} width={48} height={30} rx={4} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={3} transform={`rotate(${-8 + i * 7} ${94 + i * 36} 211)`} />)}
+        <circle cx={80} cy={318} r={18} fill="#1a1716" stroke="#9a908a" strokeWidth={4} /><circle cx={160} cy={318} r={18} fill="#1a1716" stroke="#9a908a" strokeWidth={4} />
+      </g>
+    </g>); }
+    case 'sandbox': { const open = arg === 'open'; const drop = open ? Math.min(1, (t % 3) / 1.5) : 0; return v(<g>
+      {/* bac à sable de voirie au double fond posé sur une bouche d'égout ; sandbox:open = l'argent tombe par en dessous */}
+      <rect x={-80} y={300} width={560} height={120} fill="#1e1a19" />
+      <ellipse cx={200} cy={330} rx={110} ry={18} fill="#3a3533" stroke="#6a625e" strokeWidth={4} />
+      {open && <rect x={110} y={330} width={180} height={90} fill="#0a0808" />}
+      <path d="M70 120 L330 120 L310 305 L90 305Z" fill="#d9a63a" stroke="#8a6420" strokeWidth={6} />
+      <path d="M60 110 L340 110 L330 135 L70 135Z" fill="#c4922c" stroke="#8a6420" strokeWidth={5} />
+      <text x={200} y={230} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={40} fill="#5a3e10">STREUSAND</text>
+      {open && [0, 1].map((i) => <rect key={i} x={150 + i * 50} y={300 + drop * 80 + i * 10} width={60} height={30} rx={4} fill="#5f8f6a" stroke="#2c4a33" strokeWidth={3} />)}
+    </g>); }
+    case 'booth': return v(<g>
+      {/* cabine téléphonique jaune, combiné qui bouge */}
+      <ellipse cx={200} cy={380} rx={130} ry={16} fill="rgba(0,0,0,.45)" />
+      <rect x={100} y={20} width={200} height={360} rx={8} fill="#e8b830" stroke="#8a6a10" strokeWidth={6} />
+      <rect x={100} y={20} width={200} height={40} fill="#c49a20" />
+      <text x={200} y={50} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={26} fill="#3a2a08">TELEFON</text>
+      <rect x={125} y={75} width={150} height={280} fill="rgba(180,210,230,.35)" stroke="#8a6a10" strokeWidth={4} />
+      <rect x={175} y={150} width={50} height={70} fill="#3a3532" />
+      <path d="M170 140 q30 -20 60 0" stroke="#1a1716" strokeWidth={12} fill="none" transform={`rotate(${Math.sin(t * 6) * 8} 200 140)`} />
+    </g>);
     case 'suitcase': return v(<g>
       <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
       <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />

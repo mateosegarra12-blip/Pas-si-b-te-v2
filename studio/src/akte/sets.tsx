@@ -80,6 +80,15 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       {[0, 1, 2].map((i) => <Win key={i} x={190 + i * 260} y={860} w={180} h={200} on t={t} i={i} />)}
       <rect x={450} y={1130} width={180} height={250} fill="#0d0909" stroke="#4a3434" strokeWidth={5} />
     </g>;
+  } else if (set === 'kaufhaus') {
+    // grand magasin (façade large, vitrines éclairées, enseigne)
+    body = <g>
+      <rect x={60} y={560} width={960} height={820} fill="#2e2628" stroke="#4a3a3a" strokeWidth={5} />
+      <rect x={60} y={500} width={960} height={80} fill="#1c1517" />
+      <text x={540} y={560} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={58} letterSpacing={16} fill="#e9e2d2">KAUFHAUS</text>
+      {[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => <Win key={`${r}${c}`} x={100 + c * 186} y={620 + r * 140} w={140} h={100} on={(r * 5 + c) % 3 !== 0} t={t} i={r * 5 + c} />))}
+      {[0, 1, 2].map((i) => <rect key={i} x={110 + i * 310} y={1200} width={240} height={180} fill={`rgba(255,214,140,${0.55 + 0.1 * Math.sin(t * 2 + i)})`} stroke="#4a3a3a" strokeWidth={6} />)}
+    </g>;
   } else if (set === 'highway') {
     // autobahn de nuit vue en perspective (au-dessus du sol), lignes qui défilent, voiture qui fuit
     body = <g>

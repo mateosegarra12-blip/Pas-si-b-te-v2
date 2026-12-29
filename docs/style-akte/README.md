@@ -54,11 +54,11 @@ Références : 5 vidéos FR de la série *L'affaire qui hante ton département*
 | 16 | RA · Rastatt (BW) | **Harry Wörz**, 1997 | Condamné pour une agression qu'il n'a pas commise, il se bat 13 ans pour être acquitté. Le vrai coupable ? Jamais trouvé. |
 | 18 | HX · Höxter (NW) | **La maison de l'horreur de Höxter**, 2016 | Des petites annonces de rencontre, une ferme isolée, un couple. (traitement très sobre) |
 | 19 | PA · Passau (BY) | **Les morts de l'arbalète**, 2019 | Trois corps dans une chambre de pension, tués par des carreaux d'arbalète ; deux autres corps retrouvés à 600 km. *(bizarre ; traitement très sobre, sans détails)* |
-| 20 | B · Berlin | **Dagobert**, 1988–1994 | Le maître-chanteur des grands magasins qui échappait à la police avec des wagonnets de train miniature. *(épisode « respiration », moins sombre)* |
 
 ### Déjà utilisées
 *(déplacer ici chaque idée une fois le script écrit)*
 
+| 20 | B · Berlin | **Dagobert**, 1988–1994 | Le maître-chanteur des grands magasins : wagonnet sur rails désaffectés, bac à sable à double fond sur une bouche d'égout. Arrêté en 1994 dans une cabine téléphonique. *(condamné, personnage public : nommé ; tampon miniature « GEFASST »)* | → script : `scripts/17-dagobert.txt` (2026-12-29)
 | 12 | LL · Landsberg am Lech (BY) | **Ursula Herrmann**, 1981 | Une fillette enterrée dans une caisse en forêt avec des tuyaux d'aération qui ne suffisent pas. Condamnation en 2010 sur la base d'un magnétophone… que son propre frère conteste. *(condamné jamais nommé ; tampon miniature « ZWEIFEL »)* | → script : `scripts/16-ursula-herrmann.txt` (2026-12-29)
 | — | D · Düsseldorf (NW) | **Detlev Rohwedder**, 1991 | Le patron de la Treuhand abattu à sa fenêtre depuis un jardin ouvrier, à 60 m ; une chaise en plastique, une serviette, un cheveu qui mène à un mort. Personne n'est jamais inculpé. *(hors liste ; membre RAF décédé jamais nommé)* | → script : `scripts/15-rohwedder.txt` (2026-12-28)
 | — | HG · Hochtaunuskreis (HE) | **Alfred Herrhausen**, 1989 | Le patron de la Deutsche Bank tué dans sa Mercedes blindée par une bombe sur un vélo, déclenchée par une barrière lumineuse. Faux ouvriers, câble sous l'asphalte, revendication RAF… aucun auteur jamais condamné. *(hors liste ; personne nommée comme suspect)* | → script : `scripts/14-herrhausen.txt` (2026-12-24, roulette de base)

@@ -1,0 +1,341 @@
+{
+ "kreis": {
+  "name": "Berlin",
+  "type": "Kreis",
+  "plate": "B",
+  "label": "B · MAI 1988",
+  "city": "Berlin"
+ },
+ "thumb": {
+  "title": "Der Erpresser aus dem Gully",
+  "red": "Gully",
+  "at": "Und er holt",
+  "stamp": "Gefasst"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "Mai 1988",
+   "scene": "mapzoom",
+   "title": "B · Mai 1988"
+  },
+  {
+   "at": "Im Kaufhaus",
+   "scene": "place",
+   "set": "kaufhaus",
+   "title": "KaDeWe",
+   "sub": "Kaufhaus des Westens",
+   "subAt": "Westens"
+  },
+  {
+   "at": "explodiert",
+   "scene": "place",
+   "set": "kaufhaus",
+   "fire": true,
+   "smoke": true,
+   "title": "Eine Bombe",
+   "stamp": {
+    "text": "Explosion",
+    "at": "Bombe",
+    "y": 1500
+   }
+  },
+  {
+   "at": "Dann klingelt",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Das Telefon klingelt"
+  },
+  {
+   "at": "Ein Unbekannter",
+   "scene": "number",
+   "to": 500000,
+   "suffix": " DM",
+   "color": "red",
+   "size": 150,
+   "title": "Er will"
+  },
+  {
+   "at": "Und er bekommt",
+   "scene": "evidence",
+   "prop": "money",
+   "bag": false,
+   "title": "Und er bekommt sie",
+   "size": 560
+  },
+  {
+   "at": "Die Polizei hat",
+   "scene": "people",
+   "title": "Keine Spur",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 330
+    },
+    {
+     "kind": "cop",
+     "x": 750
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Vier Jahre",
+   "scene": "number",
+   "to": 4,
+   "suffix": " Jahre",
+   "color": "red",
+   "size": 220,
+   "title": "Stille"
+  },
+  {
+   "at": "Dann, 1992",
+   "scene": "date",
+   "year": 1992,
+   "title": "Er kommt zurück"
+  },
+  {
+   "at": "Neue Bomben",
+   "scene": "place",
+   "set": "kaufhaus",
+   "fire": true,
+   "title": "Karstadt",
+   "sub": "neue Bomben",
+   "subAt": "Karstadt"
+  },
+  {
+   "at": "Er will Millionen",
+   "scene": "word",
+   "text": "MILLIONEN",
+   "size": 150,
+   "title": "Er will"
+  },
+  {
+   "at": "In der Zeitung",
+   "scene": "doc",
+   "head": "ANZEIGE",
+   "text": "GRÜSSE ... DAGOBERT",
+   "hl": [
+    "DAGOBERT"
+   ],
+   "title": "Eine Anzeige",
+   "sub": "in der Zeitung",
+   "subAt": "Zeitung"
+  },
+  {
+   "at": "Unterschrift",
+   "scene": "word",
+   "text": "DAGOBERT",
+   "size": 160,
+   "title": "Unterschrift"
+  },
+  {
+   "at": "Und dann beginnt",
+   "scene": "people",
+   "title": "Die seltsamste Jagd",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 250
+    },
+    {
+     "kind": "man",
+     "x": 540,
+     "label": "Dagobert?"
+    },
+    {
+     "kind": "cop",
+     "x": 830
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Er baut eine kleine",
+   "scene": "evidence",
+   "prop": "lore",
+   "bag": false,
+   "title": "Eine kleine Lore",
+   "sub": "über stillgelegte Gleise",
+   "subAt": "Gleise",
+   "size": 640
+  },
+  {
+   "at": "Er baut eine Streusandkiste",
+   "scene": "evidence",
+   "prop": "sandbox",
+   "bag": false,
+   "title": "Eine Streusandkiste",
+   "sub": "mit doppeltem Boden",
+   "subAt": "doppeltem",
+   "size": 600
+  },
+  {
+   "at": "Darunter",
+   "scene": "evidence",
+   "prop": "sandbox",
+   "bag": false,
+   "title": "Darunter",
+   "sub": "ein Gullydeckel",
+   "subAt": "Gullydeckel",
+   "size": 600,
+   "zoom": 1.25
+  },
+  {
+   "at": "Die Polizei sitzt",
+   "scene": "place",
+   "set": "street",
+   "police": true,
+   "title": "Die Polizei sitzt daneben"
+  },
+  {
+   "at": "Und er holt",
+   "scene": "evidence",
+   "prop": "sandbox:open",
+   "bag": false,
+   "title": "Von unten",
+   "sub": "aus der Kanalisation",
+   "subAt": "Kanalisation",
+   "size": 600
+  },
+  {
+   "at": "Fast zwei Jahre",
+   "scene": "number",
+   "to": 2,
+   "suffix": " Jahre",
+   "color": "red",
+   "size": 220,
+   "title": "Er entkommt immer wieder"
+  },
+  {
+   "at": "Hunderte Polizisten",
+   "scene": "people",
+   "title": "Hunderte Polizisten",
+   "sub": "keiner erwischt ihn",
+   "subAt": "Keiner",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 200
+    },
+    {
+     "kind": "cop",
+     "x": 420
+    },
+    {
+     "kind": "cop",
+     "x": 640
+    },
+    {
+     "kind": "cop",
+     "x": 860
+    }
+   ]
+  },
+  {
+   "at": "Die Leute in Berlin",
+   "scene": "place",
+   "set": "town",
+   "windows": 0.7,
+   "title": "Berlin lacht",
+   "sub": "und feuert ihn an",
+   "subAt": "feuern"
+  },
+  {
+   "at": "Dann, April 1994",
+   "scene": "evidence",
+   "prop": "booth",
+   "bag": false,
+   "title": "April 1994",
+   "sub": "Telefonzelle, Treptow",
+   "subAt": "Treptow",
+   "size": 600
+  },
+  {
+   "at": "Er ruft wieder",
+   "scene": "evidence",
+   "prop": "phone",
+   "bag": false,
+   "title": "Er ruft wieder an",
+   "zoom": 1.2
+  },
+  {
+   "at": "Diesmal warten",
+   "scene": "place",
+   "set": "street",
+   "police": true,
+   "title": "Die Fahnder warten",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 300
+    },
+    {
+     "kind": "cop",
+     "x": 760
+    }
+   ]
+  },
+  {
+   "at": "Dagobert ist ein",
+   "scene": "people",
+   "title": "Arno Funke",
+   "sub": "Schildermaler",
+   "subAt": "Schildermaler",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Arno Funke"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Er wird zu",
+   "scene": "evidence",
+   "prop": "gavel",
+   "bag": false,
+   "title": "9 Jahre Haft"
+  },
+  {
+   "at": "Heute zeichnet",
+   "scene": "word",
+   "text": "COMICS",
+   "size": 160,
+   "title": "Heute"
+  },
+  {
+   "at": "Genie oder",
+   "scene": "people",
+   "title": "Genie",
+   "sub": "oder Verbrecher?",
+   "subAt": "Verbrecher",
+   "figures": [
+    {
+     "kind": "man",
+     "label": "Dagobert"
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Und du?",
+   "scene": "evidence",
+   "prop": "sandbox",
+   "bag": false,
+   "title": "Und du?",
+   "sub": "Hättest du ihn angefeuert?",
+   "subAt": "angefeuert"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}
