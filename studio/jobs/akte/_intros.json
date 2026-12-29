@@ -4,13 +4,15 @@
   "hilal",
   "herrhausen",
   "rohwedder",
-  "ursula"
+  "ursula",
+  "dagobert"
  ],
  "by": {
   "wiesn": "scan",
   "hilal": "pins",
   "herrhausen": "roulette",
   "rohwedder": "scan",
-  "ursula": "pins"
+  "ursula": "pins",
+  "dagobert": "loupe"
  }
 }
