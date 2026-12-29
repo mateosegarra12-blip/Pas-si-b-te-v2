@@ -34,10 +34,28 @@ Chaque fait est vérifié avant d'écrire. Une légende ou une version contesté
 | Décor plein cadre | l'objet de la ruse toujours éclairé comme une pièce de musée |
 
 Test : `test-style.jpg`, fait avec Blender (Cycles) par `studio/blender/ruse/test_fusil.py`.
-Temps mesuré ici : 53 s l'image en 1080x1920 (20 échantillons), 12 s en 540x960 (24 échantillons). Beaucoup trop lent pour 1 800 images : le moteur de montage doit utiliser un rendu temps réel ou réutiliser des images.
 
 ## Production
 Idée choisie, puis script, puis voix ElevenLabs (MP3), puis montage. L'idée utilisée passe dans « Déjà utilisées » (`idees.md`).
+
+Une seule commande fait tout (installation, mots minutés, décors, images, sous-titres, son) :
+
+    studio/blender/ruse/faire.sh v01_fusil <voix.mp3> de
+
+Pour une nouvelle vidéo, Claude écrit deux fichiers dans `studio/blender/ruse/videos/` :
+- `vNN_nom.py` : `CUTS` (début de chaque plan, calé sur les mots de la voix) et la mise en scène de chaque plan ;
+- `vNN_nom.json` : mots mal transcrits à corriger, mots en vert, bruitages, compteur, retour rapide.
+
+| Fichier | Rôle |
+|---|---|
+| `base.py` | matières, objets, ciels, caméra |
+| `decors.py` | tranchée, front, plage, côte (réutilisables) |
+| `persos.py`, `acteur.py` | soldats animables : marche, visage, mains, foules |
+| `scene.py` | coup de feu, fumée, foule, étiquettes, rendu qui reprend où il s'est arrêté |
+| `montage.py` | sous-titres, flèches, compteur, son, vidéo finale |
+
+Vitesse mesurée sur 4 coeurs sans carte graphique : environ 4 s par image en 576x1024 (agrandie en 1080x1920), 24 images par seconde.
+Avant le rendu complet, toujours regarder deux images de chaque plan (7e argument de `vNN_nom.py`, par exemple `.3,.8`), sous-titres compris : l'objet dont on parle ne doit pas être caché par le mot.
 
 ## Personnages
 Test : `test-soldat.jpg` (`studio/blender/ruse/test_soldat.py`, à lancer dans l'environnement `bpy`).

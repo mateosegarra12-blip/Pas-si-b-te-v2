@@ -1,10 +1,9 @@
-# 20 idées « Ruse de guerre »
+# Idées « Ruse de guerre »
 
 ✅ = faits principaux déjà vérifiés en ligne. 🔎 = à vérifier au moment du script.
 
 | # | Accroche | Histoire | Chute | |
 |---|---|---|---|---|
-| 1 | Ce fusil tire sur l'ennemi. Sauf que dans la tranchée, y'a plus personne. | Gallipoli, 1915 | C'est la boîte vide qui appuyait sur la détente | ✅ |
 | 2 | Si cette musique s'arrête, la ville explose. | Viipuri, 1941 : une polka brouille les mines radio | Il suffisait de trois notes | ✅ |
 | 3 | Regarde bien cette île. Demain matin, elle aura bougé. | Navire hollandais Abraham Crijnssen, 1942 | Il ne naviguait que la nuit | ✅ |
 | 4 | Ce bonbon va couler un navire. | Mine ventouse et bonbon à l'anis, 1939 | Le bonbon qui fond, c'est la minuterie | ✅ |
@@ -26,4 +25,4 @@
 | 20 | Il a 27 espions. Y'en a pas un seul qui existe. | Agent Garbo, 1944 | Il est décoré par les deux camps | 🔎 |
 
 ## Déjà utilisées
-*(déplacer ici chaque idée validée ; script 01 écrit, en attente de validation)*
+- 1. Le fusil qui tire tout seul (Gallipoli, 1915) : vidéo 01, en allemand.
