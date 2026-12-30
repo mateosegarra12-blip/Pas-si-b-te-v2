@@ -182,11 +182,11 @@ def vagues(nom='VAGUES', sx=40, sy=40, n=200, z=0, c=None, amp=.10, tr=0):
     def f(t, dx=0, dy=0):
         z_ = sum(np.sin((X * math.cos(a) + Y * math.sin(a)) * q * (1 + i * .55) + t * (1.4 + .3 * i) + p) / (1 + i * .7) for i, (a, q, p) in enumerate(W)); co[:, 2] = amp * .5 * z_; o.data.vertices.foreach_set('co', co.ravel()); o.data.update(); vg.default_value = (t * .12 + dx, t * .2 + dy, t * .15)
     f(0); return o, f
-def m_fumee(nom, coul, force=1.0, dur=1.0):
+def m_fumee(nom, coul, force=1.0, dur=1.0, plein=3., trou=0.):
     m = bpy.data.materials.get(nom)
     if m: return m
     m = bpy.data.materials.new(nom); m.use_nodes = True; n, l = nodes(m); n.clear(); out = n.new('ShaderNodeOutputMaterial'); mx = n.new('ShaderNodeMixShader'); tr = n.new('ShaderNodeBsdfTransparent'); em = n.new('ShaderNodeEmission'); em.inputs[0].default_value = (*coul, 1); em.inputs[1].default_value = force; tc = n.new('ShaderNodeTexCoord'); gr = n.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'; oi = n.new('ShaderNodeObjectInfo'); ad = n.new('ShaderNodeVectorMath'); nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.6; nz.inputs['Detail'].default_value = 6; nz.inputs['Roughness'].default_value = .65; sc = n.new('ShaderNodeVectorMath'); sc.operation = 'SCALE'; sc.inputs[0].default_value = (31, 17, 9); l.new(oi.outputs['Random'], sc.inputs['Scale']); l.new(tc.outputs['Object'], ad.inputs[0]); l.new(sc.outputs[0], ad.inputs[1]); l.new(ad.outputs[0], nz.inputs['Vector']); l.new(tc.outputs['Object'], gr.inputs[0])
-    a = n.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = 2.6 * dur; a.inputs[2].default_value = -.95 * dur; l.new(nz.outputs[0], a.inputs[0]); b = n.new('ShaderNodeMath'); b.operation = 'ADD'; b.inputs[1].default_value = .30; l.new(a.outputs[0], b.inputs[0]); c = n.new('ShaderNodeMath'); c.operation = 'MULTIPLY'; c.use_clamp = True; l.new(gr.outputs[1], c.inputs[0]); l.new(b.outputs[0], c.inputs[1]); g = n.new('ShaderNodeMath'); g.operation = 'MULTIPLY'; g.inputs[1].default_value = 3; g.use_clamp = True; l.new(c.outputs[0], g.inputs[0]); d = n.new('ShaderNodeMath'); d.operation = 'MULTIPLY'; l.new(g.outputs[0], d.inputs[0]); l.new(oi.outputs['Alpha'], d.inputs[1])
+    a = n.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = 2.6 * dur + trou * 1.6; a.inputs[2].default_value = -.95 * dur - trou; l.new(nz.outputs[0], a.inputs[0]); b = n.new('ShaderNodeMath'); b.operation = 'ADD'; b.inputs[1].default_value = .30; l.new(a.outputs[0], b.inputs[0]); c = n.new('ShaderNodeMath'); c.operation = 'MULTIPLY'; c.use_clamp = True; l.new(gr.outputs[1], c.inputs[0]); l.new(b.outputs[0], c.inputs[1]); g = n.new('ShaderNodeMath'); g.operation = 'MULTIPLY'; g.inputs[1].default_value = plein; g.use_clamp = True; l.new(c.outputs[0], g.inputs[0]); d = n.new('ShaderNodeMath'); d.operation = 'MULTIPLY'; l.new(g.outputs[0], d.inputs[0]); l.new(oi.outputs['Alpha'], d.inputs[1])
     # ombrage : plus clair vers le haut du panache
     sp = n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Object'], sp.inputs[0]); mr = n.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -1; mr.inputs['To Min'].default_value = .45 * force; mr.inputs['To Max'].default_value = 1.15 * force; l.new(sp.outputs['Y'], mr.inputs[0]); l.new(mr.outputs[0], em.inputs[1]); l.new(d.outputs[0], mx.inputs[0]); l.new(tr.outputs[0], mx.inputs[1]); l.new(em.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], out.inputs[0]); return m
 def fondu():
@@ -197,7 +197,7 @@ class Boum:
     """Explosion contre un bateau : éclair, boule de feu, fumée noire, gerbe d'eau, gouttes. h = hauteur de la gerbe (m)."""
     def __init__(s, p, t0, h=30, eau=(.80, .90, .95), feu=1.0, seed=3, force=1.0, sousleau=False):
         Boum.tous.append(s); s.p, s.t0, s.h = Vector(p), t0, h; rnd = random.Random(seed); s.L = []; s.sl = sousleau
-        E_, F_, N_ = m_fumee('gerbe', eau, force), m_fumee('flamme', (1, .30, .045), 3.2 * force, 1.5), m_fumee('fumeenoire', (.05, .045, .042), force)
+        E_, F_, N_ = m_fumee('gerbe', eau, force, 1.6, 1.5, .55), m_fumee('flamme', (1, .30, .02), 2.6 * force, 2.0, 1.6, .7), m_fumee('fumeenoire', (.05, .045, .042), force, 1.3, 2.2, .3)
         def plan(m): bpy.ops.mesh.primitive_plane_add(size=2); o = bpy.context.object; o.data.materials.append(m); o.visible_shadow = False; return o
         for i in range(int(16 * feu)): s.L.append(('feu', plan(F_), rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(.4, 1), rnd.uniform(.7, 1.2)))
         for i in range(int(22 * feu)): s.L.append(('noir', plan(N_), rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(.3, 1), rnd.uniform(.7, 1.3)))
@@ -216,9 +216,9 @@ class Boum:
             o.hide_render = d < 0
             if d < 0: continue
             h = s.h; g = 1 - math.exp(-d * 3.4)
-            if k == 'feu': r = h * .10 * q * (1 - math.exp(-d * 14)); p = Vector((a * h * .10 * g * 2, b * h * .10 * g * 2, h * (.03 + .24 * c * g))); al = max(0, 1 - d / (.55 + .3 * c)); r *= 1 + d * .5
-            elif k == 'noir': r = h * (.07 + .16 * g) * q; p = Vector((a * h * .12 * (g + d * .25), b * h * .12 * (g + d * .2), h * (.08 + (.45 * g + .10 * d) * c))); al = min(1, d * 7) * max(0, .85 - d / 5)
-            elif k == 'eau': v = 7.5 * c; z = max(0, (v * d * math.exp(-d * .55) - 1.5 * d * d) * .30) * h; r = h * (.035 + .075 * g + .02 * d) * q * (1.15 - .5 * c); p = Vector((a * h * .16 * (.35 + g + .3 * d) * (1.3 - c), 0, min(z, h * 1.05) + r * .3)); dv = cam.location - s.p; dv.z = 0; p += dv.normalized() * h * (.10 + .05 * b); al = min(1, d * 16) * max(0, .95 - d / 3.2)
+            if k == 'feu': r = h * .10 * q * (1 - math.exp(-d * 14)); p = Vector((a * h * .10 * g * 2, b * h * .10 * g * 2, h * (.03 + .24 * c * g))) + (Vector((cam.location.x - s.p.x, cam.location.y - s.p.y, 0)).normalized() * h * .13); al = max(0, 1 - d / (.55 + .3 * c)); r *= 1 + d * .5
+            elif k == 'noir': r = h * (.07 + .16 * g) * q; p = Vector((a * h * .12 * (g + d * .25), b * h * .12 * (g + d * .2), h * (.08 + (.45 * g + .10 * d) * c))); al = min(1, d * 7) * max(0, (.8 - d / 1.4) if s.sl else (.85 - d / 5))
+            elif k == 'eau': v = 7.5 * c; z = max(0, (v * d * math.exp(-d * .55) - 1.5 * d * d) * .30) * h; r = h * (.035 + .085 * g + .025 * d) * q * (1.25 - .5 * c); p = Vector((a * h * .27 * (.25 + g + .3 * d) * (1.25 - .75 * c), 0, min(z, h * 1.05) + r * .3)); dv = cam.location - s.p; dv.z = 0; dv.normalize(); p = Vector((-dv.y * p.x, dv.x * p.x, p.z)) + dv * h * (.10 + .05 * b); al = min(1, d * 16) * max(0, (.55 - d / 1.5) if s.sl else (.95 - d / 3.2))
             else: v = 5.2 * c; z = (v * d - 2.45 * d * d) * .42 * h; r = h * .006 * q; p = Vector((a * h * .5 * d, b * h * .5 * d, z)); al = 1; o.hide_render = z < 0
             if s.sl: p = Vector((p.x * 1.5, p.y * 1.5, (p.z - h * .2) * .8))
             o.location = s.p + p; o.scale = (r, r, r); o.color = (1, 1, 1, al)
