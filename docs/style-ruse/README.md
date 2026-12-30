@@ -68,6 +68,7 @@ Scripts en français et en allemand (`-de`). En allemand, écrire les nombres en
 
 ## Mouvements des personnages
 
+- Rendu : sur carte graphique le programme PC essaie EEVEE (`RUSE_GPU=EEVEE`, `eevee()` dans `scene.py`) puis garde Cycles en secours.
 - La marche vient de vraies captures de mouvement (`marches.json`, extrait par `marches.py`), jamais d'une formule. Démarches : normale, souple, posee, lente, vive, ferme, simple, lourde, voutee, furtive, prudente.
 - `d = acteur.va(t, 'lente')` place la pose et renvoie la distance parcourue : avancer le personnage de `d`, rien d'autre, sinon les pieds glissent.
 - `Foule(..., genres=(...))` mélange plusieurs démarches ; `arme=1` met le fusil à la bretelle.

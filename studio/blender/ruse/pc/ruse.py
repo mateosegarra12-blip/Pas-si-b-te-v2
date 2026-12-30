@@ -57,39 +57,44 @@ def memoire():
         else: g = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 1e9
     except Exception: g = 8
     return max(1, min(4, int((g - 3) / 3), (os.cpu_count() or 4) // 2))
-def mesure(video, c, gpu):
+def mesure(c, gpu, delai=900):
+    """Secondes par image sur un plan de la vidéo 01, ou None si ce moteur ne marche pas ici."""
     d = os.path.join(T, 'essai'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); e = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {})); j = os.path.join(T, f'essai-{gpu or "processeur"}.txt')
     try:
-        with open(j, 'w', encoding='utf-8') as f: r = subprocess.run([PY, os.path.join('videos', video + '.py'), c, d, '9', '576', '1024', '6', '.1,.3,.5,.7,.9'], stdout=f, stderr=subprocess.STDOUT, env=e, cwd=PROG, timeout=900).returncode
+        with open(j, 'w', encoding='utf-8') as f: r = subprocess.run([PY, os.path.join('videos', 'v01_fusil.py'), c, d, '9', '576', '1024', '6', '.1,.3,.5,.7,.9'], stdout=f, stderr=subprocess.STDOUT, env=e, cwd=PROG, timeout=delai).returncode
     except subprocess.TimeoutExpired: return None
-    F = sorted(os.path.getmtime(x) for x in glob.glob(os.path.join(d, '*.jpg')))
-    return (F[-1] - F[0]) / (len(F) - 1) if r == 0 and len(F) == 5 else None      # la 1re image (préparation) ne compte pas
-def reglage(video, c, carte, refaire):
-    f = os.path.join(T, 'reglage.json')
+    F = sorted(glob.glob(os.path.join(d, '*.jpg')), key=os.path.getmtime)
+    if r or len(F) != 5: return None
+    # une image noire, unie ou rose signale un pilote qui ne suit pas
+    q = subprocess.run([PY, '-c', "import sys,numpy as n;from PIL import Image;a=n.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float);m=a.mean((0,1));sys.exit(not(40<a.mean()<220 and a.std()>15 and m[1]>.55*m[0]))", F[2]], env=ENV)
+    M = [os.path.getmtime(x) for x in F]; return (M[-1] - M[0]) / 4 if q.returncode == 0 else None      # la 1re image (préparation) ne compte pas
+NOMS = dict(EEVEE='moteur rapide sur la carte graphique', OPTIX='moteur lent sur la carte (OPTIX)', CUDA='moteur lent sur la carte (CUDA)', HIP='moteur lent sur la carte (HIP)', ONEAPI='moteur lent sur la carte (ONEAPI)')
+def reglage(c, carte, refaire):
+    f = os.path.join(T, 'reglage-2.json')
     if carte == 'non': return None, memoire()
     if os.path.exists(f) and not refaire: r = json.load(open(f)); return r['carte'], r['n']
-    dit("Essai de vitesse : processeur contre carte graphique (quelques minutes, une seule fois)..."); cpu = mesure(video, c, None); n = memoire(); best = None
-    dit(f'  processeur : {cpu:.1f} s par image' if cpu else '  processeur : essai raté')
-    for g in ('OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
-        v = mesure(video, c, g)
-        if v: dit(f'  carte graphique ({g}) : {v:.1f} s par image')
+    dit('Essai de vitesse (une seule fois, la première image peut prendre quelques minutes)...'); best = None
+    for g in ('EEVEE', 'OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
+        v = mesure(c, g); dit(f'  {NOMS[g]} : ' + (f'{v:.1f} s par image' if v else 'ne marche pas ici'))
         if v and (best is None or v < best[1]): best = (g, v)
-    if not best: dit('  carte graphique : non utilisable, on garde le processeur.')
-    g = best and (carte == 'oui' or not cpu or best[1] < cpu * .9); r = dict(carte=best[0] if g else None, n=1 if g else n); json.dump(r, open(f, 'w')); dit('  Choix :', 'carte graphique' if g else 'processeur'); return r['carte'], r['n']
+        if g == 'EEVEE' and v and v < 6: break
+    cpu = None
+    if not best or best[1] >= 6: cpu = mesure(c, None); dit('  processeur : ' + (f'{cpu:.1f} s par image' if cpu else 'essai raté'))
+    g = best and (carte == 'oui' or not cpu or best[1] < cpu * .9); r = dict(carte=best[0] if g else None, n=1 if g else memoire()); json.dump(r, open(f, 'w')); dit('  Choix :', NOMS[best[0]] if g else 'processeur'); return r['carte'], r['n']
 def main():
     a = argparse.ArgumentParser(); a.add_argument('video', nargs='?', default='v01_fusil'); a.add_argument('--voix'); a.add_argument('--langue', default='de'); a.add_argument('--carte', default='auto', choices=('auto', 'oui', 'non')); a.add_argument('--essai', action='store_true'); a = a.parse_args(); v = a.video
     src = os.path.join(PROG, 'videos', v + '.py')
     if not os.path.exists(src): stop(f'la vidéo « {v} » n\'existe pas. Disponibles : ' + ', '.join(sorted(os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', '*.py')))))
     voix = os.path.abspath(a.voix) if a.voix else os.path.join(ICI, 'voix', v + '.mp3')
     if not os.path.exists(voix): stop(f'je ne trouve pas la voix : {voix}')
-    os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); c = decors(); gpu, n = reglage(v, c, a.carte, a.essai)
+    os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); c = decors(); gpu, n = reglage(c, a.carte, a.essai)
     if a.essai: return
-    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img'); os.makedirs(img, exist_ok=True)
+    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); os.makedirs(img, exist_ok=True)
     ff = subprocess.run([PY, '-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'], capture_output=True, text=True, env=ENV).stdout.strip(); lance([ff, '-v', 'error', '-y', '-i', voix, '-ac', '1', '-ar', '16000', os.path.join(J, 'v16.wav'), '-ac', '1', '-ar', '48000', os.path.join(J, 'voix.wav')], os.path.join(J, 'son.txt'), quoi='la lecture de la voix')
     mots = os.path.join(J, 'mots.json')
     if not os.path.exists(mots): dit('Lecture de la voix, mot par mot...'); lance([PY, 'mots.py', os.path.join(J, 'v16.wav'), mots + '.tmp', a.langue], os.path.join(J, 'mots.txt'), quoi='la lecture des mots'); os.replace(mots + '.tmp', mots)
     s = open(src, encoding='utf-8').read(); C = eval(re.search(r'^CUTS = (.*)$', s, re.M)[1]); conf = os.path.join(PROG, 'videos', v + '.json'); r = json.load(open(conf, encoding='utf-8')).get('rembobine') or dict(t0=0, t1=0); N = round(C[-1] * 24) - (round(r['t1'] * 24) - round(r['t0'] * 24))
-    compte = lambda: sum(len(f) == 9 for f in os.listdir(img)); k0 = compte(); t1 = time.time(); dit(f'Calcul des images : {k0} sur {N} déjà faites, {n} calcul(s) en même temps, ' + ('carte graphique.' if gpu else 'processeur.')); dit('Tu peux arrêter avec Ctrl+C et relancer plus tard : ça reprend où ça en était.')
+    compte = lambda: sum(len(f) == 9 for f in os.listdir(img)); k0 = compte(); t1 = time.time(); dit(f'Calcul des images : {k0} sur {N} déjà faites, {n} calcul(s) en même temps, ' + (NOMS[gpu] if gpu else 'processeur') + '.'); dit('Tu peux arrêter avec Ctrl+C et relancer plus tard : ça reprend où ça en était.')
     env = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {})); plans = sorted(range(1, len(C)), key=lambda k: C[k - 1] - C[k]); cours, rate = {}, []
     try:
         while plans or cours:

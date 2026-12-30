@@ -67,9 +67,16 @@ def sol(objs):
 def epaule_cam(cam, t, amp=.0028):
     """Caméra tenue à l'épaule : petit flottement lent, jamais une secousse."""
     e = cam.rotation_euler; w = lambda a, b, c: math.sin(t * a + c) * .6 + math.sin(t * b + c * 2.3) * .4; cam.rotation_euler = (e[0] + amp * w(1.9, 4.3, 0), e[1] + amp * .8 * w(1.3, 3.1, 2), e[2] + amp * w(1.6, 3.7, 4))
+def eevee(W, H, spp=16):
+    """Moteur temps réel (RUSE_GPU=EEVEE) : beaucoup plus rapide que Cycles sur une carte graphique, rendu très proche."""
+    s = bpy.context.scene; r = s.render; r.engine = 'BLENDER_EEVEE'; r.resolution_x = W; r.resolution_y = H; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 95; r.use_motion_blur = False
+    e = s.eevee; e.taa_render_samples = spp; e.use_shadows = True; e.use_raytracing = True; e.ray_tracing_options.resolution_scale = '2'
+    for l in bpy.data.lights:      # ombres douces plus nettes : moins de grain
+        if l.type == 'AREA' and not l.get('reduite'): l['reduite'] = 1; l.size *= .45
+        elif l.type == 'SUN': l.angle = min(l.angle, .015)
 def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bounces=4):
     """Calcule les images i0..i1-1 ; etat(t, u) place tout ; reprend là où ça s'est arrêté."""
-    setup(W, H, spp, bounces); sc = bpy.context.scene; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0
+    eevee(W, H) if os.environ.get('RUSE_GPU') == 'EEVEE' else setup(W, H, spp, bounces); sc = bpy.context.scene; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0
     for i in (only if only is not None else range(i0, i1)):
         t = i / fps; u = (i - i0) / max(1, i1 - i0 - 1); fn = f'{dossier}/{i:05d}.jpg'; faite = os.path.exists(fn) and only is None
         if faite and not labels: continue
