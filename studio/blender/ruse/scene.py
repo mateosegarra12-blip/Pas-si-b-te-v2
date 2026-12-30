@@ -37,18 +37,26 @@ def fond(v):
 def lune(cam, t=(.3, 1, .28)):
     m = bpy.data.materials.new('lune'); m.use_nodes = True; b = bsdf(m); b.inputs['Emission Color'].default_value = (.85, .92, 1, 1); b.inputs['Emission Strength'].default_value = 2.2; d = Vector(t).normalized(); o = ball(d * 150, 5, m); o.visible_shadow = False; return o
 class Foule:
-    def __init__(s, cache, who='aus', nph=12, sacs=False, **kw):
-        a = Acteur(cache, who); sacs and a.sacs(); s.m = []
-        for i in range(nph): s.cyc = a.marche(i / nph, **kw); s.m.append(a.fige(f'{who}{i}'))
-        a.bras_bas(0); s.nph = nph; s.o = []
+    """Foule qui marche : poses figées tirées des vraies captures. genres : plusieurs démarches mélangées."""
+    def __init__(s, cache, who='aus', nph=24, sacs=False, genres=('normale',), arme=0, **kw):
+        a = Acteur(cache, who); sacs and a.sacs(); s.g = {}; s.o = []; s.nph = nph
+        if arme: f = rifle('FUSILF'); bake_children(f); f.parent = a.rig; f.scale = (.92,) * 3; a.o += [f] + list(f.children_recursive)
+        for g in genres:
+            L = []
+            for i in range(nph):
+                cyc = a.marche(i / nph, g, porte='bretelle' if arme else None, **kw)
+                if arme: a.epaule(f)
+                L.append(a.fige(f'{who}{g}{i}'))
+            s.g[g] = (L, cyc, cyc / MARCHES[g]['duree'])
         for o in a.o: bpy.data.objects.remove(o)
-    def ajoute(s, p, rz, v=1.0, ph=0, sc=1.0):
-        o = bpy.data.objects.new('H', s.m[0]); bpy.context.scene.collection.objects.link(o); o.rotation_euler = (0, 0, math.radians(rz)); o.scale = (sc,) * 3; s.o.append((o, Vector(p), rz, v, ph, sc)); return o
+    def ajoute(s, p, rz, cadence=1.0, ph=0, sc=1.0, genre=None):
+        """cadence 1 = vitesse réelle de la démarche."""
+        g = genre or list(s.g)[len(s.o) % len(s.g)]; L, cyc, v = s.g[g]; o = bpy.data.objects.new('H', L[0]); bpy.context.scene.collection.objects.link(o); o.rotation_euler = (0, 0, math.radians(rz)); o.scale = (sc,) * 3; s.o.append((o, Vector(p), rz, v * cadence * sc, ph, sc, g)); return o
     def etat(s, t, sol=None):
-        for o, p, rz, v, ph, sc in s.o:
-            d = v * t; q = p + Matrix.Rotation(math.radians(rz), 3, 'Z') @ Vector((0, -d, 0))
+        for o, p, rz, v, ph, sc, g in s.o:
+            L, cyc, _ = s.g[g]; d = v * t; q = p + Matrix.Rotation(math.radians(rz), 3, 'Z') @ Vector((0, -d, 0))
             if sol: q.z = sol(q.x, q.y)
-            o.location = q; o.data = s.m[int(((d / sc / s.cyc + ph) % 1) * s.nph) % s.nph]
+            o.location = q; o.data = L[int(((d / sc / cyc + ph) % 1) * s.nph) % s.nph]
 def sol(objs):
     """Hauteur du sol sous un point."""
     from mathutils.bvhtree import BVHTree
@@ -56,13 +64,16 @@ def sol(objs):
     def f(x, y):
         z = [h[0].z for h in (t.ray_cast(Vector((x, y, 40)), Vector((0, 0, -1))) for t in T) if h[0]]; return max(z) if z else 0
     return f
+def epaule_cam(cam, t, amp=.0028):
+    """Caméra tenue à l'épaule : petit flottement lent, jamais une secousse."""
+    e = cam.rotation_euler; w = lambda a, b, c: math.sin(t * a + c) * .6 + math.sin(t * b + c * 2.3) * .4; cam.rotation_euler = (e[0] + amp * w(1.9, 4.3, 0), e[1] + amp * .8 * w(1.3, 3.1, 2), e[2] + amp * w(1.6, 3.7, 4))
 def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bounces=4):
     """Calcule les images i0..i1-1 ; etat(t, u) place tout ; reprend là où ça s'est arrêté."""
     setup(W, H, spp, bounces); sc = bpy.context.scene; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0
     for i in (only if only is not None else range(i0, i1)):
         t = i / fps; u = (i - i0) / max(1, i1 - i0 - 1); fn = f'{dossier}/{i:05d}.jpg'; faite = os.path.exists(fn) and only is None
         if faite and not labels: continue
-        etat(t - t0, u); bpy.context.view_layer.update()
+        etat(t - t0, u); epaule_cam(sc.camera, t); bpy.context.view_layer.update()
         if labels:
             L = []
             for lab in labels:

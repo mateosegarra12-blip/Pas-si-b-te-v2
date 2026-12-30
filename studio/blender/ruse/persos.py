@@ -25,12 +25,23 @@ def asset(p, t): return HS.add_mhclo_asset(os.path.join(U, p), h, asset_type=t, 
 eye = asset('eyes/high-poly/high-poly.mhclo', 'Eyes'); asset(f"eyebrows/{C['brow']}/{C['brow']}.mhclo", 'Eyebrows'); asset('eyelashes/eyelashes01/eyelashes01.mhclo', 'Eyelashes')
 hair = asset('hair/short03/short03.mhclo', 'Hair'); suit = asset('clothes/male_casualsuit01/male_casualsuit01.mhclo', 'Clothes'); hat = asset('clothes/fedora01/fedora.mhclo', 'Clothes'); shoe = asset('clothes/shoes01/shoes01.mhclo', 'Clothes')
 bpy.context.view_layer.update()
+def relief(m, couches):
+    """Ajoute du relief par-dessus l'existant : couches = [(échelle, étirement, distance en m, distorsion)]."""
+    n, l = nodes(m)
+    for b in [x for x in n if x.type == 'BSDF_PRINCIPLED']:
+        i = b.inputs['Normal']; prev = i.links[0].from_socket if i.links else None; tc = n.new('ShaderNodeTexCoord')
+        for ech, et, dist, tord in couches:
+            mp = n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = et; l.new(tc.outputs['Object'], mp.inputs[0]); nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = ech; nz.inputs['Detail'].default_value = 5; nz.inputs['Distortion'].default_value = tord; l.new(mp.outputs[0], nz.inputs['Vector']); bu = n.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 1; bu.inputs['Distance'].default_value = dist; l.new(nz.outputs[0], bu.inputs['Height'])
+            if prev: l.new(prev, bu.inputs['Normal'])
+            prev = bu.outputs[0]
+        l.new(prev, i)
+def plis(m): relief(m, [(4.5, (1, 1, 1.7), .013, 1.1), (15, (1, 1, 1.4), .0022, .6), (420, (1, 1, 1), .0005, 0)])
 # uniforme : teinte kaki + poussière, bandes molletières sous le genou
 m = suit.material_slots[0].material; n, l = nodes(m); b = bsdf(m); s = b.inputs['Base Color'].links[0].from_socket; c = C['cloth']
 bw = n.new('ShaderNodeRGBToBW'); l.new(s, bw.inputs[0]); r = n.new('ShaderNodeValToRGB'); l.new(bw.outputs[0], r.inputs[0]); r.color_ramp.elements[0].color = (c[0] * .22, c[1] * .22, c[2] * .22, 1); r.color_ramp.elements[1].color = (*c, 1); r.color_ramp.elements[1].position = .13
 nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 5; nz.inputs['Detail'].default_value = 9; nz.inputs['Roughness'].default_value = .7; tc = n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'], nz.inputs['Vector'])
 rp = n.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .46; rp.color_ramp.elements[1].position = .70; rp.color_ramp.elements[0].color = (0, 0, 0, 1); rp.color_ramp.elements[1].color = (.75, .75, .75, 1); l.new(nz.outputs[0], rp.inputs[0])
-mx = n.new('ShaderNodeMixRGB'); mx.inputs[2].default_value = (.40, .27, .15, 1); l.new(rp.outputs[0], mx.inputs[0]); l.new(r.outputs[0], mx.inputs[1]); l.new(mx.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .95; b.inputs['Specular IOR Level'].default_value = .15
+mx = n.new('ShaderNodeMixRGB'); mx.inputs[2].default_value = (.40, .27, .15, 1); l.new(rp.outputs[0], mx.inputs[0]); l.new(r.outputs[0], mx.inputs[1]); l.new(mx.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .95; b.inputs['Specular IOR Level'].default_value = .15; plis(m)
 put = mat('molletiere' + who, tuple(x * .55 for x in c), tuple(x * 1.05 for x in c), 1.5, 1, 0, .1); n, l = nodes(put); wv = n.new('ShaderNodeTexWave'); wv.bands_direction = 'Z'; wv.inputs['Scale'].default_value = 5; wv.inputs['Distortion'].default_value = .6; tc = n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'], wv.inputs['Vector'])
 bu = next(x for x in n if x.type == 'BUMP'); bu.inputs['Strength'].default_value = .45; bu.inputs['Distance'].default_value = .008; l.new(wv.outputs[0], bu.inputs['Height']); suit.data.materials.append(put)
 sw = suit.matrix_world; pk = 0
@@ -50,7 +61,22 @@ def skin(mat_, noise=14):
     for b in [x for x in n if x.type == 'BSDF_PRINCIPLED']:
         b.inputs['Roughness'].default_value = .52; b.inputs['Subsurface Weight'].default_value = .1; b.inputs['Subsurface Scale'].default_value = .008; i = b.inputs['Base Color']
         s0 = i.links[0].from_socket; mx = n.new('ShaderNodeMixRGB'); mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = noise; nz.inputs['Detail'].default_value = 9; nz.inputs['Roughness'].default_value = .7; tc = n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'], nz.inputs['Vector'])
-        rp = n.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].position = .36; e[1].position = .6; e[0].color = (*C['sk'][0], 1); e[1].color = (*C['sk'][1], 1); l.new(nz.outputs[0], rp.inputs[0]); l.new(s0, mx.inputs[1]); l.new(rp.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], i)
+        rp = n.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].position = .36; e[1].position = .6; e[0].color = (*C['sk'][0], 1); e[1].color = (*C['sk'][1], 1); l.new(nz.outputs[0], rp.inputs[0]); l.new(s0, mx.inputs[1]); l.new(rp.outputs[0], mx.inputs[2]); der = mx.outputs[0]
+        def couche(src, coul, f, ech, p0, p1, att=None):   # tache de couleur dosée par un bruit (et par une zone peinte)
+            q = n.new('ShaderNodeTexNoise'); q.inputs['Scale'].default_value = ech; q.inputs['Detail'].default_value = 6; q.inputs['Roughness'].default_value = .75; l.new(tc.outputs['Object'], q.inputs['Vector']); g = n.new('ShaderNodeMapRange'); g.inputs['From Min'].default_value = p0; g.inputs['From Max'].default_value = p1; g.inputs['To Max'].default_value = f; l.new(q.outputs[0], g.inputs[0]); k = g.outputs[0]
+            if att: at = n.new('ShaderNodeAttribute'); at.attribute_name = att; mu = n.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; l.new(k, mu.inputs[0]); l.new(at.outputs['Fac'], mu.inputs[1]); k = mu.outputs[0]
+            m_ = n.new('ShaderNodeMixRGB'); l.new(k, m_.inputs[0]); l.new(src, m_.inputs[1]); m_.inputs[2].default_value = (*coul, 1); return m_.outputs[0]
+        der = couche(der, (.30, .085, .05), .42, 60, .40, .62, 'rouge'); der = couche(der, (.060, .040, .030), dict(aus=.42, pote=.62, turc=.72)[who], 330, .30, .58, 'barbe'); der = couche(der, (.17, .105, .06), .60, 11, .50, .70); l.new(der, i)
+        ro = n.new('ShaderNodeMapRange'); ro.inputs['To Min'].default_value = .36; ro.inputs['To Max'].default_value = .72; l.new(nz.outputs[0], ro.inputs[0]); l.new(ro.outputs[0], b.inputs['Roughness'])
+    relief(mat_, [(38, (1, 1, 1), .0035, .5), (260, (1, 1, 1), .0011, 0)])
+# zones du visage : barbe de trois jours, pommettes et nez rougis par le soleil
+ew = [eye.matrix_world @ v.co for v in eye.data.vertices]; EZ = sum(p.z for p in ew) / len(ew); EY = min(p.y for p in ew); lisse = lambda u: max(0, min(1, u)) ** 2 * (3 - 2 * max(0, min(1, u)))
+kb = h.data.shape_keys; pos = [h.matrix_world @ (b0.co + sum(((k.data[i_].co - b0.co) * k.value for k in kb.key_blocks[1:] if k.value), Vector())) for i_, b0 in enumerate(kb.key_blocks[0].data)]
+ab, ar = (h.data.attributes.new(k, 'FLOAT', 'POINT') for k in ('barbe', 'rouge')); memes = len(pos) == len(h.data.vertices); print('ZONES', memes, round(EZ, 3), round(EY, 3))
+if memes:
+    for i_, p in enumerate(pos):
+        dz, dy, x = EZ - p.z, p.y - EY, abs(p.x); haut = .052 + .35 * max(0, .03 - x) - .30 * max(0, x - .045); levre = (1 - lisse((x - .020) / .008)) * (1 - lisse((abs(dz - .072) - .007) / .004)); ab.data[i_].value = lisse((dz - haut) / .012) * (1 - lisse((dz - .135) / .02)) * (1 - lisse((dy - .095) / .025)) * (1 - levre)
+        ar.data[i_].value = lisse(1 - abs(dz - .030) / .028) * (1 - lisse((dy - .06) / .03))
 for sl in h.material_slots: skin(sl.material)
 # coiffe
 wm = [hat.matrix_world @ v.co for v in hat.data.vertices]; zmin, zmax = min(p.z for p in wm), max(p.z for p in wm); cx0 = sum(p.x for p in wm) / len(wm); cy0 = sum(p.y for p in wm) / len(wm)

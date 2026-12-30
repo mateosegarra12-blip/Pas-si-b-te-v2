@@ -65,3 +65,11 @@ Test : `test-soldat.jpg` (`studio/blender/ruse/test_soldat.py`, à lancer dans l
 
 ## Langues
 Scripts en français et en allemand (`-de`). En allemand, écrire les nombres en toutes lettres pour la voix.
+
+## Mouvements des personnages
+
+- La marche vient de vraies captures de mouvement (`marches.json`, extrait par `marches.py`), jamais d'une formule. Démarches : normale, souple, posee, lente, vive, ferme, simple, lourde, voutee, furtive, prudente.
+- `d = acteur.va(t, 'lente')` place la pose et renvoie la distance parcourue : avancer le personnage de `d`, rien d'autre, sinon les pieds glissent.
+- `Foule(..., genres=(...))` mélange plusieurs démarches ; `arme=1` met le fusil à la bretelle.
+- Un personnage immobile respire : appeler `acteur.vit(t)`.
+- Données de mouvement : CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (créée avec le financement NSF EIA-0196217), libre d'usage.
