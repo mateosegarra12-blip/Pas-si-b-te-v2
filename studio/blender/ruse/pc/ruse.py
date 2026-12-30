@@ -57,20 +57,28 @@ def memoire():
         else: g = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 1e9
     except Exception: g = 8
     return max(1, min(4, int((g - 3) / 3), (os.cpu_count() or 4) // 2))
-def mesure(c, gpu, delai=900):
-    """Secondes par image sur un plan de la vidéo 01, ou None si ce moteur ne marche pas ici."""
-    d = os.path.join(T, 'essai'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); e = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {})); j = os.path.join(T, f'essai-{gpu or "processeur"}.txt')
+def mesure(c, gpu, n=1, delai=900):
+    """Secondes par image (n calculs en même temps) sur un plan de la vidéo 01, ou None si ce moteur ne marche pas ici."""
+    e = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {})); D = [os.path.join(T, 'essai', str(k)) for k in range(n)]; shutil.rmtree(os.path.join(T, 'essai'), ignore_errors=True); P = []; t = time.time()
+    for k, d in enumerate(D):
+        os.makedirs(d); f = open(os.path.join(T, f'essai-{gpu or "processeur"}-{n}{k}.txt'), 'w', encoding='utf-8'); P.append((subprocess.Popen([PY, os.path.join('videos', 'v01_fusil.py'), c, d, '9', '576', '1024', '6', '.1,.2,.3,.4,.5,.6,.7,.8' if gpu == 'EEVEE' else '.1,.3,.5,.7'], stdout=f, stderr=subprocess.STDOUT, env=e, cwd=PROG), f))
     try:
-        with open(j, 'w', encoding='utf-8') as f: r = subprocess.run([PY, os.path.join('videos', 'v01_fusil.py'), c, d, '9', '576', '1024', '6', '.1,.3,.5,.7,.9'], stdout=f, stderr=subprocess.STDOUT, env=e, cwd=PROG, timeout=delai).returncode
-    except subprocess.TimeoutExpired: return None
-    F = sorted(glob.glob(os.path.join(d, '*.jpg')), key=os.path.getmtime)
-    if r or len(F) != 5: return None
-    # une image noire, unie ou rose signale un pilote qui ne suit pas
-    q = subprocess.run([PY, '-c', "import sys,numpy as n;from PIL import Image;a=n.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float);m=a.mean((0,1));sys.exit(not(40<a.mean()<220 and a.std()>15 and m[1]>.55*m[0]))", F[2]], env=ENV)
-    M = [os.path.getmtime(x) for x in F]; return (M[-1] - M[0]) / 4 if q.returncode == 0 else None      # la 1re image (préparation) ne compte pas
+        for p, f in P: p.wait(max(1, delai - (time.time() - t)))
+    except subprocess.TimeoutExpired: pass
+    finally:
+        for p, f in P: p.poll() is None and (p.kill(), p.wait()); f.close()
+    v = []
+    for (p, f), d in zip(P, D):
+        F = sorted(glob.glob(os.path.join(d, '[0-9]*.jpg')), key=os.path.getmtime)
+        if p.returncode or len(F) < 4: return None
+        # une image noire, unie ou rose signale un pilote qui ne suit pas
+        q = subprocess.run([PY, '-c', "import sys,numpy as n;from PIL import Image;a=n.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float);m=a.mean((0,1));sys.exit(not(40<a.mean()<220 and a.std()>15 and m[1]>.55*m[0]))", F[2]], env=ENV)
+        if q.returncode: return None
+        M = [os.path.getmtime(x) for x in F]; v.append((M[-1] - M[0]) / (len(M) - 1))      # la 1re image (préparation) ne compte pas
+    return max(v) / n
 NOMS = dict(EEVEE='moteur rapide sur la carte graphique', OPTIX='moteur lent sur la carte (OPTIX)', CUDA='moteur lent sur la carte (CUDA)', HIP='moteur lent sur la carte (HIP)', ONEAPI='moteur lent sur la carte (ONEAPI)')
 def reglage(c, carte, refaire):
-    f = os.path.join(T, 'reglage-2.json')
+    f = os.path.join(T, 'reglage-3.json')
     if carte == 'non': return None, memoire()
     if os.path.exists(f) and not refaire: r = json.load(open(f)); return r['carte'], r['n']
     dit('Essai de vitesse (une seule fois, la première image peut prendre quelques minutes)...'); best = None
@@ -80,7 +88,11 @@ def reglage(c, carte, refaire):
         if g == 'EEVEE' and v and v < 6: break
     cpu = None
     if not best or best[1] >= 6: cpu = mesure(c, None); dit('  processeur : ' + (f'{cpu:.1f} s par image' if cpu else 'essai raté'))
-    g = best and (carte == 'oui' or not cpu or best[1] < cpu * .9); r = dict(carte=best[0] if g else None, n=1 if g else memoire()); json.dump(r, open(f, 'w')); dit('  Choix :', NOMS[best[0]] if g else 'processeur'); return r['carte'], r['n']
+    g = best and (carte == 'oui' or not cpu or best[1] < cpu * .9); r = dict(carte=best[0] if g else None, n=1 if g else memoire())
+    if r['carte'] == 'EEVEE' and memoire() > 1:
+        v = mesure(c, 'EEVEE', 2); dit('  deux calculs à la fois : ' + (f'{v:.1f} s par image' if v else 'ne passe pas'))
+        if v and v < best[1] * .85: r['n'] = 2
+    json.dump(r, open(f, 'w')); dit('  Choix :', NOMS[best[0]] if g else 'processeur'); return r['carte'], r['n']
 def main():
     a = argparse.ArgumentParser(); a.add_argument('video', nargs='?', default='v01_fusil'); a.add_argument('--voix'); a.add_argument('--langue', default='de'); a.add_argument('--carte', default='auto', choices=('auto', 'oui', 'non')); a.add_argument('--essai', action='store_true'); a = a.parse_args(); v = a.video
     src = os.path.join(PROG, 'videos', v + '.py')
