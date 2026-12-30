@@ -80,6 +80,6 @@ def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bo
                 p = lab['p'](t - t0) if callable(lab['p']) else lab['p']; c = w2c(sc, sc.camera, Vector(p)); L.append([c.x, 1 - c.y, c.z])
             J[i] = L
         if faite: continue
-        sc.render.filepath = fn; bpy.ops.render.render(write_still=True); k += 1
+        tmp = fn[:-4] + '_tmp.jpg'; sc.render.filepath = tmp; bpy.ops.render.render(write_still=True); os.replace(tmp, fn); k += 1
     if labels: json.dump(dict(labels=[{a: b for a, b in l.items() if a != 'p'} for l in labels], pos=J), open(f'{dossier}/lab_{i0:05d}.json', 'w'))
     print('RENDU', i0, i1, k, 'images', round((time.time() - T) / max(1, k), 2), 's/image', flush=True)

@@ -1,0 +1,111 @@
+"""Fabrique une vidéo « Ruse de guerre » sur un PC (Windows, Linux). Lancé par ruse.ps1, bibliothèque standard seulement.
+python ruse.py <vidéo> [--voix fichier.mp3] [--langue de] [--carte auto|oui|non] [--essai]"""
+import sys, os, subprocess, json, time, argparse, urllib.request, zipfile, tarfile, io, shutil, hashlib, glob, re, ctypes
+from concurrent.futures import ThreadPoolExecutor
+ICI = os.path.dirname(os.path.abspath(__file__)); PROG = os.path.join(ICI, 'programme'); T = os.environ['RUSE_DIR']; UV = os.environ['RUSE_UV']; WIN = os.name == 'nt'
+PY = os.path.join(T, 'py', 'Scripts' if WIN else 'bin', 'python.exe' if WIN else 'python')
+ENV = dict(os.environ, PYTHONUTF8='1', PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', HF_HUB_DISABLE_XET='1', HF_HUB_DISABLE_SYMLINKS_WARNING='1', HF_HOME=os.path.join(T, 'whisper'), BLENDER_USER_RESOURCES=os.path.join(T, 'blender')); ENV.pop('RUSE_GPU', None)
+def dit(*a): print(*a, flush=True)
+def stop(m): dit('\nARRÊT : ' + m); sys.exit(1)
+def lance(cmd, journal, env=None, quoi=''):
+    with open(journal, 'w', encoding='utf-8') as f: r = subprocess.run([str(x) for x in cmd], stdout=f, stderr=subprocess.STDOUT, env=env or ENV, cwd=PROG).returncode
+    if r:
+        fin = open(journal, encoding='utf-8', errors='replace').read()[-1500:]; dit(fin)
+        if WIN and 'DLL load failed' in fin: dit("Il manque sûrement un composant Microsoft gratuit : installe https://aka.ms/vs/17/release/vc_redist.x64.exe puis relance.")
+        stop(f'{quoi or "une étape"} a échoué. Envoie à Claude le fichier {journal}')
+def prend(url, nom):
+    f = os.path.join(T, nom)
+    if os.path.exists(f): return f
+    for k in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'ruse'}), timeout=60) as r, open(f + '.tmp', 'wb') as o: shutil.copyfileobj(r, o, 1 << 20)
+            os.replace(f + '.tmp', f); return f
+        except Exception as e: err = e; time.sleep(3 * (k + 1))
+    stop(f'téléchargement impossible ({url}) : {err}')
+def installe():
+    ok = os.path.join(T, 'installe-1')
+    if os.path.exists(ok): return
+    if shutil.disk_usage(T).free < 8e9: stop('il faut au moins 8 Go libres sur le disque.')
+    dit('Première fois : installation (quelques Go à télécharger, une seule fois).'); J = os.path.join(T, 'journal-installation.txt')
+    dit('  1/4 Blender et les outils Python...')
+    if not os.path.exists(PY): lance([UV, 'venv', '--python', '3.13', os.path.join(T, 'py')], J, quoi='Python')
+    lance([UV, 'pip', 'install', '--python', PY, 'bpy==5.3.1', 'numpy', 'pillow', 'fonttools', 'brotli', 'faster-whisper', 'imageio-ffmpeg'], J, quoi="l'installation des outils")
+    dit('  2/4 Personnages...'); z = prend('https://codeload.github.com/makehumancommunity/mpfb2/zip/refs/heads/master', 'mpfb.zip')
+    with zipfile.ZipFile(z) as f: f.extractall(os.path.join(T, 'mpfb'))
+    dit('  3/4 Vêtements et visages...'); b = open(prend('http://archive.ubuntu.com/ubuntu/pool/universe/m/makehuman/makehuman-data_1.1.1-1_all.deb', 'mh.deb'), 'rb').read(); p = 8; mh = os.path.join(T, 'mh')
+    while p < len(b):      # un .deb est une archive « ar »
+        nom = b[p:p + 16].decode().strip().strip('/'); n = int(b[p + 48:p + 58]); d = b[p + 60:p + 60 + n]; p += 60 + n + n % 2
+        if nom.startswith('data.tar'):
+            with tarfile.open(fileobj=io.BytesIO(d)) as t: t.extractall(mh, [m for m in t.getmembers() if m.isfile() and '/makehuman/data/' in m.name], filter='data')
+    lance([PY, os.path.join(ICI, 'ext.py'), os.path.join(T, 'mpfb', 'mpfb2-master', 'src', 'mpfb'), os.path.join(mh, 'usr', 'share', 'makehuman', 'data')], J, quoi="l'installation des personnages")
+    dit('  4/4 Police...'); u = json.load(urllib.request.urlopen('https://registry.npmjs.org/@fontsource/russo-one/latest', timeout=60))['dist']['tarball']
+    with tarfile.open(prend(u, 'police.tgz')) as t: open(os.path.join(T, 'r.woff2'), 'wb').write(t.extractfile('package/files/russo-one-latin-400-normal.woff2').read())
+    lance([PY, '-c', 'import sys;from fontTools.ttLib import TTFont;f=TTFont(sys.argv[1]);f.flavor=None;f.save(sys.argv[2])', os.path.join(T, 'r.woff2'), os.path.join(T, 'r.ttf')], J, quoi='la police')
+    open(ok, 'w').close(); dit('  Installation terminée.')
+def decors():
+    c = os.path.join(T, 'cache'); os.makedirs(c, exist_ok=True); h = hashlib.sha1(b''.join(open(os.path.join(PROG, f), 'rb').read() for f in ('base.py', 'decors.py', 'persos.py'))).hexdigest()[:12]; m = os.path.join(c, 'pret-' + h)
+    if os.path.exists(m): return c
+    dit('Fabrication des décors et des soldats (une seule fois)...')
+    with ThreadPoolExecutor(min(3, memoire())) as q: list(q.map(lambda x: lance([PY, x[0], c, x[1]], os.path.join(c, x[1] + '.txt'), quoi=x[1]), [('decors.py', k) for k in ('tranchee', 'front', 'plage', 'cote')] + [('persos.py', k) for k in ('aus', 'turc', 'pote')]))
+    open(m, 'w').close(); return c
+def memoire():
+    """Nombre de calculs en même temps que la mémoire permet (environ 3 Go chacun)."""
+    try:
+        if WIN:
+            class M(ctypes.Structure): _fields_ = [('n', ctypes.c_ulong), ('l', ctypes.c_ulong)] + [(k, ctypes.c_ulonglong) for k in 'abcdefg']
+            m = M(); m.n = ctypes.sizeof(M); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)); g = m.a / 1e9
+        else: g = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 1e9
+    except Exception: g = 8
+    return max(1, min(4, int((g - 3) / 3), (os.cpu_count() or 4) // 2))
+def mesure(video, c, gpu):
+    d = os.path.join(T, 'essai'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); e = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {})); j = os.path.join(T, f'essai-{gpu or "processeur"}.txt')
+    try:
+        with open(j, 'w', encoding='utf-8') as f: r = subprocess.run([PY, os.path.join('videos', video + '.py'), c, d, '9', '576', '1024', '6', '.1,.3,.5,.7,.9'], stdout=f, stderr=subprocess.STDOUT, env=e, cwd=PROG, timeout=900).returncode
+    except subprocess.TimeoutExpired: return None
+    F = sorted(os.path.getmtime(x) for x in glob.glob(os.path.join(d, '*.jpg')))
+    return (F[-1] - F[0]) / (len(F) - 1) if r == 0 and len(F) == 5 else None      # la 1re image (préparation) ne compte pas
+def reglage(video, c, carte, refaire):
+    f = os.path.join(T, 'reglage.json')
+    if carte == 'non': return None, memoire()
+    if os.path.exists(f) and not refaire: r = json.load(open(f)); return r['carte'], r['n']
+    dit("Essai de vitesse : processeur contre carte graphique (quelques minutes, une seule fois)..."); cpu = mesure(video, c, None); n = memoire(); best = None
+    dit(f'  processeur : {cpu:.1f} s par image' if cpu else '  processeur : essai raté')
+    for g in ('OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
+        v = mesure(video, c, g)
+        if v: dit(f'  carte graphique ({g}) : {v:.1f} s par image')
+        if v and (best is None or v < best[1]): best = (g, v)
+    if not best: dit('  carte graphique : non utilisable, on garde le processeur.')
+    g = best and (carte == 'oui' or not cpu or best[1] < cpu * .9); r = dict(carte=best[0] if g else None, n=1 if g else n); json.dump(r, open(f, 'w')); dit('  Choix :', 'carte graphique' if g else 'processeur'); return r['carte'], r['n']
+def main():
+    a = argparse.ArgumentParser(); a.add_argument('video', nargs='?', default='v01_fusil'); a.add_argument('--voix'); a.add_argument('--langue', default='de'); a.add_argument('--carte', default='auto', choices=('auto', 'oui', 'non')); a.add_argument('--essai', action='store_true'); a = a.parse_args(); v = a.video
+    src = os.path.join(PROG, 'videos', v + '.py')
+    if not os.path.exists(src): stop(f'la vidéo « {v} » n\'existe pas. Disponibles : ' + ', '.join(sorted(os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', '*.py')))))
+    voix = os.path.abspath(a.voix) if a.voix else os.path.join(ICI, 'voix', v + '.mp3')
+    if not os.path.exists(voix): stop(f'je ne trouve pas la voix : {voix}')
+    os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); c = decors(); gpu, n = reglage(v, c, a.carte, a.essai)
+    if a.essai: return
+    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img'); os.makedirs(img, exist_ok=True)
+    ff = subprocess.run([PY, '-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'], capture_output=True, text=True, env=ENV).stdout.strip(); lance([ff, '-v', 'error', '-y', '-i', voix, '-ac', '1', '-ar', '16000', os.path.join(J, 'v16.wav'), '-ac', '1', '-ar', '48000', os.path.join(J, 'voix.wav')], os.path.join(J, 'son.txt'), quoi='la lecture de la voix')
+    mots = os.path.join(J, 'mots.json')
+    if not os.path.exists(mots): dit('Lecture de la voix, mot par mot...'); lance([PY, 'mots.py', os.path.join(J, 'v16.wav'), mots + '.tmp', a.langue], os.path.join(J, 'mots.txt'), quoi='la lecture des mots'); os.replace(mots + '.tmp', mots)
+    s = open(src, encoding='utf-8').read(); C = eval(re.search(r'^CUTS = (.*)$', s, re.M)[1]); conf = os.path.join(PROG, 'videos', v + '.json'); r = json.load(open(conf, encoding='utf-8')).get('rembobine') or dict(t0=0, t1=0); N = round(C[-1] * 24) - (round(r['t1'] * 24) - round(r['t0'] * 24))
+    compte = lambda: sum(len(f) == 9 for f in os.listdir(img)); k0 = compte(); t1 = time.time(); dit(f'Calcul des images : {k0} sur {N} déjà faites, {n} calcul(s) en même temps, ' + ('carte graphique.' if gpu else 'processeur.')); dit('Tu peux arrêter avec Ctrl+C et relancer plus tard : ça reprend où ça en était.')
+    env = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {})); plans = sorted(range(1, len(C)), key=lambda k: C[k - 1] - C[k]); cours, rate = {}, []
+    try:
+        while plans or cours:
+            while plans and len(cours) < n:
+                k = plans.pop(0); f = open(os.path.join(J, f'plan{k:02d}.txt'), 'w', encoding='utf-8'); cours[k] = (subprocess.Popen([PY, os.path.join('videos', v + '.py'), c, img, str(k), '576', '1024', '6'], stdout=f, stderr=subprocess.STDOUT, env=env, cwd=PROG), f)
+            time.sleep(2)
+            for k, (p, f) in list(cours.items()):
+                if p.poll() is not None:
+                    f.close(); del cours[k]
+                    if p.returncode: rate.append(k)
+            q = compte(); d = q - k0; reste = f'reste environ {(N - q) * (time.time() - t1) / d / 60:.0f} min' if d > 8 else 'estimation en cours'; print(f'\r  {q}/{N} images, {reste}          ', end='', flush=True)
+    except KeyboardInterrupt:
+        for p, f in cours.values(): p.terminate()
+        dit('\nArrêté. Relance la même commande pour continuer.'); sys.exit(1)
+    dit('')
+    if rate or compte() < N: stop(f'plans ratés : {rate}. Relance la même commande ; si ça recommence, envoie à Claude les fichiers planXX.txt du dossier {J}')
+    dit('Montage...'); fin = os.path.join(ICI, 'videos_finies'); os.makedirs(fin, exist_ok=True); out = os.path.join(fin, f'{v}-{a.langue}.mp4'); lance([PY, 'montage.py', img, mots, os.path.join(J, 'voix.wav'), os.path.join(T, 'r.ttf'), out], os.path.join(J, 'montage.txt'), dict(ENV, RUSE_CONF=conf, FFMPEG=ff), 'le montage')
+    dit(f'\nTERMINÉ en {(time.time() - t0) / 60:.0f} min : {out}')
+if __name__ == '__main__': main()

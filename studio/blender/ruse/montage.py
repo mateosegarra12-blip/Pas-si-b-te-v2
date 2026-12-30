@@ -135,6 +135,7 @@ def son():
     out = out * duck[:, None] + vv[:, None]; out = np.tanh(out * 1.05) * .93; f = OUT + '.wav'
     with wave.open(f, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())
     return f
+def octets(i): return image(i).tobytes()
 if __name__ == '__main__':
     if AP:
         for i in AP: image(i).save(f'{OUT}_{i:05d}.jpg', quality=90)
@@ -142,7 +143,6 @@ if __name__ == '__main__':
     from multiprocessing import Pool
     ff = os.environ.get('FFMPEG', 'ffmpeg'); wav = son()
     p = subprocess.Popen([ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
-    def octets(i): return image(i).tobytes()
-    with Pool(4) as q:
+    with Pool(max(2, min(8, os.cpu_count() or 4))) as q:
         for b in q.imap(octets, range(N), chunksize=4): p.stdin.write(b)
     p.stdin.close(); p.wait(); os.remove(wav); print('OK', OUT, N, 'images', round(DUR, 2), 's')

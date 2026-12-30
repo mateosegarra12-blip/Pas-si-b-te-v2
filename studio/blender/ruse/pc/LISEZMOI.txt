@@ -1,0 +1,25 @@
+﻿RUSE DE GUERRE - VERSION PC
+
+1. Clic droit sur le zip > "Extraire tout" (ne lance rien depuis l'intérieur du zip).
+2. Ouvre le dossier Ruse-PC, puis double-clique sur LANCER.bat.
+   Ou, dans PowerShell ouvert dans ce dossier :
+       powershell -ExecutionPolicy Bypass -File .\ruse.ps1
+3. La première fois, tout s'installe tout seul (il faut Internet et 8 Go libres).
+4. La vidéo finie arrive dans Ruse-PC\videos_finies.
+
+ARRÊTER ET REPRENDRE
+Ctrl+C pour arrêter. Relance la même commande : ça reprend où ça en était.
+
+UNE AUTRE VIDÉO
+Claude te donne deux fichiers, par exemple v02_xxx.py et v02_xxx.json.
+Mets-les dans programme\videos, mets ta voix dans voix\v02_xxx.mp3, puis :
+       powershell -ExecutionPolicy Bypass -File .\ruse.ps1 -Video v02_xxx
+
+OPTIONS
+  -Voix C:\chemin\voix.mp3    prendre une autre voix
+  -Langue fr                  langue de la voix (de, fr, en...)
+  -Carte non                  ne pas utiliser la carte graphique
+  -Essai                      refaire seulement le test de vitesse
+
+TOUT SUPPRIMER
+Efface Ruse-PC et le dossier Ruse qui se trouve dans %LOCALAPPDATA%.

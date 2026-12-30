@@ -125,8 +125,15 @@ def look(cam, p, t, lens=35, f=0, roll=0):
 def setup(W, H, spp, bounces=4):
     import addon_utils; addon_utils.enable('cycles'); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
     c.samples = spp; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_quality = 'FAST' if spp < 9 else 'BALANCED'
+    if os.environ.get('RUSE_GPU'): carte(s)
     c.max_bounces = bounces; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 3; c.transparent_max_bounces = 18; c.caustics_reflective = c.caustics_refractive = False; c.seed = 3
     c.sample_clamp_indirect = 3; s.render.use_persistent_data = True; s.render.resolution_x = W; s.render.resolution_y = H; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 95
+def carte(s):
+    """Calcule sur la carte graphique si RUSE_GPU vaut OPTIX, CUDA, HIP ou ONEAPI."""
+    k = os.environ['RUSE_GPU']; p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = k; p.refresh_devices(); ok = 0
+    for d in p.devices: d.use = d.type == k; ok += d.use
+    if not ok: raise SystemExit('PAS DE CARTE ' + k)
+    s.cycles.device = 'GPU'; s.cycles.denoising_use_gpu = True; print('CARTE', [d.name for d in p.devices if d.use], flush=True)
 def bake_all():
     """Fige tous les modificateurs : gros gain de temps à chaque image."""
     for o in list(bpy.context.scene.objects):
