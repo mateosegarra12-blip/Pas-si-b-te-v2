@@ -1,5 +1,5 @@
 ﻿# Fabrique une vidéo « Ruse de guerre ».   .\ruse.ps1      ou      .\ruse.ps1 -Video v02_xxx -Voix C:\chemin\voix.mp3 -Langue de
-param([string]$Video = "v01_fusil", [string]$Voix = "", [string]$Langue = "de", [ValidateSet("auto","oui","non")][string]$Carte = "auto", [switch]$Essai)
+param([string]$Video = "", [string]$Voix = "", [string]$Langue = "de", [ValidateSet("auto","oui","non")][string]$Carte = "auto", [switch]$Essai)
 $ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 if ($env:OS -eq "Windows_NT") { try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { } }
@@ -18,7 +18,8 @@ if (-not $env:RUSE_UV) {
         Remove-Item $zip
     }
 }
-$suite = @("run", "--no-project", "--python", "3.13", (Join-Path $PSScriptRoot "ruse.py"), $Video, "--langue", $Langue, "--carte", $Carte)
+$suite = @("run", "--no-project", "--python", "3.13", (Join-Path $PSScriptRoot "ruse.py"), "--langue", $Langue, "--carte", $Carte)
+if ($Video) { $suite += $Video }
 if ($Voix) { $suite += @("--voix", (Resolve-Path $Voix).Path) }
 if ($Essai) { $suite += "--essai" }
 & $env:RUSE_UV @suite

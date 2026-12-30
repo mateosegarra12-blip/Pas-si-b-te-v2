@@ -102,8 +102,15 @@ def reglage(c, carte, refaire):
         v = mesure(c, 'EEVEE', 2); dit('  deux calculs à la fois : ' + (f'{v:.1f} s par image' if v else 'ne passe pas'))
         if v and v < best[1] * .85: r['n'] = 2
     json.dump(r, open(f, 'w')); dit('  Choix :', NOMS[best[0]] if g else 'processeur'); return r['carte'], r['n']
+def choisit(langue):
+    """Sans nom donné : la vidéo la plus récente qui a sa voix et qui n'est pas encore finie."""
+    L = sorted((os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', 'v*.py'))), reverse=True); L = [x for x in L if os.path.exists(os.path.join(ICI, 'voix', x + '.mp3'))]
+    if not L: stop('aucune voix trouvée dans le dossier voix.')
+    for x in L:
+        if not os.path.exists(os.path.join(ICI, 'videos_finies', f'{x}-{langue}.mp4')): return x
+    dit('Toutes les vidéos sont déjà faites, elles sont dans le dossier videos_finies.'); sys.exit(0)
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('video', nargs='?', default='v01_fusil'); a.add_argument('--voix'); a.add_argument('--langue', default='de'); a.add_argument('--carte', default='auto', choices=('auto', 'oui', 'non')); a.add_argument('--essai', action='store_true'); a = a.parse_args(); v = a.video
+    a = argparse.ArgumentParser(); a.add_argument('video', nargs='?', default=''); a.add_argument('--voix'); a.add_argument('--langue', default='de'); a.add_argument('--carte', default='auto', choices=('auto', 'oui', 'non')); a.add_argument('--essai', action='store_true'); a = a.parse_args(); v = a.video or choisit(a.langue); dit('Vidéo :', v)
     src = os.path.join(PROG, 'videos', v + '.py')
     if not os.path.exists(src): stop(f'la vidéo « {v} » n\'existe pas. Disponibles : ' + ', '.join(sorted(os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', '*.py')))))
     voix = os.path.abspath(a.voix) if a.voix else os.path.join(ICI, 'voix', v + '.mp3')
@@ -115,7 +122,7 @@ def main():
     mots = os.path.join(J, 'mots.json')
     if not os.path.exists(mots): dit('Lecture de la voix, mot par mot...'); lance([PY, 'mots.py', os.path.join(J, 'v16.wav'), mots + '.tmp', a.langue], os.path.join(J, 'mots.txt'), quoi='la lecture des mots'); os.replace(mots + '.tmp', mots)
     s = open(src, encoding='utf-8').read(); C = eval(re.search(r'^CUTS = (.*)$', s, re.M)[1]); conf = os.path.join(PROG, 'videos', v + '.json'); r = json.load(open(conf, encoding='utf-8')).get('rembobine') or dict(t0=0, t1=0); N = round(C[-1] * 24) - (round(r['t1'] * 24) - round(r['t0'] * 24))
-    compte = lambda: sum(len(f) == 9 for f in os.listdir(img)); k0 = compte(); t1 = time.time(); dit(f'Calcul des images : {k0} sur {N} déjà faites, {n} calcul(s) en même temps, ' + (NOMS[gpu] if gpu else 'processeur') + '.'); dit('Tu peux arrêter avec Ctrl+C et relancer plus tard : ça reprend où ça en était.')
+    compte = lambda: sum(len(f) == 9 and f.endswith('.jpg') for f in os.listdir(img)); k0 = compte(); t1 = time.time(); dit(f'Calcul des images : {k0} sur {N} déjà faites, {n} calcul(s) en même temps, ' + (NOMS[gpu] if gpu else 'processeur') + '.'); dit('Tu peux arrêter avec Ctrl+C et relancer plus tard : ça reprend où ça en était.')
     env = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {}))
     if gpu == 'EEVEE' and n == 1 and memoire() > 1: n = 2; env['RUSE_VERROU'] = os.path.join(T, 'verrou')      # un plan se calcule, le suivant se prépare
     plans = sorted(range(1, len(C)), key=lambda k: C[k - 1] - C[k]); cours, rate, repris = {}, [], False
