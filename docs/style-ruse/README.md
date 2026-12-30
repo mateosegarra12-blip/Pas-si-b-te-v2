@@ -74,3 +74,6 @@ Scripts en français et en allemand (`-de`). En allemand, écrire les nombres en
 - `Foule(..., genres=(...))` mélange plusieurs démarches ; `arme=1` met le fusil à la bretelle.
 - Un personnage immobile respire : appeler `acteur.vit(t)`.
 - Données de mouvement : CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (créée avec le financement NSF EIA-0196217), libre d'usage.
+
+- Nuit : toujours ajouter une lumière douce bleutée côté caméra sur les visages (vidéo 01, plans 14 et 20 : trop sombres ; modèle à suivre : vidéo 02, plans 22 et 23).
+- Fumée, verre, eau claire : matière en mode BLENDED, sinon grain sur le moteur rapide.
