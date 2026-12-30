@@ -83,3 +83,4 @@ Scripts en français et en allemand (`-de`). En allemand, écrire les nombres en
 ## Ajouts de la vidéo 03 (réutilisables)
 - `arbres.py` : arbre mort vrai ou blindé qui s'ouvre, canon de 75, carnet qui se dessine, scie. `terrains.py` : champ de bataille 1914-1918, atelier. `soldats.py` : soldats français et allemand de 1915, peintre (faits à partir de personnages existants, table `DERIVE`).
 - Langue de la vidéo : clé `langue` du fichier `.json`. En français, les apostrophes sont recollées automatiquement dans les sous-titres.
+- Sous-titres : le script écrit est copié dans `videos/<nom>.txt` ; le montage en reprend le texte exact, la voix ne donne que les temps (la transcription change d'un PC à l'autre).

@@ -1,7 +1,7 @@
 """Montage final : images + étiquettes + sous-titres + son.
 python montage.py <images> <mots.json> <voix.wav> <police.ttf> <sortie.mp4> [n° d'images d'aperçu, séparés par des virgules]
 Les réglages propres à la vidéo sont dans videos/<nom>.json (corrections de mots, mots en vert, bruitages, rembobinage, compteur)."""
-import sys, os, json, glob, math, subprocess, wave
+import sys, os, json, glob, math, difflib, subprocess, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 IMG, MOTS, VOIX, TTF, OUT = sys.argv[1:6]; AP = [int(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
@@ -13,6 +13,27 @@ DUR = len(voix) / SR + C.get('queue', .1); N = round(DUR * FPS)
 police = {}
 def F(s): return police.setdefault(s, ImageFont.truetype(TTF, s))
 # ---------------------------------------------------------------- sous-titres
+def au_script(R):
+    """Le texte vient du script écrit (videos/<nom>.txt), la voix ne donne que les temps : aucune faute d'écoute à l'écran."""
+    f = os.environ['RUSE_CONF'][:-5] + '.txt'
+    if not os.path.exists(f): return R
+    T = []
+    for m in open(f, encoding='utf-8').read().replace('’', "'").split():
+        if T and not any(c.isalnum() for c in m): T[-1] += m
+        else: T.append(m)
+    cle = lambda m: ''.join(c for c in m.lower() if c.isalnum()); q = difflib.SequenceMatcher(None, [cle(r[0]) for r in R], [cle(m) for m in T], False)
+    if q.ratio() < .6: print('script trop différent de la voix : sous-titres pris dans la voix'); return R
+    L = []
+    for op, i, j, k, l in q.get_opcodes():
+        if op == 'equal': L += [[m, r[1], r[2]] for m, r in zip(T[k:l], R[i:j])]; continue
+        if k == l: continue      # mot entendu en trop
+        if i == j:      # mot écrit mais pas entendu : il partage le temps du mot d'avant
+            if not L: L += [[m, 0, R[0][1]] for m in T[k:l]]; continue
+            p = L.pop(); M, a, b = [p[0]] + T[k:l], p[1], p[2]
+        else: M, a, b = T[k:l], R[i][1], R[j - 1][2]
+        n = sum(len(m) + 1 for m in M); x = a
+        for m in M: y = x + (b - a) * (len(m) + 1) / n; L.append([m, x, y]); x = y
+    return L
 def mots():
     L = [list(w) for w in json.load(open(MOTS))]; R = []
     for w, a, b in L:
@@ -22,6 +43,7 @@ def mots():
     for i, (w, a, b) in enumerate(R):
         for x, y, avant in C['corrige']:
             if w == x and (not avant or R[i - 1][0] == avant): R[i][0] = y
+    R = au_script(R)
     for i in range(len(R)): R[i][2] = min(R[i][2] + .45, R[i + 1][1]) if i + 1 < len(R) else DUR
     return R
 MT = mots(); VERTS = set(C['verts'])

@@ -1,46 +1,8 @@
 {
  "langue": "fr",
  "queue": 0.13,
- "colle": [
-  "bobine."
- ],
- "corrige": [
-  [
-   "l'acier.",
-   "la scie.",
-   "couvre"
-  ],
-  [
-   "il",
-   "ils",
-   "face,"
-  ],
-  [
-   "voit",
-   "voient",
-   "te"
-  ],
-  [
-   "voit",
-   "voient",
-   "ils"
-  ],
-  [
-   "rendbobine.",
-   "rembobine.",
-   ""
-  ],
-  [
-   "Cette",
-   "Cet",
-   ""
-  ],
-  [
-   "A",
-   "À",
-   "l'écorce."
-  ]
- ],
+ "colle": [],
+ "corrige": [],
  "verts": [
   "ARBRE",
   "L'ARBRE",
@@ -79,7 +41,6 @@
   "L'ENNEMI",
   "NUIT",
   "CANONS",
-  "LA SCIE",
   "TOMBE",
   "FAUX",
   "MATIN",
@@ -89,7 +50,8 @@
   "OBUS",
   "BOUGES",
   "GAUCHE",
-  "IDÉE"
+  "IDÉE",
+  "SCIE"
  ],
  "rembobine": {
   "t0": 9.66,
