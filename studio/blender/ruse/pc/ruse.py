@@ -42,12 +42,21 @@ def installe():
     with tarfile.open(prend(u, 'police.tgz')) as t: open(os.path.join(T, 'r.woff2'), 'wb').write(t.extractfile('package/files/russo-one-latin-400-normal.woff2').read())
     lance([PY, '-c', 'import sys;from fontTools.ttLib import TTFont;f=TTFont(sys.argv[1]);f.flavor=None;f.save(sys.argv[2])', os.path.join(T, 'r.woff2'), os.path.join(T, 'r.ttf')], J, quoi='la police')
     open(ok, 'w').close(); dit('  Installation terminée.')
-def decors():
-    c = os.path.join(T, 'cache'); os.makedirs(c, exist_ok=True); h = hashlib.sha1(b''.join(open(os.path.join(PROG, f), 'rb').read() for f in ('base.py', 'decors.py', 'persos.py'))).hexdigest()[:12]; m = os.path.join(c, 'pret-' + h)
-    if os.path.exists(m): return c
-    dit('Fabrication des décors et des soldats (une seule fois)...')
-    with ThreadPoolExecutor(min(3, memoire())) as q: list(q.map(lambda x: lance([PY, x[0], c, x[1]], os.path.join(c, x[1] + '.txt'), quoi=x[1]), [('decors.py', k) for k in ('tranchee', 'front', 'plage', 'cote')] + [('persos.py', k) for k in ('aus', 'turc', 'pote')]))
-    open(m, 'w').close(); return c
+BASE = [('decors.py', k) for k in ('tranchee', 'front', 'plage', 'cote')] + [('persos.py', k) for k in ('aus', 'turc', 'pote')]
+def signe(*noms): return hashlib.sha1(b''.join(open(os.path.join(PROG, f), 'rb').read() for f in noms)).hexdigest()[:12]
+def besoins(src):
+    """Décors et personnages que la vidéo demande (lignes DECORS et PERSOS du script)."""
+    s = open(src, encoding='utf-8').read(); L = lambda n: eval((re.search(rf'^{n} = (.*)$', s, re.M) or [0, '[]'])[1]); vieux = {k: p for p, k in BASE}
+    return [(vieux.get(k, 'lieux.py'), k) for k in L('DECORS')] + [(vieux.get(k, 'civils.py'), k) for k in L('PERSOS')] or BASE
+def decors(liste):
+    c = os.path.join(T, 'cache'); os.makedirs(c, exist_ok=True); V = signe('base.py', 'decors.py', 'persos.py'); H = {'decors.py': V, 'persos.py': V, 'lieux.py': signe('base.py', 'objets.py', 'lieux.py'), 'civils.py': signe('base.py', 'persos.py', 'civils.py')}
+    ok = lambda x: os.path.join(c, f'ok-{x[1]}-{H[x[0]]}'); ancien = os.path.exists(os.path.join(c, 'pret-' + V)); L = [x for x in dict.fromkeys(liste) if not (os.path.exists(ok(x)) or (ancien and x in BASE))]
+    if not L: return c
+    dit(f'Fabrication de {len(L)} décors et personnages (une seule fois) : ' + ', '.join(k for _, k in L) + '...')
+    def un(x):
+        lance([PY, x[0], c, x[1]], os.path.join(c, x[1] + '.txt'), quoi=x[1]); g = os.path.join(c, x[1] + '-leger1.blend'); os.path.exists(g) and os.remove(g); open(ok(x), 'w').close()
+    with ThreadPoolExecutor(min(3, memoire())) as q: list(q.map(un, L))
+    return c
 def memoire():
     """Nombre de calculs en même temps que la mémoire permet (environ 3 Go chacun)."""
     try:
@@ -99,15 +108,17 @@ def main():
     if not os.path.exists(src): stop(f'la vidéo « {v} » n\'existe pas. Disponibles : ' + ', '.join(sorted(os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', '*.py')))))
     voix = os.path.abspath(a.voix) if a.voix else os.path.join(ICI, 'voix', v + '.mp3')
     if not os.path.exists(voix): stop(f'je ne trouve pas la voix : {voix}')
-    os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); c = decors(); gpu, n = reglage(c, a.carte, a.essai)
+    os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); neuf = a.essai or (a.carte != 'non' and not os.path.exists(os.path.join(T, 'reglage-3.json'))); c = decors(besoins(src) + (BASE if neuf else [])); gpu, n = reglage(c, a.carte, a.essai)
     if a.essai: return
-    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); os.makedirs(img, exist_ok=True)
+    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); img = img if os.path.isdir(img) else img + '-' + hashlib.sha1((signe(os.path.join('videos', v + '.py')) + signe('objets.py', 'gestes.py')).encode()).hexdigest()[:6]; os.makedirs(img, exist_ok=True)
     ff = subprocess.run([PY, '-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'], capture_output=True, text=True, env=ENV).stdout.strip(); lance([ff, '-v', 'error', '-y', '-i', voix, '-ac', '1', '-ar', '16000', os.path.join(J, 'v16.wav'), '-ac', '1', '-ar', '48000', os.path.join(J, 'voix.wav')], os.path.join(J, 'son.txt'), quoi='la lecture de la voix')
     mots = os.path.join(J, 'mots.json')
     if not os.path.exists(mots): dit('Lecture de la voix, mot par mot...'); lance([PY, 'mots.py', os.path.join(J, 'v16.wav'), mots + '.tmp', a.langue], os.path.join(J, 'mots.txt'), quoi='la lecture des mots'); os.replace(mots + '.tmp', mots)
     s = open(src, encoding='utf-8').read(); C = eval(re.search(r'^CUTS = (.*)$', s, re.M)[1]); conf = os.path.join(PROG, 'videos', v + '.json'); r = json.load(open(conf, encoding='utf-8')).get('rembobine') or dict(t0=0, t1=0); N = round(C[-1] * 24) - (round(r['t1'] * 24) - round(r['t0'] * 24))
     compte = lambda: sum(len(f) == 9 for f in os.listdir(img)); k0 = compte(); t1 = time.time(); dit(f'Calcul des images : {k0} sur {N} déjà faites, {n} calcul(s) en même temps, ' + (NOMS[gpu] if gpu else 'processeur') + '.'); dit('Tu peux arrêter avec Ctrl+C et relancer plus tard : ça reprend où ça en était.')
-    env = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {})); plans = sorted(range(1, len(C)), key=lambda k: C[k - 1] - C[k]); cours, rate = {}, []
+    env = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {}))
+    if gpu == 'EEVEE' and n == 1 and memoire() > 1: n = 2; env['RUSE_VERROU'] = os.path.join(T, 'verrou')      # un plan se calcule, le suivant se prépare
+    plans = sorted(range(1, len(C)), key=lambda k: C[k - 1] - C[k]); cours, rate, repris = {}, [], False
     try:
         while plans or cours:
             while plans and len(cours) < n:
@@ -117,6 +128,7 @@ def main():
                 if p.poll() is not None:
                     f.close(); del cours[k]
                     if p.returncode: rate.append(k)
+            if rate and not plans and not cours and not repris: plans, rate, repris, n = rate, [], True, 1      # un plan raté est refait une fois, seul
             q = compte(); d = q - k0; reste = f'reste environ {(N - q) * (time.time() - t1) / d / 60:.0f} min' if d > 8 else 'estimation en cours'; print(f'\r  {q}/{N} images, {reste}          ', end='', flush=True)
     except KeyboardInterrupt:
         for p, f in cours.values(): p.terminate()

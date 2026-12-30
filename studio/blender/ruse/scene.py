@@ -101,7 +101,7 @@ def eevee(W, H, spp=int(os.environ.get('RUSE_SPP', 8))):
         elif l.type == 'SUN': l.angle = min(l.angle, .015)
 def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bounces=4):
     """Calcule les images i0..i1-1 ; etat(t, u) place tout ; reprend là où ça s'est arrêté."""
-    rapide = os.environ.get('RUSE_GPU') == 'EEVEE'; eevee(W, H) if rapide else setup(W, H, spp, bounces); sc = bpy.context.scene; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0; faire = []
+    rapide = os.environ.get('RUSE_GPU') == 'EEVEE'; eevee(W, H) if rapide else setup(W, H, spp, bounces); sc = bpy.context.scene; sc.cycles.transparent_max_bounces = 96; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0; faire = []
     nom = lambda i: f'{dossier}/{i:05d}.jpg'
     def pose(i): t = i / fps; etat(t - t0, (i - i0) / max(1, i1 - i0 - 1)); epaule_cam(sc.camera, t); bpy.context.view_layer.update()
     def reperes(i):

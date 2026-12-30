@@ -111,8 +111,15 @@ def son():
     def souffle(s=.4): t = tps(s); u = t / s; return bruit(len(t), 5200, 350) * np.sin(np.pi * u) ** 2 * (.4 + .6 * u)
     def retour(s): t = tps(s); return (np.sin(2 * np.pi * np.cumsum(500 + 1700 * t / s + 260 * np.sin(2 * np.pi * 21 * t)) / SR) * .32 + bruit(len(t), 6000, 900) * .5 * (.6 + .4 * np.sin(2 * np.pi * 27 * t))) * np.minimum(1, np.minimum(t, s - t) * 25)
     def corde(): t = tps(.5); return bruit(len(t), 1900, 500) * (np.sin(2 * np.pi * 34 * t) > .2) * np.sin(np.pi * t / .5) * .8
-    S = dict(tir=tir, tirloin=tirloin, goutte=goutte, clic=clic, metal=metal, pas=pas, pop=pop, souffle=souffle, corde=corde)
-    for nom, t, g in C['sons']: pose(S[nom](), t, g, float(R.uniform(-.25, .25)) if nom in ('goutte', 'pas', 'tirloin') else 0)
+    def boum(): t = tps(3.2); return np.tanh((bruit(len(t), 5000) * np.exp(-t * 22) * .9 + bruit(len(t), 260) * np.exp(-t * 2.2) * 1.1 + bruit(len(t), 1400, 120) * np.exp(-np.abs(t - .35) * 3) * .28 + np.sin(2 * np.pi * (34 * t + 70 * (1 - np.exp(-t * 14)) / 14)) * np.exp(-t * 3.4) * 1.2) * 1.8) * .85 * np.minimum(1, (3.2 - t) * 4)
+    def boumeau(): t = tps(2.6); return np.tanh((bruit(len(t), 170) * np.exp(-t * 2.4) * 1.5 + np.sin(2 * np.pi * (30 * t + 60 * (1 - np.exp(-t * 12)) / 12)) * np.exp(-t * 3) * 1.3) * 1.9) * .85 * np.minimum(1, (2.6 - t) * 4)
+    def plouf(): t = tps(.7); return bruit(len(t), 2600, 250) * np.exp(-t * 9) * np.minimum(1, t * 120) + np.sin(2 * np.pi * (240 * t - 90 * t * t)) * np.exp(-t * 16) * .5
+    def bulle(): t = tps(.12); f = R.uniform(260, 620) * (1 + 3.5 * t); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / .12) ** 2
+    def tic(): t = tps(.05); return (np.sin(2 * np.pi * 3100 * t) * .5 + bruit(len(t), 6000, 1800) * .6) * np.exp(-t * 130)
+    def bonbon(): t = tps(.06); return (np.sin(2 * np.pi * R.uniform(2300, 3300) * t) * .6 + bruit(len(t), 7000, 1500) * .3) * np.exp(-t * 95)
+    def boite(): t = tps(.12); return bruit(len(t), 900, 90) * np.exp(-t * 45)
+    S = dict(boum=boum, boumeau=boumeau, plouf=plouf, bulle=bulle, tic=tic, bonbon=bonbon, boite=boite, tir=tir, tirloin=tirloin, goutte=goutte, clic=clic, metal=metal, pas=pas, pop=pop, souffle=souffle, corde=corde)
+    for nom, t, g in C['sons']: pose(S[nom](), t, g, float(R.uniform(-.25, .25)) if nom in ('goutte', 'pas', 'tirloin', 'bulle', 'bonbon', 'boite') else 0)
     for nom, a, b, dt, g in C['suites']:
         t = a
         while t < b: pose(S[nom](), t, g * R.uniform(.75, 1.1), float(R.uniform(-.3, .3))); t += dt * R.uniform(.94, 1.06)
@@ -123,7 +130,7 @@ def son():
     T = np.arange(n) / SR
     for nom, a, b, g in C['ambiances']:
         i, j = int(a * SR), min(n, int(b * SR)); k = j - i; t = np.arange(k) / SR; bord = np.minimum(1, np.minimum(t, (k - 1) / SR - t) * 12)
-        for c in (0, 1): x = bruit(k, 520, 60) * (.75 + .25 * np.sin(t * .9 + c)) if nom == 'vent' else bruit(k, 1500, 120) * (.35 + .65 * np.sin(np.pi * t / 3.4 + c * .3) ** 2); out[i:j, c] += x * bord * g
+        for c in (0, 1): x = bruit(k, 230, 40) * (.8 + .2 * np.sin(t * 1.3 + c)) if nom == 'eau' else bruit(k, 420, 60) * (.55 + .45 * np.sin(2 * np.pi * 23 * t + c)) if nom == 'avions' else bruit(k, 520, 60) * (.75 + .25 * np.sin(t * .9 + c)) if nom == 'vent' else bruit(k, 1500, 120) * (.35 + .65 * np.sin(np.pi * t / 3.4 + c * .3) ** 2); out[i:j, c] += x * bord * g
     # nappe de tension grave, qui bat comme un coeur
     for f, g in ((55, .5), (82.4, .3), (110.3, .16), (164.8, .07)):
         for c in (0, 1): out[:, c] += np.sin(2 * np.pi * (f * (1 + .0009 * (c * 2 - 1))) * T + c) * g * .055 * (1 + .25 * np.sin(T * .7 + f))
