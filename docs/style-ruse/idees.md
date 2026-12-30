@@ -6,7 +6,6 @@
 |---|---|---|---|---|
 | 2 | Si cette musique s'arrête, la ville explose. | Viipuri, 1941 : une polka brouille les mines radio | Il suffisait de trois notes | ✅ |
 | 3 | Regarde bien cette île. Demain matin, elle aura bougé. | Navire hollandais Abraham Crijnssen, 1942 | Il ne naviguait que la nuit | ✅ |
-| 4 | Ce bonbon va couler un navire. | Mine ventouse et bonbon à l'anis, 1939 | Le bonbon qui fond, c'est la minuterie | ✅ |
 | 5 | Ce rat mort est une bombe. Et il a jamais explosé. | Rats piégés britanniques, 1941 | L'ennemi en cherche partout : c'est encore mieux | ✅ |
 | 6 | Ce mur fait 20 mètres de haut. Ils vont le percer avec de l'eau. | Canal de Suez, 1973 | L'idée venait d'un chantier de barrage | ✅ |
 | 7 | Ces soldats partent à la guerre en taxi. Et le compteur tourne. | Marne, 1914 | L'État paie la course : 70 012 francs | ✅ |
@@ -26,3 +25,4 @@
 
 ## Déjà utilisées
 - 1. Le fusil qui tire tout seul (Gallipoli, 1915) : vidéo 01, en allemand.
+- 4. Le bonbon qui coule un navire (mine ventouse, Angleterre, 1939) : script 02 écrit, en allemand. À Bordeaux en 1942, mêmes mines ventouses, mais le script ne dit pas que le bonbon y a servi : non confirmé.
