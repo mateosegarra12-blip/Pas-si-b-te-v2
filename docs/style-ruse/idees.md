@@ -13,7 +13,6 @@
 | 9 | L'équipage s'enfuit en hurlant. C'est exactement le plan. | Bateaux-pièges, 14-18 | Les canons étaient cachés derrière de fausses cloisons | ✅ |
 | 10 | Ils sautent par-dessus ce cheval toute la journée. Le gardien regarde du mauvais côté. | Cheval de bois, 1943 | Trois hommes sortent, trois arrivent en Suède | ✅ |
 | 11 | L'armée américaine attache des bombes à des chauves-souris. | Projet X-Ray, 1943 | Elles brûlent leur propre base | ✅ |
-| 12 | Cet arbre était pas là hier. | Faux arbres d'observation, 14-18 | Le vrai a été coupé dans la nuit, il y a un homme dedans | 🔎 |
 | 13 | Quatre hommes soulèvent un char de 30 tonnes. | Ghost Army, 1944 | Il est gonflable, et le bruit vient de haut-parleurs | 🔎 |
 | 14 | Cet homme est mort. Et il va tromper toute une armée. | Opération Mincemeat, 1943 | Les faux papiers étaient dans sa mallette | 🔎 |
 | 15 | Mouille cette carte à jouer, et tu peux t'évader. | Cartes cachées pour prisonniers | Il faut tout le paquet pour rentrer chez toi | 🔎 |
@@ -26,3 +25,4 @@
 ## Déjà utilisées
 - 1. Le fusil qui tire tout seul (Gallipoli, 1915) : vidéo 01, en allemand.
 - 4. Le bonbon qui coule un navire (mine ventouse, Angleterre, 1939) : script 02 écrit, en allemand. À Bordeaux en 1942, mêmes mines ventouses, mais le script ne dit pas que le bonbon y a servi : non confirmé.
+- 12. Le faux arbre (France, 1915) : script 03 écrit, en français.
