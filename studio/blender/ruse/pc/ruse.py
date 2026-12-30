@@ -47,15 +47,20 @@ def signe(*noms): return hashlib.sha1(b''.join(open(os.path.join(PROG, f), 'rb')
 def besoins(src):
     """Décors et personnages que la vidéo demande (lignes DECORS et PERSOS du script)."""
     s = open(src, encoding='utf-8').read(); L = lambda n: eval((re.search(rf'^{n} = (.*)$', s, re.M) or [0, '[]'])[1]); vieux = {k: p for p, k in BASE}
-    return [(vieux.get(k, 'lieux.py'), k) for k in L('DECORS')] + [(vieux.get(k, 'civils.py'), k) for k in L('PERSOS')] or BASE
+    T14 = open(os.path.join(PROG, 'terrains.py'), encoding='utf-8').read(); lieu = lambda k: vieux.get(k) or ('terrains.py' if f'\ndef {k}(' in T14 else 'lieux.py'); qui = lambda k: vieux.get(k) or ('soldats.py' if k in derive() else 'civils.py')
+    P = [k for p in L('PERSOS') for k in ([derive()[p]] if p in derive() else []) + [p]]; return list(dict.fromkeys([(lieu(k), k) for k in L('DECORS')] + [(qui(k), k) for k in P])) or BASE
+def derive():
+    """Personnages fabriqués à partir d'un autre : {nouveau: base}."""
+    return eval(re.search(r'^DERIVE = (\{.*?\})', open(os.path.join(PROG, 'soldats.py'), encoding='utf-8').read(), re.M)[1])
 def decors(liste):
-    c = os.path.join(T, 'cache'); os.makedirs(c, exist_ok=True); V = signe('base.py', 'decors.py', 'persos.py'); H = {'decors.py': V, 'persos.py': V, 'lieux.py': signe('base.py', 'objets.py', 'lieux.py'), 'civils.py': signe('base.py', 'persos.py', 'civils.py')}
+    c = os.path.join(T, 'cache'); os.makedirs(c, exist_ok=True); V = signe('base.py', 'decors.py', 'persos.py'); H = {'decors.py': V, 'persos.py': V, 'lieux.py': signe('base.py', 'objets.py', 'lieux.py'), 'civils.py': signe('base.py', 'persos.py', 'civils.py'), 'terrains.py': signe('base.py', 'objets.py', 'lieux.py', 'arbres.py', 'terrains.py'), 'soldats.py': signe('base.py', 'persos.py', 'civils.py', 'objets.py', 'soldats.py')}
     ok = lambda x: os.path.join(c, f'ok-{x[1]}-{H[x[0]]}'); ancien = os.path.exists(os.path.join(c, 'pret-' + V)); L = [x for x in dict.fromkeys(liste) if not (os.path.exists(ok(x)) or (ancien and x in BASE))]
     if not L: return c
     dit(f'Fabrication de {len(L)} décors et personnages (une seule fois) : ' + ', '.join(k for _, k in L) + '...')
     def un(x):
         lance([PY, x[0], c, x[1]], os.path.join(c, x[1] + '.txt'), quoi=x[1]); g = os.path.join(c, x[1] + '-leger1.blend'); os.path.exists(g) and os.remove(g); open(ok(x), 'w').close()
-    with ThreadPoolExecutor(min(3, memoire())) as q: list(q.map(un, L))
+    for lot in ([x for x in L if x[0] != 'soldats.py'], [x for x in L if x[0] == 'soldats.py']):      # les bases d'abord
+        with ThreadPoolExecutor(min(3, memoire())) as q: list(q.map(un, lot))
     return c
 def memoire():
     """Nombre de calculs en même temps que la mémoire permet (environ 3 Go chacun)."""
@@ -102,22 +107,25 @@ def reglage(c, carte, refaire):
         v = mesure(c, 'EEVEE', 2); dit('  deux calculs à la fois : ' + (f'{v:.1f} s par image' if v else 'ne passe pas'))
         if v and v < best[1] * .85: r['n'] = 2
     json.dump(r, open(f, 'w')); dit('  Choix :', NOMS[best[0]] if g else 'processeur'); return r['carte'], r['n']
+def langue_de(v, langue):
+    """Langue demandée, sinon celle notée dans le réglage de la vidéo, sinon l'allemand."""
+    f = os.path.join(PROG, 'videos', v + '.json'); return langue or (json.load(open(f, encoding='utf-8')).get('langue') if os.path.exists(f) else None) or 'de'
 def choisit(langue):
     """Sans nom donné : la vidéo la plus récente qui a sa voix et qui n'est pas encore finie."""
     L = sorted((os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', 'v*.py'))), reverse=True); L = [x for x in L if os.path.exists(os.path.join(ICI, 'voix', x + '.mp3'))]
     if not L: stop('aucune voix trouvée dans le dossier voix.')
     for x in L:
-        if not os.path.exists(os.path.join(ICI, 'videos_finies', f'{x}-{langue}.mp4')): return x
+        if not os.path.exists(os.path.join(ICI, 'videos_finies', f'{x}-{langue_de(x, langue)}.mp4')): return x
     dit('Toutes les vidéos sont déjà faites, elles sont dans le dossier videos_finies.'); sys.exit(0)
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('video', nargs='?', default=''); a.add_argument('--voix'); a.add_argument('--langue', default='de'); a.add_argument('--carte', default='auto', choices=('auto', 'oui', 'non')); a.add_argument('--essai', action='store_true'); a = a.parse_args(); v = a.video or choisit(a.langue); dit('Vidéo :', v)
+    a = argparse.ArgumentParser(); a.add_argument('video', nargs='?', default=''); a.add_argument('--voix'); a.add_argument('--langue', default=''); a.add_argument('--carte', default='auto', choices=('auto', 'oui', 'non')); a.add_argument('--essai', action='store_true'); a = a.parse_args(); v = a.video or choisit(a.langue); a.langue = langue_de(v, a.langue); dit('Vidéo :', v, '(' + a.langue + ')')
     src = os.path.join(PROG, 'videos', v + '.py')
     if not os.path.exists(src): stop(f'la vidéo « {v} » n\'existe pas. Disponibles : ' + ', '.join(sorted(os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', '*.py')))))
     voix = os.path.abspath(a.voix) if a.voix else os.path.join(ICI, 'voix', v + '.mp3')
     if not os.path.exists(voix): stop(f'je ne trouve pas la voix : {voix}')
     os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); neuf = a.essai or (a.carte != 'non' and not os.path.exists(os.path.join(T, 'reglage-3.json'))); c = decors(besoins(src) + (BASE if neuf else [])); gpu, n = reglage(c, a.carte, a.essai)
     if a.essai: return
-    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); img = img if os.path.isdir(img) else img + '-' + hashlib.sha1((signe(os.path.join('videos', v + '.py')) + signe('objets.py', 'gestes.py')).encode()).hexdigest()[:6]; os.makedirs(img, exist_ok=True)
+    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); img = img if os.path.isdir(img) else img + '-' + hashlib.sha1((signe(os.path.join('videos', v + '.py')) + signe('objets.py', 'gestes.py', *(('arbres.py', 'terrains.py') if 'arbres' in open(src, encoding='utf-8').read() else ()))).encode()).hexdigest()[:6]; os.makedirs(img, exist_ok=True)
     ff = subprocess.run([PY, '-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'], capture_output=True, text=True, env=ENV).stdout.strip(); lance([ff, '-v', 'error', '-y', '-i', voix, '-ac', '1', '-ar', '16000', os.path.join(J, 'v16.wav'), '-ac', '1', '-ar', '48000', os.path.join(J, 'voix.wav')], os.path.join(J, 'son.txt'), quoi='la lecture de la voix')
     mots = os.path.join(J, 'mots.json')
     if not os.path.exists(mots): dit('Lecture de la voix, mot par mot...'); lance([PY, 'mots.py', os.path.join(J, 'v16.wav'), mots + '.tmp', a.langue], os.path.join(J, 'mots.txt'), quoi='la lecture des mots'); os.replace(mots + '.tmp', mots)

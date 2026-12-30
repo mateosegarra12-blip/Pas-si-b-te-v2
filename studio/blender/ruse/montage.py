@@ -16,8 +16,8 @@ def F(s): return police.setdefault(s, ImageFont.truetype(TTF, s))
 def mots():
     L = [list(w) for w in json.load(open(MOTS))]; R = []
     for w, a, b in L:
-        w = w.strip()
-        if w in C['colle']: R[-1][0] += w; R[-1][2] = b; continue
+        w = w.strip()      # apostrophe, trait d'union et ponctuation isolés : collés au mot d'avant
+        if w in C['colle'] or (R and w[0] in "'’-?!:"): R[-1][0] += w; R[-1][2] = b; continue
         R.append([w, a, b])
     for i, (w, a, b) in enumerate(R):
         for x, y, avant in C['corrige']:
@@ -119,7 +119,13 @@ def son():
     def tic(): t = tps(.05); return (np.sin(2 * np.pi * 3100 * t) * .5 + bruit(len(t), 6000, 1800) * .6) * np.exp(-t * 130)
     def bonbon(): t = tps(.06); return (np.sin(2 * np.pi * R.uniform(2300, 3300) * t) * .6 + bruit(len(t), 7000, 1500) * .3) * np.exp(-t * 95)
     def boite(): t = tps(.12); return bruit(len(t), 900, 90) * np.exp(-t * 45)
-    S = dict(boum=boum, boumeau=boumeau, plouf=plouf, bulle=bulle, tic=tic, bonbon=bonbon, boite=boite, tir=tir, tirloin=tirloin, goutte=goutte, clic=clic, metal=metal, pas=pas, pop=pop, souffle=souffle, corde=corde)
+    def scie(): t = tps(.30); return bruit(len(t), 5200, 700) * (.35 + .65 * (np.sin(2 * np.pi * 62 * t) > 0)) * np.sin(np.pi * t / .30) ** .7 * .8
+    def siffle(): t = tps(.75); f = 2100 - 1500 * (t / .75) ** 1.6; return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .45 + bruit(len(t), 3000, 600) * .25) * (t / .75) ** 1.4 * np.minimum(1, (.75 - t) * 60)
+    def ricochet(): t = tps(.6); f = 3300 * np.exp(-t * 1.9); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6) * .5 + bruit(len(t), 3800, 300) * np.exp(-t * 38)
+    def crayon(): t = tps(.20); return bruit(len(t), 6500, 1800) * np.sin(np.pi * t / .20) * (.6 + .4 * np.sin(2 * np.pi * 45 * t))
+    def grince(): t = tps(.65); f = 210 + 90 * np.sin(np.pi * t / .65) + 14 * np.sin(2 * np.pi * 27 * t); return (np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .22 + bruit(len(t), 1500, 300) * .3) * np.sin(np.pi * t / .65)
+    def chute(): t = tps(1.3); return bruit(len(t), 330) * np.exp(-t * 5) * 1.1 + bruit(len(t), 2600, 300) * np.exp(-t * 9) * .5
+    S = dict(scie=scie, siffle=siffle, ricochet=ricochet, crayon=crayon, grince=grince, chute=chute, boum=boum, boumeau=boumeau, plouf=plouf, bulle=bulle, tic=tic, bonbon=bonbon, boite=boite, tir=tir, tirloin=tirloin, goutte=goutte, clic=clic, metal=metal, pas=pas, pop=pop, souffle=souffle, corde=corde)
     for nom, t, g in C['sons']: pose(S[nom](), t, g, float(R.uniform(-.25, .25)) if nom in ('goutte', 'pas', 'tirloin', 'bulle', 'bonbon', 'boite') else 0)
     for nom, a, b, dt, g in C['suites']:
         t = a

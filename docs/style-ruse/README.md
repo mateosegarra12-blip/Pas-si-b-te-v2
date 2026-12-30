@@ -77,3 +77,9 @@ Scripts en français et en allemand (`-de`). En allemand, écrire les nombres en
 
 - Nuit : toujours ajouter une lumière douce bleutée côté caméra sur les visages (vidéo 01, plans 14 et 20 : trop sombres ; modèle à suivre : vidéo 02, plans 22 et 23).
 - Fumée, verre, eau claire : matière en mode BLENDED, sinon grain sur le moteur rapide.
+- Étiquettes : la cible doit être à l'écran quand on la nomme, et l'étiquette au-dessus de 60 % de la hauteur pour ne pas toucher le sous-titre.
+- Intérieur fermé (tube, caisse) : matière noire mate, sinon le moteur rapide y reflète le ciel.
+
+## Ajouts de la vidéo 03 (réutilisables)
+- `arbres.py` : arbre mort vrai ou blindé qui s'ouvre, canon de 75, carnet qui se dessine, scie. `terrains.py` : champ de bataille 1914-1918, atelier. `soldats.py` : soldats français et allemand de 1915, peintre (faits à partir de personnages existants, table `DERIVE`).
+- Langue de la vidéo : clé `langue` du fichier `.json`. En français, les apostrophes sont recollées automatiquement dans les sous-titres.
