@@ -89,6 +89,16 @@ export const SetSvg: React.FC<{set: string; t: number; windows?: number; police?
       {[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => <Win key={`${r}${c}`} x={100 + c * 186} y={620 + r * 140} w={140} h={100} on={(r * 5 + c) % 3 !== 0} t={t} i={r * 5 + c} />))}
       {[0, 1, 2].map((i) => <rect key={i} x={110 + i * 310} y={1200} width={240} height={180} fill={`rgba(255,214,140,${0.55 + 0.1 * Math.sin(t * 2 + i)})`} stroke="#4a3a3a" strokeWidth={6} />)}
     </g>;
+  } else if (set === 'rathaus') {
+    // hôtel de ville en brique rouge avec tour d'horloge (type Rotes Rathaus)
+    body = <g>
+      <rect x={430} y={330} width={220} height={480} fill="#6a2e26" stroke="#3a1a16" strokeWidth={5} />
+      <rect x={470} y={250} width={140} height={90} fill="#5a2620" /><path d="M460 255 L540 170 L620 255Z" fill="#3a3a3a" />
+      <circle cx={540} cy={420} r={48} fill="#e9e2d2" stroke="#3a1a16" strokeWidth={6} /><line x1={540} y1={420} x2={540} y2={386} stroke="#111" strokeWidth={6} /><line x1={540} y1={420} x2={566} y2={430} stroke="#111" strokeWidth={5} />
+      <rect x={70} y={760} width={940} height={620} fill="#7a3428" stroke="#3a1a16" strokeWidth={5} />
+      {[0, 1].map((r) => Array.from({length: 7}).map((_, c) => <Win key={`${r}${c}`} x={110 + c * 128} y={820 + r * 200} w={80} h={140} on={(r * 7 + c) % 3 === 1} t={t} i={r * 7 + c} />))}
+      <path d="M470 1380 L470 1240 Q540 1170 610 1240 L610 1380Z" fill="#1a0e0c" stroke="#3a1a16" strokeWidth={6} />
+    </g>;
   } else if (set === 'highway') {
     // autobahn de nuit vue en perspective (au-dessus du sol), lignes qui défilent, voiture qui fuit
     body = <g>

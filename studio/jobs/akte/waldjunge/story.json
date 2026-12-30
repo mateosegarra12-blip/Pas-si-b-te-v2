@@ -1,0 +1,430 @@
+{
+ "kreis": {
+  "name": "Berlin",
+  "type": "Kreis",
+  "plate": "B",
+  "label": "B · SEPTEMBER 2011",
+  "city": "Berlin"
+ },
+ "thumb": {
+  "title": "Fünf Jahre im Wald?",
+  "red": "Wald?",
+  "at": "Ray hat ihn begraben",
+  "stamp": "Rätsel"
+ },
+ "shots": [
+  {
+   "scene": "lottery"
+  },
+  {
+   "at": "September 2011",
+   "scene": "mapzoom",
+   "title": "B · September 2011"
+  },
+  {
+   "at": "das Rote Rathaus",
+   "scene": "place",
+   "set": "rathaus",
+   "title": "Das Rote Rathaus",
+   "sub": "Berlin",
+   "subAt": "Rathaus"
+  },
+  {
+   "at": "Ein Junge steht",
+   "scene": "place",
+   "set": "rathaus",
+   "title": "Ein Junge",
+   "sub": "vor der Tür",
+   "subAt": "Tür",
+   "figures": [
+    {
+     "kind": "child",
+     "x": 540,
+     "scale": 1.1
+    }
+   ]
+  },
+  {
+   "at": "Keine Papiere",
+   "scene": "word",
+   "text": "KEINE PAPIERE",
+   "size": 130,
+   "title": "Kein Ausweis",
+   "stamp": {
+    "text": "Unbekannt",
+    "at": "Ausweis",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Er spricht Englisch",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "„Ray“, 17?"
+    }
+   ],
+   "title": "„Ray“",
+   "sub": "siebzehn",
+   "subAt": "siebzehn"
+  },
+  {
+   "at": "Und dann erzählt",
+   "scene": "word",
+   "text": "SEINE GESCHICHTE",
+   "size": 120,
+   "title": "Und dann"
+  },
+  {
+   "at": "Fünf Jahre lang",
+   "scene": "place",
+   "set": "forest",
+   "title": "5 Jahre im Wald",
+   "sub": "mit seinem Vater",
+   "subAt": "Vater",
+   "figures": [
+    {
+     "kind": "sil",
+     "x": 420
+    },
+    {
+     "kind": "child",
+     "x": 640
+    }
+   ]
+  },
+  {
+   "at": "Ohne Strom",
+   "scene": "evidence",
+   "prop": "tent",
+   "bag": false,
+   "title": "Ohne Strom",
+   "sub": "ohne Schule, ohne Menschen",
+   "subAt": "Menschen",
+   "size": 600
+  },
+  {
+   "at": "Vor zwei Wochen",
+   "scene": "place",
+   "set": "cliff",
+   "title": "Der Vater stürzt",
+   "sub": "und stirbt",
+   "subAt": "gestorben"
+  },
+  {
+   "at": "Ray hat ihn begraben",
+   "scene": "evidence",
+   "prop": "grave",
+   "bag": false,
+   "title": "Begraben",
+   "sub": "irgendwo im Wald",
+   "subAt": "Irgendwo",
+   "size": 600
+  },
+  {
+   "at": "Dann ist er losgelaufen",
+   "scene": "place",
+   "set": "road",
+   "title": "Zwei Wochen zu Fuß",
+   "sub": "bis nach Berlin",
+   "subAt": "Berlin",
+   "figures": [
+    {
+     "kind": "child",
+     "x": 540
+    }
+   ]
+  },
+  {
+   "at": "Mehr weiß er nicht",
+   "scene": "doc",
+   "head": "PROTOKOLL",
+   "text": "NACHNAME: ? ORT: ? VORNAME: RAY",
+   "hl": [
+    "?"
+   ],
+   "title": "Mehr weiß er nicht"
+  },
+  {
+   "at": "Nur seinen Vornamen",
+   "scene": "word",
+   "text": "RAY",
+   "size": 200,
+   "title": "Nur ein Vorname",
+   "sub": "und ein Geburtstag",
+   "subAt": "Geburtstag"
+  },
+  {
+   "at": "Die Polizei sucht",
+   "scene": "map",
+   "title": "Die Polizei sucht",
+   "sub": "das Grab",
+   "subAt": "Grab",
+   "places": [
+    {
+     "lon": 12.6,
+     "lat": 50.25,
+     "label": "Tschechien?"
+    }
+   ]
+  },
+  {
+   "at": "Sogar an der",
+   "scene": "map",
+   "title": "Die Polizei sucht",
+   "sub": "bis nach Österreich",
+   "subAt": "Österreich",
+   "places": [
+    {
+     "lon": 12.6,
+     "lat": 50.25,
+     "label": "Tschechien?"
+    },
+    {
+     "lon": 13.0,
+     "lat": 47.75,
+     "label": "Österreich?"
+    }
+   ]
+  },
+  {
+   "at": "Kein Vermisstenfall",
+   "scene": "number",
+   "to": 0,
+   "suffix": " Treffer",
+   "color": "red",
+   "size": 200,
+   "title": "Vermisstenfälle"
+  },
+  {
+   "at": "Niemand meldet",
+   "scene": "people",
+   "title": "Niemand meldet sich",
+   "sub": "niemand kennt ihn",
+   "subAt": "kennt",
+   "figures": [
+    {
+     "kind": "q",
+     "x": 540
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Beweisstück Nummer eins",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "„Ray“"
+    }
+   ],
+   "title": "Beweisstück #1",
+   "sub": "schau genau hin",
+   "subAt": "Schau",
+   "stamp": {
+    "text": "Beweisstück #1",
+    "at": "Beweisstück",
+    "y": 1240
+   }
+  },
+  {
+   "at": "Etwas an ihm",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "„Ray“"
+    }
+   ],
+   "title": "Was passt nicht?",
+   "sub": "Antwort am Ende",
+   "subAt": "Antwort",
+   "stamp": {
+    "text": "?",
+    "at": "passt",
+    "y": 1240,
+    "size": 120
+   }
+  },
+  {
+   "at": "Neun Monate",
+   "scene": "place",
+   "set": "house",
+   "windows": 0.7,
+   "title": "9 Monate im Heim"
+  },
+  {
+   "at": "Der Staat zahlt",
+   "scene": "number",
+   "to": 30000,
+   "suffix": " €",
+   "color": "red",
+   "size": 160,
+   "title": "Der Staat zahlt"
+  },
+  {
+   "at": "Dann, Juni 2012",
+   "scene": "date",
+   "year": 2012,
+   "title": "Juni 2012"
+  },
+  {
+   "at": "veröffentlicht",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "POLIZEI SUCHT"
+    }
+   ],
+   "title": "Sein Foto",
+   "sub": "wird veröffentlicht",
+   "subAt": "Foto"
+  },
+  {
+   "at": "Und kurz darauf",
+   "scene": "map",
+   "title": "Ein Hinweis",
+   "sub": "aus den Niederlanden",
+   "subAt": "Niederlanden",
+   "places": [
+    {
+     "lon": 6.9,
+     "lat": 52.25,
+     "label": "Niederlande"
+    }
+   ]
+  },
+  {
+   "at": "Ehemalige Mitschüler",
+   "scene": "people",
+   "title": "Mitschüler",
+   "sub": "erkennen ihn",
+   "subAt": "erkennen",
+   "figures": [
+    {
+     "kind": "sil",
+     "x": 300
+    },
+    {
+     "kind": "woman",
+     "x": 540
+    },
+    {
+     "kind": "sil",
+     "x": 780
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Ray heißt nicht",
+   "scene": "number",
+   "to": 20,
+   "suffix": " Jahre",
+   "color": "red",
+   "size": 220,
+   "title": "Nicht 17",
+   "stamp": {
+    "text": "Nicht Ray",
+    "at": "zwanzig",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Kein Vater im Wald",
+   "scene": "evidence",
+   "prop": "grave",
+   "bag": false,
+   "title": "Kein Vater, kein Grab",
+   "size": 600
+  },
+  {
+   "at": "Alles erfunden",
+   "scene": "word",
+   "text": "ALLES ERFUNDEN",
+   "size": 120,
+   "title": "Die Wahrheit",
+   "stamp": {
+    "text": "Fake",
+    "at": "erfunden",
+    "y": 1250
+   }
+  },
+  {
+   "at": "Und das, was nicht passte",
+   "scene": "photos",
+   "items": [
+    {
+     "kind": "sil",
+     "caption": "„Ray“"
+    }
+   ],
+   "title": "Die Antwort",
+   "sub": "kaum Spuren der Natur",
+   "subAt": "Natur",
+   "box": {
+    "x": 330,
+    "y": 560,
+    "w": 420,
+    "h": 560,
+    "at": "Zeichen"
+   }
+  },
+  {
+   "at": "Kaum ein Zeichen",
+   "scene": "place",
+   "set": "forest",
+   "title": "Kaum Spuren",
+   "sub": "von Jahren in der Natur",
+   "subAt": "Natur",
+   "figures": [
+    {
+     "kind": "child",
+     "x": 540
+    }
+   ]
+  },
+  {
+   "at": "Die Ermittler hatten",
+   "scene": "people",
+   "title": "Früh Zweifel",
+   "figures": [
+    {
+     "kind": "cop",
+     "x": 360
+    },
+    {
+     "kind": "cop",
+     "x": 720
+    }
+   ],
+   "lamp": true
+  },
+  {
+   "at": "Warum genau",
+   "scene": "place",
+   "set": "forest",
+   "title": "Warum?",
+   "sub": "das weiß nur er",
+   "subAt": "nur"
+  },
+  {
+   "at": "Und du?",
+   "scene": "place",
+   "set": "rathaus",
+   "title": "Und du?",
+   "sub": "Hättest du ihm geglaubt?",
+   "subAt": "geglaubt"
+  },
+  {
+   "at": "Schreib dein",
+   "scene": "outro",
+   "title": "Und dein Kennzeichen?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "offAt": "traust"
+  }
+ ]
+}

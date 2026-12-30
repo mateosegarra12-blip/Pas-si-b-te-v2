@@ -5,7 +5,8 @@
   "herrhausen",
   "rohwedder",
   "ursula",
-  "dagobert"
+  "dagobert",
+  "waldjunge"
  ],
  "by": {
   "wiesn": "scan",
@@ -13,6 +14,7 @@
   "herrhausen": "roulette",
   "rohwedder": "scan",
   "ursula": "pins",
-  "dagobert": "loupe"
+  "dagobert": "loupe",
+  "waldjunge": "whip"
  }
 }

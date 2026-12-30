@@ -350,6 +350,22 @@ export const Prop: React.FC<{name: string; size?: number; glow?: number; t?: num
       <rect x={175} y={150} width={50} height={70} fill="#3a3532" />
       <path d="M170 140 q30 -20 60 0" stroke="#1a1716" strokeWidth={12} fill="none" transform={`rotate(${Math.sin(t * 6) * 8} 200 140)`} />
     </g>);
+    case 'grave': return v(<g>
+      {/* petit monticule de terre et de pierres en forêt (tombe introuvable) */}
+      <ellipse cx={200} cy={330} rx={180} ry={30} fill="rgba(0,0,0,.45)" />
+      <path d="M40 320 Q200 200 360 320Z" fill="#4a3a2a" stroke="#2a2018" strokeWidth={5} />
+      {[[110, 290, 26], [170, 262, 32], [240, 268, 28], [300, 296, 22], [205, 300, 20]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.7} fill="#7a746c" stroke="#3a3632" strokeWidth={4} />)}
+      {[[70, 315], [330, 312], [150, 318]].map(([x, y], i) => <path key={i} d={`M${x} ${y} l-10 -26 M${x} ${y} l8 -22`} stroke="#3a5a2a" strokeWidth={5} />)}
+      <text x={200} y={130} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={110} fill={C.red} opacity={0.6 + 0.4 * Math.sin(t * 3)}>?</text>
+    </g>);
+    case 'tent': return v(<g>
+      {/* petite tente dans les bois, feu éteint */}
+      <ellipse cx={200} cy={330} rx={190} ry={26} fill="rgba(0,0,0,.45)" />
+      <path d="M40 325 L200 110 L360 325Z" fill="#4f5a3a" stroke="#2a3020" strokeWidth={6} />
+      <path d="M200 110 L170 325 L230 325Z" fill="#1a1c14" />
+      <path d="M200 110 L200 80" stroke="#6a5a40" strokeWidth={6} />
+      {[0, 1, 2].map((i) => <path key={i} d={`M${330 + i * 6} 330 q${10 - i * 6} ${-40 - Math.sin(t * 2 + i) * 10} ${-4} ${-80}`} stroke="rgba(200,200,200,.35)" strokeWidth={4} fill="none" />)}
+    </g>);
     case 'suitcase': return v(<g>
       <ellipse cx={200} cy={330} rx={150} ry={22} fill="rgba(0,0,0,.4)" />
       <rect x={160} y={90} width={80} height={40} rx={12} fill="none" stroke="#2a2224" strokeWidth={12} />
