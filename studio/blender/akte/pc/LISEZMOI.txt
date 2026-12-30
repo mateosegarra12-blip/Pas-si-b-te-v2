@@ -1,0 +1,21 @@
+﻿AKTE 3D - VERSION PC (même moteur rapide que Ruse de guerre)
+
+1. Clic droit sur le zip > "Extraire tout" (ne lance rien depuis l'intérieur du zip).
+2. Ouvre le dossier Akte-3D, puis double-clique sur LANCER.bat.
+3. Si tu as déjà fait tourner Ruse de guerre sur ce PC, rien ne se réinstalle :
+   le programme reprend les outils et le réglage de la carte graphique déjà faits.
+   Il fabrique seulement les nouveaux décors (mairie, forêt, commissariat, route, foyer)
+   et les personnages, une seule fois.
+4. La vidéo finie arrive dans Akte-3D\videos_finies.
+
+ARRÊTER ET REPRENDRE
+Ctrl+C pour arrêter. Relance LANCER.bat : ça reprend où ça en était.
+
+UNE AUTRE VIDÉO AKTE
+Claude te donne les fichiers aXX_xxx.py, aXX_xxx.json (et aXX_xxx_intro.mp4).
+Mets-les dans programme\videos, mets ta voix dans voix\aXX_xxx.mp3, puis double-clique sur LANCER.bat.
+
+OPTIONS (dans PowerShell ouvert dans ce dossier)
+       powershell -ExecutionPolicy Bypass -File .\ruse.ps1 -Video a01_waldjunge
+  -Carte non                  ne pas utiliser la carte graphique
+  -Essai                      refaire seulement le test de vitesse

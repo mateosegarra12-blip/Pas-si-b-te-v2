@@ -72,7 +72,7 @@ export const Akte: React.FC<{story: Story}> = ({story: raw}) => {
       <Vignette />
       <Grain frame={frame} />
       <Title shot={shot.scene === 'lottery' ? {...shot, title: T.series1, sub: T.series2} : shot} prev={prev} t={t} subT={subT} />
-      <Captions words={story.words} t={t} groups={groups} />
+      {!story.noCaptions && <Captions words={story.words} t={t} groups={groups} />}
       {story.tm.hasIntro
         ? <Audio src={staticFile(story.audio)} />
         : <Sequence from={Math.round(story.tm.intro * FPS)}><Audio src={staticFile(story.audio)} /></Sequence>}

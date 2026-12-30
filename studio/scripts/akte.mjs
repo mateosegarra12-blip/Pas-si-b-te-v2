@@ -109,10 +109,17 @@ if (bad) process.exit(1);
 
 const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public')});
+// --intro3d=<sortie.mp4> --until=<s> : seulement le début (tirage au sort), sans sous-titres ni son, pour la version 3D
+if (opts.intro3d) story.noCaptions = true;
 const inputProps = {story};
 const composition = await selectComposition({serveUrl, id: 'Akte', inputProps, browserExecutable});
 const out = opts.out ?? path.join(root, 'out', `${series}_${name}.mp4`);
 fs.mkdirSync(path.dirname(out), {recursive: true});
+if (opts.intro3d) {
+  const n = Math.round(Number(opts.until ?? 4) * 30);
+  await renderMedia({serveUrl, composition, outputLocation: opts.intro3d, codec: 'h264', muted: true, inputProps, browserExecutable, crf: 16, pixelFormat: 'yuv420p', frameRange: [0, n - 1], concurrency: Number(opts.conc ?? 4)});
+  console.log('intro 3D', opts.intro3d, n, 'images'); process.exit(0);
+}
 if (opts.still) {
   for (const s of opts.still.split(',').map(Number)) {
     const o = out.replace(/\.mp4$/, `_${s.toFixed(2)}.png`);
