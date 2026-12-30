@@ -49,8 +49,8 @@ Accroche : « Das Roulette wählt eine Besonderheit des Körpers, und du erlebst
 
 ## Versions françaises
 - La paralysie du sommeil (`paralysie-fr`, épisode FR 01) : montée
-- Montés : `rage-fr`, `tetanos-fr`, `sanssommeil-fr` (1er « se passer de »), `sanstelephone-fr`
-- Scripts écrits, attendent la voix : `narcolepsie-fr`, `appendicite-fr`, `meningite-fr` (dessins prêts), `yeuxvairons-fr`, `sixdoigts-fr`, `araignees-fr`
+- Montés : `rage-fr`, `tetanos-fr`, `sanssommeil-fr` (1er « se passer de »), `sanstelephone-fr`, `narcolepsie-fr` (style 3)
+- Scripts écrits, attendent la voix : `appendicite-fr`, `meningite-fr` (dessins prêts), `yeuxvairons-fr`, `sixdoigts-fr`, `araignees-fr`
 - À adapter : calcul rénal, mononucléose, cœur à droite
 - Ne pas refaire (déjà dans les vidéos françaises de référence) : cheveux roux, aphte, gastro, gale, hyperhidrose, maladie de Verneuil
 

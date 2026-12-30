@@ -1,0 +1,878 @@
+{
+ "lang": "fr",
+ "tempo": 1.0,
+ "treffer": "icon_narko",
+ "trefferText": "LA NARCOLEPSIE",
+ "bgStart": "lila",
+ "bgEnde": "sonne",
+ "start": "En France",
+ "rad": [
+  "icon_migraene",
+  "icon_grippe",
+  "icon_otite",
+  "icon_verrue",
+  "icon_angine",
+  "icon_narko",
+  "icon_laeuse",
+  "icon_zahn",
+  "icon_schluckauf"
+ ],
+ "szenen": [
+  {
+   "ab": "En France",
+   "bg": "himmel",
+   "uhr": [
+    6.8,
+    6.9
+   ],
+   "dinge": [
+    {
+     "el": "zweitausend",
+     "x": 540,
+     "y": 1000,
+     "s": 1,
+     "q": [
+      "personne",
+      "deux"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 SUR 2 000",
+     "farbe": "red",
+     "ab": "deux",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dans ton",
+   "bg": "rosa",
+   "uhr": [
+    6.9,
+    7
+   ],
+   "dinge": [
+    {
+     "el": "wachzellen",
+     "x": 540,
+     "y": 990,
+     "s": 1,
+     "q": [
+      "des",
+      "gardent"
+     ],
+     "riss": [
+      "Les",
+      "disparu"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ELLES TE GARDENT ÉVEILLÉ",
+     "farbe": "yellow",
+     "ab": "gardent",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "PRESQUE TOUTES DISPARUES",
+     "farbe": "red",
+     "ab": "presque",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Sept heures",
+   "bg": "pfirsich",
+   "uhr": [
+    7,
+    7.5
+   ],
+   "dinge": [
+    {
+     "el": "bettoben",
+     "x": 350,
+     "y": 1010,
+     "s": 0.8,
+     "mood": [
+      [
+       "schlaf"
+      ],
+      [
+       "muede",
+       "Et"
+      ]
+     ]
+    },
+    {
+     "el": "batterie",
+     "x": 800,
+     "y": 980,
+     "s": 0.95,
+     "ab": "Et",
+     "von": 0.3,
+     "bis": 0.08,
+     "q": [
+      "déjà",
+      "épuisé"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "TOUTE LA NUIT",
+     "farbe": "violet",
+     "ab": "toute",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "DÉJÀ ÉPUISÉ",
+     "farbe": "red",
+     "ab": "déjà",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "T'as",
+   "bg": "mint",
+   "uhr": [
+    7.5,
+    8
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 290,
+     "y": 900,
+     "s": 1,
+     "look": "b",
+     "pose": [
+      [
+       "zeigen"
+      ],
+      [
+       "normal",
+       "Erreur"
+      ]
+     ]
+    },
+    {
+     "el": "figur",
+     "x": 790,
+     "y": 900,
+     "s": 1,
+     "mood": "muede"
+    }
+   ],
+   "tags": [
+    {
+     "text": "COUCHE-TOI PLUS TÔT !",
+     "farbe": "white",
+     "ab": "coucher",
+     "x": 540,
+     "y": 650
+    },
+    {
+     "text": "ERREUR !",
+     "farbe": "red",
+     "ab": "Erreur",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Neuf heures",
+   "bg": "sonne",
+   "uhr": [
+    9,
+    9.5
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 850,
+     "s": 0.86,
+     "bust": true,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "muede",
+       "Tes"
+      ],
+      [
+       "schlaf",
+       "ferment"
+      ]
+     ]
+    },
+    {
+     "el": "notizen",
+     "x": 540,
+     "y": 1200,
+     "s": 0.78,
+     "q": [
+      "prends",
+      "ferment"
+     ],
+     "riss": [
+      "mais",
+      "d'écrire"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "EN COURS",
+     "farbe": "white",
+     "ab": "cours",
+     "x": 200,
+     "y": 900
+    },
+    {
+     "text": "TES YEUX SE FERMENT",
+     "farbe": "violet",
+     "ab": "se",
+     "x": 540,
+     "y": 640
+    }
+   ]
+  },
+  {
+   "ab": "Tu relis",
+   "bg": "koralle",
+   "uhr": [
+    9.5,
+    9.8
+   ],
+   "dinge": [
+    {
+     "el": "notizen",
+     "x": 540,
+     "y": 990,
+     "s": 1.3,
+     "q": 1,
+     "riss": 1,
+     "ohne": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "C'EST QUOI, ÇA ?",
+     "farbe": "white",
+     "ab": "feuille",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "DES GRIBOUILLIS",
+     "farbe": "red",
+     "ab": "des",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Onze heures",
+   "bg": "lila",
+   "uhr": [
+    11,
+    11.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 360,
+     "y": 930,
+     "s": 1.02,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schlaf",
+       "d'un"
+      ]
+     ]
+    },
+    {
+     "el": "traumblase",
+     "x": 760,
+     "y": 850,
+     "s": 0.98,
+     "ab": "rêves"
+    }
+   ],
+   "tags": [
+    {
+     "text": "D'UN COUP",
+     "farbe": "orange",
+     "ab": "d'un",
+     "x": 330,
+     "y": 650
+    },
+    {
+     "text": "DÉJÀ EN TRAIN DE RÊVER",
+     "farbe": "violet",
+     "ab": "presque",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Treize heures",
+   "bg": "limette",
+   "uhr": [
+    13,
+    13.005
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 270,
+     "y": 930,
+     "s": 0.98,
+     "look": "a",
+     "mood": "froh",
+     "pose": "zeigen"
+    },
+    {
+     "el": "figur",
+     "x": 800,
+     "y": 930,
+     "s": 0.98,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "froh",
+       "blague"
+      ]
+     ]
+    },
+    {
+     "el": "witz",
+     "x": 560,
+     "y": 690,
+     "s": 0.72,
+     "ab": "raconte"
+    }
+   ],
+   "tags": [
+    {
+     "text": "UNE BLAGUE",
+     "farbe": "yellow",
+     "ab": "blague",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Tu éclates",
+   "bg": "sonne",
+   "uhr": [
+    13.005,
+    13.01
+   ],
+   "dinge": [
+    {
+     "el": "sturz",
+     "x": 540,
+     "y": 870,
+     "s": 0.98,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schock",
+       "genoux"
+      ],
+      [
+       "schlaf",
+       "t'écroules"
+      ]
+     ],
+     "q": [
+      "tes",
+      "genoux"
+     ],
+     "riss": [
+      "tête",
+      "t'écroules"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "TU RIS…",
+     "farbe": "yellow",
+     "ab": "éclates",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "TES GENOUX LÂCHENT",
+     "farbe": "red",
+     "ab": "genoux",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Tout le",
+   "bg": "himmel",
+   "uhr": [
+    13.01,
+    13.012
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 270,
+     "y": 800,
+     "s": 0.72,
+     "look": "a",
+     "bust": true,
+     "mood": "schock"
+    },
+    {
+     "el": "figur",
+     "x": 810,
+     "y": 800,
+     "s": 0.72,
+     "look": "b",
+     "bust": true,
+     "mood": "schock",
+     "pose": "kopf"
+    },
+    {
+     "el": "liegt",
+     "x": 560,
+     "y": 1165,
+     "s": 0.92,
+     "mood": "schlaf",
+     "q": [
+      "entends",
+      "+.3"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ÉVANOUI ?",
+     "farbe": "white",
+     "ab": "t'es",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "TU ENTENDS TOUT !",
+     "farbe": "red",
+     "ab": "entends",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "C'est la",
+   "bg": "magenta",
+   "uhr": [
+    13.012,
+    13.016
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 300,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "froh"
+      ],
+      [
+       "schlaf",
+       "muscles"
+      ]
+     ]
+    },
+    {
+     "el": "muskelschalter",
+     "x": 780,
+     "y": 960,
+     "s": 0.95,
+     "q": [
+      "muscles",
+      "s'éteignent"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "LA CATAPLEXIE",
+     "farbe": "violet",
+     "ab": "cataplexie",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "MUSCLES ÉTEINTS",
+     "farbe": "red",
+     "ab": "muscles",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Treize heures une",
+   "bg": "mint",
+   "uhr": [
+    13.017,
+    13.03
+   ],
+   "dinge": [
+    {
+     "el": "sturz",
+     "x": 540,
+     "y": 870,
+     "s": 0.98,
+     "weg": true,
+     "mood": [
+      [
+       "schlaf"
+      ],
+      [
+       "ok",
+       "revient"
+      ]
+     ],
+     "riss": [
+      "tout",
+      "revient"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 MINUTE PLUS TARD",
+     "farbe": "white",
+     "ab": "une",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "COMME SI DE RIEN",
+     "farbe": "green",
+     "ab": "comme",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Dix-huit",
+   "bg": "pfirsich",
+   "uhr": [
+    18,
+    18.5
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 230,
+     "y": 960,
+     "s": 0.86,
+     "look": "a",
+     "mood": "froh"
+    },
+    {
+     "el": "figur",
+     "x": 850,
+     "y": 960,
+     "s": 0.86,
+     "look": "b",
+     "mood": "froh"
+    },
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 900,
+     "s": 1,
+     "mood": "halten",
+     "zitter": 0.5
+    }
+   ],
+   "tags": [
+    {
+     "text": "NE PAS RIRE !",
+     "farbe": "red",
+     "ab": "retiens",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "POUR RESTER DEBOUT",
+     "farbe": "violet",
+     "ab": "rester",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Vingt-trois",
+   "bg": "nacht",
+   "uhr": [
+    23,
+    23.4
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "fest": true,
+     "mood": [
+      [
+       "schlaf"
+      ],
+      [
+       "schock",
+       "tu"
+      ],
+      [
+       "schlaf",
+       "réveilles"
+      ],
+      [
+       "schock",
+       "sans"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "ENFIN LA NUIT",
+     "farbe": "violet",
+     "ab": "enfin",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "ENCORE RÉVEILLÉ !",
+     "farbe": "red",
+     "ab": "réveilles",
+     "x": 540,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Le pire",
+   "bg": "tuerkis",
+   "uhr": [
+    23.4,
+    23.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 300,
+     "y": 940,
+     "s": 0.98,
+     "mood": "muede",
+     "pose": "kopf"
+    },
+    {
+     "el": "kalender",
+     "x": 800,
+     "y": 760,
+     "s": 0.86,
+     "text": "1",
+     "ab": "il"
+    },
+    {
+     "el": "kalender",
+     "x": 800,
+     "y": 1000,
+     "s": 0.86,
+     "text": "2",
+     "ab": "souvent"
+    },
+    {
+     "el": "kalender",
+     "x": 800,
+     "y": 1240,
+     "s": 0.86,
+     "text": "3",
+     "ab": "années"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LE PIRE",
+     "farbe": "red",
+     "ab": "pire",
+     "x": 320,
+     "y": 650
+    },
+    {
+     "text": "SOUVENT DES ANNÉES",
+     "farbe": "orange",
+     "ab": "années",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "En attendant",
+   "bg": "koralle",
+   "uhr": [
+    23.6,
+    23.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 280,
+     "y": 910,
+     "s": 1,
+     "look": "a",
+     "mood": "ok",
+     "pose": "zeigen"
+    },
+    {
+     "el": "figur",
+     "x": 790,
+     "y": 910,
+     "s": 1,
+     "mood": "weint"
+    }
+   ],
+   "tags": [
+    {
+     "text": "FLEMMARD !",
+     "farbe": "red",
+     "ab": "flemmard",
+     "x": 540,
+     "y": 650,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Bonne nouvelle",
+   "bg": "mint",
+   "uhr": [
+    23.7,
+    23.85
+   ],
+   "dinge": [
+    {
+     "el": "pillen",
+     "x": 280,
+     "y": 960,
+     "s": 1.1,
+     "ab": "médicaments"
+    },
+    {
+     "el": "bettoben",
+     "x": 740,
+     "y": 990,
+     "s": 0.68,
+     "mood": "schlaf",
+     "ab": "petites"
+    }
+   ],
+   "tags": [
+    {
+     "text": "BONNE NOUVELLE",
+     "farbe": "green",
+     "ab": "nouvelle",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "SIESTES À HEURE FIXE",
+     "farbe": "violet",
+     "ab": "siestes",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Et toi",
+   "bg": "sonne",
+   "uhr": [
+    23.85,
+    23.95
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 300,
+     "y": 910,
+     "s": 1,
+     "mood": "froh",
+     "pose": "zeigen"
+    },
+    {
+     "el": "schlaefer",
+     "x": 800,
+     "y": 930,
+     "s": 0.95
+    }
+   ],
+   "tags": [
+    {
+     "text": "TU CONNAIS QUI ?",
+     "farbe": "violet",
+     "ab": "connais",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "PARTOUT ?!",
+     "farbe": "red",
+     "ab": "partout",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  }
+ ]
+}
