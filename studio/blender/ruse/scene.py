@@ -5,7 +5,28 @@ import json, sys
 def ease(u): u = max(0, min(1, u)); return u * u * (3 - 2 * u)
 def lerp(a, b, u): return a + (b - a) * u
 def mixv(a, b, u): return tuple(lerp(x, y, u) for x, y in zip(a, b))
-def ouvre(cache, decor): bpy.ops.wm.open_mainfile(filepath=f'{cache}/{decor}.blend'); return bpy.context.scene
+def ouvre(cache, decor):
+    """Ouvre un décor. La première fois, en garde une copie où les objets bien trop détaillés sont allégés."""
+    f = f'{cache}/{decor}.blend'; g = f'{cache}/{decor}-leger1.blend'
+    if os.path.exists(g) and os.path.getmtime(g) >= os.path.getmtime(f): bpy.ops.wm.open_mainfile(filepath=g); return bpy.context.scene
+    bpy.ops.wm.open_mainfile(filepath=f); L = [o for o in bpy.context.scene.objects if o.type == 'MESH' and len(o.data.polygons) > 90000]
+    for o in L: q = o.modifiers.new('leger', 'DECIMATE'); q.ratio = .06; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.convert(target='MESH')
+    if L:
+        t = f'{cache}/{decor}-{os.getpid()}.blend'; bpy.ops.wm.save_as_mainfile(filepath=t, compress=False)
+        try: os.replace(t, g)
+        except OSError: pass      # un autre calcul vient de la faire
+    return bpy.context.scene
+class Verrou:
+    """Un seul calcul à la fois sur la carte ; le plan suivant se prépare pendant ce temps (RUSE_VERROU = fichier)."""
+    def __enter__(s):
+        p = os.environ.get('RUSE_VERROU'); s.f = open(p, 'a+') if p else None
+        while s.f:
+            try:
+                if os.name == 'nt': import msvcrt; s.f.seek(0); msvcrt.locking(s.f.fileno(), msvcrt.LK_NBLCK, 1)
+                else: import fcntl; fcntl.flock(s.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return
+            except OSError: time.sleep(.1)
+    def __exit__(s, *a): s.f and s.f.close()
 def N(n): return bpy.data.objects[n]
 class Tir:
     """Coup de feu : éclair, lumière, fumée, recul. Le bout du canon est à (0,1.05,.03) du fusil."""
@@ -39,7 +60,7 @@ def lune(cam, t=(.3, 1, .28)):
 class Foule:
     """Foule qui marche : poses figées tirées des vraies captures. genres : plusieurs démarches mélangées."""
     def __init__(s, cache, who='aus', nph=24, sacs=False, genres=('normale',), arme=0, **kw):
-        a = Acteur(cache, who); sacs and a.sacs(); s.g = {}; s.o = []; s.nph = nph
+        a = Acteur(cache, who); s.leger(a); sacs and a.sacs(); s.g = {}; s.o = []; s.nph = nph
         if arme: f = rifle('FUSILF'); bake_children(f); f.parent = a.rig; f.scale = (.92,) * 3; a.o += [f] + list(f.children_recursive)
         for g in genres:
             L = []
@@ -49,6 +70,10 @@ class Foule:
                 L.append(a.fige(f'{who}{g}{i}'))
             s.g[g] = (L, cyc, cyc / MARCHES[g]['duree'])
         for o in a.o: bpy.data.objects.remove(o)
+    def leger(s, a):      # vus de loin et en nombre : pas de lissage supplémentaire
+        for o in a.o:
+            for q in o.modifiers:
+                if q.type == 'SUBSURF': q.levels = q.render_levels = 0
     def ajoute(s, p, rz, cadence=1.0, ph=0, sc=1.0, genre=None):
         """cadence 1 = vitesse réelle de la démarche."""
         g = genre or list(s.g)[len(s.o) % len(s.g)]; L, cyc, v = s.g[g]; o = bpy.data.objects.new('H', L[0]); bpy.context.scene.collection.objects.link(o); o.rotation_euler = (0, 0, math.radians(rz)); o.scale = (sc,) * 3; s.o.append((o, Vector(p), rz, v * cadence * sc, ph, sc, g)); return o
@@ -98,7 +123,9 @@ def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bo
         def avant(): i = faire[sc.frame_current - 1]; pose(i); reperes(i)
         def ecrite(): n = sc.frame_current; os.replace(f'{pre}{n:04d}.jpg', nom(faire[n - 1])); fini.append(n)
         h = bpy.app.handlers; a, b = garde(avant), garde(ecrite); h.frame_change_pre.append(a); h.render_write.append(b); sc.frame_start, sc.frame_end = 1, len(faire); sc.render.filepath = pre; sc.render.use_file_extension = True; sc.render.use_overwrite = True; sc.render.use_placeholder = False
-        bpy.ops.render.render(animation=True); h.frame_change_pre.remove(a); h.render_write.remove(b); k = len(fini)
+        with Verrou(): bpy.ops.render.render(animation=True)
+        h.frame_change_pre.remove(a); h.render_write.remove(b); k = len(fini)
         if k < len(faire): raise SystemExit(f'{k} images sur {len(faire)}')
     if labels: json.dump(dict(labels=[{a: b for a, b in l.items() if a != 'p'} for l in labels], pos=J), open(f'{dossier}/lab_{i0:05d}.json', 'w'))
+    if only is None: open(f'{dossier}/fin_{i0:05d}', 'w').close()
     print('RENDU', i0, i1, k, 'images', round((time.time() - T) / max(1, k), 2), 's/image', flush=True)
