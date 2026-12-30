@@ -7,7 +7,7 @@ import fs from 'node:fs'; import path from 'node:path'; import {execFileSync} fr
 import {SPRACHEN, lang} from '../src/roulette/sprachen.mjs';
 const root = path.resolve(import.meta.dirname, '..'), [name, ...rest] = process.argv.slice(2), opt = Object.fromEntries(rest.map((a) => a.replace(/^--/, '').split('=')));
 const dir = path.join(root, 'jobs/roulette', name), F = (f) => path.join(dir, f), pub = path.join(root, 'public/roulette');
-const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1; J.lang = lang(J, name); J.stil = Number(opt.stil ?? J.stil ?? 2); // 2 = style actuel (Rouli), 1 = ancien
+const J = JSON.parse(fs.readFileSync(F('story.json'), 'utf8')), sp = J.tempo ?? 1.1; J.lang = lang(J, name); J.stil = Number(opt.stil ?? J.stil ?? 3); // 3 = style actuel (bande d'origine, petites touches), 2 = grande roue « Rouli », 1 = tout premier look
  const L = SPRACHEN[J.lang]; if (!L) throw new Error(`Langue inconnue : ${J.lang}`);
 if (J.art) J.frage ??= L.fragen[J.art]; // art : koerper, phobie, ohne (rien = maladie)
 for (const k of ['stop', 'ende', 'endTag', 'endTagAb', 'endFrage', 'frage']) J[k] ??= L[k];

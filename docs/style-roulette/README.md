@@ -53,11 +53,17 @@ Voix 19 dB au-dessus du fond en médiane (10 dB au plus serré) ; musique et bru
 ## Description TikTok : ne jamais spoiler
 Ni le nom tiré par la roulette, ni la cause, ni la fin : pas dans le texte, pas dans les hashtags, pas dans le commentaire épinglé. On reprend le format (la roulette choisit, 24 h à vivre) avec un seul détail intrigant, puis une question. Hashtags neutres (#roulette #24h #maladie #corpshumain #apprendresurtiktok).
 
-## Style 2 (« Rouli ») : style par défaut de tous les nouveaux épisodes
+## Style 3 : style par défaut de tous les nouveaux épisodes
+Demandé après l'essai de Rouli : revenir à la roulette de base (bande d'icônes sous les lampes) en changeant à peine quelques éléments.
+- Identique au style 1 : bande, lampes, barre du soleil, étiquettes, coupes, police, rythme, bruitages.
+- Petites touches : cadre jaune arrondi (rouge à l'arrêt), nom de la case centrale en jaune, mot actif des sous-titres dans une case jaune, fond uni à pois avec colline.
+- `story.json` : rien à mettre. `"stil": 2` = Rouli, `"stil": 1` = tout premier look.
+
+## Style 2 (« Rouli ») : essai, seulement si demandé
 Demandé pour se démarquer d'un concurrent qui reprend l'ancien look, en restant sympathique et facile à comprendre. Code : `studio/src/roulette/Stil2.tsx`.
 - **Rouli** : la roulette est une grande roue ronde avec un visage et des baskets. Yeux en spirale quand elle tourne, étoiles quand elle s'arrête. Même rythme et mêmes bruitages qu'avant.
 - **Horloge** : petite Rouli en haut, son bord se remplit sur 24 h, elle s'endort la nuit.
 - **Autocollants** : bord blanc autour de tous les objets et étiquettes, sol en colline, fond à pois.
 - **Sous-titres** : lettres blanches cernées, mot actif dans une case jaune. Police Baloo 2.
 - **Coupes** : le plan suivant s'ouvre en rond (0,26 s), sans fondu.
-- `story.json` : rien à mettre (style 2 par défaut) ; `"stil": 1` garde l'ancien look (épisodes déjà montés). Test : `node scripts/roulette.mjs <nom> --stil=2 --bis=20 --als=apercu`.
+- `story.json` : `"stil": 2` ; `"stil": 1` garde l'ancien look (épisodes déjà montés). Test : `node scripts/roulette.mjs <nom> --stil=2 --bis=20 --als=apercu`.
