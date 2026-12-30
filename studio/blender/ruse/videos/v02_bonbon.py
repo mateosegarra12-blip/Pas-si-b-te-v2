@@ -40,7 +40,7 @@ if __name__ == '__main__':
         outils = [cyl((-.10, .27, Zt + .012), (.18, .24, Zt + .012), .011, M('wood')), box((.23, .235, Zt + .016), (.03, .11, .03), M('steel'), (0, 0, -.1))]
         if n == 3:
             lab('SCHÜSSEL', (-.42, -.10, Zt + .09), 5.5, .06, -.17, off=6.36); lab('MAGNETE', (.0, -.06, Zt + .02), 6.5, -.02, -.20)
-            def etat(t, u): q = ease((t - .15) / 2.9); look(cam, mixv((-.92, -.72, 1.42), (-.02, -.70, 1.30), q), mixv((-.44, .05, .98), (.02, -.02, .95), q), 34, 5)
+            def etat(t, u): q = ease((t - 1.75) / 1.15) * .88 + .12 * ease(t / 3.1); look(cam, mixv((-.92, -.72, 1.42), (-.02, -.70, 1.30), q), mixv((-.44, .05, .98), (.02, -.02, .95), q), 34, 5)
         elif n == 4:
             lab('BONBON', tuple(bo.location + Vector((0, 0, .008))), 7.28, -.16, -.13); lab('KONDOM', (.375, -.14, Zt + .008), 8.42, .10, .16)
             def etat(t, u): q = ease(u); bo.rotation_euler = (0, t * .8, 0); look(cam, mixv((.12, -.50, 1.16), (.27, -.44, 1.10), q), mixv((.26, -.10, .935), (.325, -.125, .925), q), 40, 4)
@@ -158,7 +158,7 @@ if __name__ == '__main__':
             equipage((-.6, 8.2, 0), 6, 0, 2); equipage((2.6, 14.5, 0), 4, 1.2, 2); light('AREA', (-3.5, 1, 4), (0, 5, .6), 260, (.60, .78, 1), 3); light('AREA', (4, 12, 3), (0, 6, .5), 300, (.55, .75, 1), 3)
             def etat(t, u): ve[1](t); rame(t); look(cam, mixv((1.5, .4, .95), (1.25, .2, .80), ease(u)), mixv((-.35, 6.5, .72), (-.35, 4.2, .72), ease(u)), 32)
         elif n == 23:
-            ve[0].location = (-46, -8, 0); equipage((-37.5, -2.2, 0), 262 + 0, .4, 3); lab('BORDEAUX', (-52, 24, 13), 60.28, .0, -.02, 'b', 61.1); lab('HAFTMINEN', lambda t: tuple(N('KAYAK0').matrix_world @ Vector((0, .10, .36))), 61.2, .0, -.19, 'v'); light('AREA', (-38, -9, 5), (-42, -2, .4), 420, (.60, .78, 1), 3)
+            ve[0].location = (-46, -8, 0); equipage((-37.5, -2.2, 0), 262 + 0, .4, 3); lab('BORDEAUX', lambda t: (K[0][0].location.x - 5, K[0][0].location.y + 3.6, 3.4), 60.28, 0, 0, 'b', 61.1); lab('HAFTMINEN', lambda t: tuple(N('KAYAK0').matrix_world @ Vector((0, .10, .36))), 61.2, .0, -.19, 'v'); light('AREA', (-38, -9, 5), (-42, -2, .4), 420, (.60, .78, 1), 3)
             def etat(t, u): ve[1](t); rame(t, 1.7); k = K[0][0].location; q = ease((t - .9) / 1.3); look(cam, mixv((k.x + 5.2, k.y - 4.2, 1.9), (k.x - .3, k.y - 2.9, 2.35), q), mixv((k.x - 5, k.y + 3.6, 3.0), (k.x + .05, k.y + .15, .45), q), 28)
         else:
             ve[0].location = (-8, -36, 0); B1 = Boum((-24, -.6, 0), 63.18 - t0, 48, force=.9); B2 = Boum((13, -.6, 0), 63.72 - t0, 42, seed=8, force=.9)

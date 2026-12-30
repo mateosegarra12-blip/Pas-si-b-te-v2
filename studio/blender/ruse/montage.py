@@ -51,6 +51,7 @@ def etiquettes(im, i, t):
     for l, (x, y, z) in zip(L, P):
         if not (l['on'] <= tl < l['off']) or z < 0: continue
         if l['txt'] == '15 METER': continue
+        if l['txt'][0] != '@' and not (.02 < x < .98 and .02 < y < .98): continue      # la cible est sortie de l'image : pas de flèche dans le vide
         u = lisse((tl - l['on']) / .22); x *= W; y *= H
         if l['txt'] in ('@A', '@B'): A['@A@B'.index(l['txt']) // 2] = (x, y); continue
         c = dict(v=VERT, r=ROUGE, b=BLANC)[l['coul']]; f = F(66 if len(l['txt']) > 2 else 104)
