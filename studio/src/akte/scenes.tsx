@@ -170,6 +170,41 @@ const scenes: Record<string, React.FC<{c: Ctx}>> = {
     return <I c={c} />;
   },
 
+  // ---------- Plan RÉALISTE (nouveau concept) : image photo-réaliste plein écran, vivante ----------
+  // "img": fichier de jobs/akte/<nom>/img/ ; "move": in | out | left | right | up | down (sinon alterné automatiquement)
+  // "rain": pluie ; "flicker": lumière qui grésille ; "focus": [x, y] point (0..1) vers lequel on zoome
+  real: ({c}) => {
+    const s = c.shot as any;
+    const idx = (c.story.shots as any[]).indexOf(c.shot);
+    const moves = ['in', 'left', 'out', 'right', 'up', 'in', 'down'];
+    const mv: string = s.move ?? moves[(idx < 0 ? 0 : idx) % moves.length];
+    const p = eInOut(clamp(c.lt / Math.max(c.d, 0.5)));
+    const [fx, fy] = s.focus ?? [0.5, 0.5];
+    let sc = 1.12, tx = 0, ty = 0;
+    if (mv === 'in') sc = lerp(1.06, 1.28, p);
+    if (mv === 'out') sc = lerp(1.3, 1.08, p);
+    if (mv === 'left') tx = lerp(50, -50, p);
+    if (mv === 'right') tx = lerp(-50, 50, p);
+    if (mv === 'up') ty = lerp(60, -60, p);
+    if (mv === 'down') ty = lerp(-60, 60, p);
+    // petite caméra à l'épaule
+    const hx = noise1(c.t * 0.7) * 6, hy = noise1(c.t * 0.6 + 9) * 6, hr = noise1(c.t * 0.4 + 3) * 0.25;
+    // punch d'entrée (zoom rapide sur les 0,25 premières secondes) : coupe franche mais dynamique
+    const punch = 1 + 0.06 * (1 - eOut(clamp(c.lt / 0.25)));
+    const fl = s.flicker ? 0.82 + 0.18 * Math.abs(Math.sin(c.t * 23) * Math.sin(c.t * 7.3)) : 1;
+    const seed = Math.floor(c.t * 24) % 12;
+    return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `translate(${tx + hx}px,${ty + hy}px) rotate(${hr}deg) scale(${sc * punch})`, transformOrigin: `${fx * 100}% ${fy * 100}%`, filter: `brightness(${(s.bright ?? 1.05) * fl}) contrast(1.06) saturate(0.92)`}}>
+        <Img src={imgSrc(c.story, s.img)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </AbsoluteFill>
+      {s.rain && <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: 0.35}}>{Array.from({length: 90}).map((_, i) => { const x = (rnd(i * 1.7) * 1180 + c.t * 120) % 1180 - 50; const y = (rnd(i * 3.1) * 2000 + c.t * (1500 + rnd(i) * 600)) % 2000 - 60; return <line key={i} x1={x} y1={y} x2={x - 10} y2={y + 46} stroke="#cfe3ff" strokeWidth={2} />; })}</svg>}
+      {/* étalonnage : haut/bas assombris pour le texte, vignette, grain de pellicule */}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,.78) 100%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)'}} />
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: 0.16, mixBlendMode: 'overlay'}}><filter id={`gr${seed}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed} /></filter><rect width="100%" height="100%" filter={`url(#gr${seed})`} /></svg>
+    </AbsoluteFill>;
+  },
+
   // ---------- 1. Zoom sur le Landkreis + plaque ----------
   mapzoom: ({c}) => {
     const i = kIndex(c.story);
