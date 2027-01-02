@@ -2,7 +2,7 @@
 import React from 'react';
 import {INK} from './theme';
 type Mood = 'ok' | 'froh' | 'schmerz' | 'schock' | 'uebel' | 'muede' | 'schlaf' | 'weint' | 'grinsen' | 'halten';
-export type FigurProps = {t: number; mood?: Mood; pose?: string; look?: string; blush?: boolean; seed?: number; sweat?: boolean; knubbel?: number; sabber?: number; herz?: number; zitter?: number; bust?: boolean; flach?: boolean};
+export type FigurProps = {t: number; mood?: Mood; pose?: string; look?: string; blush?: boolean; seed?: number; sweat?: boolean; knubbel?: number; sabber?: number; herz?: number; zitter?: number; bust?: boolean; flach?: boolean; heiss?: number};
 const LOOK: Record<string, {hair: string; top: string; skin: string; coat?: boolean; style: string}> = {
   flo: {hair: '#4A2C6B', top: '#FF9A3C', skin: '#FFD0AE', style: 'wolke'},
   arzt: {hair: '#8E96A8', top: '#FFFFFF', skin: '#F2BE98', coat: true, style: 'glatt'},
@@ -15,7 +15,7 @@ const ARM: Record<string, [number[], number[]]> = { // [coude+main gauche, coude
   ruecken: [[-128, 250, -122, 330], [185, 235, 96, 312]], kopf: [[-190, 150, -120, 40], [128, 250, 122, 330]],
   jubel: [[-190, 130, -205, 20], [190, 130, 205, 20]], trinken: [[-128, 250, -122, 330], [180, 220, 92, 108]], zeigen: [[-128, 250, -122, 330], [180, 220, 230, 150]],
 };
-export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', look = 'flo', seed = 0, sweat, bust, flach, knubbel = 0, sabber = 0, herz = 0, zitter = 0}) => {
+export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', look = 'flo', seed = 0, sweat, bust, flach, heiss = 0, knubbel = 0, sabber = 0, herz = 0, zitter = 0}) => {
   const L = LOOK[look] ?? LOOK.flo, T = t + seed * 1.7, S = 9;
   const pain = mood === 'schmerz', shake = zitter ? Math.sin(t * 58) * 7 * zitter : pain ? Math.sin(t * 42) * 2.5 : 0;
   const br = Math.sin(T * 2.6) * 4, tilt = Math.sin(T * 1.5) * 2.2 + (mood === 'uebel' ? 5 : 0);
@@ -50,7 +50,7 @@ export const Figur: React.FC<FigurProps> = ({t, mood = 'ok', pose = 'normal', lo
         <g transform={`rotate(${tilt}) translate(0 ${-br * .6})`}>
           {L.style === 'lang' && <path d="M-138 -30 Q-160 130 -118 176 L118 176 Q160 130 138 -30 Z" fill={L.hair} stroke={INK} strokeWidth={S} />}
           {[-134, 134].map((x) => <circle key={x} cx={x} cy={14} r={25} fill={L.skin} stroke={INK} strokeWidth={S} />)}
-          <path d="M0 -140 C98 -140 140 -72 138 6 C136 92 78 138 0 138 C-78 138 -136 92 -138 6 C-140 -72 -98 -140 0 -140 Z" fill={mood === 'uebel' ? '#D5E3A0' : L.skin} stroke={INK} strokeWidth={S} />
+          <path d="M0 -140 C98 -140 140 -72 138 6 C136 92 78 138 0 138 C-78 138 -136 92 -138 6 C-140 -72 -98 -140 0 -140 Z" fill={mood === 'uebel' ? '#D5E3A0' : L.skin} stroke={INK} strokeWidth={S} />{heiss > 0 && <path d="M0 -136 C96 -136 136 -70 134 6 C132 90 76 134 0 134 C-76 134 -132 90 -134 6 C-136 -70 -96 -136 0 -136 Z" fill="#FF4B3A" opacity={.42 * heiss} />}
           {[-84, 84].map((x) => <ellipse key={x} cx={x} cy={42} rx={25} ry={16} fill="#FF6F86" opacity={mood === 'halten' ? .9 : pain || mood === 'schock' ? .55 : .35} />)}
           {L.style === 'wolke' ? <path d="M-140 -14 C-178 -48 -162 -108 -118 -112 C-116 -164 -52 -184 -22 -158 C6 -196 78 -186 90 -142 C142 -146 172 -82 140 -14 C124 -40 116 -56 96 -66 C70 -44 44 -46 26 -64 C2 -42 -30 -42 -48 -66 C-74 -44 -112 -52 -140 -14 Z" fill={L.hair} stroke={INK} strokeWidth={S} strokeLinejoin="round" />
             : <path d="M-140 -10 C-150 -110 -84 -166 4 -164 C94 -164 150 -104 140 -10 C118 -34 104 -62 92 -80 C40 -46 -40 -52 -84 -84 C-104 -62 -122 -36 -140 -10 Z" fill={L.hair} stroke={INK} strokeWidth={S} strokeLinejoin="round" />}

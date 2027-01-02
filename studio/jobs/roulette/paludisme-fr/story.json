@@ -1,0 +1,923 @@
+{
+ "lang": "fr",
+ "tempo": 1.0,
+ "treffer": "icon_palu",
+ "trefferText": "LE PALUDISME",
+ "bgStart": "tuerkis",
+ "bgEnde": "rosa",
+ "start": "Chaque année",
+ "rad": [
+  "icon_migraene",
+  "icon_verrue",
+  "icon_rhume",
+  "icon_zona",
+  "icon_otite",
+  "icon_palu",
+  "icon_angine",
+  "icon_zahn",
+  "icon_schluckauf"
+ ],
+ "szenen": [
+  {
+   "ab": "Chaque année",
+   "bg": "lila",
+   "uhr": [
+    7.5,
+    7.7
+   ],
+   "dinge": [
+    {
+     "el": "erde",
+     "x": 540,
+     "y": 900,
+     "s": 1.45
+    },
+    {
+     "el": "figur",
+     "x": 330,
+     "y": 1180,
+     "s": 0.4,
+     "look": "a",
+     "mood": "muede",
+     "ab": "enfants"
+    },
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 1180,
+     "s": 0.4,
+     "look": "b",
+     "mood": "muede",
+     "ab": "enfants"
+    },
+    {
+     "el": "figur",
+     "x": 750,
+     "y": 1180,
+     "s": 0.4,
+     "look": "a",
+     "mood": "muede",
+     "ab": "enfants"
+    }
+   ],
+   "tags": [
+    {
+     "text": "600 000 MORTS PAR AN",
+     "farbe": "red",
+     "ab": "six",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "SURTOUT DES ENFANTS",
+     "farbe": "white",
+     "ab": "enfants",
+     "x": 540,
+     "y": 1410
+    }
+   ]
+  },
+  {
+   "ab": "Et tout",
+   "bg": "limette",
+   "uhr": [
+    7.7,
+    7.8
+   ],
+   "dinge": [
+    {
+     "el": "moustique",
+     "x": 560,
+     "y": 1030,
+     "s": 1.55
+    }
+   ],
+   "tags": [
+    {
+     "text": "UN MOUSTIQUE",
+     "farbe": "red",
+     "ab": "moustique",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Il y a",
+   "bg": "nacht",
+   "uhr": [
+    7.8,
+    7.9
+   ],
+   "dinge": [
+    {
+     "el": "zimmer",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "fest": true,
+     "mood": [
+      [
+       "schlaf"
+      ]
+     ]
+    },
+    {
+     "el": "moustique",
+     "x": 790,
+     "y": 800,
+     "s": 0.62,
+     "fest": true,
+     "q": [
+      "Il",
+      "te"
+     ],
+     "riss": [
+      "tu",
+      "dors"
+     ],
+     "dx": -610,
+     "dy": 270
+    }
+   ],
+   "tags": [
+    {
+     "text": "IL Y A 2 SEMAINES",
+     "farbe": "violet",
+     "ab": "deux",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "IL TE PIQUE !",
+     "farbe": "red",
+     "ab": "pique",
+     "x": 540,
+     "y": 1385,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Un bouton",
+   "bg": "pfirsich",
+   "uhr": [
+    7.9,
+    7.95
+   ],
+   "dinge": [
+    {
+     "el": "arm",
+     "x": 560,
+     "y": 1000,
+     "s": 1.15,
+     "sauber": true
+    },
+    {
+     "el": "bouton",
+     "x": 440,
+     "y": 1000,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "C'EST RIEN ?",
+     "farbe": "white",
+     "ab": "rien",
+     "x": 540,
+     "y": 690
+    },
+    {
+     "text": "ERREUR !",
+     "farbe": "red",
+     "ab": "Erreur",
+     "x": 540,
+     "y": 1330,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Il vient",
+   "bg": "mint",
+   "uhr": [
+    7.95,
+    7.99
+   ],
+   "dinge": [
+    {
+     "el": "leber",
+     "x": 540,
+     "y": 1010,
+     "s": 1.12,
+     "q": [
+      "parasite",
+      "ton"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "UN PARASITE",
+     "farbe": "violet",
+     "ab": "parasite",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "CACHÉ DANS TON FOIE",
+     "farbe": "red",
+     "ab": "ton",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Huit heures",
+   "bg": "sonne",
+   "uhr": [
+    8,
+    8.7
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 350,
+     "y": 900,
+     "s": 1.05,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "T'as"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "T'as"
+      ]
+     ]
+    },
+    {
+     "el": "koffer",
+     "x": 800,
+     "y": 1110,
+     "s": 0.95
+    },
+    {
+     "el": "blitz",
+     "x": 560,
+     "y": 770,
+     "s": 0.8,
+     "ab": "tête"
+    }
+   ],
+   "tags": [
+    {
+     "text": "MAL PARTOUT",
+     "farbe": "red",
+     "ab": "partout",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "UNE GRIPPE ?",
+     "farbe": "white",
+     "ab": "grippe",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Onze heures",
+   "bg": "blau",
+   "uhr": [
+    11,
+    11.6
+   ],
+   "dinge": [
+    {
+     "el": "plaid",
+     "x": 540,
+     "y": 860,
+     "s": 1.04,
+     "mood": "schmerz"
+    }
+   ],
+   "tags": [
+    {
+     "text": "TU TREMBLES DE FROID",
+     "farbe": "blue",
+     "ab": "trembles",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "3 COUVERTURES !",
+     "farbe": "white",
+     "ab": "couvertures",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Douze heures",
+   "bg": "koralle",
+   "uhr": [
+    12,
+    12.4
+   ],
+   "dinge": [
+    {
+     "el": "flammen",
+     "x": 370,
+     "y": 1400,
+     "s": 1.25,
+     "ab": "d'un"
+    },
+    {
+     "el": "figur",
+     "x": 370,
+     "y": 880,
+     "s": 1.02,
+     "mood": [
+      [
+       "schock"
+      ],
+      [
+       "schmerz",
+       "brûles"
+      ]
+     ],
+     "sweat": true,
+     "heiss": 1
+    },
+    {
+     "el": "thermometer",
+     "x": 810,
+     "y": 1010,
+     "s": 1.15,
+     "q": [
+      "brûles",
+      "fièvre"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "TU BRÛLES !",
+     "farbe": "yellow",
+     "ab": "brûles",
+     "x": 380,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "41° DE FIÈVRE",
+     "farbe": "red",
+     "ab": "Quarante",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dans ton",
+   "bg": "rosa",
+   "uhr": [
+    12.4,
+    12.8
+   ],
+   "dinge": [
+    {
+     "el": "sang",
+     "x": 540,
+     "y": 1000,
+     "s": 1,
+     "fest": true,
+     "q": [
+      "parasites",
+      "rouges"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "DANS TON SANG",
+     "farbe": "white",
+     "ab": "sang",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "ILS ÉCLATENT !",
+     "farbe": "red",
+     "ab": "éclater",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Quinze heures",
+   "bg": "himmel",
+   "uhr": [
+    15,
+    15.5
+   ],
+   "dinge": [
+    {
+     "el": "schweissbett",
+     "x": 540,
+     "y": 990,
+     "s": 0.84,
+     "q": [
+      "transpires",
+      "draps"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "DRAPS TREMPÉS",
+     "farbe": "blue",
+     "ab": "draps",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Dix-sept",
+   "bg": "limette",
+   "uhr": [
+    17,
+    17.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 900,
+     "s": 1.08,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "froh",
+       "presque"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "jubel",
+       "Ouf"
+      ]
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "PLUS RIEN ?",
+     "farbe": "white",
+     "ab": "rien",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "OUF, C'EST FINI",
+     "farbe": "green",
+     "ab": "Ouf",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Non",
+   "bg": "lila",
+   "uhr": [
+    17.6,
+    18.2
+   ],
+   "dinge": [
+    {
+     "el": "vermehrung",
+     "x": 540,
+     "y": 990,
+     "s": 1,
+     "q": [
+      "Non",
+      "multiplient"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "NON !",
+     "farbe": "red",
+     "ab": "Non",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "ILS SE MULTIPLIENT",
+     "farbe": "violet",
+     "ab": "multiplient",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Vingt et",
+   "bg": "nacht",
+   "uhr": [
+    21,
+    21.4
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 540,
+     "y": 900,
+     "s": 1.05,
+     "heiss": 0.8,
+     "mood": [
+      [
+       "muede"
+      ],
+      [
+       "schock",
+       "dis"
+      ]
+     ],
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "kopf",
+       "dis"
+      ]
+     ],
+     "sweat": true
+    },
+    {
+     "el": "geister",
+     "x": 540,
+     "y": 980,
+     "s": 1,
+     "ab": "dis"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LA FIÈVRE REVIENT",
+     "farbe": "red",
+     "ab": "fièvre",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "TU ES OÙ ?",
+     "farbe": "violet",
+     "ab": "où",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Ton cerveau",
+   "bg": "magenta",
+   "uhr": [
+    21.4,
+    21.6
+   ],
+   "dinge": [
+    {
+     "el": "paluhirn",
+     "x": 540,
+     "y": 990,
+     "s": 1
+    }
+   ],
+   "tags": [
+    {
+     "text": "TON CERVEAU EST TOUCHÉ",
+     "farbe": "red",
+     "ab": "cerveau",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Vingt-deux",
+   "bg": "himmel",
+   "uhr": [
+    22,
+    22.2
+   ],
+   "dinge": [
+    {
+     "el": "rettung",
+     "x": 540,
+     "y": 1000,
+     "s": 1,
+     "fest": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "URGENCES !",
+     "farbe": "red",
+     "ab": "urgences",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Une goutte",
+   "bg": "mint",
+   "uhr": [
+    22.2,
+    22.6
+   ],
+   "dinge": [
+    {
+     "el": "mikroskop",
+     "x": 540,
+     "y": 1000,
+     "s": 0.95,
+     "q": [
+      "Une",
+      "sang"
+     ],
+     "riss": [
+      "les",
+      "voit"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 GOUTTE DE SANG",
+     "farbe": "white",
+     "ab": "goutte",
+     "x": 540,
+     "y": 620
+    },
+    {
+     "text": "LES VOILÀ !",
+     "farbe": "red",
+     "ab": "voit",
+     "x": 540,
+     "y": 1390,
+     "gross": true
+    }
+   ]
+  },
+  {
+   "ab": "Bonne nouvelle",
+   "bg": "sonne",
+   "uhr": [
+    22.6,
+    22.9
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 350,
+     "y": 900,
+     "s": 1.05,
+     "mood": "froh",
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "jubel",
+       "soigne"
+      ]
+     ]
+    },
+    {
+     "el": "pillen",
+     "x": 790,
+     "y": 960,
+     "s": 1.1
+    }
+   ],
+   "tags": [
+    {
+     "text": "BONNE NOUVELLE",
+     "farbe": "green",
+     "ab": "nouvelle",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "ÇA SE SOIGNE TRÈS BIEN",
+     "farbe": "violet",
+     "ab": "soigne",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Alors retiens",
+   "bg": "pfirsich",
+   "uhr": [
+    22.9,
+    23.3
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 300,
+     "y": 900,
+     "s": 1,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "schmerz",
+       "fièvre"
+      ]
+     ],
+     "heiss": 0.8
+    },
+    {
+     "el": "thermometer",
+     "x": 590,
+     "y": 1010,
+     "s": 0.95,
+     "ab": "fièvre",
+     "q": [
+      "fièvre",
+      "après"
+     ]
+    },
+    {
+     "el": "koffer",
+     "x": 860,
+     "y": 1100,
+     "s": 0.8,
+     "ab": "voyage"
+    }
+   ],
+   "tags": [
+    {
+     "text": "RETIENS ÇA",
+     "farbe": "white",
+     "ab": "retiens",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "FIÈVRE APRÈS UN VOYAGE",
+     "farbe": "red",
+     "ab": "voyage",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Tu consultes",
+   "bg": "tuerkis",
+   "uhr": [
+    23.3,
+    23.6
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 250,
+     "y": 910,
+     "s": 0.96,
+     "pose": [
+      [
+       "normal"
+      ],
+      [
+       "zeigen",
+       "tu dis"
+      ]
+     ]
+    },
+    {
+     "el": "figur",
+     "x": 850,
+     "y": 910,
+     "s": 0.96,
+     "look": "arzt",
+     "mood": "ok"
+    },
+    {
+     "el": "erde",
+     "x": 550,
+     "y": 800,
+     "s": 0.72,
+     "ab": "où"
+    }
+   ],
+   "tags": [
+    {
+     "text": "LE JOUR MÊME !",
+     "farbe": "red",
+     "ab": "jour",
+     "x": 540,
+     "y": 640,
+     "gross": true
+    },
+    {
+     "text": "DIS OÙ T'ES ALLÉ",
+     "farbe": "white",
+     "ab": "où",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  },
+  {
+   "ab": "Et toi",
+   "bg": "limette",
+   "uhr": [
+    23.6,
+    23.9
+   ],
+   "dinge": [
+    {
+     "el": "figur",
+     "x": 320,
+     "y": 910,
+     "s": 1.02,
+     "mood": [
+      [
+       "ok"
+      ],
+      [
+       "froh",
+       "t'évitent"
+      ]
+     ],
+     "pose": "zeigen"
+    },
+    {
+     "el": "moustique",
+     "x": 810,
+     "y": 880,
+     "s": 1.05,
+     "satt": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "ILS T'ADORENT ?",
+     "farbe": "red",
+     "ab": "t'adorent",
+     "x": 540,
+     "y": 640
+    },
+    {
+     "text": "ILS T'ÉVITENT ?",
+     "farbe": "blue",
+     "ab": "t'évitent",
+     "x": 540,
+     "y": 1390
+    }
+   ]
+  }
+ ]
+}
