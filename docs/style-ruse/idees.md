@@ -26,3 +26,4 @@
 - 12. Le faux arbre (France, 1915) : vidéo 03, en français.
 - 3. L'île qui bouge (navire Abraham Crijnssen, Java, 1942) : vidéo 04, en français. Date et port d'arrivée en Australie différents selon les sources : le script ne les donne pas.
 - 10. Le cheval de bois (Stalag Luft III, 29 octobre 1943 : Williams, Codner, Philpot) : vidéo 05, en allemand. 114 jours, 30 m, bols, micros sous les baraques, bois des colis de la Croix-Rouge : trouvés en ligne. Une source donne un tunnel bien plus court.
+- 21. L'aigle espion (« The Thing », Moscou, 4 août 1945 - septembre 1952 : Harriman, Kennan, Bezjian) : script 06 écrit, en français. Micro sans pile ni fil, sous le bec, réveillé par une onde radio ; faux document dicté ; oreiller ; montré à l'ONU le 26 mai 1960 : trouvés en ligne (NSA, CIA, Crypto Museum). Les sources diffèrent sur la présence de trous sous le bec (la CIA les décrit).
