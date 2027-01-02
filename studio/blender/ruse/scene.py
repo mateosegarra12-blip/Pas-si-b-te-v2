@@ -99,9 +99,17 @@ def eevee(W, H, spp=int(os.environ.get('RUSE_SPP', 8))):
     for l in bpy.data.lights:      # ombres douces plus nettes : moins de grain
         if l.type == 'AREA' and not l.get('reduite'): l['reduite'] = 1; l.size *= .45
         elif l.type == 'SUN': l.angle = min(l.angle, .015)
+def allege():
+    """Une seule copie de chaque image de peau ou de tissu, même si plusieurs personnages l'utilisent : moins de mémoire sur la carte graphique."""
+    vu = {}
+    for i in list(bpy.data.images):
+        k = (i.name.rsplit('.', 1)[0] if i.name[-4:-3] == '.' and i.name[-3:].isdigit() else i.name, tuple(i.size), i.filepath, i.colorspace_settings.name)
+        if not i.size[0]: continue
+        if k in vu: i.user_remap(vu[k]); bpy.data.images.remove(i)
+        else: vu[k] = i
 def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bounces=4):
     """Calcule les images i0..i1-1 ; etat(t, u) place tout ; reprend là où ça s'est arrêté."""
-    rapide = os.environ.get('RUSE_GPU') == 'EEVEE'; eevee(W, H) if rapide else setup(W, H, spp, bounces); sc = bpy.context.scene; sc.cycles.transparent_max_bounces = 96; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0; faire = []
+    allege(); rapide = os.environ.get('RUSE_GPU') == 'EEVEE'; eevee(W, H) if rapide else setup(W, H, spp, bounces); sc = bpy.context.scene; sc.cycles.transparent_max_bounces = 96; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0; faire = []
     nom = lambda i: f'{dossier}/{i:05d}.jpg'
     def pose(i): t = i / fps; etat(t - t0, (i - i0) / max(1, i1 - i0 - 1)); epaule_cam(sc.camera, t); bpy.context.view_layer.update()
     def reperes(i):

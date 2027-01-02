@@ -89,7 +89,7 @@ def etiquettes(im, i, t):
 def compteur(im, t):
     c = C.get('compteur')
     if c and c['t0'] <= t < c['t2']:
-        n = round(c['n'] * lisse((t - c['t0']) / (c['t1'] - c['t0']))); d = ImageDraw.Draw(im); texte(d, (W / 2, H * .19), f'{n:,}'.replace(',', '.'), F(170), VERT, 11); texte(d, (W / 2, H * .19 + 125), c['txt'], F(66), BLANC, 7)
+        n = round(c['n'] * lisse((t - c['t0']) / (c['t1'] - c['t0']))); d = ImageDraw.Draw(im); texte(d, (W / 2, H * .19), f'{n:,}'.replace(',', ' ' if C.get('langue') == 'fr' else '.'), F(170), VERT, 11); texte(d, (W / 2, H * .19 + 125), c['txt'], F(66), BLANC, 7)
 # ---------------------------------------------------------------- image
 yy, xx = np.mgrid[0:H, 0:W]; VIG = (1 - .26 * np.clip((((xx / W - .5) * 1.25) ** 2 + ((yy / H - .5) * 1.1) ** 2) * 1.9 - .25, 0, 1))[..., None].astype(np.float32)
 grain = [np.random.default_rng(s).normal(0, 3.0, (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) for s in range(4)]
