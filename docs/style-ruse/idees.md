@@ -25,4 +25,4 @@
 - 4. Le bonbon qui coule un navire (mine ventouse, Angleterre, 1939) : script 02 écrit, en allemand. À Bordeaux en 1942, mêmes mines ventouses, mais le script ne dit pas que le bonbon y a servi : non confirmé.
 - 12. Le faux arbre (France, 1915) : vidéo 03, en français.
 - 3. L'île qui bouge (navire Abraham Crijnssen, Java, 1942) : vidéo 04, en français. Date et port d'arrivée en Australie différents selon les sources : le script ne les donne pas.
-- 10. Le cheval de bois (Stalag Luft III, 29 octobre 1943 : Williams, Codner, Philpot) : script 05 écrit, en allemand. 114 jours, 30 m, bols, micros sous les baraques, bois des colis de la Croix-Rouge : trouvés en ligne. Une source donne un tunnel bien plus court.
+- 10. Le cheval de bois (Stalag Luft III, 29 octobre 1943 : Williams, Codner, Philpot) : vidéo 05, en allemand. 114 jours, 30 m, bols, micros sous les baraques, bois des colis de la Croix-Rouge : trouvés en ligne. Une source donne un tunnel bien plus court.
