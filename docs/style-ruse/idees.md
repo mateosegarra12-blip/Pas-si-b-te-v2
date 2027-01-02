@@ -25,4 +25,4 @@
 - 1. Le fusil qui tire tout seul (Gallipoli, 1915) : vidéo 01, en allemand.
 - 4. Le bonbon qui coule un navire (mine ventouse, Angleterre, 1939) : script 02 écrit, en allemand. À Bordeaux en 1942, mêmes mines ventouses, mais le script ne dit pas que le bonbon y a servi : non confirmé.
 - 12. Le faux arbre (France, 1915) : vidéo 03, en français.
-- 3. L'île qui bouge (navire Abraham Crijnssen, Java, 1942) : script 04 écrit, en français. Date et port d'arrivée en Australie différents selon les sources : le script ne les donne pas.
+- 3. L'île qui bouge (navire Abraham Crijnssen, Java, 1942) : vidéo 04, en français. Date et port d'arrivée en Australie différents selon les sources : le script ne les donne pas.

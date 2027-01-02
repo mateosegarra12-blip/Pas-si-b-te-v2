@@ -11,9 +11,9 @@ for lot in 1 2; do      # personnages de base, puis ceux qui en dérivent
 import re, sys, os
 s = open(f'videos/{sys.argv[1]}.py').read(); L = lambda n: eval((re.search(rf'^{n} = (.*)$', s, re.M) or [0, '[]'])[1]); d = ['tranchee', 'front', 'plage', 'cote']; p = ['aus', 'turc', 'pote']; D, Q = L('DECORS'), L('PERSOS')
 if not D + Q: D, Q = d, p
-E = eval(re.search(r'^DERIVE = (\{.*?\})', open('soldats.py').read(), re.M)[1]); T14 = open('terrains.py').read(); lot = sys.argv[3]
-for k in dict.fromkeys(D + [x for q in Q for x in ([E[q]] if q in E else []) + [q]]):
-    if (k in E) == (lot == '2') and not os.path.exists(f'{sys.argv[2]}/{k}.blend'): print('decors.py' if k in d else 'persos.py' if k in p else 'terrains.py' if f'\ndef {k}(' in T14 else 'lieux.py' if k in D else 'soldats.py' if k in E else 'civils.py', sys.argv[2], k)
+E = {k: (f, b) for f in ('soldats.py', 'marins.py') for k, b in eval(re.search(r'^DERIVE = (\{.*?\})', open(f).read(), re.M)[1]).items()}; lieu = lambda k: next((f for f in ('terrains.py', 'tropiques.py') if f'\ndef {k}(' in open(f).read()), None); lot = sys.argv[3]
+for k in dict.fromkeys(D + [x for q in Q for x in ([E[q][1]] if q in E else []) + [q]]):
+    if (k in E) == (lot == '2') and not os.path.exists(f'{sys.argv[2]}/{k}.blend'): print('decors.py' if k in d else 'persos.py' if k in p else lieu(k) or 'lieux.py' if k in D else E[k][0] if k in E else 'civils.py', sys.argv[2], k)
 P
 xargs -r -P3 -L1 "$T/bv/bin/python" <"$T/cache/liste.txt" >>"$T/cache/journal.txt" 2>&1
 done

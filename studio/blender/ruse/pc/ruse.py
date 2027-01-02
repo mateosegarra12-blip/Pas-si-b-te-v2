@@ -44,22 +44,24 @@ def installe():
     open(ok, 'w').close(); dit('  Installation terminée.')
 BASE = [('decors.py', k) for k in ('tranchee', 'front', 'plage', 'cote')] + [('persos.py', k) for k in ('aus', 'turc', 'pote')]
 def signe(*noms): return hashlib.sha1(b''.join(open(os.path.join(PROG, f), 'rb').read() for f in noms)).hexdigest()[:12]
+LIEUX, TENUES = ('terrains.py', 'tropiques.py'), ('soldats.py', 'marins.py')      # fichiers ajoutés au fil des vidéos : décors, personnages faits à partir d'un autre
+def lis(f): return open(os.path.join(PROG, f), encoding='utf-8').read()
 def besoins(src):
     """Décors et personnages que la vidéo demande (lignes DECORS et PERSOS du script)."""
     s = open(src, encoding='utf-8').read(); L = lambda n: eval((re.search(rf'^{n} = (.*)$', s, re.M) or [0, '[]'])[1]); vieux = {k: p for p, k in BASE}
-    T14 = open(os.path.join(PROG, 'terrains.py'), encoding='utf-8').read(); lieu = lambda k: vieux.get(k) or ('terrains.py' if f'\ndef {k}(' in T14 else 'lieux.py'); qui = lambda k: vieux.get(k) or ('soldats.py' if k in derive() else 'civils.py')
-    P = [k for p in L('PERSOS') for k in ([derive()[p]] if p in derive() else []) + [p]]; return list(dict.fromkeys([(lieu(k), k) for k in L('DECORS')] + [(qui(k), k) for k in P])) or BASE
+    E = derive(); lieu = lambda k: vieux.get(k) or next((f for f in LIEUX if f'\ndef {k}(' in lis(f)), 'lieux.py'); qui = lambda k: vieux.get(k) or (E[k][0] if k in E else 'civils.py')
+    P = [k for p in L('PERSOS') for k in ([E[p][1]] if p in E else []) + [p]]; return list(dict.fromkeys([(lieu(k), k) for k in L('DECORS')] + [(qui(k), k) for k in P])) or BASE
 def derive():
-    """Personnages fabriqués à partir d'un autre : {nouveau: base}."""
-    return eval(re.search(r'^DERIVE = (\{.*?\})', open(os.path.join(PROG, 'soldats.py'), encoding='utf-8').read(), re.M)[1])
+    """Personnages fabriqués à partir d'un autre : {nouveau: (fichier, base)}."""
+    return {k: (f, b) for f in TENUES for k, b in eval(re.search(r'^DERIVE = (\{.*?\})', lis(f), re.M)[1]).items()}
 def decors(liste):
-    c = os.path.join(T, 'cache'); os.makedirs(c, exist_ok=True); V = signe('base.py', 'decors.py', 'persos.py'); H = {'decors.py': V, 'persos.py': V, 'lieux.py': signe('base.py', 'objets.py', 'lieux.py'), 'civils.py': signe('base.py', 'persos.py', 'civils.py'), 'terrains.py': signe('base.py', 'objets.py', 'lieux.py', 'arbres.py', 'terrains.py'), 'soldats.py': signe('base.py', 'persos.py', 'civils.py', 'objets.py', 'soldats.py')}
+    c = os.path.join(T, 'cache'); os.makedirs(c, exist_ok=True); V = signe('base.py', 'decors.py', 'persos.py'); H = {'decors.py': V, 'persos.py': V, 'lieux.py': signe('base.py', 'objets.py', 'lieux.py'), 'civils.py': signe('base.py', 'persos.py', 'civils.py'), 'terrains.py': signe('base.py', 'objets.py', 'lieux.py', 'arbres.py', 'terrains.py'), 'soldats.py': signe('base.py', 'persos.py', 'civils.py', 'objets.py', 'soldats.py'), 'tropiques.py': signe('base.py', 'objets.py', 'lieux.py', 'arbres.py', 'terrains.py', 'iles.py', 'tropiques.py'), 'marins.py': signe('base.py', 'persos.py', 'civils.py', 'objets.py', 'marins.py')}
     ok = lambda x: os.path.join(c, f'ok-{x[1]}-{H[x[0]]}'); ancien = os.path.exists(os.path.join(c, 'pret-' + V)); L = [x for x in dict.fromkeys(liste) if not (os.path.exists(ok(x)) or (ancien and x in BASE))]
     if not L: return c
     dit(f'Fabrication de {len(L)} décors et personnages (une seule fois) : ' + ', '.join(k for _, k in L) + '...')
     def un(x):
         lance([PY, x[0], c, x[1]], os.path.join(c, x[1] + '.txt'), quoi=x[1]); g = os.path.join(c, x[1] + '-leger1.blend'); os.path.exists(g) and os.remove(g); open(ok(x), 'w').close()
-    for lot in ([x for x in L if x[0] != 'soldats.py'], [x for x in L if x[0] == 'soldats.py']):      # les bases d'abord
+    for lot in ([x for x in L if x[0] not in TENUES], [x for x in L if x[0] in TENUES]):      # les bases d'abord
         with ThreadPoolExecutor(min(3, memoire())) as q: list(q.map(un, lot))
     return c
 def memoire():
@@ -125,7 +127,7 @@ def main():
     if not os.path.exists(voix): stop(f'je ne trouve pas la voix : {voix}')
     os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); neuf = a.essai or (a.carte != 'non' and not os.path.exists(os.path.join(T, 'reglage-3.json'))); c = decors(besoins(src) + (BASE if neuf else [])); gpu, n = reglage(c, a.carte, a.essai)
     if a.essai: return
-    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); img = img if os.path.isdir(img) else img + '-' + hashlib.sha1((signe(os.path.join('videos', v + '.py')) + signe('objets.py', 'gestes.py', *(('arbres.py', 'terrains.py') if 'arbres' in open(src, encoding='utf-8').read() else ()))).encode()).hexdigest()[:6]; os.makedirs(img, exist_ok=True)
+    h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); img = img if os.path.isdir(img) else img + '-' + hashlib.sha1((signe(os.path.join('videos', v + '.py')) + signe('objets.py', 'gestes.py', *(('arbres.py', 'terrains.py') if 'arbres' in open(src, encoding='utf-8').read() else ()), *(('iles.py',) if 'from iles' in open(src, encoding='utf-8').read() else ()))).encode()).hexdigest()[:6]; os.makedirs(img, exist_ok=True)
     ff = subprocess.run([PY, '-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'], capture_output=True, text=True, env=ENV).stdout.strip(); lance([ff, '-v', 'error', '-y', '-i', voix, '-ac', '1', '-ar', '16000', os.path.join(J, 'v16.wav'), '-ac', '1', '-ar', '48000', os.path.join(J, 'voix.wav')], os.path.join(J, 'son.txt'), quoi='la lecture de la voix')
     mots = os.path.join(J, 'mots.json')
     if not os.path.exists(mots): dit('Lecture de la voix, mot par mot...'); lance([PY, 'mots.py', os.path.join(J, 'v16.wav'), mots + '.tmp', a.langue], os.path.join(J, 'mots.txt'), quoi='la lecture des mots'); os.replace(mots + '.tmp', mots)
