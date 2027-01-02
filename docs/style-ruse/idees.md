@@ -10,7 +10,6 @@
 | 7 | Ces soldats partent à la guerre en taxi. Et le compteur tourne. | Marne, 1914 | L'État paie la course : 70 012 francs | ✅ |
 | 8 | Il y a deux Paris sur cette carte. Lequel est le faux ? | Faux Paris, 1918 | La guerre finit avant qu'il serve | ✅ |
 | 9 | L'équipage s'enfuit en hurlant. C'est exactement le plan. | Bateaux-pièges, 14-18 | Les canons étaient cachés derrière de fausses cloisons | ✅ |
-| 10 | Ils sautent par-dessus ce cheval toute la journée. Le gardien regarde du mauvais côté. | Cheval de bois, 1943 | Trois hommes sortent, trois arrivent en Suède | ✅ |
 | 11 | L'armée américaine attache des bombes à des chauves-souris. | Projet X-Ray, 1943 | Elles brûlent leur propre base | ✅ |
 | 13 | Quatre hommes soulèvent un char de 30 tonnes. | Ghost Army, 1944 | Il est gonflable, et le bruit vient de haut-parleurs | 🔎 |
 | 14 | Cet homme est mort. Et il va tromper toute une armée. | Opération Mincemeat, 1943 | Les faux papiers étaient dans sa mallette | 🔎 |
@@ -26,3 +25,4 @@
 - 4. Le bonbon qui coule un navire (mine ventouse, Angleterre, 1939) : script 02 écrit, en allemand. À Bordeaux en 1942, mêmes mines ventouses, mais le script ne dit pas que le bonbon y a servi : non confirmé.
 - 12. Le faux arbre (France, 1915) : vidéo 03, en français.
 - 3. L'île qui bouge (navire Abraham Crijnssen, Java, 1942) : vidéo 04, en français. Date et port d'arrivée en Australie différents selon les sources : le script ne les donne pas.
+- 10. Le cheval de bois (Stalag Luft III, 29 octobre 1943 : Williams, Codner, Philpot) : script 05 écrit, en allemand. 114 jours, 30 m, bols, micros sous les baraques, bois des colis de la Croix-Rouge : trouvés en ligne. Une source donne un tunnel bien plus court.
