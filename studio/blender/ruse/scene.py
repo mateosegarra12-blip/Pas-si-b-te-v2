@@ -1,7 +1,8 @@
 """Outils de mise en scène communs à toutes les vidéos : feu, fumée, foules, étiquettes, boucle de rendu."""
 from acteur import *
 from bpy_extras.object_utils import world_to_camera_view as w2c
-import json, sys
+import formes
+import json, sys; formes.active()
 def ease(u): u = max(0, min(1, u)); return u * u * (3 - 2 * u)
 def lerp(a, b, u): return a + (b - a) * u
 def mixv(a, b, u): return tuple(lerp(x, y, u) for x, y in zip(a, b))
@@ -92,10 +93,11 @@ def sol(objs):
 def epaule_cam(cam, t, amp=.0028):
     """Caméra tenue à l'épaule : petit flottement lent, jamais une secousse."""
     e = cam.rotation_euler; w = lambda a, b, c: math.sin(t * a + c) * .6 + math.sin(t * b + c * 2.3) * .4; cam.rotation_euler = (e[0] + amp * w(1.9, 4.3, 0), e[1] + amp * .8 * w(1.3, 3.1, 2), e[2] + amp * w(1.6, 3.7, 4))
-def eevee(W, H, spp=int(os.environ.get('RUSE_SPP', 8))):
+def eevee(W, H, spp=int(os.environ.get('RUSE_SPP', 0))):
     """Moteur temps réel (RUSE_GPU=EEVEE) : beaucoup plus rapide que Cycles sur une carte graphique, rendu très proche."""
     s = bpy.context.scene; r = s.render; r.engine = 'BLENDER_EEVEE'; r.resolution_x = W; r.resolution_y = H; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 95; r.use_motion_blur = False
-    e = s.eevee; e.taa_render_samples = spp; e.use_shadows = True; e.use_raytracing = True; e.ray_tracing_options.resolution_scale = '2'
+    e = s.eevee; e.taa_render_samples = spp or (6 if sum(o.type == 'LIGHT' and o.data.type == 'AREA' and not o.hide_render for o in s.objects) > 1 else 4);      # une pièce a des ombres douces : deux passes de plus
+    e.use_shadows = True; e.use_raytracing = True; e.ray_tracing_options.resolution_scale = '4'; bpy.context.preferences.system.gl_texture_limit = 'CLAMP_2048'
     for l in bpy.data.lights:      # ombres douces plus nettes : moins de grain
         if l.type == 'AREA' and not l.get('reduite'): l['reduite'] = 1; l.size *= .45
         elif l.type == 'SUN': l.angle = min(l.angle, .015)
@@ -107,13 +109,20 @@ def allege():
         if not i.size[0]: continue
         if k in vu: i.user_remap(vu[k]); bpy.data.images.remove(i)
         else: vu[k] = i
+def vite():
+    """Blender tient deux copies de la scène, celle de l'écran et celle du rendu : ici l'écran ne sert qu'aux squelettes, on n'y déforme plus les corps."""
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and any(m.type == 'ARMATURE' for m in o.modifiers):
+            for m in o.modifiers: m.show_viewport = False
 def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bounces=4):
     """Calcule les images i0..i1-1 ; etat(t, u) place tout ; reprend là où ça s'est arrêté."""
-    allege(); rapide = os.environ.get('RUSE_GPU') == 'EEVEE'; eevee(W, H) if rapide else setup(W, H, spp, bounces); sc = bpy.context.scene; sc.cycles.transparent_max_bounces = 96; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0; faire = []
-    nom = lambda i: f'{dossier}/{i:05d}.jpg'
+    allege(); rapide = os.environ.get('RUSE_GPU') == 'EEVEE'; (vite(), eevee(W, H)) if rapide else setup(W, H, spp, bounces); sc = bpy.context.scene; sc.cycles.transparent_max_bounces = 96; os.makedirs(dossier, exist_ok=True); J = {}; T = time.time(); k = 0; faire = []
     def pose(i): t = i / fps; etat(t - t0, (i - i0) / max(1, i1 - i0 - 1)); epaule_cam(sc.camera, t); bpy.context.view_layer.update()
     def reperes(i):
         if labels: J[i] = [[c.x, 1 - c.y, c.z] for c in (w2c(sc, sc.camera, Vector(l['p'](i / fps - t0) if callable(l['p']) else l['p'])) for l in labels)]
+    nom = lambda i: f'{dossier}/{i:05d}.jpg'
+    if rapide and os.environ.get('RUSE_NIVEAUX') != '0':
+        import niveaux; niveaux.simplifie([lambda i=i: pose(i) for i in sorted({i0 + round((i1 - i0 - 1) * k / 7) for k in range(8)})], W, H)
     for i in (only if only is not None else range(i0, i1)):
         faite = os.path.exists(nom(i)) and only is None
         if not faite: faire.append(i)
@@ -131,7 +140,7 @@ def rendu(etat, i0, i1, t0, dossier, W, H, spp, labels=(), only=None, fps=24, bo
         def avant(): i = faire[sc.frame_current - 1]; pose(i); reperes(i)
         def ecrite(): n = sc.frame_current; os.replace(f'{pre}{n:04d}.jpg', nom(faire[n - 1])); fini.append(n)
         h = bpy.app.handlers; a, b = garde(avant), garde(ecrite); h.frame_change_pre.append(a); h.render_write.append(b); sc.frame_start, sc.frame_end = 1, len(faire); sc.render.filepath = pre; sc.render.use_file_extension = True; sc.render.use_overwrite = True; sc.render.use_placeholder = False
-        with Verrou(): bpy.ops.render.render(animation=True)
+        with Verrou(): T = time.time(); bpy.ops.render.render(animation=True)
         h.frame_change_pre.remove(a); h.render_write.remove(b); k = len(fini)
         if k < len(faire): raise SystemExit(f'{k} images sur {len(faire)}')
     if labels: json.dump(dict(labels=[{a: b for a, b in l.items() if a != 'p'} for l in labels], pos=J), open(f'{dossier}/lab_{i0:05d}.json', 'w'))

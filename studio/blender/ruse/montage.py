@@ -1,9 +1,12 @@
 """Montage final : images + étiquettes + sous-titres + son.
 python montage.py <images> <mots.json> <voix.wav> <police.ttf> <sortie.mp4> [n° d'images d'aperçu, séparés par des virgules]
+RUSE_MORCEAU=a-b : seulement les images a à b-1, sans son (fait pendant que la suite se calcule) ; RUSE_COLLE=liste.txt : colle ces morceaux et ajoute le son.
 Les réglages propres à la vidéo sont dans videos/<nom>.json (corrections de mots, mots en vert, bruitages, rembobinage, compteur)."""
 import sys, os, json, glob, math, difflib, subprocess, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+try: import cv2; cv2.setNumThreads(1)
+except ImportError: cv2 = None      # sans opencv : même image, en plus lent
 IMG, MOTS, VOIX, TTF, OUT = sys.argv[1:6]; AP = [int(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 C = json.load(open(os.environ['RUSE_CONF']))
 W, H, FPS = 1080, 1920, 24
@@ -94,6 +97,14 @@ def compteur(im, t):
 yy, xx = np.mgrid[0:H, 0:W]; VIG = (1 - .26 * np.clip((((xx / W - .5) * 1.25) ** 2 + ((yy / H - .5) * 1.1) ** 2) * 1.9 - .25, 0, 1))[..., None].astype(np.float32)
 grain = [np.random.default_rng(s).normal(0, 3.0, (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) for s in range(4)]
 def lire(i): return Image.open(f'{IMG}/{i:05d}.jpg').resize((W, H), Image.LANCZOS)
+if cv2:
+    X = np.arange(256) / 255; COURBE = np.clip((X + .16 * (X - .5) * (1 - np.abs(2 * X - 1))) * 255 + .5, 0, 255).astype(np.uint8); SAT = np.eye(3, dtype=np.float32) * 1.10 - .10 / 3
+    VIG8 = np.round(VIG * 255).astype(np.uint8).repeat(3, 2); GRAIN = [np.round(g).astype(np.int16).repeat(3, 2) for g in grain]
+def etalonne(a, i):
+    """Netteté, halo des lumières, contraste, couleurs, bords sombres et grain."""
+    a = cv2.addWeighted(a, 1.6, cv2.GaussianBlur(a, (11, 11), 2.2), -.6, 0); p = cv2.resize(a, (W // 6, H // 6), interpolation=cv2.INTER_AREA).astype(np.float32); m = np.clip((p.min(2, keepdims=True) - 236) / 19, 0, 1)
+    if m.sum() > 6: b = p * m; b = sum(cv2.GaussianBlur(b, (0, 0), s) * f for s, f in ((3, .55), (11, .9), (26, .9))) * np.array((1, .82, .55), np.float32); a = cv2.add(a, cv2.resize(np.clip(b, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR))
+    return cv2.add(cv2.multiply(cv2.transform(cv2.LUT(a, COURBE), SAT), VIG8, scale=1 / 255), GRAIN[i % 4], dtype=cv2.CV_8U)
 def image(i):
     t = i / FPS; r = C.get('rembobine'); rem = r and round(r['t0'] * FPS) <= i < round(r['t1'] * FPS)
     if rem:      # retour rapide sur les plans déjà vus
@@ -101,10 +112,12 @@ def image(i):
         for _ in range(7): y = int(g.integers(0, H - 130)); h = int(g.integers(12, 120)); a[y:y + h] = np.roll(a[y:y + h], int(g.integers(-90, 90)), 1)
         a[:, :, 0] = np.roll(a[:, :, 0], 9, 1); a[:, :, 2] = np.roll(a[:, :, 2], -9, 1); im = Image.fromarray(a)
     else: im = lire(i)
-    im = im.filter(ImageFilter.UnsharpMask(2.2, 60, 2)); p = im.resize((W // 6, H // 6)); a = np.asarray(p).astype(np.float32); m = np.clip((a.min(2, keepdims=True) - 236) / 19, 0, 1)
-    if m.sum() > 6: b = Image.fromarray((a * m).astype(np.uint8)); b = sum(np.asarray(b.filter(ImageFilter.GaussianBlur(s)).resize((W, H), Image.BILINEAR)).astype(np.float32) * f for s, f in ((3, .55), (11, .9), (26, .9))) * np.array((1, .82, .55), np.float32)
-    else: b = 0
-    a = np.asarray(im).astype(np.float32) + b; x = a / 255; x = np.clip(x + .16 * (x - .5) * (1 - np.abs(2 * x - 1)), 0, 1); l = x.mean(2, keepdims=True); x = l + (x - l) * 1.10; a = x * 255 * VIG + grain[i % 4]
+    if cv2: a = etalonne(np.asarray(im), i)
+    else:
+        im = im.filter(ImageFilter.UnsharpMask(2.2, 60, 2)); p = im.resize((W // 6, H // 6)); a = np.asarray(p).astype(np.float32); m = np.clip((a.min(2, keepdims=True) - 236) / 19, 0, 1)
+        if m.sum() > 6: b = Image.fromarray((a * m).astype(np.uint8)); b = sum(np.asarray(b.filter(ImageFilter.GaussianBlur(s)).resize((W, H), Image.BILINEAR)).astype(np.float32) * f for s, f in ((3, .55), (11, .9), (26, .9))) * np.array((1, .82, .55), np.float32)
+        else: b = 0
+        a = np.asarray(im).astype(np.float32) + b; x = a / 255; x = np.clip(x + .16 * (x - .5) * (1 - np.abs(2 * x - 1)), 0, 1); l = x.mean(2, keepdims=True); x = l + (x - l) * 1.10; a = x * 255 * VIG + grain[i % 4]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
     if rem:
         for q in range(2):
@@ -176,9 +189,19 @@ if __name__ == '__main__':
     if AP:
         for i in AP: image(i).save(f'{OUT}_{i:05d}.jpg', quality=90)
         sys.exit()
-    from multiprocessing import Pool
-    ff = os.environ.get('FFMPEG', 'ffmpeg'); wav = son()
-    p = subprocess.Popen([ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
-    with Pool(max(2, min(8, os.cpu_count() or 4))) as q:
-        for b in q.imap(octets, range(N), chunksize=4): p.stdin.write(b)
-    p.stdin.close(); p.wait(); os.remove(wav); print('OK', OUT, N, 'images', round(DUR, 2), 's')
+    ff = os.environ.get('FFMPEG', 'ffmpeg'); brut = ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']; x264 = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '9M', '-bufsize', '9M', '-pix_fmt', 'yuv420p']; audio = ['-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT]
+    def fini(p):
+        if p.wait(): sys.exit('ffmpeg a échoué')
+    if os.environ.get('RUSE_MORCEAU'):
+        a, b = map(int, os.environ['RUSE_MORCEAU'].split('-')); p = subprocess.Popen([ff, '-y', '-v', 'error', *brut, *x264, '-threads', '2', '-video_track_timescale', '12288', OUT], stdin=subprocess.PIPE)
+        for i in range(a, min(b, N)): p.stdin.write(octets(i))
+        p.stdin.close(); fini(p); print('OK', OUT); sys.exit()
+    wav = son()
+    if os.environ.get('RUSE_COLLE'): fini(subprocess.Popen([ff, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', os.environ['RUSE_COLLE'], '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', *audio]))
+    else:
+        from multiprocessing import Pool
+        p = subprocess.Popen([ff, '-y', '-v', 'error', *brut, '-i', wav, *x264, *audio], stdin=subprocess.PIPE)
+        with Pool(max(2, min(8, os.cpu_count() or 4))) as q:
+            for b in q.imap(octets, range(N), chunksize=4): p.stdin.write(b)
+        p.stdin.close(); fini(p)
+    os.remove(wav); print('OK', OUT, N, 'images', round(DUR, 2), 's')

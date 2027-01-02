@@ -42,6 +42,14 @@ def installe():
     with tarfile.open(prend(u, 'police.tgz')) as t: open(os.path.join(T, 'r.woff2'), 'wb').write(t.extractfile('package/files/russo-one-latin-400-normal.woff2').read())
     lance([PY, '-c', 'import sys;from fontTools.ttLib import TTFont;f=TTFont(sys.argv[1]);f.flavor=None;f.save(sys.argv[2])', os.path.join(T, 'r.woff2'), os.path.join(T, 'r.ttf')], J, quoi='la police')
     open(ok, 'w').close(); dit('  Installation terminée.')
+def ajoute():
+    """Outil ajouté après la première installation : montage rapide. S'il manque, le montage marche quand même, en plus lent."""
+    ok = os.path.join(T, 'installe-opencv')
+    if os.path.exists(ok): return
+    dit('Ajout de l\'outil de montage rapide (une seule fois)...')
+    with open(os.path.join(T, 'journal-opencv.txt'), 'w', encoding='utf-8') as f: q = subprocess.run([UV, 'pip', 'install', '--python', PY, 'opencv-python-headless'], stdout=f, stderr=subprocess.STDOUT, env=ENV).returncode
+    if q == 0 and subprocess.run([PY, '-c', 'import cv2'], env=ENV, capture_output=True).returncode == 0: open(ok, 'w').close()
+    else: dit('  pas réussi, je continue sans (montage plus lent).')
 BASE = [('decors.py', k) for k in ('tranchee', 'front', 'plage', 'cote')] + [('persos.py', k) for k in ('aus', 'turc', 'pote')]
 def signe(*noms): return hashlib.sha1(b''.join(open(os.path.join(PROG, f), 'rb').read() for f in noms)).hexdigest()[:12]
 LIEUX, TENUES = ('terrains.py', 'tropiques.py', 'evasion.py', 'leurres.py'), ('soldats.py', 'marins.py', 'prisonniers.py', 'gis.py')      # fichiers ajoutés au fil des vidéos : décors, personnages faits à partir d'un autre
@@ -94,7 +102,7 @@ def mesure(c, gpu, n=1, delai=900):
     return max(v) / n
 NOMS = dict(EEVEE='moteur rapide sur la carte graphique', OPTIX='moteur lent sur la carte (OPTIX)', CUDA='moteur lent sur la carte (CUDA)', HIP='moteur lent sur la carte (HIP)', ONEAPI='moteur lent sur la carte (ONEAPI)')
 def reglage(c, carte, refaire):
-    f = os.path.join(T, 'reglage-3.json')
+    f = os.path.join(T, 'reglage-4.json')
     if carte == 'non': return None, memoire()
     if os.path.exists(f) and not refaire: r = json.load(open(f)); return r['carte'], r['n']
     dit('Essai de vitesse (une seule fois, la première image peut prendre quelques minutes)...'); best = None
@@ -125,7 +133,7 @@ def main():
     if not os.path.exists(src): stop(f'la vidéo « {v} » n\'existe pas. Disponibles : ' + ', '.join(sorted(os.path.basename(x)[:-3] for x in glob.glob(os.path.join(PROG, 'videos', '*.py')))))
     voix = os.path.abspath(a.voix) if a.voix else os.path.join(ICI, 'voix', v + '.mp3')
     if not os.path.exists(voix): stop(f'je ne trouve pas la voix : {voix}')
-    os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); neuf = a.essai or (a.carte != 'non' and not os.path.exists(os.path.join(T, 'reglage-3.json'))); c = decors(besoins(src) + (BASE if neuf else [])); gpu, n = reglage(c, a.carte, a.essai)
+    os.makedirs(T, exist_ok=True); t0 = time.time(); installe(); ajoute(); neuf = a.essai or (a.carte != 'non' and not os.path.exists(os.path.join(T, 'reglage-4.json'))); c = decors(besoins(src) + (BASE if neuf else [])); gpu, n = reglage(c, a.carte, a.essai)
     if a.essai: return
     h = hashlib.sha1(open(voix, 'rb').read() + a.langue.encode()).hexdigest()[:8]; J = os.path.join(T, 'videos', f'{v}-{h}'); img = os.path.join(J, 'img-eevee' if gpu == 'EEVEE' else 'img'); img = img if os.path.isdir(img) else img + '-' + hashlib.sha1((signe(os.path.join('videos', v + '.py')) + signe('objets.py', 'gestes.py', *(('arbres.py', 'terrains.py') if 'arbres' in open(src, encoding='utf-8').read() else ()), *(('iles.py',) if 'from iles' in open(src, encoding='utf-8').read() else ()), *(('camp.py', 'sauts.py') if 'from camp' in open(src, encoding='utf-8').read() else ()), *(('fantome.py', 'leurres.py', 'sauts.py') if 'from fantome' in open(src, encoding='utf-8').read() else ()))).encode()).hexdigest()[:6]; os.makedirs(img, exist_ok=True)
     ff = subprocess.run([PY, '-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'], capture_output=True, text=True, env=ENV).stdout.strip(); lance([ff, '-v', 'error', '-y', '-i', voix, '-ac', '1', '-ar', '16000', os.path.join(J, 'v16.wav'), '-ac', '1', '-ar', '48000', os.path.join(J, 'voix.wav')], os.path.join(J, 'son.txt'), quoi='la lecture de la voix')
@@ -135,23 +143,48 @@ def main():
     compte = lambda: sum(len(f) == 9 and f.endswith('.jpg') for f in os.listdir(img)); k0 = compte(); t1 = time.time(); dit(f'Calcul des images : {k0} sur {N} déjà faites, {n} calcul(s) en même temps, ' + (NOMS[gpu] if gpu else 'processeur') + '.'); dit('Tu peux arrêter avec Ctrl+C et relancer plus tard : ça reprend où ça en était.')
     env = dict(ENV, **({'RUSE_GPU': gpu} if gpu else {}))
     if gpu == 'EEVEE' and n == 1 and memoire() > 1: n = 2; env['RUSE_VERROU'] = os.path.join(T, 'verrou')      # un plan se calcule, le suivant se prépare
-    plans = sorted(range(1, len(C)), key=lambda k: C[k - 1] - C[k]); cours, rate, repris = {}, [], False
+    B = [round(x * 24) for x in C]; i0 = lambda k: B[k - 1]; saute = [k for k in range(1, len(C)) if r['t1'] and i0(k) >= round(r['t0'] * 24) and B[k] <= round(r['t1'] * 24)]      # le retour rapide reprend des images d'autres plans
+    fait = lambda k: os.path.exists(os.path.join(img, f'fin_{i0(k):05d}')); menv = dict(ENV, RUSE_CONF=conf, FFMPEG=ff); txt = conf[:-5] + '.txt'; lire = lambda f: open(f, 'rb').read() if os.path.exists(f) else b''
+    M = os.path.join(J, 'morceaux-' + hashlib.sha1(lire(os.path.join(PROG, 'montage.py')) + lire(conf) + lire(txt) + lire(mots) + os.path.basename(img).encode()).hexdigest()[:8]); os.makedirs(M, exist_ok=True); mor = lambda k: os.path.join(M, f'{k:02d}.mp4')
+    lent = dict(creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS) if WIN else {}; arg = [PY, 'montage.py', img, mots, os.path.join(J, 'voix.wav'), os.path.join(T, 'r.ttf')]; fond, refus = {}, set()
+    def monte(k):      # un plan fini est monté tout de suite, pendant que la carte calcule la suite
+        f = open(os.path.join(M, f'{k:02d}.log'), 'w', encoding='utf-8'); fond[k] = (subprocess.Popen(arg + [mor(k)[:-4] + '_tmp.mp4'], stdout=f, stderr=subprocess.STDOUT, env=dict(menv, RUSE_MORCEAU=f'{B[k - 1]}-{B[k] if k < len(C) - 1 else 10 ** 6}'), cwd=PROG, **lent), f)
+    def suit(nb, tout):
+        for k, (p, f) in list(fond.items()):
+            if p.poll() is not None:
+                f.close(); del fond[k]; t_ = mor(k)[:-4] + '_tmp.mp4'
+                if p.returncode == 0 and os.path.exists(t_): os.replace(t_, mor(k))
+                else: refus.add(k)
+        for k in range(1, len(C)):
+            if len(fond) >= nb: break
+            if k not in fond and k not in refus and not os.path.exists(mor(k)) and (fait(k) or tout): monte(k)
+    plans = sorted((k for k in range(1, len(C)) if k not in saute and not fait(k)), key=lambda k: C[k - 1] - C[k]); cours, rate, repris = {}, [], False
     try:
         while plans or cours:
             while plans and len(cours) < n:
                 k = plans.pop(0); f = open(os.path.join(J, f'plan{k:02d}.txt'), 'w', encoding='utf-8'); cours[k] = (subprocess.Popen([PY, os.path.join('videos', v + '.py'), c, img, str(k), '576', '1024', '6'], stdout=f, stderr=subprocess.STDOUT, env=env, cwd=PROG), f)
-            time.sleep(2)
+            time.sleep(.5)
             for k, (p, f) in list(cours.items()):
                 if p.poll() is not None:
                     f.close(); del cours[k]
                     if p.returncode: rate.append(k)
             if rate and not plans and not cours and not repris: plans, rate, repris, n = rate, [], True, 1      # un plan raté est refait une fois, seul
+            suit(1 if gpu else 0, False)
             q = compte(); d = q - k0; reste = f'reste environ {(N - q) * (time.time() - t1) / d / 60:.0f} min' if d > 8 else 'estimation en cours'; print(f'\r  {q}/{N} images, {reste}          ', end='', flush=True)
+        dit(''); tm = time.time()
+        if rate or compte() < N: stop(f'plans ratés : {rate}. Relance la même commande ; si ça recommence, envoie à Claude les fichiers planXX.txt du dossier {J}')
+        dit('Montage...'); fin = os.path.join(ICI, 'videos_finies'); os.makedirs(fin, exist_ok=True); out = os.path.join(fin, f'{v}-{a.langue}.mp4')
+        while True:
+            suit(max(2, min(4, (os.cpu_count() or 4) - 1)), True)
+            if not fond: break
+            time.sleep(.2)
     except KeyboardInterrupt:
-        for p, f in cours.values(): p.terminate()
+        for p, f in [*cours.values(), *fond.values()]: p.terminate()
         dit('\nArrêté. Relance la même commande pour continuer.'); sys.exit(1)
-    dit('')
-    if rate or compte() < N: stop(f'plans ratés : {rate}. Relance la même commande ; si ça recommence, envoie à Claude les fichiers planXX.txt du dossier {J}')
-    dit('Montage...'); fin = os.path.join(ICI, 'videos_finies'); os.makedirs(fin, exist_ok=True); out = os.path.join(fin, f'{v}-{a.langue}.mp4'); lance([PY, 'montage.py', img, mots, os.path.join(J, 'voix.wav'), os.path.join(T, 'r.ttf'), out], os.path.join(J, 'montage.txt'), dict(ENV, RUSE_CONF=conf, FFMPEG=ff), 'le montage')
+    if refus: lance(arg + [out], os.path.join(J, 'montage.txt'), menv, 'le montage')      # un morceau manque : montage complet, comme avant
+    else:
+        liste = os.path.join(M, 'liste.txt'); open(liste, 'w', encoding='utf-8').write(''.join(f"file '{k:02d}.mp4'\n" for k in range(1, len(C)))); lance(arg + [out], os.path.join(J, 'montage.txt'), dict(menv, RUSE_COLLE=liste), 'le montage')
+    L = [f'images : {(tm - t1) / 60:.1f} min pour {N - k0} images, montage : {time.time() - tm:.0f} s, préparation : {(t1 - t0) / 60:.1f} min, moteur {gpu}, {n} en même temps, mémoire {memoire()}'] + [x.strip() for k in range(1, len(C)) for x in lire(os.path.join(J, f'plan{k:02d}.txt')).decode('utf-8', 'replace').splitlines() if x.startswith('RENDU')]
+    open(os.path.join(ICI, 'vitesse.txt'), 'w', encoding='utf-8').write(v + '\n' + '\n'.join(L) + '\n'); dit(L[0])
     dit(f'\nTERMINÉ en {(time.time() - t0) / 60:.0f} min : {out}')
 if __name__ == '__main__': main()
